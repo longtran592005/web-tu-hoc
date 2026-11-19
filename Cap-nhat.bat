@@ -1,6 +1,5 @@
 @echo off
 setlocal
-chcp 65001 >nul
 cd /d "%~dp0"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\cap-nhat.ps1" %*
-if errorlevel 1 pause
+if %ERRORLEVEL% NEQ 0 pause

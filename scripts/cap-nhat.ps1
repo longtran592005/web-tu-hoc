@@ -3,9 +3,9 @@ param(
     [switch]$NoBrowser
 )
 
-$Host.UI.RawUI.WindowTitle = "Cập nhật mã nguồn AI Learning Hub"
+$Host.UI.RawUI.WindowTitle = "Cap nhat ma nguon AI Learning Hub"
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   CẬP NHẬT MÃ NGUỒN VÀ TÁI XÂY DỰNG HỆ THỐNG" -ForegroundColor Cyan
+Write-Host "   CAP NHAT MA NGUON VA TAI XAY DUNG HE THONG" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -14,7 +14,7 @@ $backendDir = Join-Path $rootDir "ai-learning-hub-api"
 $frontendDir = Join-Path $rootDir "tuhoc-opencode"
 
 # 1. Git pull kho backend
-Write-Host "[1/3] Đang kéo mã nguồn mới nhất cho Backend (ai-learning-hub-api)..." -ForegroundColor Yellow
+Write-Host "[1/3] Dang keo ma nguon moi nhat cho Backend (ai-learning-hub-api)..." -ForegroundColor Yellow
 if (Test-Path (Join-Path $backendDir ".git")) {
     Push-Location $backendDir
     try {
@@ -23,12 +23,12 @@ if (Test-Path (Join-Path $backendDir ".git")) {
         Pop-Location
     }
 } else {
-    Write-Host "  -> Không tìm thấy thư mục .git trong backend, bỏ qua." -ForegroundColor Gray
+    Write-Host "  -> Khong tim thay thu muc .git trong backend, bo qua." -ForegroundColor Gray
 }
 
 # 2. Git pull kho frontend
 Write-Host ""
-Write-Host "[2/3] Đang kéo mã nguồn mới nhất cho Frontend (tuhoc-opencode)..." -ForegroundColor Yellow
+Write-Host "[2/3] Dang keo ma nguon moi nhat cho Frontend (tuhoc-opencode)..." -ForegroundColor Yellow
 if (Test-Path (Join-Path $frontendDir ".git")) {
     Push-Location $frontendDir
     try {
@@ -37,12 +37,14 @@ if (Test-Path (Join-Path $frontendDir ".git")) {
         Pop-Location
     }
 } else {
-    Write-Host "  -> Không tìm thấy thư mục .git trong frontend, bỏ qua." -ForegroundColor Gray
+    Write-Host "  -> Khong tim thay thu muc .git trong frontend, bo qua." -ForegroundColor Gray
 }
 
-# 3. Tái xây dựng và khởi chạy
+# 3. Tai xay dung va khoi chay
 Write-Host ""
-Write-Host "[3/3] Tái xây dựng image và khởi chạy lại dịch vụ..." -ForegroundColor Yellow
-$chayArgs = @()
-if ($NoBrowser) { $chayArgs += "-NoBrowser" }
-& "$PSScriptRoot\chay-web.ps1" @chayArgs
+Write-Host "[3/3] Tai xay dung image va khoi chay lai dich vu..." -ForegroundColor Yellow
+if ($NoBrowser) {
+    & "$PSScriptRoot\chay-web.ps1" -NoBrowser
+} else {
+    & "$PSScriptRoot\chay-web.ps1"
+}

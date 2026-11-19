@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [switch]$NoBrowser,
     [switch]$Yes
@@ -127,7 +127,7 @@ while ($elapsed -lt $maxWaitSec) {
     
     $healthyCount = 0
     foreach ($svc in $services) {
-        if ($psOut -match "$svc:\s+healthy") {
+        if ($psOut -match "${svc}:\s+healthy") {
             $healthyCount++
         }
     }

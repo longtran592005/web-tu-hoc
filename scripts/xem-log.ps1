@@ -1,26 +1,26 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
     [string]$Service = ""
 )
 
-$Host.UI.RawUI.WindowTitle = "Theo dõi nhật ký hệ thống (Logs)"
+$Host.UI.RawUI.WindowTitle = "Theo doi nhat ky he thong (Logs)"
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "   THEO DÕI NHẬT KÝ HỆ THỐNG AI LEARNING HUB (LOGS)" -ForegroundColor Cyan
+Write-Host "   THEO DOI NHAT KY HE THONG AI LEARNING HUB (LOGS)" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 Write-Host ""
 
 $rootDir = (Get-Item $PSScriptRoot).Parent.FullName
 
 if (-not $Service) {
-    Write-Host "Chọn dịch vụ bạn muốn theo dõi log:" -ForegroundColor White
-    Write-Host "  [1] Tất cả dịch vụ (toàn bộ hệ thống)" -ForegroundColor White
-    Write-Host "  [2] Giao diện người dùng Web (web - Next.js)" -ForegroundColor White
-    Write-Host "  [3] Máy chủ API Backend (api - FastAPI)" -ForegroundColor White
-    Write-Host "  [4] Tác vụ nền & Hàng đợi (worker - Celery/Async)" -ForegroundColor White
-    Write-Host "  [5] Cơ sở dữ liệu (postgres_db - PostgreSQL 16 pgvector)" -ForegroundColor White
-    Write-Host "  [6] Bộ nhớ đệm (redis_cache - Redis 7)" -ForegroundColor White
+    Write-Host "Chon dich vu ban muon theo doi log:" -ForegroundColor White
+    Write-Host "  [1] Tat ca dich vu (toan bo he thong)" -ForegroundColor White
+    Write-Host "  [2] Giao dien nguoi dung Web (web - Next.js)" -ForegroundColor White
+    Write-Host "  [3] May chu API Backend (api - FastAPI)" -ForegroundColor White
+    Write-Host "  [4] Tac vu nen & Hang doi (worker - Celery/Async)" -ForegroundColor White
+    Write-Host "  [5] Co so du lieu (postgres_db - PostgreSQL 16 pgvector)" -ForegroundColor White
+    Write-Host "  [6] Bo nho dem (redis_cache - Redis 7)" -ForegroundColor White
     Write-Host ""
-    $choice = Read-Host "Nhập số lựa chọn [1-6] (mặc định 1)"
+    $choice = Read-Host "Nhap so lua chon [1-6] (mac dinh 1)"
     switch ($choice) {
         "2" { $Service = "web" }
         "3" { $Service = "api" }
@@ -35,10 +35,10 @@ Push-Location $rootDir
 try {
     Write-Host ""
     if ($Service) {
-        Write-Host "Đang truyền phát trực tiếp log của dịch vụ: $Service (Bấm Ctrl+C để dừng)..." -ForegroundColor Yellow
+        Write-Host "Dang truyen phat truc tiep log cua dich vu: $Service (Bam Ctrl+C de dung)..." -ForegroundColor Yellow
         docker compose logs -f --tail=100 $Service
     } else {
-        Write-Host "Đang truyền phát trực tiếp log của tất cả dịch vụ (Bấm Ctrl+C để dừng)..." -ForegroundColor Yellow
+        Write-Host "Dang truyen phat truc tiep log cua tat ca dich vu (Bam Ctrl+C de dung)..." -ForegroundColor Yellow
         docker compose logs -f --tail=100
     }
 } finally {

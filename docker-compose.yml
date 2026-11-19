@@ -51,7 +51,7 @@ services:
       COOKIE_REFRESH_NAME: alh_refresh
       COOKIE_SECURE: "false"
       COOKIE_SAMESITE: lax
-      CORS_ORIGINS: ${CORS_ORIGINS:-'["http://localhost:3000","http://127.0.0.1:3000","http://localhost","http://127.0.0.1"]'}
+      CORS_ORIGINS: '["http://localhost:3000","http://127.0.0.1:3000"]'
       STORAGE_DIR: /app/data/storage
       DEMO_PASSWORD: ${DEMO_PASSWORD:-123456}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
@@ -94,13 +94,13 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     volumes:
       - alh_storage:/app/data/storage
-    command: python -m app.worker.main
+    command: python -m app.worker.worker
     healthcheck:
-      test: ["CMD-SHELL", "python -c \"import sys; sys.exit(0)\""]
+      test: ["CMD", "python", "-m", "app.worker.healthcheck"]
       interval: 10s
-      timeout: 3s
+      timeout: 5s
       retries: 5
-      start_period: 5s
+      start_period: 15s
 
   web:
     build:
@@ -117,10 +117,11 @@ services:
       NODE_ENV: production
       INTERNAL_API_URL: http://api:8080
       PORT: "3000"
+      HOSTNAME: "0.0.0.0"
     ports:
       - "${WEB_PORT:-3000}:3000"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:3000').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
       interval: 10s
       timeout: 5s
       retries: 10
