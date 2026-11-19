@@ -1,0 +1,132 @@
+name: tu-hoc-hub
+
+services:
+  postgres_db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-alh_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-alh_password}
+      POSTGRES_DB: ${POSTGRES_DB:-alh}
+    volumes:
+      - alh_pgdata:/var/lib/postgresql/data
+      - ./ai-learning-hub-api/docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis_cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - alh_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ./ai-learning-hub-api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      redis_cache:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      PORT: "8080"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
+      REDIS_URL: redis://redis_cache:6379/0
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY khong duoc de trong}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      COOKIE_SESSION_NAME: alh_session
+      COOKIE_REFRESH_NAME: alh_refresh
+      COOKIE_SECURE: "false"
+      COOKIE_SAMESITE: lax
+      CORS_ORIGINS: ${CORS_ORIGINS:-'["http://localhost:3000","http://127.0.0.1:3000","http://localhost","http://127.0.0.1"]'}
+      STORAGE_DIR: /app/data/storage
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-123456}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - alh_storage:/app/data/storage
+    command: >
+      sh -c "alembic upgrade head &&
+             python scripts/seed.py &&
+             python scripts/seed_sample_bfast.py &&
+             python scripts/seed_demo.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8080"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  worker:
+    build:
+      context: ./ai-learning-hub-api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres_db:
+        condition: service_healthy
+      redis_cache:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
+      DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
+      REDIS_URL: redis://redis_cache:6379/0
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY khong duoc de trong}
+      STORAGE_DIR: /app/data/storage
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      - alh_storage:/app/data/storage
+    command: python -m app.worker.main
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import sys; sys.exit(0)\""]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  web:
+    build:
+      context: ./tuhoc-opencode
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_USE_MOCK: "false"
+        NEXT_PUBLIC_API_URL: "/api/v1"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      INTERNAL_API_URL: http://api:8080
+      PORT: "3000"
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  alh_pgdata:
+  alh_redisdata:
+  alh_storage:

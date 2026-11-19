@@ -1,0 +1,13 @@
+# Hai kho con
+/ai-learning-hub-api/
+/tuhoc-opencode/
+/tuhoc-opencode-api/
+
+# Biến môi trường & bí mật
+.env
+.env.local
+.env.*.local
+
+# Dữ liệu & volume cục bộ
+/data/
+*.log
