@@ -24,8 +24,8 @@ Mật khẩu chung cho tất cả tài khoản mẫu là: **`123456`**
 
 | Vai trò | Tên đăng nhập | Họ và tên | Chức năng chính |
 | :--- | :--- | :--- | :--- |
-| **Sinh viên** | `2300273` | Lê Văn Long (DH12) | Học tập, xem video, làm quiz, flashcard, hỏi đáp AI, diễn đàn |
-| **Giảng viên** | `GV0219` | TS. Nguyễn Văn An | Quản lý học liệu, ngân hàng đề, chấm tự luận, trả lời hộp thư |
+| **Sinh viên** | `2300273` | Trần Văn Long (DH12) | Học tập, xem video, làm quiz, flashcard, hỏi đáp AI, diễn đàn |
+| **Giảng viên** | `GV0219` | TS. Nguyễn Thị Hồng Nhung | Quản lý học liệu, ngân hàng đề, chấm tự luận, trả lời hộp thư |
 | **Quản trị viên** | `AD0001` | Lê Quốc Bảo | Quản lý người dùng, phân quyền, cấu hình định mức & chi phí AI |
 
 ---

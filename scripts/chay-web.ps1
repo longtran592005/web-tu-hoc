@@ -160,8 +160,8 @@ Write-Host "  Dia chi du phong:       http://127.0.0.1:3000" -ForegroundColor Cy
 Write-Host "  Tai lieu API (Swagger): http://localhost:3000/docs" -ForegroundColor Gray
 Write-Host ""
 Write-Host "  TAI KHOAN DUNG THU (Mat khau chung: 123456):" -ForegroundColor White
-Write-Host "    - Sinh vien:       2300273   (Le Van Long - Khoa DH12)" -ForegroundColor White
-Write-Host "    - Giang vien:      GV0219    (TS. Nguyen Van An - BM CNTT)" -ForegroundColor White
+Write-Host "    - Sinh vien:       2300273   (Tran Van Long - Khoa DH12)" -ForegroundColor White
+Write-Host "    - Giang vien:      GV0219    (TS. Nguyen Thi Hong Nhung - BM CNTT)" -ForegroundColor White
 Write-Host "    - Quan tri vien:   AD0001    (Le Quoc Bao - Quan tri he thong)" -ForegroundColor White
 Write-Host ""
 Write-Host "  Cac lenh dieu khien co san tai thu muc goc:" -ForegroundColor Gray
