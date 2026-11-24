@@ -37,6 +37,8 @@ services:
       context: ./ai-learning-hub-api
       dockerfile: Dockerfile
     restart: unless-stopped
+    ports:
+      - "${API_PORT:-8080}:8080"
     depends_on:
       postgres_db:
         condition: service_healthy
