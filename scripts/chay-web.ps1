@@ -90,6 +90,9 @@ WEB_PORT=3000
 # Khoa API tri tue nhan tao (Tuy chon: OpenAI hoac Gemini)
 OPENAI_API_KEY=
 GEMINI_API_KEY=
+
+# Khoa YouTube Data API v3 (Tuy chon: de xem thoi luong va playlist chinh xac)
+YOUTUBE_API_KEY=
 "@
     [System.IO.File]::WriteAllText($envPath, $envContent, [System.Text.Encoding]::UTF8)
     Write-Host "  -> Da tao .env thanh cong." -ForegroundColor Green
@@ -98,6 +101,19 @@ GEMINI_API_KEY=
 }
 
 # 3. Khoi chay Docker Compose
+$backendCommit = "dev"
+$backendGit = Join-Path $rootDir "ai-learning-hub-api"
+if (Test-Path (Join-Path $backendGit ".git")) {
+    Push-Location $backendGit
+    try {
+        $backendCommit = (git rev-parse --short HEAD)
+    } catch {}
+    finally {
+        Pop-Location
+    }
+}
+$env:BUILD_COMMIT = $backendCommit
+Write-Host "  -> Dang chay phien ban $backendCommit" -ForegroundColor Cyan
 Write-Host "[3/5] Dang khoi chay he thong (docker compose up -d --build)..." -ForegroundColor Yellow
 Push-Location $rootDir
 try {

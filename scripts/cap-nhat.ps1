@@ -43,6 +43,18 @@ if (Test-Path (Join-Path $frontendDir ".git")) {
 # 3. Tai xay dung va khoi chay
 Write-Host ""
 Write-Host "[3/3] Tai xay dung image va khoi chay lai dich vu..." -ForegroundColor Yellow
+$backendCommit = "dev"
+if (Test-Path (Join-Path $backendDir ".git")) {
+    Push-Location $backendDir
+    try {
+        $backendCommit = (git rev-parse --short HEAD)
+    } catch {}
+    finally {
+        Pop-Location
+    }
+}
+Write-Host "  -> Dang chay phien ban: $backendCommit" -ForegroundColor Cyan
+$env:BUILD_COMMIT = $backendCommit
 if ($NoBrowser) {
     & "$PSScriptRoot\chay-web.ps1" -NoBrowser
 } else {

@@ -1,0 +1,36 @@
+=== YT-FIX-3 LIVE PREVIEW & SYSTEM STATUS VERIFICATION ===
+Verified at: 2026-11-26T09:58:30+07:00
+
+[1] HEALTH ENDPOINT (/health):
+{"status":"ok","environment":"development","version":"1.0.0-b1","service":"AI Learning Hub API","commit":"dev"}
+
+[2] GET /api/v1/admin/system/youtube-status:
+{
+  "success": true,
+  "data": {
+    "apiKeyConfigured": true,
+    "ytDlpAvailable": true,
+    "lastSuccessAt": "2026-11-26T02:56:55.660328+00:00"
+  }
+}
+
+[3] URL 1 (Playlist): https://youtube.com/playlist?list=PL_-VfJajZj0VgpFpEVFzS5Z-lkXtBe-x5
+Title: Javascript Cơ Bản
+Channel: F8 Official
+Is Playlist: True
+Total items: 117
+First 5 items:
+  1. [0SJE9dYdpps] Javascript có thể làm được gì? Giới thiệu về trang F8 | Học lập trình Javascript cơ bản (473s)
+  2. [-jV06pqjUUc] Lời khuyên trước khóa học | Lộ trình khóa học JavaScript cơ bản tại F8 (260s)
+  3. [efI98nT8Ffo] Cài đặt môi trường, công cụ phù hợp để học JavaScript (128s)
+  4. [W0vEUmyvthQ] Cách sử dụng JS trong file HTML | Visual Studio Code (273s)
+  5. [CLbx37dqYEI] Khai báo biến | Làm quen với cú pháp trong JavaScript (246s)
+Last item:
+  117. [On24_XdhXq8] Tạo Hàm Đọc Số Tiền Bằng Chữ JavaScript Ngày Bão (3050s)
+
+[4] URL 2 (Single Video): https://youtu.be/0SJE9dYdpps
+Title: Javascript có thể làm được gì? Giới thiệu về trang F8 | Học lập trình Javascript cơ bản
+Channel: F8 Official
+Duration seconds: 473s (approx 7m53s)
+Embeddable: True
+Thumbnail: https://i.ytimg.com/vi/0SJE9dYdpps/hqdefault.jpg

@@ -11,3 +11,4 @@
 # Dữ liệu & volume cục bộ
 /data/
 *.log
+node_modules/

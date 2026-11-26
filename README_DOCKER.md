@@ -64,3 +64,20 @@ docker compose up -d --build
 ```
 
 Frontend sẽ tự gọi API tại `http://localhost:8082/api/v1`.
+
+## Khóa YouTube (tùy chọn)
+
+Hệ thống hỗ trợ tự động trích xuất thông tin video và danh sách phát YouTube bằng dữ liệu thật:
+- **Nếu không cấu hình khóa**: Hệ thống tự động sử dụng `yt-dlp` và `oEmbed` để lấy tiêu đề, kênh và thời lượng thực tế (tuyệt đối không bịa số hay danh sách giả).
+- **Nếu có khóa YouTube Data API v3**: Tốc độ xử lý nhanh hơn và hỗ trợ phân trang danh mục lớn lên tới 300 video.
+
+### Cách tạo và cấu hình khóa YouTube Data API v3:
+1. Truy cập [Google Cloud Console](https://console.cloud.google.com/).
+2. Tạo một Project mới hoặc chọn Project hiện có.
+3. Vào **APIs & Services** > **Library**, tìm kiếm **YouTube Data API v3** và bấm **Enable**.
+4. Vào **APIs & Services** > **Credentials**, bấm **Create Credentials** > **API Key**.
+5. Sao chép khóa API vừa tạo, mở tệp `.env` tại thư mục gốc và dán vào:
+   ```env
+   YOUTUBE_API_KEY=AIzaSy...
+   ```
+6. Chạy `Cap-nhat.bat` hoặc `Chay-web.bat` để cập nhật và khởi chạy lại hệ thống.
