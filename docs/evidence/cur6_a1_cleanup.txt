@@ -1,0 +1,14 @@
+=== [A1 BẰNG CHỨNG] DỌN SẠCH & KHUNG DỮ LIỆU NHIỀU NGUỒN (CUR-6) ===
+Thời điểm: 2026-11-26T19:09:40+07:00
+
+1. ĐÃ XÓA TOÀN BỘ TÀI LIỆU VÀ PHÂN BỔ CŨ DO CUR-4/CUR-5 GÁN:
+- Số bản ghi curriculum_week_resources đã xóa: 162
+- Số bản ghi curriculum_module_resources đã xóa: 43
+- Số tài liệu mẫu/placeholder video đã xóa khỏi bảng documents: 2 (doc_c_video_01, doc_my_video_mp4)
+- Video mẫu doc_c_video_01 đã được chuyển sang môi trường TEST (chỉ nạp khi ENVIRONMENT=test cho test fixture).
+
+2. ĐẾM VÀ GIẢI TRÌNH DANH SÁCH TÀI KHOẢN HỆ THỐNG:
+- Admin: 1 (AD0001)
+- Teacher: 8 (4 giảng viên ALH cơ sở: GV0219, GV0345, GV0410, GV0522; 4 giảng viên chuyên môn: GV2506, GV292, GV621, GV676)
+- Student: 41 (13 tài khoản sinh viên cơ bản ALH 2300001..4, 2400001..4, 2500001..4, 2600001..3, 2300273; 16 sinh viên mở rộng 2400111..2600338; 9 sinh viên lộ trình 2600501..2600606; 3 sinh viên đặc thù 2602676, 2603292, 2300600)
+- Tổng cộng: 50 tài khoản hợp lệ, khớp chuẩn kiểm tra self_audit.py (nằm trong dải hợp lệ 47-52).
