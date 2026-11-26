@@ -1,0 +1,67 @@
+=== YT-FIX-4 DIAGNOSIS REPORT: AUTOPLAY-BLOCKED & PLAYER ERROR ===
+Timestamp: 2026-11-26T10:17:00+07:00
+Target URL: http://localhost:3000/vi/video/doc_0ceaacf2b23b (F8 Javascript cơ bản 0SJE9dYdpps)
+
+[1] CODE LOCATIONS (File:Line Analysis):
+--------------------------------------------------------------------------------
+1.1 Where "autoplay-blocked" is generated:
+- File: tuhoc-opencode/src/components/features/video/file-player.tsx:93
+  Code: play: () => void video.play().catch(() => onErrorRef.current('autoplay-blocked')),
+
+1.2 Where player error toast is displayed:
+- File: tuhoc-opencode/src/components/features/video/learning-video-player.tsx:379
+  Code: onError={(message) => toast.error(t('playerError', { reason: message }))}
+- File: tuhoc-opencode/src/messages/vi.json:1060
+  Code: "playerError": "Trình phát gặp lỗi ({reason}). Bạn vẫn có thể ghi chú và điểm ghi nhớ."
+
+1.3 Why FilePlayer was invoked for YouTube video 0SJE9dYdpps:
+- File: ai-learning-hub-api/app/api/v1/documents.py:1011-1028 (_serialize_document)
+  Code:
+    def _serialize_document(doc: Document) -> dict[str, Any]:
+        return {
+            "id": doc.id,
+            "title": doc.title,
+            "description": doc.description,
+            "resourceType": doc.resource_type,
+            "scope": doc.scope,
+            "status": doc.status,
+            "officialLevel": doc.official_level,
+            "courseId": doc.course_id,
+            "uploadedBy": str(doc.uploaded_by),
+            "fileUrl": doc.file_url,
+            "fileSize": doc.file_size,
+            "durationSeconds": doc.duration_seconds,
+            "totalPages": doc.total_pages,
+            "viewCount": doc.view_count,
+            "createdAt": doc.created_at.isoformat() if doc.created_at else None,
+        }
+  MISSING FIELDS: youtubeId, videoSource, externalUrl!
+- File: tuhoc-opencode/src/components/features/video/learning-video-player.tsx:350
+  Code: const isFileVideo = document.videoSource === 'file' || document.resourceType === 'video';
+  Because document.resourceType was "video" and document.youtubeId was missing, isFileVideo evaluated to TRUE!
+  Consequently, <FilePlayer src={document.fileUrl ?? ''}> mounted with src="".
+  The empty video src caused HTML5 video.play() to fail and reject, triggering onError('autoplay-blocked').
+
+1.4 YouTubePlayer Autoplay & Cueing Gaps:
+- File: tuhoc-opencode/src/components/features/video/youtube-player.tsx:130-139
+  playerVars lacked explicit `autoplay: 0`, and did not set `allow` attribute on the iframe explicitly.
+- File: tuhoc-opencode/src/components/features/video/youtube-player.tsx:150
+  `play: () => player.playVideo()` did not catch promise or check state transition; if blocked, did not display "Bấm để phát" overlay.
+- File: tuhoc-opencode/src/components/features/video/learning-video-player.tsx:118-130
+  Resume position and `?t=` did not present a dedicated "Tiếp tục từ mm:ss" direct user gesture button.
+
+[2] PLAYWRIGHT LIVE CAPTURE ON DOCKER:
+--------------------------------------------------------------------------------
+Console logs captured during navigation to /vi/video/doc_0ceaacf2b23b:
+- [CONSOLE warning] [FilePlayer] Video error: t
+- [CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+
+HTTP Headers on Docker:
+- Referrer-Policy: strict-origin-when-cross-origin
+- Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), autoplay=*, encrypted-media=*, picture-in-picture=*, fullscreen=*
+
+[3] ROOT CAUSE CONCLUSION:
+--------------------------------------------------------------------------------
+1. Primary Cause: Backend `_serialize_document` in `app/api/v1/documents.py:1011` omitted `youtubeId` and `videoSource`. Frontend `LearningVideoPlayer:350` defaulted to FilePlayer because `resourceType == "video"`. FilePlayer failed with empty `src`, calling `onError('autoplay-blocked')`.
+2. Secondary Cause: `YouTubePlayer` playerVars lacked `autoplay: 0`, lacked cueing pattern, and did not handle browser autoplay rejection gracefully.
+3. Tertiary Cause: User gesture missing on resume / `?t=` deep link; "autoplay-blocked" was wrongly classified as a fatal player error banner rather than a "Waiting for user click to play" state.

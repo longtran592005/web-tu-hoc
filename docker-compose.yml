@@ -36,6 +36,8 @@ services:
     build:
       context: ./ai-learning-hub-api
       dockerfile: Dockerfile
+      args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
     restart: unless-stopped
     ports:
       - "${API_PORT:-8080}:8080"
@@ -49,6 +51,7 @@ services:
     environment:
       PYTHONPATH: /app
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      BUILD_COMMIT: ${BUILD_COMMIT:-}
       PORT: "8080"
       DATABASE_URL: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
       DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
@@ -93,6 +96,8 @@ services:
     build:
       context: ./ai-learning-hub-api
       dockerfile: Dockerfile
+      args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
     restart: unless-stopped
     depends_on:
       postgres_db:
@@ -106,6 +111,7 @@ services:
     environment:
       PYTHONPATH: /app
       ENVIRONMENT: ${ENVIRONMENT:-development}
+      BUILD_COMMIT: ${BUILD_COMMIT:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
       DATABASE_URL_SYNC: postgresql://${POSTGRES_USER:-alh_user}:${POSTGRES_PASSWORD:-alh_password}@postgres_db:5432/${POSTGRES_DB:-alh}
       REDIS_URL: redis://redis_cache:6379/0
@@ -133,6 +139,8 @@ services:
       context: ./tuhoc-opencode
       dockerfile: Dockerfile
       args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
+        NEXT_PUBLIC_BUILD_COMMIT: ${BUILD_COMMIT:-}
         NEXT_PUBLIC_USE_MOCK: "false"
         NEXT_PUBLIC_API_URL: "/api/v1"
     restart: unless-stopped
@@ -146,6 +154,8 @@ services:
       INTERNAL_API_URL: http://api:8080
       PORT: "3000"
       HOSTNAME: "0.0.0.0"
+      BUILD_COMMIT: ${BUILD_COMMIT:-}
+      NEXT_PUBLIC_BUILD_COMMIT: ${BUILD_COMMIT:-}
     ports:
       - "${WEB_PORT:-3000}:3000"
     healthcheck:
