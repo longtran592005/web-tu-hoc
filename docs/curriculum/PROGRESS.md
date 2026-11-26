@@ -16,7 +16,13 @@
   - Verified unit tests in `tests/unit/test_curriculum_curation.py` (4/4 passed). Pytest: 440 passed (>= 435), Vitest: 1,098 passed (>= 1,098).
   - Tag: `cur-6b-v1`
 - **Phase C (`cur-6c`)**: Student Preference UI & Week Detail Dynamic Source Display.
-  - Under development.
+  - Implemented Module Resources Page `/roadmap/[track]/module/[moduleCode]` with Card "Chọn cách học môn này" (2 tabs: "Video bài giảng" and "Giáo trình/tài liệu").
+  - Included options for official, community, and system textbooks with prominent "Đang dùng" vs "Dùng nguồn này" buttons and auto-refetch.
+  - Enhanced `/weeks/[n]` and `CurriculumRoadmapView` Section A with active selected video & textbook units, embeddable video player modal, and collapsible alternative sources.
+  - Supported dual-action source switching: "Đổi học riêng tuần này" (temporary local override) and "Đổi mặc định cả môn" (updates user preference for the module).
+  - Added direct route `/weeks/[weekNo]` for deep-linking.
+  - Added unit and component tests in `src/components/features/curriculum/__tests__/curriculum-multi-source-preferences.test.tsx` (8/8 passed). Total vitest: 1,106 passed (baseline >= 1,098).
+  - Tag: `cur-6c-v1`
 - **Phase D (`cur-6d`)**: System Textbook Content Authoring & Verification.
   - Under development.
 - **Phase E (`cur-6e`)**: Docker Rebuild, E2E Verification & Final Audit.
