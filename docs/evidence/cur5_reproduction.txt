@@ -1,0 +1,115 @@
+=== [A1 BẰNG CHỨNG] TÁI HIỆN VÀ CHẨN ĐOÁN LỖI NGƯỜI DÙNG (CUR-5) ===
+Thời điểm: 2026-11-26T10:13:23.203Z
+Tài khoản sinh viên kiểm thử: 2300273 (Đã có sẵn lộ trình WEB trong DB)
+
+--- 1. Đăng nhập qua giao diện web với SV 2300273 ---
+URL sau đăng nhập: http://localhost:3000/vi/dashboard
+
+--- 2. Mở trang /roadmap và kiểm tra tuần 1 FND-01 ---
+URL hiện tại: http://localhost:3000/vi/roadmap
+Các tiêu đề hiển thị trên trang:
+NỘI DUNG HỌC THEO TRÌNH TỰ TUẦN
+PHẦN A: HỌC LIỆU LÝ THUYẾT & NGUỒN CHUẨN (TRỤC CHÍNH — 34% THỜI LƯỢNG)
+PHẦN B: ÔN TẬP XEN KẼ & THỰC HÀNH (66% THỜI LƯỢNG)
+
+Thanh thời lượng & Badge hiển thị:
+Thời lượng ước tính: | HỌC: 30m (34%) | ÔN & THỰC HÀNH: 65m (66%) | ✕ Tỉ lệ học thấp: 34% (Thiếu học liệu)
+
+Khối nguồn chính thống hiển thị:
+Nguồn chính thống:
+🔗 Video: 13. Hoàn thiện phần bán vé | Tour places CSS (Kênh F8 Official)
+🔗 javascript.info: Promises, Async and Await (javascript.info)
+
+--- 3. Thử bấm nút "Xong" trên từng mục bài học ---
+Tìm thấy 4 nút "Xong" trên giao diện.
+
+-> Bấm nút "Xong" thứ 1:
+
+-> Bấm nút "Xong" thứ 2:
+
+-> Bấm nút "Xong" thứ 3:
+
+-> Bấm nút "Xong" thứ 4:
+Không click được nút 4: locator.click: Timeout 5000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: /Xong|Hoàn thành/i }).nth(3)[22m
+
+
+--- 4. Yêu cầu mạng (Network Requests) khi bấm Xong ---
+[
+  {
+    "method": "POST",
+    "url": "http://localhost:3000/api/v1/curriculum/items/fef31659-f8bb-4de6-8034-04cc3db76196/complete",
+    "postData": "{\"enrollmentId\":\"081959a1-b6ee-4cc1-aa19-1f644fb04fea\",\"timeSpentSeconds\":60,\"status\":\"completed\",\"payload\":{\"markedRead\":true,\"sessionCompleted\":true}}"
+  },
+  {
+    "responseStatus": 200,
+    "responseBody": "{\"success\": true, \"data\": {\"itemId\": \"fef31659-f8bb-4de6-8034-04cc3db76196\", \"status\": \"completed\", \"score\": null, \"completedAt\": \"2026-11-26T10:13:32.483544+00:00\", \"message\": \"Đã hoàn thành mục: Bài giảng: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản\"}}"
+  },
+  {
+    "method": "POST",
+    "url": "http://localhost:3000/api/v1/curriculum/items/18b00b74-5c8f-4f6c-a18f-782bb7b689c0/complete",
+    "postData": "{\"enrollmentId\":\"081959a1-b6ee-4cc1-aa19-1f644fb04fea\",\"timeSpentSeconds\":60,\"status\":\"completed\",\"payload\":{\"score\":100}}"
+  },
+  {
+    "responseStatus": 422,
+    "responseBody": "{\"success\":false,\"error\":{\"code\":\"ITEM_COMPLETION_CONDITION_NOT_MET\",\"message\":\"Điểm bài trắc nghiệm (0.0%) chưa đạt ngưỡng tối thiểu 60% để hoàn thành.\",\"status\":422}}"
+  },
+  {
+    "method": "POST",
+    "url": "http://localhost:3000/api/v1/curriculum/items/3f55f50c-4ba9-4bd2-b7b1-31de0fc26f99/complete",
+    "postData": "{\"enrollmentId\":\"081959a1-b6ee-4cc1-aa19-1f644fb04fea\",\"timeSpentSeconds\":60,\"status\":\"completed\",\"payload\":{\"status\":\"accepted\",\"accepted\":true}}"
+  },
+  {
+    "responseStatus": 200,
+    "responseBody": "{\"success\": true, \"data\": {\"itemId\": \"3f55f50c-4ba9-4bd2-b7b1-31de0fc26f99\", \"status\": \"completed\", \"score\": null, \"completedAt\": \"2026-11-26T10:13:35.492053+00:00\", \"message\": \"Đã hoàn thành mục: Luyện code thực hành: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản\"}}"
+  }
+]
+Toasts xuất hiện sau khi bấm Xong: []
+
+--- 5. Mở trang /knowledge-graph ---
+Trang /knowledge-graph hiển thị:
+Sơ đồ kiến thức
+Xem mức thành thạo từng khái niệm, quan hệ tiên quyết và những lỗ hổng nên vá trước — tất cả tính bằng luật thuần, miễn phí.
+Luật thuần — miễn phí
+Môn học
+Tất cả môn
+Mức thành thạo
+Mọi mức
+Tìm khái niệm
+Chỉ hiện lỗ hổng
+Ẩn các khái niệm đã vững.
+Khái niệm đích (xem đường đi)
+Không chọn
+Chọn một khái niệm bạn muốn đạt tới để xem những khái niệm chặn đường.
+Lỗ hổng kiến thức và thứ tự vá
+0 vững
+0 đang học
+0 yếu
+76 chưa học
+LỖ HỔNG ẢNH HƯỞNG NHIỀU NHẤT
+Phân tích độ phức tạp
+Cấu trúc dữ liệu và Giải thuật
+Ảnh hưởng 0
+Chặn 0
+Danh sách liên kết
+Cấu trúc dữ liệu và Giải thuật
+
+--- 6. CHỐT NGUYÊN NHÂN TỪNG LỖI (FILE:LINE) ---
+(a) Nguồn lệch chủ đề:
+    - File: ai-learning-hub-api/scripts/reseed_diverse_sources.py:253-298
+    - Nguyên nhân: Thuật toán cấp phát video/doc chạy vòng lặp modulo độc lập (video_idx % len(videos)) chỉ để thoả mãn tiêu chí "đa dạng URL >= 70%", không so khớp nội dung/chủ đề bài học.
+(b) Nút "Xong" không hoạt động:
+    - File 1: tuhoc-opencode/src/components/features/curriculum/curriculum-roadmap-view.tsx:105 (gọi completeItem không truyền enrollmentId).
+    - File 2: tuhoc-opencode/src/services/curriculum.service.ts:463-465 (try...catch nuốt lỗi 422 từ backend, giả vờ trả về success rồi refetch lại trạng thái cũ).
+    - File 3: ai-learning-hub-api/app/api/v1/curriculum.py:730,758 (backend yêu cầu enrollmentId và timeSpentSeconds >= 60 / viewPercent >= 80, nếu không trả 422).
+(c) Huy hiệu "Chuẩn học liệu >= 60%" hiển thị sai:
+    - File: tuhoc-opencode/src/components/features/curriculum/curriculum-roadmap-view.tsx:630-632
+    - Nguyên nhân: Huy hiệu màu xanh "✓ Chuẩn học liệu ≥ 60%" được gõ cứng tĩnh trong JSX, không kiểm tra điều kiện computedDurations.learningRatio.
+(d) Sơ đồ /knowledge-graph:
+    - File: tuhoc-opencode/src/components/features/knowledge-graph/knowledge-graph-view.tsx
+    - Nguyên nhân: Hiển thị 76 khái niệm giả định tĩnh thay vì truy vấn cấu trúc học phần của lộ trình mà người dùng đã đăng ký.
+
+=== CONSOLE LOGS ===
+[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[error] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
