@@ -1,0 +1,32 @@
+=== KIỂM TRA PHÁT VIDEO VÀ ĐIỀU PHỐI AUTOPLAY (YT-FIX-4) ===
+Thời điểm: 2026-11-26T03:44:50.391Z
+[Health API] Status: 200, Body: {"status":"ok","environment":"development","version":"1.0.0-b1","service":"AI Learning Hub API","commit":"9964cb7"}
+[Web Headers] Status: 200
+[Web Permissions-Policy] camera=(), microphone=(), geolocation=(), payment=(), usb=(), autoplay=*, encrypted-media=*, picture-in-picture=*, fullscreen=*
+[Web Referrer-Policy] strict-origin-when-cross-origin
+
+--- 1. Đăng nhập tài khoản kiểm thử ---
+Đăng nhập thành công.
+
+--- 2. Mở trang video F8 (doc_0ceaacf2b23b) ---
+Toasts xuất hiện trên trang: []
+Phát hiện toast lỗi autoplay-blocked: KHÔNG (ĐẠT)
+Số lượng nút youtube-facade: 1
+Số lượng nút video-prominent-play-button: 1
+Đã lưu ảnh chụp trạng thái chờ: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\screenshots\youtube\waiting_to_play.png
+
+--- 3. Bấm phát video (User Gesture) ---
+Toasts sau khi bấm phát: []
+Có lỗi toast sau khi phát: KHÔNG (ĐẠT)
+Số lượng iframe YouTube hiện diện: 0
+Đã lưu ảnh chụp trạng thái phát: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\screenshots\youtube\playing.png
+
+=== CONSOLE LOGS ===
+[CONSOLE error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[CONSOLE error] Failed to load resource: the server responded with a status of 404 (Not Found)
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[CONSOLE log] [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
