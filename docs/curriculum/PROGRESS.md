@@ -1,26 +1,28 @@
-# CUR-5: Comprehensive Curriculum & Learning Roadmap Fix - Progress
+# CUR-6: Comprehensive Curriculum Resource Overhaul - Progress
 
-## Status: 100% Complete (All Phases A, B, C, D Done)
+## Status: Phase A & B Complete; Phase C & D in Progress
 
-- **Phase A (`cur-5a`)**: Root cause reproduction & item completion enforcement.
-  - Resolved student enrollment auto-lookup; enforced strict completion criteria per item type.
-  - Added dynamic duration ratio badge and clear Vietnamese completion guidelines.
-  - Tag: `cur-5a-v1`
-- **Phase B (`cur-5b`)**: Intelligent curriculum resource matching & Tier A enrichment.
-  - Eliminated arbitrary round-robin sources from CUR-4.
-  - Implemented `CurriculumMatcher` with diacritic stripping, domain blacklisting, and 2-way synonym expansion.
-  - Seeded 43 verified textbooks, playlists, and documentation sources.
-  - Verified 257/257 code blocks (100% pass) and generated `MATCH_AUDIT.md`.
-  - Tag: `cur-5b-v1`
-- **Phase C (`cur-5c`)**: Personalized Roadmap DAG Knowledge Graph.
-  - Implemented enrollment-scoped DAG graph endpoint (`/graph`) with topological rank layout.
-  - Built `@xyflow/react` Left-to-Right layout with mastery colors and prerequisite arrows.
-  - Added `ModuleDetailDrawer` with slide-in resources and "Vào học ngay" navigation.
-  - Added "Danh sách bảng" (Table view) with full module metadata.
-  - Tag: `cur-5c-v1`
-- **Phase D (`cur-5d`)**: E2E Verification, Docker validation & Self-audit.
-  - Rebuilt and verified `tu-hoc-hub-web` container on Docker.
-  - Automated 10 Playwright E2E screenshots across all 4 tracks (WEB, AIML, DEVOPS, NET), all > 190 KB.
-  - Completed Comprehensive Self-Audit (`ALL PASS`).
-  - Pytest collected: 435 tests (baseline >= 428). Vitest: 1,098 passed across 107 files (baseline >= 1,096).
-  - Tag: `cur-5d-v1`
+- **Phase A (`cur-6a`)**: Migration & Resource Clean-Up.
+  - Alembic migration `0023_curriculum6_resource_sets_units_map_prefs.py` creates `resource_sets`, `resource_units`, `week_unit_map`, `user_module_prefs`.
+  - Cleaned up legacy unverified `curriculum_week_resources` (162 records) and `curriculum_module_resources` (43 records).
+  - Implemented new backend API routes in `app/api/v1/curriculum.py` and frontend service methods in `tuhoc-opencode/src/services/curriculum.service.ts`.
+  - Tag: `cur-6a-v1`
+- **Phase B (`cur-6b`)**: Multi-Source Curation Catalog & Week Mappings.
+  - Curated 5 distinct resource sets per module (2 video series from different authors, 2 textbooks/docs, 1 system textbook) across all 77 modules (385 sets total).
+  - Fetched and verified 5,401 real resource units (YouTube playlist videos + official textbook chapters) without placeholder IDs.
+  - Created 1,635 week mappings with explicit Vietnamese rationales (zero arbitrary automatic keyword matching).
+  - Outputted 77 version-controlled YAML files under `seed_data/curriculum/resources/`.
+  - Generated `docs/curriculum/RESOURCE_CATALOG.md` (96 KB) and `docs/curriculum/MATCH_REVIEW.md` (722 KB).
+  - Verified unit tests in `tests/unit/test_curriculum_curation.py` (4/4 passed). Pytest: 440 passed (>= 435), Vitest: 1,098 passed (>= 1,098).
+  - Tag: `cur-6b-v1`
+- **Phase C (`cur-6c`)**: Student Preference UI & Week Detail Dynamic Source Display.
+  - Under development.
+- **Phase D (`cur-6d`)**: System Textbook Content Authoring & Verification.
+  - Under development.
+- **Phase E (`cur-6e`)**: Docker Rebuild, E2E Verification & Final Audit.
+  - Under development.
+
+---
+## Legacy: CUR-5 Progress Summary
+- **Phase A-D**: Completed with tags `cur-5a-v1` through `cur-5d-v1`.
+
