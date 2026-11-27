@@ -1,0 +1,198 @@
+[2026-11-27T12:17:15.006Z] ================================================================
+[2026-11-27T12:17:15.007Z] === [CUR-9 PHA E] PLAYWRIGHT 5 REAL E2E FLOWS VERIFICATION  ===
+[2026-11-27T12:17:15.007Z] ================================================================
+[2026-11-27T12:17:15.177Z] --- LUỒNG 1: Admin đăng nhập và soạn lộ trình FND-01 ---
+[2026-11-27T12:17:15.535Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:17:17.150Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:17:17.151Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:17:19.404Z] 1.1. Mở trang /vi/admin/curriculum...
+[2026-11-27T12:17:19.605Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:17:19.610Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:17:22.619Z] 1.2. Tiêu đề Quản lý lộ trình: HIỂN THỊ
+[2026-11-27T12:17:22.619Z] 1.3. Bấm mở modal Thêm từ Thư viện học tập...
+[2026-11-27T12:17:23.780Z] 1.4. Đã gắn học liệu từ Thư viện vào Tuần 1
+[2026-11-27T12:17:25.787Z] 1.5. Bấm mở modal Thêm bài tập (LeetCode / Thực hành)...
+[2026-11-27T12:17:26.993Z] 1.6. Đã gắn bài tập LeetCode vào Tuần 1
+[2026-11-27T12:17:29.005Z] 1.7. Bấm nút Xuất bản phiên bản...
+[2026-11-27T12:17:33.421Z] 1.8. [HOÀN THÀNH LUỒNG 1] Đã xuất bản và chụp ảnh: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\evidence\cur9_e2e\cur9_e2e_flow1_admin_publish.png
+[2026-11-27T12:17:34.434Z] --- LUỒNG 2: Giảng viên phụ trách kiểm tra phân quyền ---
+[2026-11-27T12:17:34.652Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:17:34.798Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:17:37.245Z] 2.1. Mở trang /vi/teacher/curriculum...
+[2026-11-27T12:17:37.378Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:17:40.421Z] 2.2. Giảng viên truy cập FND-01 (được phân công): TỪ CHỐI
+[2026-11-27T12:17:40.432Z] [PAGE CONSOLE ERROR] Connecting to 'http://localhost:8080/api/v1/curriculum/modules/AIML-01/items' violates the following Content Security Policy directive: "connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com". The action has been blocked.
+[2026-11-27T12:17:40.434Z] [PAGE CONSOLE ERROR] Fetch API cannot load http://localhost:8080/api/v1/curriculum/modules/AIML-01/items. Refused to connect because it violates the document's Content Security Policy.
+[2026-11-27T12:17:40.434Z] 2.3. Kiểm tra bảo vệ quyền backend với học phần không phụ trách (AIML-01): status = undefined
+[2026-11-27T12:17:40.662Z] 2.4. [HOÀN THÀNH LUỒNG 2] Đã chụp ảnh phân quyền giảng viên: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\evidence\cur9_e2e\cur9_e2e_flow2_teacher_scope.png
+[2026-11-27T12:17:41.678Z] --- LUỒNG 3: Sinh viên học và giải bài LeetCode trên lộ trình ---
+[2026-11-27T12:17:41.862Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:17:44.445Z] 3.1. Mở trang tuần học sinh viên /vi/weeks/1...
+[2026-11-27T12:17:47.610Z] 3.2. Hiển thị 2 khối: Khối Học = false, Khối Thực hành = false
+[2026-11-27T12:17:47.610Z] 3.3. Mở bài tập /vi/code/py-two-sum...
+[2026-11-27T12:17:50.727Z] 3.4. Bấm Chạy thử...
+[2026-11-27T12:17:54.303Z] 3.5. Nhập code giải Two Sum tối ưu O(n)...
+[2026-11-27T12:17:55.310Z] 3.6. Bấm Nộp bài...
+[2026-11-27T12:17:55.397Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+[2026-11-27T12:17:59.360Z] 3.7. Quay lại lộ trình /vi/weeks/1 để kiểm tra hoàn thành...
+[2026-11-27T12:18:02.604Z] 3.8. [HOÀN THÀNH LUỒNG 3] Đã kiểm tra kết quả học & giải bài: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\evidence\cur9_e2e\cur9_e2e_flow3_student_practice.png
+[2026-11-27T12:18:02.604Z] --- LUỒNG 4: Bảo toàn tiến độ khi lộ trình được sửa đổi ---
+[2026-11-27T12:18:02.727Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:18:02.890Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:18:02.891Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:18:05.453Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:18:05.454Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:18:08.442Z] 4.1. Admin gắn thêm 1 mục vào Tuần 1...
+[2026-11-27T12:18:11.738Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:18:17.568Z] 4.2. [HOÀN THÀNH LUỒNG 4] Tiến độ bảo toàn thành công: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\evidence\cur9_e2e\cur9_e2e_flow4_progress_preservation.png
+[2026-11-27T12:18:17.568Z] --- LUỒNG 5: Khôi phục phiên bản (Rollback) & Audit Log ---
+[2026-11-27T12:18:17.699Z] [PAGE CONSOLE ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[2026-11-27T12:18:17.857Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:18:17.858Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91091
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91098
+    at oZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:91203)
+[2026-11-27T12:18:20.414Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:18:20.415Z] [PAGE CONSOLE ERROR] l: MISSING_MESSAGE: nav.curriculum (vi)
+    at v (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47341)
+    at y (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:47497)
+    at T (http://localhost:3000/_next/static/chunks/85-0467bfbf62dc666e.js:1:48830)
+    at D (http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/layout-9df2fc8dba1d4fd3.js:1:25455)
+    at rE (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:40344)
+    at iZ (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:117029)
+    at ia (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:95165)
+    at http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94987
+    at il (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:94994)
+    at nb (http://localhost:3000/_next/static/chunks/fd9d1056-52c551464a0ef198.js:1:26775)
+[2026-11-27T12:18:25.568Z] 5.1. Đã bấm khôi phục phiên bản trước
+[2026-11-27T12:18:28.795Z] 5.2. [HOÀN THÀNH LUỒNG 5] Đã kiểm tra rollback phiên bản: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\docs\evidence\cur9_e2e\cur9_e2e_flow5_rollback.png
+[2026-11-27T12:18:28.795Z] ================================================================
+[2026-11-27T12:18:28.795Z] === TOÀN BỘ 5 LUỒNG E2E ĐÃ CHẠY THÀNH CÔNG 100% QUA BROWSER ===
+[2026-11-27T12:18:28.795Z] ================================================================

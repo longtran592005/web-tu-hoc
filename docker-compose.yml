@@ -77,13 +77,16 @@ services:
       - ./ai-learning-hub-api/alembic:/app/alembic
       - ./ai-learning-hub-api/scripts:/app/scripts
       - ./ai-learning-hub-api/seed_data:/app/seed_data
+      - ./ai-learning-hub-api/tests:/app/tests
     command: >
       sh -c "alembic upgrade head &&
-             python scripts/seed.py &&
-             python scripts/seed_sample_bfast.py &&
-             python scripts/seed_demo.py &&
-             python scripts/seed_phase_a_data.py &&
-             python scripts/seed_phase_b_data.py &&
+             if [ \"$$ENVIRONMENT\" != \"production\" ]; then
+               python scripts/seed.py || true;
+               python scripts/seed_sample_bfast.py || true;
+               python scripts/seed_demo.py || true;
+               python scripts/seed_phase_a_data.py || true;
+               python scripts/seed_phase_b_data.py || true;
+             fi &&
              uvicorn app.main:app --host 0.0.0.0 --port 8080"
     healthcheck:
       test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/ready')\""]
@@ -126,6 +129,7 @@ services:
       - ./ai-learning-hub-api/alembic:/app/alembic
       - ./ai-learning-hub-api/scripts:/app/scripts
       - ./ai-learning-hub-api/seed_data:/app/seed_data
+      - ./ai-learning-hub-api/tests:/app/tests
     command: python -m app.worker.worker
     healthcheck:
       test: ["CMD", "python", "-m", "app.worker.healthcheck"]
