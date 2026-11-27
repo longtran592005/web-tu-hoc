@@ -1,9 +1,9 @@
 # SYSTEM TEXTBOOK & LECTURE CODE SYNTAX AUDIT
 
-- **Thời điểm kiểm định:** 2026-11-26 14:06:11 UTC
-- **Tổng số tệp giáo trình hệ thống:** 127 tệp
-- **Tổng số đoạn mã nguồn kiểm tra:** 511
-- **Số đoạn mã ĐẠT (PASS):** 511
+- **Thời điểm kiểm định:** 2026-11-27 04:08:33 UTC
+- **Tổng số tệp giáo trình hệ thống:** 147 tệp
+- **Tổng số đoạn mã nguồn kiểm tra:** 531
+- **Số đoạn mã ĐẠT (PASS):** 531
 - **Số đoạn mã LỖI (FAIL):** 0
 - **Tỷ lệ hợp lệ (Pass Rate):** 100.0%
 
@@ -11,15 +11,20 @@
 
 | Ngôn ngữ | Số lượng đoạn mã | Trạng thái |
 | :--- | :--- | :--- |
-| `bash` | 7 | **100% PASS** |
+| `bash` | 13 | **100% PASS** |
 | `c` | 1 | **100% PASS** |
 | `cpp` | 19 | **100% PASS** |
+| `dart` | 4 | **100% PASS** |
+| `dockerfile` | 1 | **100% PASS** |
 | `html` | 12 | **100% PASS** |
 | `java` | 1 | **100% PASS** |
 | `javascript` | 15 | **100% PASS** |
-| `python` | 315 | **100% PASS** |
+| `json` | 1 | **100% PASS** |
+| `markdown` | 1 | **100% PASS** |
+| `python` | 321 | **100% PASS** |
 | `sql` | 14 | **100% PASS** |
 | `text` | 127 | **100% PASS** |
+| `yaml` | 1 | **100% PASS** |
 
 ## 2. Thống kê theo học phần Tier A
 
@@ -38,6 +43,7 @@
 | `DATA-04` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `DATA-05` | 6 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `DATA-06` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
+| `DEVOPS-02` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `FND-01` | 6 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `FND-02` | 5 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `FND-03` | 8 chương | Cú pháp chuẩn | **HOÀN HẢO** |
@@ -48,6 +54,10 @@
 | `FND-08` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `FND-09` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `FND-10` | 3 chương | Cú pháp chuẩn | **HOÀN HẢO** |
+| `MOB-01` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
+| `NET-01` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
+| `QA-01` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
+| `SEC-02` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `WEB-01` | 4 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `WEB-02` | 5 chương | Cú pháp chuẩn | **HOÀN HẢO** |
 | `WEB-03` | 5 chương | Cú pháp chuẩn | **HOÀN HẢO** |
