@@ -1,6 +1,6 @@
 # CUR-9 SUMMARY: Luyện Code LeetCode & Quản Lý Lộ Trình Học Tập
 
-**Commit:** `845ae7b` | **/health:** `{"status":"ok","environment":"production","commit":"845ae7b"}`
+**Commit:** `8b8774f` | **/health:** `{"status":"ok","environment":"production","commit":"8b8774f"}`
 
 | Pha | Mục tiêu | Kết quả | Bằng chứng |
 |-----|----------|---------|------------|
@@ -29,4 +29,4 @@
 - Backend Pytest: 463 passed, 1 skipped, 0 failed (nền >= 463).
 - Frontend Vitest: 1.112 passed across 109 test files (nền >= 1.106).
 - 5 Luồng E2E Playwright: Đạt 100% qua giao diện production (docs/evidence/cur9_e2e/).
-- Trạng thái hệ thống: Docker production, BUILD_COMMIT = 845ae7b, Git log = 845ae7b.
+- Trạng thái hệ thống: Docker production, BUILD_COMMIT = 8b8774f, Git log = 8b8774f.
