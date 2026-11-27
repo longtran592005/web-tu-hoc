@@ -1,0 +1,4 @@
+=== BÁO CÁO XÓA ĐƠN VỊ HỌC LIỆU KHÔNG XÁC THỰC / MẪU GIẢ (CUR-8) ===
+Tổng số đơn vị đã xóa: 0
+
+Chi tiết số lượng đơn vị đã xóa theo từng học phần:

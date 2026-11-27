@@ -1,0 +1,9 @@
+=== CUR-8 PART A RAW SQL AUDIT BEFORE PURGE ===
+(a) SELECT kind, verified, count(*) FROM resource_units GROUP BY 1,2:
+    docs | verified=True | count=13
+    textbook | verified=True | count=16
+    video | verified=True | count=2132
+
+(b) Video units not in youtube_videos_verified: 0
+(c) Units with empty/null locator/url: 0
+(d) Units matching template patterns (Chương/Phần, Bài \d+:, Chuyên đề, Part \d+ of): 52

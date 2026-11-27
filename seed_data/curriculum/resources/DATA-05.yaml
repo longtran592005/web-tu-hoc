@@ -1,0 +1,309 @@
+module_code: DATA-05
+module_title: 'Data Engineering: ETL, Airflow, Spark cơ bản'
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 6b7cfb32-0205-4096-9c9d-28639f2f471a
+    video_id: K9AnJ9_ZAXE
+    title: Airflow Tutorial for Beginners - Full Course in 2 Hours 2022
+    duration_seconds: 7273
+    rationale: Video 'Airflow Tutorial for Beginners - Full Course in 2 Hours 2022'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy
+      trình etl/elt & thiết kế pipeline dữ liệu của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 5b33313c-64e1-47d4-b58c-8a3cf6bff229
+    video_id: z7xyNOF8tak
+    title: 'Airflow introduction and installation: Airflow Tutorial P1'
+    duration_seconds: 507
+    rationale: 'Video ''Airflow introduction and installation: Airflow Tutorial P1''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy
+      trình etl/elt & thiết kế pipeline dữ liệu của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: a21980fd-acf3-462a-95d8-9f1d7459dbe1
+    video_id: J6azvFhndLg
+    title: 'Airflow Docker: run Airflow 2.0 in docker container'
+    duration_seconds: 505
+    rationale: 'Video ''Airflow Docker: run Airflow 2.0 in docker container'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy trình
+      etl/elt & thiết kế pipeline dữ liệu của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 99e337fd-7186-4a9f-bff3-1aa2a57ea956
+    video_id: mtJHMdoi_Gg
+    title: 'Airflow Core Concepts in 5 mins: Airflow Tutorial P3'
+    duration_seconds: 290
+    rationale: 'Video ''Airflow Core Concepts in 5 mins: Airflow Tutorial P3'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy trình
+      etl/elt & thiết kế pipeline dữ liệu của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 3773e3c2-6df9-4005-aeae-5d03727c2871
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về quy trình etl/elt & thiết kế pipeline dữ liệu cho tuần 1, hỗ trợ sinh
+      viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 0849dd94-d944-4b69-aa01-8f4623db556e
+    video_id: UFsCvWjQT4w
+    title: 'Airflow Task Lifecycle and Architecture: Airflow Tutorial P4'
+    duration_seconds: 433
+    rationale: 'Video ''Airflow Task Lifecycle and Architecture: Airflow Tutorial
+      P4'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      điều phối đường ống dữ liệu với apache airflow của tuần 2, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: ee734dc6-7f0f-4a46-9d52-85424e63bce6
+    video_id: CLkzXrjrFKg
+    title: 'Airflow DAG: create dag with bash operator!'
+    duration_seconds: 770
+    rationale: 'Video ''Airflow DAG: create dag with bash operator!'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm điều phối đường ống
+      dữ liệu với apache airflow của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: d231f337-0f6b-4781-93da-e9f7c8dd723a
+    video_id: IumQX-mm20Y
+    title: 'Airflow Python Operator and XCom: Airflow Tutorial P6'
+    duration_seconds: 827
+    rationale: 'Video ''Airflow Python Operator and XCom: Airflow Tutorial P6'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm điều phối
+      đường ống dữ liệu với apache airflow của tuần 2, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: a6528ff0-c8ac-4c3c-87ba-9f93121552e6
+    video_id: 9y0mqWsok_4
+    title: 'Airflow TaskFlow API: Airflow Tutorial P7'
+    duration_seconds: 361
+    rationale: 'Video ''Airflow TaskFlow API: Airflow Tutorial P7'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm điều phối đường ống dữ
+      liệu với apache airflow của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 7a3dfaf0-8bc8-4a8e-8bdc-3de16f002e1d
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về điều phối đường ống dữ liệu với apache airflow cho tuần 2, hỗ trợ sinh
+      viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: ba97e077-49d0-4a13-9e8f-ff36c266bea8
+    video_id: OXOiUeHOQ-0
+    title: 'Airflow DAG Catchup and Backfill: Airflow Tutorial P8'
+    duration_seconds: 294
+    rationale: 'Video ''Airflow DAG Catchup and Backfill: Airflow Tutorial P8'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm xử lý dữ
+      liệu phân tán với apache spark cơ bản của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 90151c70-eda9-44fe-b519-f7e24ec39877
+    video_id: tpuovQFUByk
+    title: 'Airflow Scheduler with Cron Expression: Airflow Tutorial P9'
+    duration_seconds: 364
+    rationale: 'Video ''Airflow Scheduler with Cron Expression: Airflow Tutorial P9''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm xử lý
+      dữ liệu phân tán với apache spark cơ bản của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 563f1f9a-80f0-43fe-9db0-0b78e6f05b96
+    video_id: S1eapG6gjLU
+    title: 'Airflow Connection connect to Postgres: Airflow Tutorial P10'
+    duration_seconds: 772
+    rationale: 'Video ''Airflow Connection connect to Postgres: Airflow Tutorial P10''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm xử lý
+      dữ liệu phân tán với apache spark cơ bản của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 079373b7-7cd7-427e-88bb-e7689633e979
+    video_id: 0UepvC9X4HY
+    title: 'Airflow docker install python packages: Airflow Tutorial P11'
+    duration_seconds: 638
+    rationale: 'Video ''Airflow docker install python packages: Airflow Tutorial P11''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm xử lý
+      dữ liệu phân tán với apache spark cơ bản của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 3773e3c2-6df9-4005-aeae-5d03727c2871
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về xử lý dữ liệu phân tán với apache spark cơ bản cho tuần 3, hỗ trợ sinh
+      viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: 18878cf0-40e9-4334-ac99-8c7db262ba51
+    video_id: vuxrhipJMCk
+    title: 'Airflow AWS S3 Sensor Operator: Airflow Tutorial P12'
+    duration_seconds: 832
+    rationale: 'Video ''Airflow AWS S3 Sensor Operator: Airflow Tutorial P12'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa
+      hiệu năng pyspark & phân vùng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: a9750bbc-b5cd-499e-9dbc-da2f9f2250de
+    video_id: rcG4WNwi900
+    title: 'Airflow Hooks S3 PostgreSQL: Airflow Tutorial P13'
+    duration_seconds: 1133
+    rationale: 'Video ''Airflow Hooks S3 PostgreSQL: Airflow Tutorial P13'' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa hiệu
+      năng pyspark & phân vùng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 5c844d4b-84cb-4d4e-861d-ae723dd01eed
+    video_id: 5QxqqeOxJhI
+    title: 5 MUST KNOW Airflow debug tips and tricks
+    duration_seconds: 0
+    rationale: Video '5 MUST KNOW Airflow debug tips and tricks' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa hiệu năng pyspark
+      & phân vùng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 4b123882-010e-4860-807e-1c0be0bedff1
+    video_id: ZPydLuauxnU
+    title: How to REMOVE airflow example DAGs locally and in docker
+    duration_seconds: 0
+    rationale: Video 'How to REMOVE airflow example DAGs locally and in docker' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa
+      hiệu năng pyspark & phân vùng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 7a3dfaf0-8bc8-4a8e-8bdc-3de16f002e1d
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về tối ưu hóa hiệu năng pyspark & phân vùng dữ liệu cho tuần 4, hỗ trợ
+      sinh viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  5:
+  - unit_id: a32c3ac4-3e66-44ea-bc5b-721efe1cd17c
+    video_id: sVNvAtIZWdQ
+    title: How to create S3 connection for AWS and MinIO in latest airflow version
+    duration_seconds: 0
+    rationale: Video 'How to create S3 connection for AWS and MinIO in latest airflow
+      version' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm truyền dữ liệu sự kiện (streaming) căn bản của tuần 5, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: a4949bb1-3f1f-4a3b-8b46-590a6bbf5798
+    video_id: D18G7hW8418
+    title: Airflow Email Notification on Failure
+    duration_seconds: 0
+    rationale: Video 'Airflow Email Notification on Failure' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm truyền dữ liệu sự kiện (streaming)
+      căn bản của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 7a743036-aa06-4147-bce1-a710b085aaeb
+    video_id: uZy2Lwioi3g
+    title: 'Airflow Tutorial: End-to-End Machine Learning Pipeline with Docker Operator'
+    duration_seconds: 821
+    rationale: 'Video ''Airflow Tutorial: End-to-End Machine Learning Pipeline with
+      Docker Operator'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm truyền dữ liệu sự kiện (streaming) căn bản của tuần 5, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: acbc6882-4122-43bd-bba5-eb6c95a1d16e
+    video_id: wNRjR6Cds5s
+    title: 01 PySpark Tutorial
+    duration_seconds: 0
+    rationale: Video '01 PySpark Tutorial' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm truyền dữ liệu sự kiện (streaming) căn bản của
+      tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 3773e3c2-6df9-4005-aeae-5d03727c2871
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về truyền dữ liệu sự kiện (streaming) căn bản cho tuần 5, hỗ trợ sinh viên
+      tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  6:
+  - unit_id: 37ab78a7-a58f-43a9-a43f-c2b027ffafd1
+    video_id: nKM4f1olwsI
+    title: 02 How Spark Works - Driver & Executors
+    duration_seconds: 0
+    rationale: Video '02 How Spark Works - Driver & Executors' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm bảo mật dữ liệu, governance
+      & lineage của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 4cd7c35f-e5c1-4be1-af8a-b185215beba8
+    video_id: purrLTWn178
+    title: 03 Spark Transformations & Actions
+    duration_seconds: 0
+    rationale: Video '03 Spark Transformations & Actions' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm bảo mật dữ liệu, governance
+      & lineage của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 5a3dafdb-ca66-4012-8b4d-531fa45c116f
+    video_id: I_gum_3bEvY
+    title: 04 Spark DataFrames & Execution Plans
+    duration_seconds: 0
+    rationale: Video '04 Spark DataFrames & Execution Plans' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm bảo mật dữ liệu, governance
+      & lineage của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 57228899-8257-465a-8b96-3728a9563a59
+    video_id: GrvOnYI92Ps
+    title: 04_2 - Setup PySpark in Local Machine with Jupyter Lab
+    duration_seconds: 0
+    rationale: Video '04_2 - Setup PySpark in Local Machine with Jupyter Lab' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm bảo mật dữ
+      liệu, governance & lineage của tuần 6, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 7a3dfaf0-8bc8-4a8e-8bdc-3de16f002e1d
+    url: https://spark.apache.org/docs/latest/
+    title: 'Apache Spark Official Overview: Cluster Computing and RDDs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Apache Spark Official Overview: Cluster Computing
+      and RDDs'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về bảo mật dữ liệu, governance & lineage cho tuần 6, hỗ trợ sinh viên tra
+      cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

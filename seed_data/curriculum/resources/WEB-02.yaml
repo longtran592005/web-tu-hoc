@@ -1,0 +1,253 @@
+module_code: WEB-02
+module_title: JavaScript hiện đại ES6+/DOM/async
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: bc0455a7-ab8e-452f-84c2-f57165b4572d
+    video_id: 0SJE9dYdpps
+    title: Javascript có thể làm được gì? Giới thiệu về trang F8
+    duration_seconds: 0
+    rationale: 'Video ''Javascript có thể làm được gì? Giới thiệu về trang F8'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm es6+ cú pháp:
+      let/const, destructuring, spread của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: a5134641-adc0-4613-9f81-d2dfd011ca46
+    video_id: -jV06pqjUUc
+    title: Lời khuyên trước khóa học
+    duration_seconds: 0
+    rationale: 'Video ''Lời khuyên trước khóa học'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm es6+ cú pháp: let/const, destructuring,
+      spread của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: b0771e35-31d7-473c-b3fd-a5a051960d1f
+    video_id: W0vEUmyvthQ
+    title: Cách sử dụng JS trong file HTML
+    duration_seconds: 0
+    rationale: 'Video ''Cách sử dụng JS trong file HTML'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm es6+ cú pháp: let/const, destructuring,
+      spread của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 3ad132f3-b3be-42db-8665-6bd0679a1f3e
+    video_id: CLbx37dqYEI
+    title: Khai báo biến
+    duration_seconds: 0
+    rationale: 'Video ''Khai báo biến'' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm es6+ cú pháp: let/const, destructuring, spread của
+      tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: b9319a4e-f915-447d-aade-b7ecfa464a01
+    url: https://javascript.info/first-steps
+    title: 'JavaScript.info: First Steps and Basic Syntax'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''JavaScript.info: First Steps and Basic Syntax''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về es6+
+      cú pháp: let/const, destructuring, spread cho tuần 1, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 00b32dca-33fe-426b-b2e5-262353922eea
+    video_id: xRpXBEq6TOY
+    title: Sử dụng Comments trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Sử dụng Comments trong JavaScript' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm dom manipulation & xử lý sự kiện (events)
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: e2a9ab78-ad42-49e4-b216-83e6fc28ebdb
+    video_id: rSV33HGotgE
+    title: Một số hàm built-in trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Một số hàm built-in trong JavaScript' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm dom manipulation & xử lý sự
+      kiện (events) của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: c3af694d-3509-4e86-88b8-2f66f31f5897
+    video_id: SZb-N7TfPlw
+    title: Làm quen với toán tử trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Làm quen với toán tử trong JavaScript' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm dom manipulation & xử lý sự
+      kiện (events) của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 5b02a0b0-f1a2-4a4e-ba71-e1e074d9c665
+    video_id: m_h7-dgKnMU
+    title: Toán tử số học trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Toán tử số học trong JavaScript' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm dom manipulation & xử lý sự kiện (events)
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 55bf3f9d-d945-4e28-aa17-509a2ad9ca36
+    url: https://javascript.info/first-steps
+    title: 'JavaScript.info: First Steps and Basic Syntax'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''JavaScript.info: First Steps and Basic Syntax''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về dom
+      manipulation & xử lý sự kiện (events) cho tuần 2, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: e628e755-1b03-4a88-9162-65f678108cf5
+    video_id: aM-DUx6Qnc8
+    title: Toán tử ++  -- với tiền tố & hậu tố (Prefix & Postfix) trong JavaScript
+    duration_seconds: 705
+    rationale: 'Video ''Toán tử ++  -- với tiền tố & hậu tố (Prefix & Postfix) trong
+      JavaScript'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm bất đồng bộ trong javascript: callback & promise của tuần 3, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: e6c5279c-7b0b-4ec7-9c1c-b2a68f410b25
+    video_id: ncRmjazgsE8
+    title: Toán tử gán trong JavaScript
+    duration_seconds: 0
+    rationale: 'Video ''Toán tử gán trong JavaScript'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm bất đồng bộ trong javascript: callback
+      & promise của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: fb0d3681-4728-4949-93fb-c9ef2c14970b
+    video_id: QCLVU6cZU_E
+    title: Toán tử chuỗi (String Operator) trong JavaScript
+    duration_seconds: 0
+    rationale: 'Video ''Toán tử chuỗi (String Operator) trong JavaScript'' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm bất đồng bộ trong
+      javascript: callback & promise của tuần 3, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 3b473fa5-d92b-4d18-a57c-40413f2dcf27
+    video_id: rWM2lXtS-d8
+    title: Toán tử so sánh trong Javascript (phần 1)
+    duration_seconds: 266
+    rationale: 'Video ''Toán tử so sánh trong Javascript (phần 1)'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm bất đồng bộ trong javascript:
+      callback & promise của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 75a17b5e-d1ba-434b-814d-12ff3d9f2ff3
+    url: https://javascript.info/data-types
+    title: 'JavaScript.info: Data Types and Primitives'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''JavaScript.info: Data Types and Primitives''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về bất
+      đồng bộ trong javascript: callback & promise cho tuần 3, hỗ trợ sinh viên tra
+      cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: ce0ec691-0fbb-4756-be1d-ac7672af10b4
+    video_id: 9cZEG1SSSQc
+    title: Kiểu dữ liệu Boolean (Boolean data type) trong JavaScript
+    duration_seconds: 219
+    rationale: Video 'Kiểu dữ liệu Boolean (Boolean data type) trong JavaScript' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm async/await
+      & gọi api với fetch api của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: eab91b8b-fd57-47c5-8300-8a301fbeef3e
+    video_id: 9MpHrdWBdxg
+    title: Câu lệnh điều kiện If - Else trong JavaScript
+    duration_seconds: 389
+    rationale: Video 'Câu lệnh điều kiện If - Else trong JavaScript' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm async/await & gọi
+      api với fetch api của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 166105ca-45be-447c-b7a0-12077334b0ff
+    video_id: O_-SQ-aVR3E
+    title: Toán tử logical trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Toán tử logical trong JavaScript' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm async/await & gọi api với fetch api
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: e81437d0-1124-41a3-b252-f904119d7a36
+    video_id: P-fMQ3elxSE
+    title: Kiểu dữ liệu trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Kiểu dữ liệu trong JavaScript' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm async/await & gọi api với fetch api
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: e97f769f-4c08-4148-a0c7-d78426b70ef6
+    url: https://javascript.info/data-types
+    title: 'JavaScript.info: Data Types and Primitives'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''JavaScript.info: Data Types and Primitives''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về async/await
+      & gọi api với fetch api cho tuần 4, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  5:
+  - unit_id: 03cfc1d4-1710-4dfc-b782-04e60ed56df8
+    video_id: meCXeMeyFdE
+    title: Toán tử so sánh trong JavaScript (phần 2)
+    duration_seconds: 247
+    rationale: Video 'Toán tử so sánh trong JavaScript (phần 2)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm quản lý trạng thái cục
+      bộ & web storage của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 4a4206db-3c66-4f08-a59f-9d40a7a72af3
+    video_id: j1PbSq5kJKY
+    title: Toán tử logical và câu lệnh điều kiện If trong JavaScript
+    duration_seconds: 793
+    rationale: Video 'Toán tử logical và câu lệnh điều kiện If trong JavaScript' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quản lý trạng
+      thái cục bộ & web storage của tuần 5, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 47833956-34fa-4ef3-bfec-358521d0219c
+    video_id: 6F_dajRCC9Q
+    title: Chuỗi trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Chuỗi trong JavaScript' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm quản lý trạng thái cục bộ & web storage của
+      tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 110398d8-2a11-4f4c-9717-0b0042b6a6f6
+    video_id: b4YivuRmcEw
+    title: Làm việc với chuỗi trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'Làm việc với chuỗi trong JavaScript' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm quản lý trạng thái cục bộ &
+      web storage của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: d731491d-ac8a-4432-81fb-b0801fa7f416
+    url: https://javascript.info/object-basics
+    title: 'JavaScript.info: Objects and Methods'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''JavaScript.info: Objects and Methods'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về quản lý
+      trạng thái cục bộ & web storage cho tuần 5, hỗ trợ sinh viên tra cứu sâu các
+      khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

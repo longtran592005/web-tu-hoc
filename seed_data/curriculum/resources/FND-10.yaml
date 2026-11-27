@@ -1,0 +1,149 @@
+module_code: FND-10
+module_title: Kỹ nghệ phần mềm căn bản
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: f9033f52-f6ac-4341-b996-df1f8ec0d2b8
+    video_id: nykOeWgQcHM
+    title: 1. What is Computation?
+    duration_seconds: 2586
+    rationale: Video '1. What is Computation?' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm quy trình sdlc & phương pháp agile/scrum
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 22411e19-a871-41ce-b677-2eb6f009396f
+    video_id: kcvEiMFOcoE
+    title: What is Software Engineering and its Evolution in Hindi with examples
+    duration_seconds: 634
+    rationale: Video 'What is Software Engineering and its Evolution in Hindi with
+      examples' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm quy trình sdlc & phương pháp agile/scrum của tuần 1, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 18740eda-a3df-4f7d-8b58-bfa472416b35
+    video_id: Y6J8I056Ffw
+    title: Shell vs. Editor
+    duration_seconds: 80
+    rationale: Video 'Shell vs. Editor' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm quy trình sdlc & phương pháp agile/scrum của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: f70d2e7d-d4d5-4f8d-8236-0fa20e1be496
+    video_id: F-_PKUUM-qY
+    title: Python vs. Math
+    duration_seconds: 97
+    rationale: Video 'Python vs. Math' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm quy trình sdlc & phương pháp agile/scrum của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 780bd45f-6310-4905-afa2-2aba871e6446
+    url: https://scrumguides.org/scrum-guide.html
+    title: 'The Scrum Guide: Definition and Rules of Scrum'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''The Scrum Guide: Definition and Rules of Scrum''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về quy
+      trình sdlc & phương pháp agile/scrum cho tuần 1, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: c37f2b5e-a83a-443d-9385-c41e5aff23c0
+    video_id: EFCdr_43qmU
+    title: Bindings
+    duration_seconds: 100
+    rationale: Video 'Bindings' cung cấp bài giảng trực quan, phân tích chi tiết về
+      kiến thức trọng tâm phân tích yêu cầu & thiết kế mô hình uml của tuần 2, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 02455e69-5ef8-470e-ab30-67a9e4b9b647
+    video_id: vl-IWe0DkwU
+    title: Iterative Waterfall Model with example in Hindi
+    duration_seconds: 277
+    rationale: Video 'Iterative Waterfall Model with example in Hindi' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân tích yêu cầu
+      & thiết kế mô hình uml của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: da4b42f0-5979-4219-89dc-bcbbee27abce
+    video_id: 0jljZRnHwOI
+    title: 2. Branching and Iteration
+    duration_seconds: 2611
+    rationale: Video '2. Branching and Iteration' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm phân tích yêu cầu & thiết kế mô hình uml
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: d6d8d109-a722-441f-901c-14279f2b0f21
+    video_id: w4uxYDPsjbw
+    title: Strings
+    duration_seconds: 53
+    rationale: Video 'Strings' cung cấp bài giảng trực quan, phân tích chi tiết về
+      kiến thức trọng tâm phân tích yêu cầu & thiết kế mô hình uml của tuần 2, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: f1127cac-2116-4efb-8aee-e85e113d7a92
+    url: https://scrumguides.org/scrum-guide.html
+    title: 'The Scrum Guide: Definition and Rules of Scrum'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''The Scrum Guide: Definition and Rules of Scrum''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về phân
+      tích yêu cầu & thiết kế mô hình uml cho tuần 2, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 15172dd4-3b47-400d-b375-a7d9214c65fa
+    video_id: algSKfQ03Sk
+    title: V Shaped Model with examples | SDLC | Software Engineering
+    duration_seconds: 436
+    rationale: Video 'V Shaped Model with examples | SDLC | Software Engineering'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm
+      thử đơn vị, code review & ci/cd cơ bản của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f4b31bea-0c72-402a-ae66-6f7a8ba02256
+    video_id: lniF6ys2CIk
+    title: Comparisons
+    duration_seconds: 83
+    rationale: Video 'Comparisons' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm kiểm thử đơn vị, code review & ci/cd cơ bản của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: a46ca26d-e68d-4bd5-bcbd-d32d4f6b1b4c
+    video_id: yd6uxnBIIQg
+    title: Incremental Model in Software Engineering | SDLC
+    duration_seconds: 354
+    rationale: Video 'Incremental Model in Software Engineering | SDLC' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm thử đơn vị,
+      code review & ci/cd cơ bản của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 1fae4045-45a3-4d96-a072-4310ccd66299
+    video_id: jjbWNcIjmzc
+    title: Branching
+    duration_seconds: 66
+    rationale: Video 'Branching' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm kiểm thử đơn vị, code review & ci/cd cơ bản của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 5544cd20-cd52-4f63-a8a8-b537a63f9cae
+    url: https://abseil.io/resources/swe-book/html/ch01.html
+    title: 'Software Engineering at Google: What is Software Engineering?'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Software Engineering at Google: What is Software
+      Engineering?'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về kiểm thử đơn vị, code review & ci/cd cơ bản cho tuần 3, hỗ trợ sinh
+      viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

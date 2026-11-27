@@ -1,0 +1,150 @@
+module_code: AIML-04
+module_title: Deep Learning cơ bản (PyTorch)
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1: []
+  2:
+  - unit_id: a1764686-3e36-4ea6-82c8-076bdd7873d9
+    video_id: bZQun8Y4L2A
+    title: State of GPT
+    duration_seconds: 0
+    rationale: Video 'State of GPT' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm quy trình huấn luyện mạng nơ-ron & hàm tối ưu của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  3:
+  - unit_id: a0d56884-100f-470f-bd20-32f03b601b38
+    video_id: 2S1dgHpqCdk
+    title: Pytorch Tutorial - Setting up a Deep Learning Environment (Anaconda & PyCharm)
+    duration_seconds: 485
+    rationale: Video 'Pytorch Tutorial - Setting up a Deep Learning Environment (Anaconda
+      & PyCharm)' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm mạng nơ-ron tích chập (cnn) cho xử lý ảnh của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  4:
+  - unit_id: 4a4244d1-e900-4964-b76a-c4ae046061e6
+    video_id: Jy4wM2X21u0
+    title: Pytorch Neural Network example
+    duration_seconds: 1412
+    rationale: Video 'Pytorch Neural Network example' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm học chuyển giao (transfer learning)
+      với resnet của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 5676d7d9-f48a-494a-a186-ab98980426e5
+    video_id: wnK3uWv_WkU
+    title: Pytorch CNN example (Convolutional Neural Network)
+    duration_seconds: 620
+    rationale: Video 'Pytorch CNN example (Convolutional Neural Network)' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm học chuyển giao
+      (transfer learning) với resnet của tuần 4, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 1b3c3028-e1e8-44c5-8f42-443ba80eb1f7
+    video_id: Gl2WXLIMvKA
+    title: Pytorch RNN example (Recurrent Neural Network)
+    duration_seconds: 861
+    rationale: Video 'Pytorch RNN example (Recurrent Neural Network)' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm học chuyển giao (transfer
+      learning) với resnet của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 87743b47-dda6-41e3-bfe8-56e208c4ac94
+    video_id: jGst43P-TJA
+    title: Pytorch Bidirectional LSTM example
+    duration_seconds: 367
+    rationale: Video 'Pytorch Bidirectional LSTM example' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm học chuyển giao (transfer learning)
+      với resnet của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: eafb4e98-3316-4a69-a1fe-c6905931d6b4
+    video_id: g6kQl_EFn84
+    title: How to save and load models in Pytorch
+    duration_seconds: 423
+    rationale: Video 'How to save and load models in Pytorch' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm mạng nơ-ron hồi quy (rnn, lstm,
+      gru) cho chuỗi của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 6f3bb574-da5a-4c4b-afc0-c6690f7e1447
+    video_id: qaDe0qQZ5AQ
+    title: Pytorch Transfer Learning and Fine Tuning Tutorial
+    duration_seconds: 542
+    rationale: Video 'Pytorch Transfer Learning and Fine Tuning Tutorial' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mạng nơ-ron hồi
+      quy (rnn, lstm, gru) cho chuỗi của tuần 5, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: d29e5d07-8378-434c-b3b6-2a271828145f
+    video_id: ZoZHd0Zm3RY
+    title: How to build custom Datasets for Images in Pytorch
+    duration_seconds: 499
+    rationale: Video 'How to build custom Datasets for Images in Pytorch' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mạng nơ-ron hồi
+      quy (rnn, lstm, gru) cho chuỗi của tuần 5, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 910a975d-e4b9-4fb6-9201-336d52708f59
+    video_id: 9sHcLvVXsns
+    title: How to build custom Datasets for Text in Pytorch
+    duration_seconds: 2109
+    rationale: Video 'How to build custom Datasets for Text in Pytorch' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mạng nơ-ron hồi quy
+      (rnn, lstm, gru) cho chuỗi của tuần 5, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  6:
+  - unit_id: 0153353e-6ae6-42d0-82a9-bec8b82a9dfd
+    video_id: Zvd276j9sZ8
+    title: Pytorch Data Augmentation using Torchvision
+    duration_seconds: 580
+    rationale: Video 'Pytorch Data Augmentation using Torchvision' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm cơ chế chú ý (attention
+      mechanism) nhập môn của tuần 6, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: b95e4bdf-c657-4d14-95e4-0707ad93d078
+    video_id: rAdLwKJBvPM
+    title: Albumentations Tutorial for Data Augmentation (Pytorch focused)
+    duration_seconds: 1889
+    rationale: Video 'Albumentations Tutorial for Data Augmentation (Pytorch focused)'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm cơ chế
+      chú ý (attention mechanism) nhập môn của tuần 6, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 2865c323-cf89-4a64-8785-6f2f44cc1825
+    video_id: 4JFVhJyTZ44
+    title: How to deal with Imbalanced Datasets in PyTorch - Weighted Random Sampler
+      Tutorial
+    duration_seconds: 926
+    rationale: Video 'How to deal with Imbalanced Datasets in PyTorch - Weighted Random
+      Sampler Tutorial' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm cơ chế chú ý (attention mechanism) nhập môn của tuần 6, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: e74afcf3-1ac7-46d7-b094-50fdf955c535
+    video_id: O2wJ3tkc-TU
+    title: PYTORCH COMMON MISTAKES - How To Save Time 🕒
+    duration_seconds: 1152
+    rationale: Video 'PYTORCH COMMON MISTAKES - How To Save Time 🕒' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm cơ chế chú ý (attention
+      mechanism) nhập môn của tuần 6, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

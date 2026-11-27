@@ -1,0 +1,252 @@
+module_code: AIML-03
+module_title: Machine Learning cổ điển (scikit-learn)
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 2f244432-85e0-4e55-b5d2-3be2e3ef444d
+    video_id: Gv9_4yMHFhI
+    title: A Gentle Introduction to Machine Learning
+    duration_seconds: 765
+    rationale: Video 'A Gentle Introduction to Machine Learning' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy tuyến tính (linear
+      regression) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 61c74de0-b38f-404a-9f1e-89081329e034
+    video_id: fSytzGwwBVw
+    title: 'Machine Learning Fundamentals: Cross Validation'
+    duration_seconds: 365
+    rationale: 'Video ''Machine Learning Fundamentals: Cross Validation'' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy tuyến
+      tính (linear regression) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: d5df8a55-0e27-4876-8530-8fab52131e52
+    video_id: Kdsp6soqA7o
+    title: 'Machine Learning Fundamentals: The Confusion Matrix'
+    duration_seconds: 433
+    rationale: 'Video ''Machine Learning Fundamentals: The Confusion Matrix'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy tuyến
+      tính (linear regression) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 57cb1c38-e38b-44e0-80e9-560a68e02e4d
+    video_id: vP06aMoz4v8
+    title: 'Machine Learning Fundamentals: Sensitivity and Specificity'
+    duration_seconds: 707
+    rationale: 'Video ''Machine Learning Fundamentals: Sensitivity and Specificity''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi
+      quy tuyến tính (linear regression) của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 184817f9-e70a-4f11-88f2-e59907bdfa31
+    video_id: PWvfrTgaPBI
+    title: The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!
+    duration_seconds: 42
+    rationale: Video 'The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi
+      quy logistic & phân loại nhị phân/đa lớp của tuần 2, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: e1e4b814-1734-42dd-ae69-8adfc5f8558e
+    video_id: EuBBz3bI-aA
+    title: 'Machine Learning Fundamentals: Bias and Variance'
+    duration_seconds: 396
+    rationale: 'Video ''Machine Learning Fundamentals: Bias and Variance'' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy logistic
+      & phân loại nhị phân/đa lớp của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: e183744c-1f2c-45e2-a66b-6f0ff49948bc
+    video_id: YtebGVx-Fxw
+    title: Entropy (for data science) Clearly Explained!!!
+    duration_seconds: 995
+    rationale: Video 'Entropy (for data science) Clearly Explained!!!' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy logistic
+      & phân loại nhị phân/đa lớp của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: dccd8013-d8ce-4b70-b0a4-1f1343c733b8
+    video_id: eJIp_mgVLwE
+    title: Mutual Information, Clearly Explained!!!
+    duration_seconds: 974
+    rationale: Video 'Mutual Information, Clearly Explained!!!' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm hồi quy logistic & phân
+      loại nhị phân/đa lớp của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 0bc1872c-ee5d-4698-86e0-f288f6ee82df
+    video_id: PaFPbb66DxQ
+    title: The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares
+      and Linear Regression.)
+    duration_seconds: 562
+    rationale: Video 'The Main Ideas of Fitting a Line to Data (The Main Ideas of
+      Least Squares and Linear Regression.)' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm cây quyết định (decision tree) & thuật toán
+      láng giềng k-nn của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 84911504-8f79-4c95-9697-be974317ca95
+    video_id: 7ArmBVF2dCs
+    title: Linear Regression, Clearly Explained!!!
+    duration_seconds: 1647
+    rationale: Video 'Linear Regression, Clearly Explained!!!' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm cây quyết định (decision
+      tree) & thuật toán láng giềng k-nn của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 9fbdda74-9af4-49c2-a7ea-991fd0443b50
+    video_id: zITIFTsivN8
+    title: Multiple Regression, Clearly Explained!!!
+    duration_seconds: 325
+    rationale: Video 'Multiple Regression, Clearly Explained!!!' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm cây quyết định (decision
+      tree) & thuật toán láng giềng k-nn của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: b4687fe9-484d-4354-8e84-72df61e89e40
+    video_id: NF5_btOaCig
+    title: Using Linear Models for t-tests and ANOVA, Clearly Explained!!!
+    duration_seconds: 698
+    rationale: Video 'Using Linear Models for t-tests and ANOVA, Clearly Explained!!!'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm cây
+      quyết định (decision tree) & thuật toán láng giềng k-nn của tuần 3, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: b9cc74c1-83c9-4cca-b021-25e29d970712
+    video_id: CqLGvwi-5Pc
+    title: Design Matrices For Linear Models, Clearly Explained!!!
+    duration_seconds: 880
+    rationale: 'Video ''Design Matrices For Linear Models, Clearly Explained!!!''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình
+      tập hợp: random forest & gradient boosting của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 897f5c47-c430-4db5-bb66-3ac3c9b687c0
+    video_id: ARfXDSkQf1Y
+    title: Odds and Log(Odds), Clearly Explained!!!
+    duration_seconds: 691
+    rationale: 'Video ''Odds and Log(Odds), Clearly Explained!!!'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình tập hợp: random
+      forest & gradient boosting của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: ed60096d-2bef-4cfb-aac1-07d01a7a349c
+    video_id: 8nm0G-1uJzA
+    title: Odds Ratios and Log(Odds Ratios), Clearly Explained!!!
+    duration_seconds: 980
+    rationale: 'Video ''Odds Ratios and Log(Odds Ratios), Clearly Explained!!!'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình tập
+      hợp: random forest & gradient boosting của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: ac72c440-e138-4153-8c4f-f40a660ae9ce
+    video_id: yIYKR4sgzI8
+    title: 'StatQuest: Logistic Regression'
+    duration_seconds: 528
+    rationale: 'Video ''StatQuest: Logistic Regression'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm mô hình tập hợp: random forest & gradient
+      boosting của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: a04be76a-3447-403f-8bbf-8c4f815fc7b6
+    video_id: vN5cNN2-HWE
+    title: 'Logistic Regression Details Pt1: Coefficients'
+    duration_seconds: 1142
+    rationale: 'Video ''Logistic Regression Details Pt1: Coefficients'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm học không giám sát:
+      phân cụm & giảm chiều của tuần 5, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 1c10ac7d-fc3f-4fc2-9a58-830798466bda
+    video_id: BfKanl1aSG0
+    title: 'Logistic Regression Details Pt 2: Maximum Likelihood'
+    duration_seconds: 623
+    rationale: 'Video ''Logistic Regression Details Pt 2: Maximum Likelihood'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm học không
+      giám sát: phân cụm & giảm chiều của tuần 5, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: e6189a23-7b1a-4650-b82e-258a89dcdd06
+    video_id: xxFYro8QuXA
+    title: 'Logistic Regression Details Pt 3: R-squared and p-value'
+    duration_seconds: 925
+    rationale: 'Video ''Logistic Regression Details Pt 3: R-squared and p-value''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm học
+      không giám sát: phân cụm & giảm chiều của tuần 5, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 9998a274-7756-415f-b448-7298bb930973
+    video_id: 9T0wlKdew6I
+    title: Saturated Models and Deviance
+    duration_seconds: 1120
+    rationale: 'Video ''Saturated Models and Deviance'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm học không giám sát: phân cụm & giảm
+      chiều của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 4
+  6:
+  - unit_id: 959253f9-ace9-48ec-9197-ed3b67526cfc
+    video_id: C4N3_XJJ-jU
+    title: Logistic Regression in R, Clearly Explained!!!!
+    duration_seconds: 1035
+    rationale: Video 'Logistic Regression in R, Clearly Explained!!!!' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy trình tiền xử
+      lý, pipeline & tinh chỉnh tham số của tuần 6, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: c9392e5d-445d-4201-be42-7710ad8d9b1b
+    video_id: JC56jS2gVUE
+    title: Deviance Residuals
+    duration_seconds: 378
+    rationale: Video 'Deviance Residuals' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm quy trình tiền xử lý, pipeline & tinh chỉnh
+      tham số của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 796059d1-7e5a-4163-afc4-b74d95426080
+    video_id: 4jRBRDbJemM
+    title: ROC and AUC, Clearly Explained!
+    duration_seconds: 977
+    rationale: Video 'ROC and AUC, Clearly Explained!' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm quy trình tiền xử lý, pipeline & tinh
+      chỉnh tham số của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: a89bbb91-e295-4b88-b98b-892f95ff9a62
+    video_id: qcvAqAH60Yw
+    title: ROC and AUC in R
+    duration_seconds: 913
+    rationale: Video 'ROC and AUC in R' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm quy trình tiền xử lý, pipeline & tinh chỉnh tham
+      số của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 4

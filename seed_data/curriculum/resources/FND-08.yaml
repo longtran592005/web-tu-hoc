@@ -1,0 +1,153 @@
+module_code: FND-08
+module_title: Mạng máy tính căn bản
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: a97ddcbe-404a-4a18-94f4-56fe9fd6464c
+    video_id: H8W9oMNSuwo
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: Video 'Free CCNA' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm mô hình mạng osi 7 tầng & tcp/ip của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 595e2f95-b026-4a59-b4ce-bce927b7e96d
+    video_id: 6Atw8oMtVTA
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: Video 'Free CCNA' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm mô hình mạng osi 7 tầng & tcp/ip của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 5b27e0a8-bc14-4d17-9da7-c32aa13ff962
+    video_id: a1Im6GYaSno
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: Video 'Free CCNA' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm mô hình mạng osi 7 tầng & tcp/ip của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: c83a99b9-7f36-44cb-ba02-f66952926c35
+    video_id: ieTH5lVhNaY
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: Video 'Free CCNA' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm mô hình mạng osi 7 tầng & tcp/ip của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: d774fc48-0e48-4601-8ed3-3013afa25d02
+    video_id: K6Qt23sY68Y
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng mạng: ip, subnetting & định tuyến của tuần 2, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: d8b3d221-39ef-4bc8-b2bc-54bdd09159db
+    video_id: yM-XNq9ADlI
+    title: How the TCP/IP Model Actually Works
+    duration_seconds: 0
+    rationale: 'Video ''How the TCP/IP Model Actually Works'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm tầng mạng: ip, subnetting &
+      định tuyến của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 881322f8-d27d-4055-b668-52e5ae823ede
+    video_id: 7nmYoL0t2tU
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng mạng: ip, subnetting & định tuyến của tuần 2, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: e9c512c4-2ab9-4d28-b67f-f9f0d8ad0fc7
+    video_id: IYbtai7Nu2g
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng mạng: ip, subnetting & định tuyến của tuần 2, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: ab2077f0-37c7-4bee-b7dc-8722d30cfcc0
+    video_id: SDocmq1c05s
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng giao vận: tcp & udp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 8a080eb0-19e4-43df-8a76-fa69cca7d6aa
+    video_id: u2n762WG0Vo
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng giao vận: tcp & udp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 9d542b1a-460e-4bac-b4f1-8c5ad938b9ed
+    video_id: 5q1pqdmdPjo
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng giao vận: tcp & udp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: e610ec0d-3881-4dec-803b-6f39850a7f69
+    video_id: Ig0dSaOQDI8
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng giao vận: tcp & udp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: a874e7ac-71ae-4eb2-8f56-8f027f845416
+    video_id: 3ROdsfEUuhs
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng ứng dụng: dns, http/https & bảo mật của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: acfd42f9-9342-4a78-bc07-1c676a1ddb80
+    video_id: FiAatRd84XI
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng ứng dụng: dns, http/https & bảo mật của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: d48690c3-5193-4123-a5ac-8bb3aa84261c
+    video_id: e1jbvyMeS5I
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng ứng dụng: dns, http/https & bảo mật của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: d8430e11-064d-4255-99cc-ed1076acd912
+    video_id: cCqluocfQe0
+    title: Free CCNA
+    duration_seconds: 0
+    rationale: 'Video ''Free CCNA'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm tầng ứng dụng: dns, http/https & bảo mật của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4

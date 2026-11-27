@@ -1,0 +1,216 @@
+module_code: DATA-02
+module_title: Phân tích dữ liệu Pandas & trực quan hóa
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: ef12c2be-935e-474c-b73f-73f693751ecb
+    video_id: ZyhVh-qRZPA
+    title: 'Python Pandas Tutorial (Part 1): Getting Started with Data Analysis -
+      Installation and Loading Data'
+    duration_seconds: 1381
+    rationale: 'Video ''Python Pandas Tutorial (Part 1): Getting Started with Data
+      Analysis - Installation and Loading Data'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm nạp và chuẩn hóa dữ liệu đa định dạng của
+      tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 7a5836fc-6f2f-4f62-a7cc-428d29c1efdf
+    video_id: zmdjNSmRXF4
+    title: 'Python Pandas Tutorial (Part 2): DataFrame and Series Basics - Selecting
+      Rows and Columns'
+    duration_seconds: 2015
+    rationale: 'Video ''Python Pandas Tutorial (Part 2): DataFrame and Series Basics
+      - Selecting Rows and Columns'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm nạp và chuẩn hóa dữ liệu đa định dạng của tuần 1, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 1cb779d4-a113-4bcb-bc36-4665adb89904
+    video_id: W9XjRYFkkyw
+    title: 'Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset, and Use
+      Indexes'
+    duration_seconds: 1047
+    rationale: 'Video ''Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset,
+      and Use Indexes'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm nạp và chuẩn hóa dữ liệu đa định dạng của tuần 1, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 2ba70a8a-77c1-446c-97df-cd3f98a502d7
+    video_id: Lw2rlcxScZY
+    title: 'Python Pandas Tutorial (Part 4): Filtering - Using Conditionals to Filter
+      Rows and Columns'
+    duration_seconds: 1384
+    rationale: 'Video ''Python Pandas Tutorial (Part 4): Filtering - Using Conditionals
+      to Filter Rows and Columns'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm nạp và chuẩn hóa dữ liệu đa định dạng của tuần 1, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: dbc2badf-28b8-4cec-ba16-71d4c2b1a1fd
+    url: https://pandas.pydata.org/docs/user_guide/10min.html
+    title: 'Pandas User Guide: 10 Minutes to pandas'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pandas User Guide: 10 Minutes to pandas'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về nạp và
+      chuẩn hóa dữ liệu đa định dạng cho tuần 1, hỗ trợ sinh viên tra cứu sâu các
+      khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 4f96de08-19b6-4e7f-8efb-d49946778d6a
+    video_id: DCDe29sIKcE
+    title: 'Python Pandas Tutorial (Part 5): Updating Rows and Columns - Modifying
+      Data Within DataFrames'
+    duration_seconds: 2403
+    rationale: 'Video ''Python Pandas Tutorial (Part 5): Updating Rows and Columns
+      - Modifying Data Within DataFrames'' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm kỹ thuật làm sạch & tiền xử lý dữ liệu của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 9eb38f61-4f13-40dc-b448-2dd5479f1a5f
+    video_id: HQ6XO9eT-fc
+    title: 'Python Pandas Tutorial (Part 6): Add/Remove Rows and Columns From DataFrames'
+    duration_seconds: 1015
+    rationale: 'Video ''Python Pandas Tutorial (Part 6): Add/Remove Rows and Columns
+      From DataFrames'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm kỹ thuật làm sạch & tiền xử lý dữ liệu của tuần 2, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: bec73881-a241-443b-87ff-4c0df84424c3
+    video_id: T11QYVfZoD0
+    title: 'Python Pandas Tutorial (Part 7): Sorting Data'
+    duration_seconds: 940
+    rationale: 'Video ''Python Pandas Tutorial (Part 7): Sorting Data'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ thuật làm sạch
+      & tiền xử lý dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: ba2b5f22-5203-4ba8-858a-53e96ec5bd56
+    video_id: txMdrV1Ut64
+    title: 'Python Pandas Tutorial (Part 8): Grouping and Aggregating - Analyzing
+      and Exploring Your Data'
+    duration_seconds: 2946
+    rationale: 'Video ''Python Pandas Tutorial (Part 8): Grouping and Aggregating
+      - Analyzing and Exploring Your Data'' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm kỹ thuật làm sạch & tiền xử lý dữ liệu của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: b4341812-91e0-42d1-bd01-31f4d0d19ce5
+    url: https://pandas.pydata.org/docs/user_guide/10min.html
+    title: 'Pandas User Guide: 10 Minutes to pandas'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pandas User Guide: 10 Minutes to pandas'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về kỹ thuật
+      làm sạch & tiền xử lý dữ liệu cho tuần 2, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 4c0e16f0-d855-4ed3-b613-5a276ec90f24
+    video_id: KdmPHEnPJPs
+    title: 'Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes and
+      Handling Missing Values'
+    duration_seconds: 1914
+    rationale: 'Video ''Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes
+      and Handling Missing Values'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm phân tích chuỗi thời gian (time series analysis) của
+      tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 79ad50bc-2b32-4261-969f-516382be6553
+    video_id: UFuo7EHI8zc
+    title: 'Python Pandas Tutorial (Part 10): Working with Dates and Time Series Data'
+    duration_seconds: 2141
+    rationale: 'Video ''Python Pandas Tutorial (Part 10): Working with Dates and Time
+      Series Data'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm phân tích chuỗi thời gian (time series analysis) của tuần 3, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 93ea7448-fdf7-4f06-b53a-f064e709470e
+    video_id: N6hyN6BW6ao
+    title: 'Python Pandas Tutorial (Part 11): Reading/Writing Data to Different Sources
+      - Excel, JSON, SQL, Etc'
+    duration_seconds: 1965
+    rationale: 'Video ''Python Pandas Tutorial (Part 11): Reading/Writing Data to
+      Different Sources - Excel, JSON, SQL, Etc'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm phân tích chuỗi thời gian (time series
+      analysis) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 3fa39fd5-e279-44b0-a71e-8815dc873bd6
+    video_id: dUpyC40cF6Q
+    title: Reading in Files in Pandas
+    duration_seconds: 0
+    rationale: Video 'Reading in Files in Pandas' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm phân tích chuỗi thời gian (time series
+      analysis) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: dbc2badf-28b8-4cec-ba16-71d4c2b1a1fd
+    url: https://pandas.pydata.org/docs/user_guide/10min.html
+    title: 'Pandas User Guide: 10 Minutes to pandas'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pandas User Guide: 10 Minutes to pandas'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về phân tích
+      chuỗi thời gian (time series analysis) cho tuần 3, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: e4d3d10f-fa5a-4035-a672-d6671be20d44
+    video_id: kB7FV-ijdqE
+    title: Filtering Columns and Rows in Pandas
+    duration_seconds: 0
+    rationale: Video 'Filtering Columns and Rows in Pandas' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm trực quan hóa nâng cao & kể
+      chuyện bằng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: c66c7233-9178-440e-a3ee-576244ccfe81
+    video_id: mBCG9J1TVTc
+    title: Indexes in Pandas
+    duration_seconds: 0
+    rationale: Video 'Indexes in Pandas' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm trực quan hóa nâng cao & kể chuyện bằng dữ liệu
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: ef76f263-7317-4e04-bf6f-1d667367be5f
+    video_id: VRmXto2YA2I
+    title: Group By and Aggregate Functions in Pandas
+    duration_seconds: 0
+    rationale: Video 'Group By and Aggregate Functions in Pandas' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm trực quan hóa nâng cao
+      & kể chuyện bằng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 1e2e8073-1d71-4464-b99a-f532220ba4ec
+    video_id: TPivN7tpdwc
+    title: Merging DataFrames in Pandas
+    duration_seconds: 0
+    rationale: Video 'Merging DataFrames in Pandas' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm trực quan hóa nâng cao & kể chuyện
+      bằng dữ liệu của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: b4341812-91e0-42d1-bd01-31f4d0d19ce5
+    url: https://pandas.pydata.org/docs/user_guide/10min.html
+    title: 'Pandas User Guide: 10 Minutes to pandas'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pandas User Guide: 10 Minutes to pandas'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về trực quan
+      hóa nâng cao & kể chuyện bằng dữ liệu cho tuần 4, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

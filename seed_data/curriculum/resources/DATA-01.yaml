@@ -1,0 +1,168 @@
+module_code: DATA-01
+module_title: Thống kê ứng dụng
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: a66f33b1-0923-4e05-ad6f-5a1b20fe8b75
+    video_id: qBigTkBLU6g
+    title: 'StatQuest: Histograms, Clearly Explained'
+    duration_seconds: 222
+    rationale: 'Video ''StatQuest: Histograms, Clearly Explained'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm thống kê mô tả & phân phối
+      dữ liệu của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: cf8a7aaa-6ee9-4548-887c-af6b89df408f
+    video_id: oI3hZJqXJuc
+    title: The Main Ideas behind Probability Distributions
+    duration_seconds: 315
+    rationale: Video 'The Main Ideas behind Probability Distributions' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm thống kê mô tả &
+      phân phối dữ liệu của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: fd7e1b14-ba2c-45ef-a8fe-a9e45684bfd6
+    video_id: rzFX5NWojp0
+    title: The Normal Distribution, Clearly Explained!!!
+    duration_seconds: 313
+    rationale: Video 'The Normal Distribution, Clearly Explained!!!' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm thống kê mô tả &
+      phân phối dữ liệu của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: c2b36101-7617-469c-8277-02140803c447
+    video_id: -14BImgVENA
+    title: The mean, the median, and the mode.
+    duration_seconds: 13
+    rationale: Video 'The mean, the median, and the mode.' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm thống kê mô tả & phân phối dữ
+      liệu của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 8b6c43e2-f01c-4714-82f5-6065527f1a22
+    video_id: wtLQUjfomig
+    title: The Exponential Distribution
+    duration_seconds: 16
+    rationale: Video 'The Exponential Distribution' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm phân phối xác suất & phân tích tương
+      quan của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 39e181eb-5336-4ded-9239-04aab8c0dde1
+    video_id: vikkiwjQqfU
+    title: Population and Estimated Parameters, Clearly Explained!!!
+    duration_seconds: 871
+    rationale: Video 'Population and Estimated Parameters, Clearly Explained!!!' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân phối
+      xác suất & phân tích tương quan của tuần 2, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: c8327795-71fd-45da-88ce-6120fbc10a4b
+    video_id: SzZ6GpcfoQY
+    title: Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!
+    duration_seconds: 862
+    rationale: Video 'Calculating the Mean, Variance and Standard Deviation, Clearly
+      Explained!!!' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm phân phối xác suất & phân tích tương quan của tuần 2, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: f3f744c0-6a5e-4f69-b944-469746bf5d8e
+    video_id: yQhTtdq_y9M
+    title: What is a (mathematical) model?
+    duration_seconds: 225
+    rationale: Video 'What is a (mathematical) model?' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm phân phối xác suất & phân tích tương
+      quan của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: ec61dc7c-0594-4ba7-b7e7-a15e67090949
+    video_id: 0oc49DyA3hU
+    title: Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!
+    duration_seconds: 881
+    rationale: Video 'Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm khoảng
+      tin cậy & kiểm định giả thuyết của tuần 3, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: c2f2c759-b092-40c9-8b45-9ccb193a3eef
+    video_id: 5koKb5B_YWo
+    title: 'Alternative Hypotheses: Main Ideas!!!'
+    duration_seconds: 590
+    rationale: 'Video ''Alternative Hypotheses: Main Ideas!!!'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm khoảng tin cậy & kiểm định
+      giả thuyết của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 55ce2717-332c-45e6-be41-ce462357b2f9
+    video_id: vemZtEM63GY
+    title: 'p-values: What they are and how to interpret them'
+    duration_seconds: 681
+    rationale: 'Video ''p-values: What they are and how to interpret them'' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm khoảng tin cậy
+      & kiểm định giả thuyết của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: be45cd51-a697-4d40-9023-2fc5c1c2899c
+    video_id: udyAvvaMjfM
+    title: Fisher's Exact Test and the Hypergeometric Distribution
+    duration_seconds: 315
+    rationale: Video 'Fisher's Exact Test and the Hypergeometric Distribution' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm khoảng tin
+      cậy & kiểm định giả thuyết của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: 3e6988c8-74c7-4520-8068-26330bbfef20
+    video_id: JQc3yx0-Q9E
+    title: How to calculate p-values
+    duration_seconds: 1515
+    rationale: Video 'How to calculate p-values' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm kiểm định phi tham số & phân tích phương
+      sai (anova) của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f6a2890c-a06a-4598-94b2-06c05ecbd7b5
+    video_id: HDCOUXE3HMM
+    title: 'p-hacking: What it is and how to avoid it!'
+    duration_seconds: 825
+    rationale: 'Video ''p-hacking: What it is and how to avoid it!'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm định phi tham
+      số & phân tích phương sai (anova) của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 5fb7f585-8ff9-42c0-998e-fe54264fb31c
+    video_id: L3nlGfSyHV0
+    title: False Discovery Rates, FDR, clearly explained
+    duration_seconds: 1107
+    rationale: Video 'False Discovery Rates, FDR, clearly explained' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm định phi tham
+      số & phân tích phương sai (anova) của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: f2472cec-b8e1-4802-8ed3-902382c2fe02
+    video_id: Rsc5znwR5FA
+    title: Statistical Power, Clearly Explained!!!
+    duration_seconds: 499
+    rationale: Video 'Statistical Power, Clearly Explained!!!' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm định phi tham số &
+      phân tích phương sai (anova) của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

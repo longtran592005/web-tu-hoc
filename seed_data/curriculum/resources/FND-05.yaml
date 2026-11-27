@@ -1,0 +1,265 @@
+module_code: FND-05
+module_title: Cơ sở dữ liệu & SQL
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 5f2dfee3-b07d-4715-bc3d-2b350f8ef5f3
+    video_id: z8tme072AI0
+    title: Khóa Học SQL Server - Bài 03. Chuẩn bị cơ sở dữ liệu để thực hành câu lệnh
+      SQL
+    duration_seconds: 370
+    rationale: Video 'Khóa Học SQL Server - Bài 03. Chuẩn bị cơ sở dữ liệu để thực
+      hành câu lệnh SQL' cung cấp bài giảng trực quan, phân tích chi tiết về kiến
+      thức trọng tâm mô hình thực thể kết hợp (er/eer) của tuần 1, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f97e460a-5f7a-4c63-8570-a4a595e51227
+    video_id: KPdxLcbHlso
+    title: Khóa Học SQL Server - Bài 04. Câu lệnh truy vấn SELECT
+    duration_seconds: 1320
+    rationale: Video 'Khóa Học SQL Server - Bài 04. Câu lệnh truy vấn SELECT' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình thực
+      thể kết hợp (er/eer) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 5bd30a88-85c1-44bf-9858-c973efaa991c
+    video_id: kBlWiIjLTGM
+    title: Khóa Học SQL Server - Bài 05. Câu lệnh truy vấn SELECT DISTINCT lấy dữ
+      liệu không trùng lặp
+    duration_seconds: 875
+    rationale: Video 'Khóa Học SQL Server - Bài 05. Câu lệnh truy vấn SELECT DISTINCT
+      lấy dữ liệu không trùng lặp' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm mô hình thực thể kết hợp (er/eer) của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 4dd023c5-c306-4ab8-ad34-2795df222e63
+    video_id: dVdUfKasuFw
+    title: Khóa Học SQL Server - Bài 06. Câu lệnh truy vấn SELECT TOP giới hạn dòng
+      trả về
+    duration_seconds: 788
+    rationale: Video 'Khóa Học SQL Server - Bài 06. Câu lệnh truy vấn SELECT TOP giới
+      hạn dòng trả về' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm mô hình thực thể kết hợp (er/eer) của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 3ddeaf44-440c-416e-8301-3044b44e3b4a
+    url: https://sqlbolt.com/lesson/select_queries_introduction
+    title: 'SQL Lesson 1: SELECT queries 101'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''SQL Lesson 1: SELECT queries 101'' cung cấp
+      hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về mô hình thực
+      thể kết hợp (er/eer) cho tuần 1, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 6a19042e-9af6-4e2f-b866-7274a78bf160
+    video_id: N2XW4z41o3s
+    title: Khóa Học SQL Server - Bài 07. Cách đặt tên thay thế cho cột và bảng   Alias
+    duration_seconds: 1220
+    rationale: Video 'Khóa Học SQL Server - Bài 07. Cách đặt tên thay thế cho cột
+      và bảng   Alias' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm mô hình quan hệ & chuẩn hóa dữ liệu của tuần 2, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 13526ce8-67ce-4fed-81ba-03bf4720ec52
+    video_id: XppBnms3aAk
+    title: Khóa Học SQL Server - Bài 08. Tìm giá trị Min và Max trong SQL
+    duration_seconds: 1034
+    rationale: Video 'Khóa Học SQL Server - Bài 08. Tìm giá trị Min và Max trong SQL'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình
+      quan hệ & chuẩn hóa dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: a7f61bf2-b4d4-4d73-a567-c0b9ba417256
+    video_id: 4ZZdNoqpyOA
+    title: Khóa Học SQL Server - Bài 09. Các hàm COUNT, SUM và AVG trong SQL
+    duration_seconds: 1425
+    rationale: Video 'Khóa Học SQL Server - Bài 09. Các hàm COUNT, SUM và AVG trong
+      SQL' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      mô hình quan hệ & chuẩn hóa dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 9ed1b63c-a344-4acd-aa98-9d9a656306b3
+    video_id: -ktCGe8l5AE
+    title: Khóa Học SQL Server - Bài 10. Order By   Sắp xếp kết quả trả về của câu
+      truy vấn
+    duration_seconds: 1340
+    rationale: Video 'Khóa Học SQL Server - Bài 10. Order By   Sắp xếp kết quả trả
+      về của câu truy vấn' cung cấp bài giảng trực quan, phân tích chi tiết về kiến
+      thức trọng tâm mô hình quan hệ & chuẩn hóa dữ liệu của tuần 2, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 0dee2430-bab2-4907-8c0a-43ade8851cdf
+    url: https://sqlbolt.com/lesson/select_queries_introduction
+    title: 'SQL Lesson 1: SELECT queries 101'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''SQL Lesson 1: SELECT queries 101'' cung cấp
+      hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về mô hình quan
+      hệ & chuẩn hóa dữ liệu cho tuần 2, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 9f9adf6c-8a2e-496f-bdc7-3fd8e4359e8c
+    video_id: njZ7PeRXVAs
+    title: Khóa Học SQL Server - Bài 11. Các phép toán trong SQL
+    duration_seconds: 943
+    rationale: 'Video ''Khóa Học SQL Server - Bài 11. Các phép toán trong SQL'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm sql căn bản:
+      ddl & dml của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 96630d71-d136-4fb3-b55f-d7621a573d3d
+    video_id: NKhIgdTN_DI
+    title: Khóa Học SQL Server - Bài 12. Lọc dữ liệu bằng mệnh đề WHERE trong SQL
+    duration_seconds: 1230
+    rationale: 'Video ''Khóa Học SQL Server - Bài 12. Lọc dữ liệu bằng mệnh đề WHERE
+      trong SQL'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm sql căn bản: ddl & dml của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: bdf807f7-3820-403d-b494-1f2b1698ae09
+    video_id: L2jfSQEzDN4
+    title: Khóa Học SQL Server - Bài 13. Kết hợp điều kiện bằng toán tử AND, OR, NOT
+      trong SQL
+    duration_seconds: 1087
+    rationale: 'Video ''Khóa Học SQL Server - Bài 13. Kết hợp điều kiện bằng toán
+      tử AND, OR, NOT trong SQL'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm sql căn bản: ddl & dml của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 2b3543f4-bd5d-4c33-8660-242b1cf3f925
+    video_id: Pip_MX9Ldp0
+    title: Khóa Học SQL Server - Bài 14. Toán tử BETWEEN trong SQL
+    duration_seconds: 1040
+    rationale: 'Video ''Khóa Học SQL Server - Bài 14. Toán tử BETWEEN trong SQL''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm sql
+      căn bản: ddl & dml của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: e95756b8-29ef-49ba-b1f6-0f6e0b2e69c8
+    url: https://sqlbolt.com/lesson/select_queries_with_joins
+    title: 'SQL Lesson 6: Multi-table queries with JOINs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''SQL Lesson 6: Multi-table queries with JOINs''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về sql
+      căn bản: ddl & dml cho tuần 3, hỗ trợ sinh viên tra cứu sâu các khái niệm kỹ
+      thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: 98d370b5-d91a-4ec4-a011-78c346047f11
+    video_id: AxcBqQTQmoY
+    title: Khóa Học SQL Server - Bài 15. Toán tử LIKE - lọc dữ liệu chuỗi trong SQL
+    duration_seconds: 774
+    rationale: 'Video ''Khóa Học SQL Server - Bài 15. Toán tử LIKE - lọc dữ liệu chuỗi
+      trong SQL'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm sql nâng cao: join, subquery & group by của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: eca9c338-2960-4fa9-b0ef-78ed472cd49f
+    video_id: asekUscqyHM
+    title: Khóa Học SQL Server - Bài 16. WILDCARD - Ký tự đại diện trong SQL
+    duration_seconds: 1014
+    rationale: 'Video ''Khóa Học SQL Server - Bài 16. WILDCARD - Ký tự đại diện trong
+      SQL'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      sql nâng cao: join, subquery & group by của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: d18f7b75-7b7e-4b46-940d-3fe0c8bf9c0d
+    video_id: V0YCgdWtB8w
+    title: Khóa Học SQL Server - Bài 17. Lọc dữ liệu trong danh sách bằng toán tử
+      IN trong SQL
+    duration_seconds: 865
+    rationale: 'Video ''Khóa Học SQL Server - Bài 17. Lọc dữ liệu trong danh sách
+      bằng toán tử IN trong SQL'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm sql nâng cao: join, subquery & group by của tuần 4, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 796dd54b-57a1-4cd0-b1d1-cc4c153f209d
+    video_id: N-mSlsOJsLI
+    title: Khóa Học SQL Server - Bài 18. Kiểm tra dữ liệu NULL trong SQL
+    duration_seconds: 599
+    rationale: 'Video ''Khóa Học SQL Server - Bài 18. Kiểm tra dữ liệu NULL trong
+      SQL'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      sql nâng cao: join, subquery & group by của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 12d8801e-c18b-4294-9fe8-5c534d11c1a3
+    url: https://sqlbolt.com/lesson/select_queries_with_joins
+    title: 'SQL Lesson 6: Multi-table queries with JOINs'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''SQL Lesson 6: Multi-table queries with JOINs''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về sql
+      nâng cao: join, subquery & group by cho tuần 4, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  5:
+  - unit_id: dc89a7ec-a111-414a-b7a7-453776e4803a
+    video_id: oKGNPrTxqeY
+    title: Khóa Học SQL Server - Bài 19.  GROUP BY - Nhóm dữ liệu trong SQL
+    duration_seconds: 920
+    rationale: Video 'Khóa Học SQL Server - Bài 19.  GROUP BY - Nhóm dữ liệu trong
+      SQL' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      index, tối ưu hóa truy vấn & giao dịch của tuần 5, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 3c13bdad-de86-463d-9b67-218276e67f34
+    video_id: 0NbfYl3j1h4
+    title: Khóa Học SQL Server - Bài 20. Các hàm về ngày - tháng - năm trong SQL Server
+    duration_seconds: 875
+    rationale: Video 'Khóa Học SQL Server - Bài 20. Các hàm về ngày - tháng - năm
+      trong SQL Server' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm index, tối ưu hóa truy vấn & giao dịch của tuần 5, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: eebee010-9a19-4133-bd0f-557d915cf90b
+    video_id: -dty43hPZHk
+    title: Khóa Học SQL Server - Bài 21. HAVING - Lọc dữ liệu sau GROUP BY
+    duration_seconds: 1317
+    rationale: Video 'Khóa Học SQL Server - Bài 21. HAVING - Lọc dữ liệu sau GROUP
+      BY' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      index, tối ưu hóa truy vấn & giao dịch của tuần 5, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: db0c27ed-ef6f-4d09-8a3d-f9c079efb961
+    video_id: CrQKLsmkskY
+    title: Khóa Học SQL Server - Bài 22. Bài tập ôn tập câu lệnh SQL
+    duration_seconds: 1659
+    rationale: Video 'Khóa Học SQL Server - Bài 22. Bài tập ôn tập câu lệnh SQL' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm index, tối
+      ưu hóa truy vấn & giao dịch của tuần 5, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: e61ebf59-5b5d-4a05-80cd-e0b3476da78a
+    url: https://sqlbolt.com/lesson/inserting_rows
+    title: 'SQL Lesson 13: Inserting rows and schema modification'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''SQL Lesson 13: Inserting rows and schema modification''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về index,
+      tối ưu hóa truy vấn & giao dịch cho tuần 5, hỗ trợ sinh viên tra cứu sâu các
+      khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

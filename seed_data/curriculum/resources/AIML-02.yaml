@@ -1,0 +1,157 @@
+module_code: AIML-02
+module_title: NumPy/Pandas/Matplotlib
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 2c585ade-ce7f-4162-b3dd-0c5bbc638473
+    video_id: ZyhVh-qRZPA
+    title: 'Python Pandas Tutorial (Part 1): Getting Started with Data Analysis -
+      Installation and Loading Data'
+    duration_seconds: 1381
+    rationale: 'Video ''Python Pandas Tutorial (Part 1): Getting Started with Data
+      Analysis - Installation and Loading Data'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm numpy: mảng đa chiều & tính toán vector
+      hóa của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 6a654121-d6c5-4e57-b858-81027435b371
+    video_id: zmdjNSmRXF4
+    title: 'Python Pandas Tutorial (Part 2): DataFrame and Series Basics - Selecting
+      Rows and Columns'
+    duration_seconds: 2015
+    rationale: 'Video ''Python Pandas Tutorial (Part 2): DataFrame and Series Basics
+      - Selecting Rows and Columns'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm numpy: mảng đa chiều & tính toán vector hóa của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: cb6a76c5-369c-4a6b-bcfe-ffa27ba76bd0
+    video_id: W9XjRYFkkyw
+    title: 'Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset, and Use
+      Indexes'
+    duration_seconds: 1047
+    rationale: 'Video ''Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset,
+      and Use Indexes'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm numpy: mảng đa chiều & tính toán vector hóa của tuần 1, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 2ca577d5-4a06-41e3-b143-2d5b1642d419
+    video_id: Lw2rlcxScZY
+    title: 'Python Pandas Tutorial (Part 4): Filtering - Using Conditionals to Filter
+      Rows and Columns'
+    duration_seconds: 1384
+    rationale: 'Video ''Python Pandas Tutorial (Part 4): Filtering - Using Conditionals
+      to Filter Rows and Columns'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm numpy: mảng đa chiều & tính toán vector hóa của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: ca8f1a01-d8e5-481e-9c52-42f85c98f50c
+    url: https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html
+    title: 'Python Data Science Handbook: Introduction to NumPy'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Data Science Handbook: Introduction to
+      NumPy'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về numpy: mảng đa chiều & tính toán vector hóa cho tuần 1, hỗ trợ sinh viên
+      tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: bf4703bd-b788-4ad4-88b1-3f579fcd1e48
+    video_id: DCDe29sIKcE
+    title: 'Python Pandas Tutorial (Part 5): Updating Rows and Columns - Modifying
+      Data Within DataFrames'
+    duration_seconds: 2403
+    rationale: 'Video ''Python Pandas Tutorial (Part 5): Updating Rows and Columns
+      - Modifying Data Within DataFrames'' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm pandas: xử lý và biến đổi dữ liệu có cấu trúc
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 08c56228-bb13-4e56-a8d1-7b555d8e668b
+    video_id: HQ6XO9eT-fc
+    title: 'Python Pandas Tutorial (Part 6): Add/Remove Rows and Columns From DataFrames'
+    duration_seconds: 1015
+    rationale: 'Video ''Python Pandas Tutorial (Part 6): Add/Remove Rows and Columns
+      From DataFrames'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm pandas: xử lý và biến đổi dữ liệu có cấu trúc của tuần 2, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 90630516-6e67-4cf6-b6de-455afb9f2be7
+    video_id: T11QYVfZoD0
+    title: 'Python Pandas Tutorial (Part 7): Sorting Data'
+    duration_seconds: 940
+    rationale: 'Video ''Python Pandas Tutorial (Part 7): Sorting Data'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm pandas: xử lý và
+      biến đổi dữ liệu có cấu trúc của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: ce3a45c5-82a0-4bac-955e-22771d337853
+    video_id: txMdrV1Ut64
+    title: 'Python Pandas Tutorial (Part 8): Grouping and Aggregating - Analyzing
+      and Exploring Your Data'
+    duration_seconds: 2946
+    rationale: 'Video ''Python Pandas Tutorial (Part 8): Grouping and Aggregating
+      - Analyzing and Exploring Your Data'' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm pandas: xử lý và biến đổi dữ liệu có cấu trúc
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 0a78009e-7178-4fc4-a249-b919f475b59c
+    url: https://jakevdp.github.io/PythonDataScienceHandbook/02.00-introduction-to-numpy.html
+    title: 'Python Data Science Handbook: Introduction to NumPy'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Data Science Handbook: Introduction to
+      NumPy'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về pandas: xử lý và biến đổi dữ liệu có cấu trúc cho tuần 2, hỗ trợ sinh viên
+      tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 6ef7e6e4-3af7-4018-a19c-7b489047202f
+    video_id: KdmPHEnPJPs
+    title: 'Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes and
+      Handling Missing Values'
+    duration_seconds: 1914
+    rationale: 'Video ''Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes
+      and Handling Missing Values'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm trực quan hóa dữ liệu với matplotlib & seaborn của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 6435095b-677b-4b03-b47c-4eae1949ec26
+    video_id: UFuo7EHI8zc
+    title: 'Python Pandas Tutorial (Part 10): Working with Dates and Time Series Data'
+    duration_seconds: 2141
+    rationale: 'Video ''Python Pandas Tutorial (Part 10): Working with Dates and Time
+      Series Data'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm trực quan hóa dữ liệu với matplotlib & seaborn của tuần 3, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: e2633355-8084-404b-86dc-358b897fcf29
+    video_id: N6hyN6BW6ao
+    title: 'Python Pandas Tutorial (Part 11): Reading/Writing Data to Different Sources
+      - Excel, JSON, SQL, Etc'
+    duration_seconds: 1965
+    rationale: 'Video ''Python Pandas Tutorial (Part 11): Reading/Writing Data to
+      Different Sources - Excel, JSON, SQL, Etc'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm trực quan hóa dữ liệu với matplotlib &
+      seaborn của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 58d86782-ac5d-4a80-83aa-7efb34d0dc18
+    url: https://jakevdp.github.io/PythonDataScienceHandbook/03.00-introduction-to-pandas.html
+    title: 'Python Data Science Handbook: Data Manipulation with Pandas'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Data Science Handbook: Data Manipulation
+      with Pandas'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính
+      thức về trực quan hóa dữ liệu với matplotlib & seaborn cho tuần 3, hỗ trợ sinh
+      viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 4

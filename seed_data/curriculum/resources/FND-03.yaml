@@ -1,0 +1,244 @@
+module_code: FND-03
+module_title: Cấu trúc dữ liệu & Giải thuật
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1: []
+  2:
+  - unit_id: 38ce5bc7-2aac-4dde-821b-1588a96284e6
+    video_id: OEtmPRXhEwA
+    title: '#30 [C++]. Hướng Dẫn Giải Bài Tập Thuật Toán Sinh Kế Tiếp'
+    duration_seconds: 5114
+    rationale: Video '#30 [C++]. Hướng Dẫn Giải Bài Tập Thuật Toán Sinh Kế Tiếp' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mảng động
+      & danh sách liên kết của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: e1303d97-4c88-4b1c-8f9b-0e2a815dbbef
+    video_id: MoD_cqJ9s6g
+    title: '#33 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Hai Đầu'
+    duration_seconds: 0
+    rationale: Video '#33 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Hai Đầu' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm mảng động & danh sách liên
+      kết của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: aa42a0e1-fcf0-4ee3-b8e3-745b312e9b20
+    video_id: DRcAJNhtwbY
+    title: '#34 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Ưu Tiên'
+    duration_seconds: 0
+    rationale: Video '#34 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Ưu Tiên' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm mảng động & danh sách liên
+      kết của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 2fcde600-174f-4db5-bbc8-6f64020559e8
+    video_id: MQZ1TH0l7sk
+    title: '#31 [C++]. Cấu Trúc Dữ Liệu Ngăn Xếp Ngôn Ngữ Lập Trình C++'
+    duration_seconds: 0
+    rationale: Video '#31 [C++]. Cấu Trúc Dữ Liệu Ngăn Xếp Ngôn Ngữ Lập Trình C++'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mảng
+      động & danh sách liên kết của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: cddde125-b835-417e-8a63-fb1fc796b397
+    video_id: gYG70ULXbW4
+    title: '#32 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Trong C++'
+    duration_seconds: 0
+    rationale: Video '#32 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Trong C++' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm ngăn xếp (stack)
+      & hàng đợi (queue) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 454bf45e-4677-43ac-8066-73cab3b53e26
+    video_id: XUx3iJVPdxA
+    title: '#35 [C++]. Kỹ Thuật Cửa Sổ Trượt'
+    duration_seconds: 0
+    rationale: Video '#35 [C++]. Kỹ Thuật Cửa Sổ Trượt' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm ngăn xếp (stack) & hàng đợi (queue)
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: a9e3f88e-bd14-4370-a3a5-e85281cc7c0a
+    video_id: PPyw2vp6SIU
+    title: '#36 [C++]. Kỹ thuật Hai Con Trỏ'
+    duration_seconds: 0
+    rationale: Video '#36 [C++]. Kỹ thuật Hai Con Trỏ' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm ngăn xếp (stack) & hàng đợi (queue)
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 4c229250-74ac-4d56-a06b-b6d976028dfc
+    video_id: mdG5TEiJTx8
+    title: '#46. [C++]. Danh Sách Liên Kết Đơn Ngôn Ngữ Lập Trình C++'
+    duration_seconds: 0
+    rationale: Video '#46. [C++]. Danh Sách Liên Kết Đơn Ngôn Ngữ Lập Trình C++' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm ngăn xếp
+      (stack) & hàng đợi (queue) của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: 3abd3180-412a-42e8-89c5-57a1e631e93f
+    video_id: efpaZznImN4
+    title: '#47 [C++]. Thuật Toán Quay Lui'
+    duration_seconds: 0
+    rationale: Video '#47 [C++]. Thuật Toán Quay Lui' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm cây nhị phân, bst & cây cân bằng avl
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 28808435-007e-44ca-9cea-9ade2808b7ec
+    video_id: pIsOTB43pXc
+    title: Bài Toán Người Du Lịch
+    duration_seconds: 0
+    rationale: Video 'Bài Toán Người Du Lịch' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm cây nhị phân, bst & cây cân bằng avl của tuần
+      4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 0e237f0e-743d-44ff-8642-4990d014be3f
+    video_id: 27zXJOmns1M
+    title: '[CTDL & GT]. Cây Phân Đoạn - Segment Tree'
+    duration_seconds: 4113
+    rationale: Video '[CTDL & GT]. Cây Phân Đoạn - Segment Tree' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm cây nhị phân, bst & cây
+      cân bằng avl của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: a6d433fe-ebed-49cb-9102-9a1074cdbcc6
+    video_id: LEy9NdrlEGo
+    title: '[CTDL & GT]. Cây Chỉ Số Nhị Phân - Fenwick Tree'
+    duration_seconds: 2914
+    rationale: Video '[CTDL & GT]. Cây Chỉ Số Nhị Phân - Fenwick Tree' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm cây nhị phân, bst
+      & cây cân bằng avl của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: 02dd428d-2261-4118-838a-f16f0aae481d
+    video_id: DMrd-RnLeJI
+    title: '#23 [Lý thuyết đồ thị'
+    duration_seconds: 0
+    rationale: Video '#23 [Lý thuyết đồ thị' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm heap, priority queue & bảng băm của tuần 5,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  6:
+  - unit_id: bf268421-cc17-4209-8fb9-b49ce27a23f4
+    video_id: KXsfp8YiucE
+    title: '[CTDL & GT]. Bài toán Count Island và thuật toán Flood Fill.'
+    duration_seconds: 1072
+    rationale: Video '[CTDL & GT]. Bài toán Count Island và thuật toán Flood Fill.'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm thuật
+      toán sắp xếp & tìm kiếm của tuần 6, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 656c0ca0-5023-4274-af65-5242ef5ba480
+    video_id: 92S4zgXN17o
+    title: Introduction to data structures
+    duration_seconds: 393
+    rationale: Video 'Introduction to data structures' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thuật toán sắp xếp & tìm kiếm của
+      tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 1a4dbdea-9c9c-4b1d-93e1-167686a79599
+    video_id: HdFG8L1sajw
+    title: 'Data Structures: List as abstract data type'
+    duration_seconds: 788
+    rationale: 'Video ''Data Structures: List as abstract data type'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm thuật toán sắp xếp
+      & tìm kiếm của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  7:
+  - unit_id: 9391b641-beb8-48d0-9702-52b93fc0ad1b
+    video_id: NobHlGUjV3g
+    title: Introduction to linked list
+    duration_seconds: 1033
+    rationale: Video 'Introduction to linked list' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm lý thuyết đồ thị & thuật toán duyệt của
+      tuần 7, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 503b8894-dd8a-4b24-92b8-c0afadb862b8
+    video_id: lC-yYCOnN8Q
+    title: 'Data Structures: Arrays vs Linked Lists'
+    duration_seconds: 736
+    rationale: 'Video ''Data Structures: Arrays vs Linked Lists'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm lý thuyết đồ thị & thuật
+      toán duyệt của tuần 7, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: ab36a0b6-3cfb-4490-a1f3-65fbecac798a
+    video_id: vcQIFT79_50
+    title: Linked List - Implementation in C/C++
+    duration_seconds: 838
+    rationale: Video 'Linked List - Implementation in C/C++' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm lý thuyết đồ thị & thuật toán
+      duyệt của tuần 7, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 4e68ff32-c26b-4aec-ae89-618e8b563c9f
+    video_id: cAZ8CyDY56s
+    title: Linked List in C/C++ - Inserting a node at beginning
+    duration_seconds: 770
+    rationale: Video 'Linked List in C/C++ - Inserting a node at beginning' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm lý thuyết đồ
+      thị & thuật toán duyệt của tuần 7, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  8:
+  - unit_id: 44dd53a4-02a0-4b0c-8ffd-7ac55f65f445
+    video_id: IbvsNF22Ud0
+    title: Linked List in C/C++ - Insert a node at nth position
+    duration_seconds: 915
+    rationale: Video 'Linked List in C/C++ - Insert a node at nth position' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy hoạch động
+      nhập môn của tuần 8, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 069c0d41-aed6-4120-befa-1389df314807
+    video_id: Y0n86K43GO4
+    title: Linked List in C/C++ - Delete a node at nth position
+    duration_seconds: 750
+    rationale: Video 'Linked List in C/C++ - Delete a node at nth position' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quy hoạch động
+      nhập môn của tuần 8, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 74d5cbd5-0af8-4fdb-bd45-7064765c1db4
+    video_id: sYcOK51hl-A
+    title: Reverse a linked list - Iterative method
+    duration_seconds: 830
+    rationale: Video 'Reverse a linked list - Iterative method' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm quy hoạch động nhập môn
+      của tuần 8, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 5e8ffbc7-af9f-4816-a54e-5e7334265d34
+    video_id: K7J3nCeRC80
+    title: Print elements of a linked list in forward and reverse order using recursion
+    duration_seconds: 864
+    rationale: Video 'Print elements of a linked list in forward and reverse order
+      using recursion' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm quy hoạch động nhập môn của tuần 8, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
