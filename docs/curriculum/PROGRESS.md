@@ -1,3 +1,22 @@
+# CUR-9: Code Practice Overhaul (LeetCode Style) & Curriculum Management — Progress
+
+## Status: Phase A Complete (Pha A Xanh)
+- **Phase A (`cur-9a`)**: Tái hiện và Sửa gốc lỗi Luyện Code & Bảo mật Sandbox:
+  - Bằng chứng Playwright qua UI sinh viên mới (`2599779`), thực hiện Chạy thử và Nộp bài cả code sai và code đúng (`docs/evidence/cur9_a1_repro.txt`, `docs/evidence/cur9_a2_fix_evidence.txt`).
+  - Chốt 3 nguyên nhân gốc tại `docs/evidence/cur9_a1_root_cause.md`:
+    1. Giao diện: Thiếu `accepted` trong `STATUS_META` tại `test-result-table.tsx` gây crash ErrorBoundary unhandled (`TypeError: Cannot read properties of undefined (reading 'icon')`) khi có test case đạt. Đồng thời thiếu panel trạng thái đang chạy và panel lỗi tiếng Việt kèm nút Thử lại.
+    2. Backend: `runner.py` và `runner_server.py` không wrap hàm Python LeetCode-style (`def solve(...)`), khiến code đúng bị kết thúc với `stdout = ""` và bị chấm `wrong_answer`.
+    3. Sandbox: Container `alh_sandbox` bị quiet log; thiếu wrap harness.
+  - Sửa gốc:
+    - Bổ sung `wrap_python_code` tự động nhận diện hàm `def solve(...)`, đọc `sys.stdin`, parse tham số và in kết quả ra `stdout`.
+    - Giao diện luôn hiển thị trạng thái đang chạy (`JudgeResultPanel` với `runningText`), panel lỗi tiếng Việt kèm nút "Thử lại", và tự động chuyển tab kết quả khi nộp bài.
+    - Sửa bảng `STATUS_META` và chuẩn hóa trạng thái test case tại `code.service.ts` & `vi.json`.
+  - An ninh sandbox: Chạy lại toàn bộ 25 bài test tấn công trong `test_sandbox_attacks.py`, **25/25 PASSED** (`docs/evidence/cur9_a3_sandbox_security.txt`).
+  - Test baselines: Backend 498 tests (nền $\ge 463$), Vitest 1.106 tests (nền $\ge 1.106$).
+  - Nhánh `cur-9a` đã merge vào `main` và gắn tag `cur-9a-v1`.
+
+---
+
 # CUR-8: Real-Resource Verification, Multi-Unit Mapping & Production Build — Progress
 
 ## Status: 100% Complete (CUR-8 All Parts A, B, C, D, E, F, G Finished)
