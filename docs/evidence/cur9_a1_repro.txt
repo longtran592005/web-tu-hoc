@@ -1,0 +1,128 @@
+=== [CUR-9 PHA A1] BẰNG CHỨNG TÁI HIỆN LỖI LUYỆN CODE ===
+
+--- NETWORK REQUESTS & RESPONSES ---
+--> GET http://localhost:3000/api/v1/auth/me
+--> GET http://localhost:3000/api/v1/majors
+<-- 401 http://localhost:3000/api/v1/auth/me | BODY: {"success":false,"error":{"code":"UNAUTHORIZED","message":"Bạn chưa đăng nhập hoặc phiên đã hết hạn.","status":401}}
+<-- 200 http://localhost:3000/api/v1/majors | BODY: {"success": true, "data": [{"id": "maj_cct", "code": "CCT", "name": "Chính trị học", "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế", "facultyId": "fac_econ_law", "description": "", "totalCredits": 135, "courseIds": []}, {"id": "maj_ck", "code": "CK", "name": "Công nghệ kỹ thuật cơ khí", "faculty": "Khoa Công nghệ và Kỹ thuật", "facultyId": "fac_tech", "description": "", "totalCredits": 140, "courseIds": []}, {"id": "maj_cntt", "code": "CNTT", "name": "Công nghệ thông tin", "faculty": "Khoa C
+--> POST http://localhost:3000/api/v1/auth/register
+--> GET http://localhost:3000/api/v1/majors
+<-- 200 http://localhost:3000/api/v1/auth/register | BODY: {"success": true, "data": {"message": "Đăng ký thành công! Tài khoản của bạn đang chờ Giảng viên hoặc Quản trị viên phê duyệt trước khi đăng nhập.", "pendingApproval": true, "user": {"id": "7b04af90-d996-4379-b990-2977590ee648", "code": "2599778", "fullName": "Test Student A1", "email": "student_a1@example.com", "phone": "", "avatarUrl": "", "bio": "", "role": "student", "status": "pending", "createdAt": "2026-11-27T08:23:55.985396+00:00", "lastActiveAt": null, "studentProfile": {"userId": "7b04
+<-- 200 http://localhost:3000/api/v1/majors | BODY: {"success": true, "data": [{"id": "maj_cct", "code": "CCT", "name": "Chính trị học", "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế", "facultyId": "fac_econ_law", "description": "", "totalCredits": 135, "courseIds": []}, {"id": "maj_ck", "code": "CK", "name": "Công nghệ kỹ thuật cơ khí", "faculty": "Khoa Công nghệ và Kỹ thuật", "facultyId": "fac_tech", "description": "", "totalCredits": 140, "courseIds": []}, {"id": "maj_cntt", "code": "CNTT", "name": "Công nghệ thông tin", "faculty": "Khoa C
+--> GET http://localhost:3000/api/v1/auth/me
+<-- 401 http://localhost:3000/api/v1/auth/me | BODY: {"success":false,"error":{"code":"UNAUTHORIZED","message":"Bạn chưa đăng nhập hoặc phiên đã hết hạn.","status":401}}
+--> POST http://localhost:3000/api/v1/auth/login
+--> GET http://localhost:3000/api/v1/curriculum/me/progress
+<-- 200 http://localhost:3000/api/v1/auth/login | BODY: {"success": true, "data": {"user": {"id": "7b04af90-d996-4379-b990-2977590ee648", "code": "2599778", "fullName": "Test Student A1", "email": "student_a1@example.com", "phone": "", "avatarUrl": "", "bio": "", "role": "student", "status": "active", "createdAt": "2026-11-27T08:23:55.985396+00:00", "lastActiveAt": null, "studentProfile": {"userId": "7b04af90-d996-4379-b990-2977590ee648", "studentCode": "2599778", "className": "DH14-CNTT", "cohort": "DH14", "majorId": "maj_cntt", "majorName": "Công n
+<-- 200 http://localhost:3000/api/v1/curriculum/me/progress | BODY: {"success": true, "data": {"hasActiveRoadmap": false, "activeEnrollmentsCount": 0, "totalCompletedItems": 0, "tracks": []}}
+--> GET http://localhost:3000/api/v1/pomodoro/settings
+--> GET http://localhost:3000/api/v1/flashcards/due-summary
+--> GET http://localhost:3000/api/v1/gamification/rewards/me
+--> GET http://localhost:3000/api/v1/ai/quota
+--> GET http://localhost:3000/api/v1/notifications/summary
+--> GET http://localhost:3000/api/v1/curriculum/tracks
+<-- 200 http://localhost:3000/api/v1/pomodoro/settings | BODY: {"success": true, "data": {"focusMinutes": 25, "breakMinutes": 5, "longBreakMinutes": 15, "sessionsBeforeLongBreak": 4, "autoStartBreak": false, "autoStartFocus": false, "soundEnabled": true}}
+<-- 200 http://localhost:3000/api/v1/ai/quota | BODY: {"success":true,"data":{"dailyLimit":20,"usedToday":0,"remaining":20,"hasQuota":true,"role":"student"}}
+<-- 200 http://localhost:3000/api/v1/gamification/rewards/me | BODY: {"success": true, "data": {"totalXp": 0, "level": 1, "availableQuota": 30, "antiAbuseRules": [{"id": "rule_daily_xp_cap", "name": "Trần XP ngày", "description": "Tối đa 100 XP mỗi ngày từ việc học tài liệu/video.", "dailyCapMinutes": 240, "minimumEffectiveMinutes": 5, "enabled": true}, {"id": "rule_effective_time", "name": "Thời gian học hiệu quả", "description": "Chỉ tính XP khi phiên học đạt tối thiểu 5 phút liên tục.", "dailyCapMinutes": 60, "minimumEffectiveMinutes": 5, "enabled": true}], "p
+<-- 200 http://localhost:3000/api/v1/curriculum/tracks | BODY: {"success": true, "data": [{"id": "trk_qa", "code": "QA", "title": "Kiểm thử phần mềm", "description": "Lộ trình đào tạo chuyên nghiệp cho kỹ sư Kiểm thử phần mềm (Software Quality Assurance). Chương trình bao phủ toàn diện từ lý thuyết kiểm thử theo tiêu chuẩn quốc tế ISTQB Foundation, kỹ thuật thiết kế ca kiểm thử tối ưu, đến kiểm thử tự động (Automation Testing) giao diện web với Playwright/Selenium, kiểm thử API với Postman/REST, kiểm thử hiệu năng với JMeter và tích hợp kiểm thử tự động vào
+<-- 200 http://localhost:3000/api/v1/notifications/summary | BODY: {"success": true, "data": {"unread": 0, "byType": [], "latest": []}}
+<-- 200 http://localhost:3000/api/v1/flashcards/due-summary | BODY: {"success":true,"data":{"dueToday":2080,"dueThisWeek":5,"overdue":4,"newAvailable":2079,"deckBreakdown":[{"deckId":"deck_ai_shared_ml","deckName":"[Kho dùng chung] AI - Học máy cơ bản","courseName":"crs_ai","dueCount":2,"colorHex":"#9333ea"},{"deckId":"deck_web_shared_react","deckName":"[Kho dùng chung] Web - React hooks","courseName":"crs_web","dueCount":2,"colorHex":"#4f46e5"},{"deckId":"ref_fnd-01_w1_flashcard_deck","deckName":"Thẻ ôn tập: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản","co
+--> GET http://localhost:3000/vi/code/py-two-sum
+--> GET http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/code/%5BproblemId%5D/page-57a718e37e8d5391.js
+<-- 200 http://localhost:3000/vi/code/py-two-sum | BODY: <!DOCTYPE html><html lang="vi"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5"/><link rel="stylesheet" href="/_next/static/css/bddb176009e50e9b.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" nonce="ZmJhYzMwY2EtYWQ1NC00MmQ3LWFkOGEtNmE4MzNiZTM2YmU0" href="/_next/static/chunks/webpack-fb9c36ef3e3d31a2.js"/><script src="/_next/static/chunks/fd9d1056-52c551464a0ef198.js" async="" nonce="ZmJhYzMwY2EtYWQ
+<-- 200 http://localhost:3000/_next/static/chunks/app/%5Blocale%5D/(app)/code/%5BproblemId%5D/page-57a718e37e8d5391.js | BODY: (self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[426],{57657:function(e,s,r){Promise.resolve().then(r.bind(r,91040))},30166:function(e,s,r){"use strict";r.d(s,{default:function(){return a.a}});var l=r(55775),a=r.n(l)},55775:function(e,s,r){"use strict";Object.defineProperty(s,"__esModule",{value:!0}),Object.defineProperty(s,"default",{enumerable:!0,get:function(){return n}});let l=r(47043);r(57437),r(2265);let a=l._(r(15602));function n(e,s){var r;let l={loading:e=>{let{error:s,isLoading
+--> GET http://localhost:3000/api/v1/auth/me
+--> GET http://localhost:3000/api/v1/pomodoro/settings
+--> GET http://localhost:3000/api/v1/flashcards/due-summary
+--> GET http://localhost:3000/api/v1/gamification/rewards/me
+--> GET http://localhost:3000/api/v1/ai/quota
+--> GET http://localhost:3000/api/v1/notifications/summary
+<-- 200 http://localhost:3000/api/v1/auth/me | BODY: {"success": true, "data": {"id": "7b04af90-d996-4379-b990-2977590ee648", "code": "2599778", "fullName": "Test Student A1", "email": "student_a1@example.com", "phone": "", "avatarUrl": "", "bio": "", "role": "student", "status": "active", "createdAt": "2026-11-27T08:23:55.985396+00:00", "lastActiveAt": null, "studentProfile": {"userId": "7b04af90-d996-4379-b990-2977590ee648", "studentCode": "2599778", "className": "DH14-CNTT", "cohort": "DH14", "majorId": "maj_cntt", "majorName": "Công nghệ thông
+<-- 200 http://localhost:3000/api/v1/pomodoro/settings | BODY: {"success": true, "data": {"focusMinutes": 25, "breakMinutes": 5, "longBreakMinutes": 15, "sessionsBeforeLongBreak": 4, "autoStartBreak": false, "autoStartFocus": false, "soundEnabled": true}}
+<-- 200 http://localhost:3000/api/v1/ai/quota | BODY: {"success":true,"data":{"dailyLimit":20,"usedToday":0,"remaining":20,"hasQuota":true,"role":"student"}}
+<-- 200 http://localhost:3000/api/v1/notifications/summary | BODY: {"success": true, "data": {"unread": 0, "byType": [], "latest": []}}
+<-- 200 http://localhost:3000/api/v1/gamification/rewards/me | BODY: {"success": true, "data": {"totalXp": 0, "level": 1, "availableQuota": 30, "antiAbuseRules": [{"id": "rule_daily_xp_cap", "name": "Trần XP ngày", "description": "Tối đa 100 XP mỗi ngày từ việc học tài liệu/video.", "dailyCapMinutes": 240, "minimumEffectiveMinutes": 5, "enabled": true}, {"id": "rule_effective_time", "name": "Thời gian học hiệu quả", "description": "Chỉ tính XP khi phiên học đạt tối thiểu 5 phút liên tục.", "dailyCapMinutes": 60, "minimumEffectiveMinutes": 5, "enabled": true}], "p
+<-- 200 http://localhost:3000/api/v1/flashcards/due-summary | BODY: {"success":true,"data":{"dueToday":2080,"dueThisWeek":5,"overdue":4,"newAvailable":2079,"deckBreakdown":[{"deckId":"deck_ai_shared_ml","deckName":"[Kho dùng chung] AI - Học máy cơ bản","courseName":"crs_ai","dueCount":2,"colorHex":"#9333ea"},{"deckId":"deck_web_shared_react","deckName":"[Kho dùng chung] Web - React hooks","courseName":"crs_web","dueCount":2,"colorHex":"#4f46e5"},{"deckId":"ref_fnd-01_w1_flashcard_deck","deckName":"Thẻ ôn tập: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản","co
+--> GET http://localhost:3000/api/v1/code/problems/py-two-sum
+--> GET http://localhost:3000/api/v1/code/problems/py-two-sum/submissions
+--> GET http://localhost:3000/api/v1/code/problems/be583a31-3c7c-43c2-a64f-2f726696a872/draft?language=python
+--> POST http://localhost:3000/api/v1/study/sessions
+<-- 200 http://localhost:3000/api/v1/code/problems/py-two-sum | BODY: {"success": true, "data": {"id": "be583a31-3c7c-43c2-a64f-2f726696a872", "slug": "py-two-sum", "title": "Tổng hai số nguyên (Python)", "description": "Cho danh sách số nguyên và số mục tiêu S. Tìm hai số có tổng bằng S.", "difficulty": "easy", "language": "python", "supportedLanguages": ["python"], "starterCode": {"python": "def solve(nums, target):\n    # Viết mã tại đây\n    pass"}, "hints": [{"level": 1, "content": "Hãy đọc kỹ định dạng đầu vào và đầu ra."}], "tags": ["python", "easy", "algor
+<-- 200 http://localhost:3000/api/v1/code/problems/py-two-sum/submissions | BODY: {"success": true, "data": []}
+<-- 200 http://localhost:3000/api/v1/code/problems/be583a31-3c7c-43c2-a64f-2f726696a872/draft?language=python | BODY: {"success": true, "data": {"problemId": "be583a31-3c7c-43c2-a64f-2f726696a872", "language": "python", "code": ""}}
+<-- 200 http://localhost:3000/api/v1/study/sessions | BODY: {"success":true,"data":{"id":"6859e645-1317-4274-be6a-c6e36b00fd42","resourceId":"py-two-sum","courseId":"CS101","resourceType":"code","durationSeconds":0,"activeSeconds":0,"coveredSeconds":0,"completed":false,"suspicious":false,"startedAt":"2026-11-27T08:24:02.501992+00:00","endedAt":null}}
+--> POST http://localhost:3000/api/v1/code/run
+<-- 200 http://localhost:3000/api/v1/code/run | BODY: {"success": true, "data": {"status": "wrong_answer", "passedCount": 0, "totalCount": 3, "results": [{"index": 0, "status": "wrong_answer", "passed": false, "input": "2 7 11 15\n9", "expectedOutput": "0 1", "actualOutput": "", "timeMs": 18}, {"index": 1, "status": "wrong_answer", "passed": false, "input": "3 2 4\n6", "expectedOutput": "1 2", "actualOutput": "", "timeMs": 16}, {"index": 2, "status": "wrong_answer", "passed": false, "input": "3 3\n6", "expectedOutput": "0 1", "actualOutput": "", "t
+--> POST http://localhost:3000/api/v1/code/submit
+--> GET http://localhost:3000/api/v1/code/problems/py-two-sum
+--> GET http://localhost:3000/api/v1/code/problems/py-two-sum/submissions
+<-- 200 http://localhost:3000/api/v1/code/submit | BODY: {"success": true, "data": {"id": "1c55e27f-8596-4fab-b42a-42ff0061f168", "problemId": "be583a31-3c7c-43c2-a64f-2f726696a872", "status": "wrong_answer", "score": 0.0, "maxScore": 100.0, "passedCount": 0, "totalCount": 5, "totalMs": 0, "results": [{"index": 0, "status": "wrong_answer", "passed": false, "input": "2 7 11 15\n9", "expectedOutput": "0 1", "actualOutput": "", "timeMs": 27, "isHidden": false}, {"index": 1, "status": "wrong_answer", "passed": false, "input": "3 2 4\n6", "expectedOutput":
+<-- 200 http://localhost:3000/api/v1/code/problems/py-two-sum/submissions | BODY: {"success": true, "data": [{"id": "1c55e27f-8596-4fab-b42a-42ff0061f168", "problemId": "be583a31-3c7c-43c2-a64f-2f726696a872", "userId": "7b04af90-d996-4379-b990-2977590ee648", "language": "python", "status": "wrong_answer", "score": 0.0, "maxScore": 100.0, "passedCount": 0, "totalCount": 5, "totalMs": 0, "submittedAt": "2026-11-27T08:24:09.268075+00:00"}]}
+<-- 200 http://localhost:3000/api/v1/code/problems/py-two-sum | BODY: {"success": true, "data": {"id": "be583a31-3c7c-43c2-a64f-2f726696a872", "slug": "py-two-sum", "title": "Tổng hai số nguyên (Python)", "description": "Cho danh sách số nguyên và số mục tiêu S. Tìm hai số có tổng bằng S.", "difficulty": "easy", "language": "python", "supportedLanguages": ["python"], "starterCode": {"python": "def solve(nums, target):\n    # Viết mã tại đây\n    pass"}, "hints": [{"level": 1, "content": "Hãy đọc kỹ định dạng đầu vào và đầu ra."}], "tags": ["python", "easy", "algor
+
+--- BROWSER CONSOLE LOGS ---
+[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[error] Failed to load resource: the server responded with a status of 401 (Unauthorized)
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":0}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":1}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":2}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":3}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":4}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":5}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":6}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":7}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":8}
+[log] [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":true,"focused":true,"count":true,"pending":9}
+
+--- DOCKER CONTAINER LOGS: API (tu-hoc-hub-api-1) ---
+INFO:     172.20.0.2:59552 - "GET /api/v1/study/sessions?courseId=all&resourceType=all&page=1&pageSize=10 HTTP/1.1" 200 OK
+INFO:     172.20.0.2:59560 - "GET /api/v1/study/stats?range=30d HTTP/1.1" 200 OK
+INFO:     172.20.0.2:59570 - "GET /api/v1/courses/enrolled/me HTTP/1.1" 200 OK
+INFO:     172.20.0.2:59580 - "GET /api/v1/essays?sortBy=due HTTP/1.1" 200 OK
+INFO:     172.20.0.2:59596 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45248 - "GET /ready HTTP/1.1" 200 OK
+INFO:     172.20.0.2:39584 - "GET /api/v1/essays/27452f27-775e-48ee-8d00-aa3a1414c5c9/submissions HTTP/1.1" 200 OK
+INFO:     172.20.0.2:39580 - "GET /api/v1/essays/27452f27-775e-48ee-8d00-aa3a1414c5c9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49470 - "GET /ready HTTP/1.1" 200 OK
+INFO:     172.20.0.2:52654 - "GET /api/v1/knowledge-graph/concepts HTTP/1.1" 200 OK
+INFO:     172.20.0.2:52642 - "GET /api/v1/code/summary HTTP/1.1" 200 OK
+INFO:     172.20.0.2:52626 - "GET /api/v1/code/problems?sortBy=recent HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55438 - "GET /api/v1/code/problems?language=javascript&sortBy=recent HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55442 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     172.20.0.2:55444 - "GET /api/v1/majors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34304 - "GET /ready HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55448 - "POST /api/v1/auth/register HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55454 - "GET /api/v1/majors HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55460 - "GET /api/v1/auth/me HTTP/1.1" 401 Unauthorized
+INFO:     172.20.0.2:55462 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55476 - "GET /api/v1/curriculum/me/progress HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55490 - "GET /api/v1/pomodoro/settings HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55530 - "GET /api/v1/ai/quota HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55522 - "GET /api/v1/gamification/rewards/me HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55542 - "GET /api/v1/curriculum/tracks HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55534 - "GET /api/v1/notifications/summary HTTP/1.1" 200 OK
+INFO:     172.20.0.2:55506 - "GET /api/v1/flashcards/due-summary HTTP/1.1" 200 OK
+INFO:     172.20.0.2:43990 - "GET /api/v1/auth/me HTTP/1.1" 200 OK
+INFO:     172.20.0.2:43992 - "GET /api/v1/pomodoro/settings HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44006 - "GET /api/v1/ai/quota HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44024 - "GET /api/v1/notifications/summary HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44014 - "GET /api/v1/gamification/rewards/me HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44000 - "GET /api/v1/flashcards/due-summary HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44036 - "GET /api/v1/code/problems/py-two-sum HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44042 - "GET /api/v1/code/problems/py-two-sum/submissions HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44050 - "GET /api/v1/code/problems/be583a31-3c7c-43c2-a64f-2f726696a872/draft?language=python HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44066 - "POST /api/v1/study/sessions HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44078 - "GET /api/v1/notifications?unreadOnly=false&page=1&pageSize=12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35634 - "GET /ready HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44080 - "POST /api/v1/code/run HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44088 - "POST /api/v1/code/submit HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44106 - "GET /api/v1/code/problems/py-two-sum/submissions HTTP/1.1" 200 OK
+INFO:     172.20.0.2:44100 - "GET /api/v1/code/problems/py-two-sum HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40574 - "GET /ready HTTP/1.1" 200 OK
+
+
+--- DOCKER CONTAINER LOGS: WORKER (tu-hoc-hub-worker-1) ---
+
+
+--- DOCKER CONTAINER LOGS: SANDBOX (alh_sandbox) ---
+
