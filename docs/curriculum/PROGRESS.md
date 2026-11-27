@@ -1,3 +1,33 @@
+# CUR-10: Kho Bài Luyện Code Thiếu Nhi (Bậc thang tăng dần) — Progress
+
+## Status: Phase A Complete (Pha A Xanh)
+- **Phase A (`cur-10a`)**: Hạ tầng nhập hàng loạt, kiểm thử hai lời giải độc lập và deduplication:
+  - Định dạng nguồn YAML kiểm soát phiên bản (`seed_data/code_problems/<chủ_đề>/<slug>.yaml`): lưu trữ bài tập, đề, ràng buộc, ví dụ, hint, starter code, generator và dual reference solutions (`reference_a`, `reference_b`).
+  - Script xây dựng hàng loạt (`scripts/build_problems.py`):
+    - Đọc YAML -> chạy generator với seed cố định (`seed=42`) sinh $\ge 3$ test mẫu và $\ge 8$ test ẩn.
+    - Thực thi hai lời giải độc lập qua runner; nếu lệch bất kỳ test case nào thì chuyển sang `draft` và ghi chi tiết vào `docs/evidence/cur10_mismatch.txt`.
+    - Chỉ bài nào 100% test cases khớp nhau mới chuyển `published` với `expected_output` tự động sinh từ máy tính (không gõ tay).
+    - Đồng bộ idempotent vào cơ sở dữ liệu (`code_problems` và `code_test_cases`).
+  - Script kiểm tra chất lượng mở rộng (`scripts/validate_code_problems.py`):
+    - Quét toàn bộ bài `published`, chạy toàn bộ test cases qua runner thật.
+    - Kiểm tra thời gian chạy $\le 30\%$ `time_limit_ms`, kiểm tra ràng buộc test, kiểm tra $\ge 3$ sample và $\ge 8$ hidden.
+  - Script chống trùng lặp (`scripts/dedupe_problems.py`):
+    - Kiểm tra trùng slug, trùng tiêu đề và độ tương đồng n-gram/từ khóa $\ge 80\%$.
+  - Ma trận ngôn ngữ thực tế (`scripts/verify_supported_languages.py` -> `docs/evidence/cur10_languages_matrix.txt`):
+    - Python 3: Hỗ trợ chấm thật 100% (Accepted).
+    - C, JS, C++, Java: Chưa hỗ trợ an toàn (đã ghi nhận minh bạch, khóa trên UI, không giả vờ).
+  - Test backend MỚI: `tests/unit/test_cur10_batch_infrastructure.py` (6 tests mới):
+    - `test_1_build_problems_generator_and_distribution`
+    - `test_2_dual_solution_matching_publishes_problem`
+    - `test_3_dual_solution_mismatch_marks_draft`
+    - `test_4_dedupe_detects_slug_and_title_collisions`
+    - `test_5_dedupe_detects_high_content_similarity`
+    - `test_6_test_cases_satisfy_constraints`
+  - Kết quả test: Backend Pytest tăng từ 463 lên **469 passed, 1 skipped, 0 failed** (vượt nền $\ge 463$). Vitest giữ vững 1.112 tests.
+  - Nhánh `cur-10a` merge vào `main` và gắn tag `cur-10a-v1`.
+
+---
+
 # CUR-9: Code Practice Overhaul (LeetCode Style) & Curriculum Management — Progress
 
 ## Status: Phase E Complete (100% Hoàn thành CUR-9)

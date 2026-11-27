@@ -1,0 +1,9 @@
+# BẢNG TỔNG HỢP NGÔN NGỮ LẬP TRÌNH & TRẠNG THÁI HỖ TRỢ (CUR-10 A4)
+
+| Ngôn ngữ | Mã định danh | Trạng thái hỗ trợ | Kết quả chạy bài mẫu |
+|----------|-------------|-------------------|----------------------|
+| Python 3 | `python` | Hỗ trợ chấm thật (Production) | Status: accepted | Output: '40' |
+| C (GCC) | `c` | Chưa hỗ trợ (Khóa chọn trên UI) | Rejected: Chưa hỗ trợ chấm thật |
+| JavaScript (Node) | `javascript` | Chưa hỗ trợ (Khóa chọn trên UI) | Rejected: C:\Users\lenovo\AppData\Local\Temp\alh_run_js_b_mla5ec\solut |
+| C++ (G++) | `cpp` | Chưa hỗ trợ (Khóa chọn trên UI) | Rejected: Chưa hỗ trợ chấm thật |
+| Java (OpenJDK) | `java` | Chưa hỗ trợ (Khóa chọn trên UI) | Rejected: Chưa hỗ trợ chấm thật |
