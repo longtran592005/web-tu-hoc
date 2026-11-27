@@ -1,6 +1,6 @@
 # CUR-9: Code Practice Overhaul (LeetCode Style) & Curriculum Management — Progress
 
-## Status: Phase B Complete (Pha B Xanh)
+## Status: Phase D Complete (Pha D Xanh)
 - **Phase A (`cur-9a`)**: Tái hiện và Sửa gốc lỗi Luyện Code & Bảo mật Sandbox:
   - Bằng chứng Playwright qua UI sinh viên mới (`2599779`), thực hiện Chạy thử và Nộp bài cả code sai và code đúng (`docs/evidence/cur9_a1_repro.txt`, `docs/evidence/cur9_a2_fix_evidence.txt`).
   - Chốt 3 nguyên nhân gốc tại `docs/evidence/cur9_a1_root_cause.md`:
@@ -25,6 +25,31 @@
   - Playwright E2E THẬT (`scripts/verify_cur9_b_e2e.mjs`): Chạy thử & nộp bài thành công cả Python và C, tăng điểm/XP và gắn trạng thái hoàn thành vào lộ trình, lưu 5 ảnh chụp: `cur9_b_problem_list.png`, `cur9_b_py_run.png`, `cur9_b_py_submit.png`, `cur9_b_c_submit.png`, `cur9_b_roadmap.png`.
   - Test baselines: Backend unit tests 184/184 passed, Vitest 1.106/1.106 passed.
   - Nhánh `cur-9b` đã merge vào `main` và gắn tag `cur-9b-v1`.
+
+- **Phase C (`cur-9c`)**: Nền tảng chỉnh sửa lộ trình (Database, RBAC, Audit Logs, Publish/Rollback, Search):
+  - Database: Migration `0026_curriculum9_curriculum_management.py` tạo bảng `curriculum_items` và `curriculum_versions`. Mở rộng `audit_logs.target_id` lên `VARCHAR(64)`.
+  - Models: `CurriculumItemRecord` (lưu mục tuần, 2 khối `learning` và `practice`, hạn nộp `due_day_of_week`, thời lượng `estimated_minutes`, điều kiện `unlock_at`), `CurriculumVersionRecord` (lưu snapshot tuần và changelog).
+  - RBAC: Admin sửa mọi học phần; Giảng viên chỉ sửa môn được phân công (`teacher_assignments` map course code `INT2201 -> FND-01`), sửa môn khác trả 403; Sinh viên chỉ đọc, gọi API sửa trả 403.
+  - Audit Logs: Toàn bộ thao tác sửa (`CREATE`, `UPDATE`, `DELETE`, `REORDER`, `PUBLISH`, `ROLLBACK`) ghi chi tiết `AuditLog`.
+  - Tự động đồng bộ & bảo toàn tiến độ: Khi sinh viên xem tuần học, trả về `curriculumBlocks` (2 khối HỌC và ÔN TẬP / THỰC HÀNH); tiến độ đã hoàn thành (`code_submissions` accepted, `curriculum_user_item_progress` completed) được giữ nguyên, mục mới thêm ở trạng thái `not_started`.
+  - API thật: Đầy đủ 11 endpoint quản lý lộ trình, tìm kiếm thư viện học tập `library/search` và ngân hàng bài tập `bank/search`.
+  - Kiểm thử: Unit tests `test_cur9_curriculum_management.py` (5/5 PASSED), Integration tests `test_cur9_curriculum_management_flow.py` (1/1 PASSED), `test_curriculum_flow.py` (7/7 PASSED). Tổng test thu thập: 464 tests (nền $\ge 463$).
+  - Nhánh `cur-9c` đã merge vào `main` và gắn tag `cur-9c-v1`.
+
+- **Phase D (`cur-9d`)**: Giao diện Quản lý Lộ trình & Đồng bộ Giao diện Sinh viên:
+  - Giao diện Admin (`/admin/curriculum`) & Giảng viên (`/teacher/curriculum`):
+    - Quản lý lộ trình phân theo học phần: Admin chọn mọi học phần; Giảng viên chỉ chọn học phần được phân công, nếu vào học phần khác hiển thị cảnh báo phân quyền rõ ràng.
+    - Danh thiếp tuần chia trực quan 2 khối tách biệt: Khối HỌC (bài giảng, video, tài liệu) và Khối ÔN TẬP & THỰC HÀNH (bài tập LeetCode, trắc nghiệm, flashcard, tự luận).
+    - Modal "Thêm từ Thư viện học tập": Tìm kiếm video bài giảng và chương giáo trình đã verified, gắn trực tiếp vào tuần học.
+    - Modal "Thêm bài tập": Bộ lọc 4 tab (Luyện code, Trắc nghiệm, Flashcard, Tự luận) kèm nhãn độ khó LeetCode, gắn vào tuần học.
+    - Đổi thứ tự mục học (lên/xuống), đổi khối học/thực hành, xóa mục học, chỉnh sửa hạn nộp (thứ 2..chủ nhật), thời lượng (phút), bắt buộc/tự chọn.
+    - Thao tác cấp học phần: Nút "Lưu nháp", "Xuất bản phiên bản" (nhập changelog), "Lịch sử phiên bản / Khôi phục" (xem lịch sử và rollback về phiên bản trước), "Xem trước với vai trò sinh viên".
+  - Đồng bộ sang giao diện sinh viên (`CurriculumRoadmapView` & `/weeks/[weekNo]`):
+    - Đọc cấu trúc từ `curriculumBlocks` động; bài tập code trỏ đúng URL `/code/[slug]`.
+    - Trạng thái hoàn thành đánh dấu xanh ngay khi sinh viên nộp bài Accepted, tiến độ cũ được bảo toàn 100%.
+  - Component tests: `src/components/features/curriculum/__tests__/curriculum-editor.test.tsx` (6/6 PASSED).
+  - Test baselines: Vitest 1.112 tests passed (nền $\ge 1.106$).
+  - Nhánh `cur-9d` sẵn sàng merge vào `main` và gắn tag `cur-9d-v1`.
 
 ---
 
