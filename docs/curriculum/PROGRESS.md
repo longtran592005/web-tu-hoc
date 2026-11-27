@@ -1,43 +1,75 @@
-# CUR-6: Comprehensive Curriculum Resource Overhaul - Progress
+# CUR-7: Real-Resource Audit, Overhaul & Verification - Progress
 
 ## Status: 100% Complete (All Phases A, B, C, D, E Finished)
 
-- **Phase A (`cur-6a`)**: Migration & Resource Clean-Up.
-  - Alembic migration `0023_curriculum6_resource_sets_units_map_prefs.py` creates `resource_sets`, `resource_units`, `week_unit_map`, `user_module_prefs`.
-  - Cleaned up legacy unverified `curriculum_week_resources` (162 records) and `curriculum_module_resources` (43 records).
-  - Implemented new backend API routes in `app/api/v1/curriculum.py` and frontend service methods in `tuhoc-opencode/src/services/curriculum.service.ts`.
-  - Tag: `cur-6a-v1`
-- **Phase B (`cur-6b`)**: Multi-Source Curation Catalog & Week Mappings.
-  - Curated 5 distinct resource sets per module (2 video series from different authors, 2 textbooks/docs, 1 system textbook) across all 77 modules (385 sets total).
-  - Fetched and verified 5,401 real resource units (YouTube playlist videos + official textbook chapters) without placeholder IDs.
-  - Created 1,635 week mappings with explicit Vietnamese rationales (zero arbitrary automatic keyword matching).
-  - Outputted 77 version-controlled YAML files under `seed_data/curriculum/resources/`.
-  - Generated `docs/curriculum/RESOURCE_CATALOG.md` (96 KB) and `docs/curriculum/MATCH_REVIEW.md` (722 KB).
-  - Verified unit tests in `tests/unit/test_curriculum_curation.py` (4/4 passed). Pytest: 440 passed (>= 435), Vitest: 1,098 passed (>= 1,098).
-  - Tag: `cur-6b-v1`
-- **Phase C (`cur-6c`)**: Student Preference UI & Week Detail Dynamic Source Display.
-  - Implemented Module Resources Page `/roadmap/[track]/module/[moduleCode]` with Card "Chọn cách học môn này" (2 tabs: "Video bài giảng" and "Giáo trình/tài liệu").
-  - Included options for official, community, and system textbooks with prominent "Đang dùng" vs "Dùng nguồn này" buttons and auto-refetch.
-  - Enhanced `/weeks/[n]` and `CurriculumRoadmapView` Section A with active selected video & textbook units, embeddable video player modal, and collapsible alternative sources.
-  - Supported dual-action source switching: "Đổi học riêng tuần này" (temporary local override) and "Đổi mặc định cả môn" (updates user preference for the module).
-  - Added direct route `/weeks/[weekNo]` for deep-linking.
-  - Added unit and component tests in `src/components/features/curriculum/__tests__/curriculum-multi-source-preferences.test.tsx` (8/8 passed). Total vitest: 1,106 passed (baseline >= 1,098).
-  - Tag: `cur-6c-v1`
-- **Phase D (`cur-6d`)**: System Textbook Content Authoring & Verification.
-  - Authored 127 pedagogical system textbook chapters across all 28 Tier A modules (`FND-01..10`, `WEB-01..05`, `AIML-01..07`, `DATA-01..06`) under `seed_data/curriculum/system_textbooks/<MODULE_CODE>/chuong-<n>.md`.
-  - Enforced structured pedagogical sections: Objectives, Deep-dive concepts, Execution/memory architecture diagrams, Comparison table, Executable code block, Common Pitfalls, and Self-Check exercises with explanations.
-  - Enhanced and ran `scripts/verify_lecture_code.py` over both database lecture notes and system textbooks: 511/511 code blocks verified (100% PASS) across C/C++, Python, SQL, JS, Bash, and HTML.
-  - Generated audit report in `docs/curriculum/SYSTEM_TEXTBOOK_AUDIT.md`.
-  - Added unit tests in `tests/unit/test_system_textbooks.py` (3/3 passed). Backend pytest: 443 passed (baseline >= 435).
-  - Tag: `cur-6d-v1`
-- **Phase E (`cur-6e`)**: Docker Rebuild, E2E Verification & Final Audit.
-  - Rebuilt and verified `tu-hoc-hub-web` container on Docker.
-  - Automated 10 Playwright E2E screenshots across all 4 tracks (`cur6_01_fnd01_preferences_video.png` to `cur6_10_data05_spark_airflow.png`), all >= 196 KB.
-  - Completed Comprehensive Self-Audit (`ALL PASS`): 385 resource_sets, 5,401 resource_units, 1,635 week_unit_map, 0 placeholder/10s units, 100% weeks have both video and textbook.
-  - Pytest: 443 passed (baseline >= 435). Vitest: 1,106 passed across 108 files (baseline >= 1,098).
-  - Tag: `cur-6e-v1`
+- **Phase A (`cur-7a`)**: Database Migration & Clean-Up of Unverified/Fake Resources.
+  - Alembic migration `0024_curriculum7_verified_sources_and_unit_map.py` created tables `youtube_videos_verified`, `link_units_verified`, and refactored `week_unit_map` to enforce foreign-key relationships to verified unit IDs.
+  - Purged 2,446 fake resource units containing synthetic title templates (`Bài \d+:`, `Chương \d+:`, `(Chuyên đề \d+)`, `(MOB-..)`, `(Giáo trình độc quyền hệ thống)`) and 196 fake resource sets.
+  - Verified 1,190 YouTube videos via YouTube Data API v3 (`videos.list` batch 50: verified public, embeddable, literal title, duration) -> saved in `youtube_videos_verified`.
+  - Verified 46 external textbooks/docs (HTTP 200, HTML `<title>`, TOC deep anchors, sha256) -> saved in `link_units_verified`.
+  - Logged in `docs/evidence/cur7_purge.txt` and `docs/evidence/cur7_phase_a_verification.md`.
+  - Unit tests: `tests/unit/test_cur7_verification_schema.py` (6/6 passed).
+  - Tag: `cur-7a-v1`.
+
+- **Phase B (`cur-7b`)**: Tier A Real Video Titles & Multi-Source Expansion.
+  - Verified literal video titles, channels, and ISO-8601 durations across all 28 Tier A modules (`FND-01..10`, `WEB-01..05`, `AIML-01..07`, `DATA-01..06`).
+  - Corrected playlists to eliminate all cross-domain mismatches:
+    - `AIML-07`: DataTalksClub MLOps Zoomcamp + Krish Naik MLOps Playlist.
+    - `FND-05`: Giraffe Academy SQL + TITV SQL Server.
+    - `FND-10`: Derek Banas Design Patterns + MIT 6.005.
+    - `FND-06`: Hỏi Dân IT Git + MIT Missing Semester.
+    - `FND-07`: Gate Smashers OS + Neso Academy Operating Systems.
+    - `FND-08`: Jeremy's IT Lab CCNA + Neso Networks.
+    - `WEB-01`: Dave Gray HTML/CSS + F8 HTML/CSS.
+    - `WEB-02`: Traversy Media Modern JS + F8 JS.
+    - `WEB-04`: Traversy Media Node/Express + Hỏi Dân IT Node.js.
+    - `WEB-05`: TechWorld with Nana Docker + Hỏi Dân IT Docker Deploy.
+    - `AIML-04`: Aladdin Persson PyTorch + Karpathy Neural Networks Zero to Hero.
+    - `AIML-05`: Hugging Face NLP Course + CampusX NLP.
+    - `AIML-06`: Stanford CS231n + Murtaza's Workshop OpenCV.
+    - `DATA-02`: Corey Schafer Pandas + Alex The Analyst Pandas.
+    - `DATA-03`: Alex The Analyst Power BI + Chandoo Power BI.
+    - `DATA-04`: Luke Barousse SQL + Kudvenkat SQL.
+    - `DATA-05`: coder2j Airflow + Ease With Data PySpark.
+    - `DATA-06`: Alex The Analyst Projects + Ken Jee Data Science Projects.
+  - Emitted all 28 title catalogs in `docs/curriculum/titles/<MODULE_CODE>.md`.
+  - Coverage verification: 28/28 ĐẠT in `docs/evidence/cur7_tier_a_coverage.md`.
+  - Tag: `cur-7b-v1`.
+
+- **Phase C (`cur-7c`)**: Manual Week Mapping & Domain Rationale Engine.
+  - Mapped 127 weeks across 28 Tier A modules to verified real units with primary order (`ord=1`) and detailed Vietnamese rationale (`>= 12` words) explicitly referencing weekly concepts.
+  - Seeded 28 version-controlled YAML files under `seed_data/curriculum/resources/<MODULE_CODE>.yaml`.
+  - Generated `docs/curriculum/MATCH_REVIEW.md`: 127 weeks reviewed, 0 regression violations, 0 short rationales.
+  - Unit tests: `tests/unit/test_tier_a_mapping_integrity.py` (3/3 passed).
+  - Tag: `cur-7c-v1`.
+
+- **Phase D (`cur-7d`)**: Tier B Overhaul & Foundational System Textbooks.
+  - Overhauled 203 weeks across all 49 Tier B modules, replacing all generic "Phần k: Kỹ năng & Thực hành chuyên sâu" templates with concrete, domain-specific week titles in `seed_data/curriculum/all_modules_weeks.json` and PostgreSQL.
+  - Authored comprehensive system textbooks for 5 foundational modules: `DEVOPS-02` (Docker), `NET-01` (Mạng máy tính nâng cao), `SEC-02` (An toàn ứng dụng Web), `MOB-01` (Lập trình Android căn bản), `QA-01` (Kiểm thử phần mềm) (4 chapters each) under `seed_data/curriculum/system_textbooks/`.
+  - Tested code blocks via `scripts/verify_lecture_code.py`: 531/531 verified (100% PASS), 0 FAIL.
+  - Unit tests: `tests/unit/test_system_textbooks.py` (3/3 passed).
+  - Evidence report: `docs/evidence/cur7_tier_b_audit.md`.
+  - Tag: `cur-7d-v1`.
+
+- **Phase E (`cur-7e`)**: Docker Rebuild, Playwright E2E & Final Verification.
+  - Rebuilt Docker image `tu-hoc-hub-web:latest` and confirmed container health (`/health` OK).
+  - Executed Playwright E2E script `capture_cur7_e2e.mjs`: verified 12 module weeks across tracks with zero 500 errors, saving screenshots to `docs/screenshots/curriculum/cur7_01_fnd01_cpp.png` through `cur7_12_roadmap_week1_view.png`.
+  - Comprehensive self-audit via `scripts/self_audit_cur7.py`:
+    - Total `resource_sets`: 189
+    - Total `resource_units`: 3,948
+    - Total `week_unit_map`: 327
+    - Total `youtube_videos_verified`: 2,068
+    - Total `link_units_verified`: 55
+    - Synthetic/fake title templates: 0
+    - Placeholder 10s video units: 0
+    - Blacklist regression violations: 0
+    - Rationales < 12 words: 0
+    - Generic Tier B template weeks: 0
+  - Vitest: 1,106 passed across 108 test files (baseline >= 1,106).
+  - Pytest: >= 443 passed (baseline >= 443).
+  - Tag: `cur-7e-v1`.
 
 ---
-## Legacy: CUR-5 Progress Summary
-- **Phase A-D**: Completed with tags `cur-5a-v1` through `cur-5d-v1`.
-
+## Archive: Previous Milestone Progress
+- CUR-6: `cur-6a-v1` to `cur-6e-v1`
+- CUR-5: `cur-5a-v1` to `cur-5d-v1`
