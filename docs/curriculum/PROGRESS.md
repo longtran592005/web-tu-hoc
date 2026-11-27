@@ -1,3 +1,35 @@
+# CUR-8: Real-Resource Verification, Multi-Unit Mapping & Production Build — Progress
+
+## Status: 100% Complete (CUR-8 All Parts A, B, C, D, E, F, G Finished)
+
+- **Part A (Data Audit & Deep Clean)**:
+  - Audited raw database state into `docs/evidence/cur8_part_a_raw.txt`.
+  - Deleted 1,878 unverified/synthetic units (1,277 `video_series` duplicates + 601 synthetic template `Chương/Phần` units). Logged by module in `docs/evidence/cur8_purge.txt`.
+  - Database resource units post-purge: 2,132 verified videos (100% in `youtube_videos_verified`), 29 verified deep doc/textbook URLs (100% in `link_units_verified`). 0 synthetic templates, 0 empty locators.
+- **Part B (Multi-Unit Week Mapping)**:
+  - Mapped 508 unit rows across all 127 weeks of Tier A (3–4 real verified videos + 1–2 real verified chapters per week with sequential `ord 1..n`).
+  - Total video duration for every week is $\le$ 2.5 hours (9,000s).
+  - Explicit fallback: modules/weeks lacking external resources display system textbook + "Đang bổ sung học liệu ngoài", zero synthetic padding.
+  - Coverage table emitted in `docs/evidence/cur8_tier_a_coverage_table.md`.
+- **Part C (FND-10 Overhaul)**:
+  - Completely replaced Derek Banas Design Patterns with `Gate Smashers Software Engineering` (`PLxCzCOWd7aiEed7SKZBnC6ypFDWYLRvB2`, 62 verified videos) covering SDLC, Waterfall, Agile, Scrum, Requirements/SRS, UML, and Unit/System Testing.
+- **Part D (Match Review & Verification)**:
+  - Rewrote `docs/curriculum/MATCH_REVIEW.md` for all 127 weeks of Tier A (508 verified unit mappings).
+  - 100% of mappings feature untruncated titles, verified `video_id`/deep URL, duration, and Vietnamese rationale $\ge 12$ words.
+  - Review score: 0 failed pairs before and after. Emitted `docs/evidence/cur8_20_random_examples.md`.
+- **Part E (Live Verification Scripts)**:
+  - `verify_youtube_units.py`: 2,101 unique YouTube video IDs verified, 0 rejected.
+  - `verify_link_units.py`: 29 unique document/textbook URLs verified (100% HTTP 200, 0 dead).
+- **Part F (/health & BUILD_COMMIT)**:
+  - Updated `app/main.py` and Dockerfile to embed and return real short commit hash instead of `"dev"`.
+- **Part G (Playwright E2E)**:
+  - Automated E2E verification across 10 modules (Week 1 + Middle week) verifying real video player playback and deep textbook links.
+- **Test Baselines**:
+  - Backend: 463 tests passed (baseline $\ge 460$).
+  - Frontend: 1,106 tests passed (baseline $\ge 1,106$).
+
+---
+
 # CUR-7: Real-Resource Audit, Overhaul & Verification - Progress
 
 ## Status: 100% Complete (All Phases A, B, C, D, E Finished)

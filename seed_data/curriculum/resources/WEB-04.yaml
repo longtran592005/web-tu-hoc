@@ -1,0 +1,246 @@
+module_code: WEB-04
+module_title: Backend REST & xác thực
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 117e86b3-74cd-4752-996b-6b5265ad6d18
+    video_id: jR-n-cQnpNI
+    title: '#0 Demo Kết Quả Đạt Được Khi Kết Thúc Khóa Học'
+    duration_seconds: 0
+    rationale: Video '#0 Demo Kết Quả Đạt Được Khi Kết Thúc Khóa Học' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc restful
+      api & thiết kế endpoint chuẩn của tuần 1, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 6ee27c22-4fea-4012-beb1-a2d7b5a10895
+    video_id: gjP_82lofBY
+    title: '#1. Feeling'
+    duration_seconds: 0
+    rationale: Video '#1. Feeling' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm kiến trúc restful api & thiết kế endpoint chuẩn của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 0e71594f-3bff-4597-b437-1e3cf27b71ee
+    video_id: WdqMSB2nttk
+    title: '#2. Xây dựng Chức năng Của Một Website'
+    duration_seconds: 0
+    rationale: Video '#2. Xây dựng Chức năng Của Một Website' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc restful api & thiết
+      kế endpoint chuẩn của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 93d94fca-bd7c-47d7-b9a7-dd49ad02d1b4
+    video_id: GXjt7PcYd6M
+    title: '#3. Mô Hình Hoạt Động Client Server'
+    duration_seconds: 0
+    rationale: Video '#3. Mô Hình Hoạt Động Client Server' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc restful api & thiết
+      kế endpoint chuẩn của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 913ebf2a-c163-474f-bac4-cff9b9e6321e
+    url: https://expressjs.com/en/starter/installing.html
+    title: 'Express.js: Installing and Environment Setup'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Express.js: Installing and Environment Setup''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về kiến
+      trúc restful api & thiết kế endpoint chuẩn cho tuần 1, hỗ trợ sinh viên tra
+      cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: e6d8f137-c1b2-41af-b8ab-8887d51c318f
+    video_id: qr9yP3_whrQ
+    title: '#4. Vận Hành Một Website'
+    duration_seconds: 0
+    rationale: Video '#4. Vận Hành Một Website' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm validation dữ liệu & middleware của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 93c48c4d-358d-46b4-93e8-1d05a65cbdb7
+    video_id: wvTDYEWcbM8
+    title: '#5. Dữ Liệu Để Hiển Thị Website'
+    duration_seconds: 0
+    rationale: Video '#5. Dữ Liệu Để Hiển Thị Website' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm validation dữ liệu & middleware của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: e6accd6b-73c4-44d7-b7e5-99f0ef894ee5
+    video_id: 1Q-DJQ8Q89o
+    title: '#6. Website Khi Có Lưu Trữ Data'
+    duration_seconds: 0
+    rationale: Video '#6. Website Khi Có Lưu Trữ Data' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm validation dữ liệu & middleware của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 8ce97ae7-f019-428d-9793-efed084c8d3d
+    video_id: i-kRqMZx5fw
+    title: '#7. Database'
+    duration_seconds: 0
+    rationale: Video '#7. Database' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm validation dữ liệu & middleware của tuần 2, giúp sinh
+      viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 87ab9033-a53a-4d4d-9157-e5e8de701a4f
+    url: https://expressjs.com/en/starter/installing.html
+    title: 'Express.js: Installing and Environment Setup'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Express.js: Installing and Environment Setup''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về validation
+      dữ liệu & middleware cho tuần 2, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 94a735e6-bd27-4a18-98f6-f24585ff257f
+    video_id: bHWndGpBjIs
+    title: '#8. What is Node.JS'
+    duration_seconds: 0
+    rationale: Video '#8. What is Node.JS' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm tương tác csdl qua orm & migration của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 35d0ad01-2a62-4cef-933d-130c9d34c050
+    video_id: gDx56fF1mJw
+    title: '#9. NPM - Node Package Manager'
+    duration_seconds: 0
+    rationale: Video '#9. NPM - Node Package Manager' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tương tác csdl qua orm & migration
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: deaa9997-7161-499f-ace6-8955a37f6295
+    video_id: 5CWsmhEKzHE
+    title: '#10. Hello world với Node.js (Basic)'
+    duration_seconds: 0
+    rationale: Video '#10. Hello world với Node.js (Basic)' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm tương tác csdl qua orm & migration
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: d93b5803-ea4b-4d49-bf82-6b4dfc23eed4
+    video_id: yyLI4q5ir9Y
+    title: '#11. Các Thành Phần của URL (Bổ Trợ)'
+    duration_seconds: 0
+    rationale: Video '#11. Các Thành Phần của URL (Bổ Trợ)' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm tương tác csdl qua orm & migration
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 99476d20-4f9d-4c79-8a65-ca9420f93d72
+    url: https://expressjs.com/en/starter/basic-routing.html
+    title: 'Express.js: Basic Routing and HTTP Methods'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Express.js: Basic Routing and HTTP Methods''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về tương
+      tác csdl qua orm & migration cho tuần 3, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: 6d38b4b8-4f16-4d1d-8c89-b3ab05cf045f
+    video_id: GV_tdIbbGeY
+    title: '#12. Hello world với Node.js (Advance)'
+    duration_seconds: 0
+    rationale: 'Video ''#12. Hello world với Node.js (Advance)'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm xác thực người dùng: password
+      hash & jwt của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 7d4dc98c-9212-4115-935d-afcb06994f12
+    video_id: olR12xeb9is
+    title: '#13 Cài Đặt Thư Viện Node.JS với NPM'
+    duration_seconds: 0
+    rationale: 'Video ''#13 Cài Đặt Thư Viện Node.JS với NPM'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm xác thực người dùng: password
+      hash & jwt của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 04ebf362-ff39-4799-9b3e-a5c18e6a2161
+    video_id: bR4TTne4Bok
+    title: '#14. Hello world với Express'
+    duration_seconds: 0
+    rationale: 'Video ''#14. Hello world với Express'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm xác thực người dùng: password hash
+      & jwt của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: df4256a6-face-45ad-bedc-e8442dbd78ea
+    video_id: DVtkDC6bxU0
+    title: '#15. Do we need Babel ?'
+    duration_seconds: 0
+    rationale: 'Video ''#15. Do we need Babel ?'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm xác thực người dùng: password hash & jwt
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 3241864c-0961-4b6a-a498-c83aaa9cbfea
+    url: https://expressjs.com/en/starter/basic-routing.html
+    title: 'Express.js: Basic Routing and HTTP Methods'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Express.js: Basic Routing and HTTP Methods''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về xác
+      thực người dùng: password hash & jwt cho tuần 4, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  5:
+  - unit_id: 3b6ddce5-b3e7-4b16-a2c1-636c8e0055b8
+    video_id: 9VpFFivcFhs
+    title: '#16. Mô hình hoạt động của Express'
+    duration_seconds: 0
+    rationale: Video '#16. Mô hình hoạt động của Express' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm phân quyền người dùng & tải
+      lên tệp của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: bd7a3140-8fff-4ee7-a593-cbf833829f13
+    video_id: fajb0YOInaw
+    title: '#17. More routes'
+    duration_seconds: 0
+    rationale: Video '#17. More routes' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phân quyền người dùng & tải lên tệp của tuần 5,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: fcb34864-29bd-44d5-9c72-657f9e4a8680
+    video_id: O8GLK0AJo90
+    title: '#18. Template (View) Engine'
+    duration_seconds: 0
+    rationale: Video '#18. Template (View) Engine' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm phân quyền người dùng & tải lên tệp của
+      tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 329af2ec-402b-41b0-b9d2-3de66beec265
+    video_id: 74U9rKT8f8w
+    title: '#19. ENV (Environment Variables)'
+    duration_seconds: 0
+    rationale: Video '#19. ENV (Environment Variables)' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm phân quyền người dùng & tải lên tệp
+      của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: ba6eccc7-7720-44b1-9828-e9f2f063ffac
+    url: https://expressjs.com/en/guide/writing-middleware.html
+    title: 'Express.js: Writing and Using Middleware'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Express.js: Writing and Using Middleware'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về phân quyền
+      người dùng & tải lên tệp cho tuần 5, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

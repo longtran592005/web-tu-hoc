@@ -1,0 +1,208 @@
+module_code: AIML-07
+module_title: MLOps cơ bản & dự án
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 3f387c8b-d14d-4e14-ae73-43b967a1b56b
+    video_id: s0uaFZSzwfI
+    title: MLOps Zoomcamp 1.1 - Introduction
+    duration_seconds: 215
+    rationale: Video 'MLOps Zoomcamp 1.1 - Introduction' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm đóng gói mô hình phục vụ suy luận
+      (model serving) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 39d6a296-e323-4a6b-a646-8cc4d9790cad
+    video_id: MzcmWXYxi2s
+    title: MLOps Zoomcamp 1.2 - Configuring Environment with GitHub Codespaces
+    duration_seconds: 948
+    rationale: Video 'MLOps Zoomcamp 1.2 - Configuring Environment with GitHub Codespaces'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm đóng
+      gói mô hình phục vụ suy luận (model serving) của tuần 1, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 06037a3f-8320-4600-a6c2-7d18c2fb2875
+    video_id: IXSiYkP23zo
+    title: MLOps Zoomcamp 1.2 - Environment preparation
+    duration_seconds: 954
+    rationale: Video 'MLOps Zoomcamp 1.2 - Environment preparation' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm đóng gói mô hình phục vụ
+      suy luận (model serving) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 232067a1-3da8-4122-bd95-b0432bb4d2b7
+    video_id: r94QjpX9vSE
+    title: MLOps Zoomcamp 1.3 - Reading Parquet files instead of CSV
+    duration_seconds: 209
+    rationale: Video 'MLOps Zoomcamp 1.3 - Reading Parquet files instead of CSV' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm đóng gói
+      mô hình phục vụ suy luận (model serving) của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 35a633e2-2d39-4608-af40-c643cfdf1776
+    url: https://github.com/DataTalksClub/mlops-zoomcamp
+    title: 'MLOps Zoomcamp: Production Machine Learning Architecture Guide'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MLOps Zoomcamp: Production Machine Learning
+      Architecture Guide'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham
+      khảo chính thức về đóng gói mô hình phục vụ suy luận (model serving) cho tuần
+      1, hỗ trợ sinh viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 0213417b-363c-48c9-9349-a9f80f1cde8e
+    video_id: iRunifGSHFc
+    title: MLOps Zoomcamp 1.3 - (Optional) Training a ride duration prediction model
+    duration_seconds: 2456
+    rationale: Video 'MLOps Zoomcamp 1.3 - (Optional) Training a ride duration prediction
+      model' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      theo dõi thí nghiệm & quản lý phiên bản dữ liệu của tuần 2, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f61a981b-ca0f-4d8a-b6cc-2c928984159b
+    video_id: teP9KWkP6SM
+    title: MLOps Zoomcamp 1.4 - Course overview
+    duration_seconds: 839
+    rationale: Video 'MLOps Zoomcamp 1.4 - Course overview' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm theo dõi thí nghiệm & quản lý
+      phiên bản dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: c7399982-596b-48fa-8a89-8ab69c0f2ecb
+    video_id: XwTH8BDGzYk
+    title: MLOps Zoomcamp 1.5 - MLOps maturity model
+    duration_seconds: 865
+    rationale: Video 'MLOps Zoomcamp 1.5 - MLOps maturity model' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm theo dõi thí nghiệm & quản
+      lý phiên bản dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 0ffeda33-88a4-4f98-bb10-424f80e1dae4
+    video_id: MiA7LQin9c8
+    title: MLOps Zoomcamp 2.1 - Experiment tracking intro
+    duration_seconds: 873
+    rationale: Video 'MLOps Zoomcamp 2.1 - Experiment tracking intro' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm theo dõi thí nghiệm
+      & quản lý phiên bản dữ liệu của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 8e1a9051-e620-4cf6-bb3a-f7b195488cb8
+    url: https://github.com/DataTalksClub/mlops-zoomcamp
+    title: 'MLOps Zoomcamp: Production Machine Learning Architecture Guide'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MLOps Zoomcamp: Production Machine Learning
+      Architecture Guide'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham
+      khảo chính thức về theo dõi thí nghiệm & quản lý phiên bản dữ liệu cho tuần
+      2, hỗ trợ sinh viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: 237f9d24-2b7f-4bb8-b3a4-e9854295f8f1
+    video_id: cESCQE9J3ZE
+    title: MLOps Zoomcamp 2.2 - Getting started with MLflow
+    duration_seconds: 705
+    rationale: Video 'MLOps Zoomcamp 2.2 - Getting started with MLflow' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm giám sát mô hình
+      trong sản xuất & data drift của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 37607e3a-0111-4cd3-ad80-d1081164c0bf
+    video_id: iaJz-T7VWec
+    title: MLOps Zoomcamp 2.3 - Experiment tracking with MLflow
+    duration_seconds: 1445
+    rationale: Video 'MLOps Zoomcamp 2.3 - Experiment tracking with MLflow' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm giám sát mô hình
+      trong sản xuất & data drift của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 5f7cafa7-7505-4d42-a90f-a482198cfad2
+    video_id: OVUPIX88q88
+    title: MLOps Zoomcamp 2.4 - Model management
+    duration_seconds: 983
+    rationale: Video 'MLOps Zoomcamp 2.4 - Model management' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm giám sát mô hình trong sản xuất
+      & data drift của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 693cac7b-0da8-44d2-bf13-98edfcd777e6
+    video_id: TKHU7HAvGH8
+    title: MLOps Zoomcamp 2.5 - Model registry
+    duration_seconds: 2121
+    rationale: Video 'MLOps Zoomcamp 2.5 - Model registry' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm giám sát mô hình trong sản xuất
+      & data drift của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 35a633e2-2d39-4608-af40-c643cfdf1776
+    url: https://github.com/DataTalksClub/mlops-zoomcamp
+    title: 'MLOps Zoomcamp: Production Machine Learning Architecture Guide'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MLOps Zoomcamp: Production Machine Learning
+      Architecture Guide'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham
+      khảo chính thức về giám sát mô hình trong sản xuất & data drift cho tuần 3,
+      hỗ trợ sinh viên tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: 72626b46-2307-4ba9-a4a0-d64a550ff586
+    video_id: 1ykg4YmbFVA
+    title: MLOps Zoomcamp 2.6 - MLflow in practice
+    duration_seconds: 2539
+    rationale: Video 'MLOps Zoomcamp 2.6 - MLflow in practice' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm dự án ai/ml capstone &
+      bảo vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 3a20f1bf-b087-40ba-a0e8-484f13776a81
+    video_id: Lugy1JPsBRY
+    title: 'MLOps Zoomcamp 2.7 - MLflow: benefits, limitations and alternatives'
+    duration_seconds: 702
+    rationale: 'Video ''MLOps Zoomcamp 2.7 - MLflow: benefits, limitations and alternatives''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dự án
+      ai/ml capstone & bảo vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: e02555a3-77a7-491f-9d60-3fea2f6b02e4
+    video_id: uAR4BhVCNbI
+    title: MLOps Zoomcamp 3.1 - Machine Learning Pipelines
+    duration_seconds: 784
+    rationale: Video 'MLOps Zoomcamp 3.1 - Machine Learning Pipelines' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dự án ai/ml capstone
+      & bảo vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 4469f55a-27e4-4641-a334-93c6f46a1434
+    video_id: 3_Uu0rInxWI
+    title: MLOps Zoomcamp 3.2 - Turning the Notebook into a Python Script
+    duration_seconds: 1700
+    rationale: Video 'MLOps Zoomcamp 3.2 - Turning the Notebook into a Python Script'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dự án
+      ai/ml capstone & bảo vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 8e1a9051-e620-4cf6-bb3a-f7b195488cb8
+    url: https://github.com/DataTalksClub/mlops-zoomcamp
+    title: 'MLOps Zoomcamp: Production Machine Learning Architecture Guide'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MLOps Zoomcamp: Production Machine Learning
+      Architecture Guide'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham
+      khảo chính thức về dự án ai/ml capstone & bảo vệ cho tuần 4, hỗ trợ sinh viên
+      tra cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

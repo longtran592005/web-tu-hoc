@@ -1,0 +1,159 @@
+module_code: AIML-06
+module_title: Thị giác máy tính
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 376369cb-5ef5-4571-b1be-32e8a63960df
+    video_id: 2fq9wYslV0A
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm xử lý ảnh số
+      cơ bản với opencv của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 8c0fb5f1-2aea-4af9-8e14-f22481cd21e9
+    video_id: pdqofxJeBN8
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm xử lý ảnh số cơ bản với opencv của tuần 1, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: bff79508-35e7-4019-b6c2-78549c15a467
+    video_id: dyNGd06MWn4
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm xử lý ảnh số cơ bản với opencv của tuần 1, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 77cfb2eb-c9f5-4d94-b947-1277b3a8e7db
+    video_id: 25zD5qJHYsk
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm xử lý ảnh số cơ bản với opencv của tuần 1, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: e3e9652f-481a-4f21-82ca-f6f47bc971ed
+    video_id: f3g1zGdxptI
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phát hiện đối tượng (object detection) với yolo
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 57b2ba2f-81f9-41c8-ae34-76664dccf239
+    video_id: aVJy4O5TOk8
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phát hiện đối
+      tượng (object detection) với yolo của tuần 2, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 2b251170-7244-4ab8-bb9d-5a9c17f2e9f8
+    video_id: kG2lAPBF7zA
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phát hiện đối tượng (object detection) với yolo
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: c689fa45-8d92-4d92-a5e3-5be8a6dc83ec
+    video_id: RQowiOF_FvQ
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phát hiện đối tượng (object detection) với yolo
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 5cb7ff24-1877-46f7-ae04-579bff59e2d0
+    video_id: PTypu6GqEd4
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phân đoạn ảnh (image segmentation) & keypoint detection
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 737af28a-c25b-4c90-905e-c6b45d9b4428
+    video_id: wElqklprhPE
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân đoạn ảnh
+      (image segmentation) & keypoint detection của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: a264cfe6-4edc-4984-9464-70e4006c3301
+    video_id: 9MvD-XsowsE
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phân đoạn ảnh (image segmentation) & keypoint detection
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 5ddca5c5-ca98-4817-bda1-ee83f957245e
+    video_id: 4howBU7THbM
+    title: Stanford CS231N
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phân đoạn ảnh (image segmentation) & keypoint detection
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: e9fbf2f0-afb7-46ba-90ed-db49bc4b3201
+    video_id: zbHXQRUNlH0
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm triển khai mô
+      hình thị giác thời gian thực của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 0d7a022c-25d7-4beb-82d5-4bdb1e4b1991
+    video_id: Edr4uZFh4EE
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm triển khai mô
+      hình thị giác thời gian thực của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: f846cc7f-389c-4546-a46b-d5598dc6ea4c
+    video_id: 7lxrKDKtykM
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm triển khai mô
+      hình thị giác thời gian thực của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 84db12bd-bd20-4b88-890a-46d8619723fa
+    video_id: mQOK0Mfyrkk
+    title: Stanford CS231N Deep Learning for Computer Vision
+    duration_seconds: 0
+    rationale: Video 'Stanford CS231N Deep Learning for Computer Vision' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm triển khai mô
+      hình thị giác thời gian thực của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

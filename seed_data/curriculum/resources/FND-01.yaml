@@ -1,0 +1,240 @@
+module_code: FND-01
+module_title: Nhập môn lập trình C/C++
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 602f3b9a-f4e9-4962-b63f-07836e030633
+    video_id: 9_uoKY0AwqE
+    title: 2. Cài đặt công cụ viết code - Dev C++
+    duration_seconds: 0
+    rationale: Video '2. Cài đặt công cụ viết code - Dev C++' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm giới thiệu lập trình, biến &
+      kiểu dữ liệu cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 67d6f7ad-13df-4980-933c-bb1dc79a5a78
+    video_id: vFhKEYRBmVY
+    title: 3. Làm quen với công cụ Dev-C++
+    duration_seconds: 0
+    rationale: Video '3. Làm quen với công cụ Dev-C++' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm giới thiệu lập trình, biến & kiểu
+      dữ liệu cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: bac0f67b-5b41-4dfd-b8a9-ddfe27692e88
+    video_id: Z5O6pxQm6II
+    title: 4. Khái niệm biến?
+    duration_seconds: 0
+    rationale: Video '4. Khái niệm biến?' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm giới thiệu lập trình, biến & kiểu dữ liệu cơ
+      bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 99a1e7d1-bee8-4449-8987-69b48eb462fd
+    video_id: qpIautEyv2s
+    title: 5. Kiểu dữ liệu thường gặp trong C++
+    duration_seconds: 344
+    rationale: Video '5. Kiểu dữ liệu thường gặp trong C++' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm giới thiệu lập trình, biến &
+      kiểu dữ liệu cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 863832f5-22e6-4f7b-b3d4-fa2929dfa8bf
+    video_id: 79mzaFPLEz8
+    title: 6. Biến cục bộ và biến toàn cục trong C++
+    duration_seconds: 402
+    rationale: Video '6. Biến cục bộ và biến toàn cục trong C++' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm nhập xuất dữ liệu chuẩn
+      & toán tử của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 49d3f1d1-6e59-4769-8232-64c26c9bc206
+    video_id: zccrOA-00lM
+    title: 7. Hằng số trong C++
+    duration_seconds: 0
+    rationale: Video '7. Hằng số trong C++' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm nhập xuất dữ liệu chuẩn & toán tử của tuần 2,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 39964a38-6f6b-4747-a921-1db9bfa99dd5
+    video_id: THAJMtm53ZQ
+    title: 8. Toán tử gán và toán tử số học trong C++
+    duration_seconds: 654
+    rationale: Video '8. Toán tử gán và toán tử số học trong C++' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm nhập xuất dữ liệu chuẩn
+      & toán tử của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 0f8eed2d-e235-407d-a7eb-74cbb1a8de35
+    video_id: RX8tkygyHPU
+    title: 9. Toán tử quan hệ và toán tử logic trong C++
+    duration_seconds: 746
+    rationale: Video '9. Toán tử quan hệ và toán tử logic trong C++' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm nhập xuất dữ liệu
+      chuẩn & toán tử của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 0af74092-ae43-4cdd-8939-b81a2fa48b47
+    video_id: MTbZLshZg0U
+    title: 10. Ép kiểu dữ liệu và bảng mã ASCII trong C++
+    duration_seconds: 532
+    rationale: Video '10. Ép kiểu dữ liệu và bảng mã ASCII trong C++' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm cấu trúc điều khiển
+      & rẽ nhánh của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 292cfe0c-18ef-4097-a2c1-d4c5a519e798
+    video_id: 3-n7VcOgQaA
+    title: 11. Thực hành làm bài tập chương 02
+    duration_seconds: 0
+    rationale: Video '11. Thực hành làm bài tập chương 02' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm cấu trúc điều khiển & rẽ nhánh
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: e04cea71-3760-4de0-aed5-07bf7e5dbd02
+    video_id: 1ppDCzoB03k
+    title: 12. Cấu trúc if else
+    duration_seconds: 0
+    rationale: Video '12. Cấu trúc if else' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm cấu trúc điều khiển & rẽ nhánh của tuần 3, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: d330ebbf-ef5e-4a35-9474-59279f40cb31
+    video_id: W3k6lrN0qG4
+    title: 13. Cấu trúc switch case
+    duration_seconds: 0
+    rationale: Video '13. Cấu trúc switch case' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm cấu trúc điều khiển & rẽ nhánh của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: bc659a98-cc73-46f6-ad2d-690b2bb23e49
+    video_id: YKeKmpcMcQY
+    title: 14. Toán tử 3 ngôi trong C++
+    duration_seconds: 333
+    rationale: Video '14. Toán tử 3 ngôi trong C++' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm vòng lặp & cấu trúc lặp lồng nhau
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: ba52dd60-abdf-4b92-bbbc-d2300682eb89
+    video_id: 7uHfTAj3Vao
+    title: 15. Vòng lặp trong C++
+    duration_seconds: 0
+    rationale: Video '15. Vòng lặp trong C++' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm vòng lặp & cấu trúc lặp lồng nhau của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: ae4e5304-457c-477f-9ead-9914070cc2fa
+    video_id: Oe27IJSOUUM
+    title: 16. Bài tập về vòng lặp trong C++
+    duration_seconds: 0
+    rationale: Video '16. Bài tập về vòng lặp trong C++' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm vòng lặp & cấu trúc lặp lồng nhau
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 8f9c80dd-aba3-41db-9a92-785d0837b7dc
+    video_id: r2FMycOy_2Y
+    title: 17. Câu lệnh break, continue, goto
+    duration_seconds: 0
+    rationale: Video '17. Câu lệnh break, continue, goto' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm vòng lặp & cấu trúc lặp lồng
+      nhau của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: 8842bc15-581e-4c59-b617-b5ac591a40c9
+    video_id: icnzUqCmFes
+    title: 18. Thực hành làm bài tập chương 03
+    duration_seconds: 0
+    rationale: Video '18. Thực hành làm bài tập chương 03' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm hàm, tham số, phạm vi biến &
+      đệ quy nhập môn của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: b25137e2-21aa-49fe-8d4b-6a9aaedce019
+    video_id: 89W1oyXfqgo
+    title: 19. Mảng một chiều
+    duration_seconds: 0
+    rationale: Video '19. Mảng một chiều' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm hàm, tham số, phạm vi biến & đệ quy nhập môn
+      của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 8563c06e-bc72-4f98-a481-eaa441505ce5
+    video_id: X5LOZEf0j6g
+    title: 20. Thực hành sử dụng mảng trong C++
+    duration_seconds: 0
+    rationale: Video '20. Thực hành sử dụng mảng trong C++' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm hàm, tham số, phạm vi biến &
+      đệ quy nhập môn của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: f5213184-74ab-4410-b284-1a071fe12216
+    video_id: xGpB07JzrQ8
+    title: 21. Mảng 2 chiều
+    duration_seconds: 0
+    rationale: Video '21. Mảng 2 chiều' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm hàm, tham số, phạm vi biến & đệ quy nhập môn của
+      tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  6:
+  - unit_id: ca236383-324c-4006-85bb-9f723b581ede
+    video_id: I8MKleKa_Yw
+    title: 22. Thực hành sử dụng mảng C++ (Phần 2)
+    duration_seconds: 0
+    rationale: Video '22. Thực hành sử dụng mảng C++ (Phần 2)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm mảng, chuỗi ký tự & con
+      trỏ cơ bản của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 28cbecc6-dc11-45a7-a4cc-83a121a02c63
+    video_id: bt4m6VlYQO4
+    title: 23. Thuật toán sắp xếp bubble sort
+    duration_seconds: 0
+    rationale: Video '23. Thuật toán sắp xếp bubble sort' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm mảng, chuỗi ký tự & con trỏ
+      cơ bản của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 618d465d-36ad-4a60-afe3-1354666e4423
+    video_id: AAFMdphInSo
+    title: 24. Thực hành làm bài tập chương 04
+    duration_seconds: 0
+    rationale: Video '24. Thực hành làm bài tập chương 04' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm mảng, chuỗi ký tự & con trỏ
+      cơ bản của tuần 6, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: c5951690-ff23-4886-a570-b7ba6c143f11
+    video_id: Q06peb_sH6k
+    title: 25. String C++
+    duration_seconds: 0
+    rationale: Video '25. String C++' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm mảng, chuỗi ký tự & con trỏ cơ bản của tuần 6, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

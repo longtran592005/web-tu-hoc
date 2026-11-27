@@ -1,0 +1,158 @@
+module_code: DATA-06
+module_title: Dự án dữ liệu cuối khóa
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: f88c469c-b535-4749-b056-dccfaa74b2ae
+    video_id: qfyynHBFOsM
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thu thập & xây dựng kho lưu trữ dữ
+      liệu tập trung của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: ec2f67e9-e070-47b6-8ba2-4485ee68bd2a
+    video_id: QILNlRvJlfQ
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thu thập & xây dựng kho lưu trữ dữ
+      liệu tập trung của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 36d36b31-c752-4280-bada-eae5e2c3d677
+    video_id: 8rO7ztF4NtU
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thu thập & xây dựng kho lưu trữ dữ
+      liệu tập trung của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: af990cd2-5679-4fba-8fd4-740f8175bd42
+    video_id: iPYVYBtUTyE
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thu thập & xây dựng kho lưu trữ dữ
+      liệu tập trung của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 08c92088-c20a-43b7-9146-95c606c7d34a
+    video_id: ocdwh0KYeUs
+    title: How to Create a Portfolio Website for FREE
+    duration_seconds: 2129
+    rationale: Video 'How to Create a Portfolio Website for FREE' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm xây dựng pipeline tự động
+      hóa & kiểm thử chất lượng của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: be13ac7f-353b-4d2b-8cd7-e3c1941aa531
+    video_id: HiOtQMcI5wg
+    title: Amazon Web Scraping Using Python
+    duration_seconds: 0
+    rationale: Video 'Amazon Web Scraping Using Python' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm xây dựng pipeline tự động hóa & kiểm
+      thử chất lượng của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: b6333e85-26e5-4ec1-b6f1-d3eaf14feb91
+    video_id: zOR0-nygfDE
+    title: Full Beginner Project in Tableau
+    duration_seconds: 0
+    rationale: Video 'Full Beginner Project in Tableau' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm xây dựng pipeline tự động hóa & kiểm
+      thử chất lượng của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 091ce448-1465-45c9-9073-073517ef261c
+    video_id: opJgMj1IUrc
+    title: Full Project in Excel
+    duration_seconds: 0
+    rationale: Video 'Full Project in Excel' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm xây dựng pipeline tự động hóa & kiểm thử chất
+      lượng của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: b418319d-53f5-40eb-b4a1-c6ff64de1148
+    video_id: KB2CtEDrglY
+    title: Automating Crypto Website API Pull Using Python
+    duration_seconds: 0
+    rationale: Video 'Automating Crypto Website API Pull Using Python' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân tích nâng cao
+      & báo cáo dashboard chuyên nghiệp của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 722d396a-595e-45d1-9399-0407be819f66
+    video_id: pixlHHe_lNQ
+    title: Full Power BI Guided Project
+    duration_seconds: 0
+    rationale: Video 'Full Power BI Guided Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm phân tích nâng cao & báo cáo dashboard
+      chuyên nghiệp của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 8fc18a55-234d-43f2-bf17-db46d594ff6f
+    video_id: MpF9HENQjDo
+    title: Data Science Project from Scratch - Part 1 (Project Planning)
+    duration_seconds: 448
+    rationale: Video 'Data Science Project from Scratch - Part 1 (Project Planning)'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân
+      tích nâng cao & báo cáo dashboard chuyên nghiệp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 426f3339-e39f-41f5-8409-3639a34b6396
+    video_id: GmW4F6MHqqs
+    title: Data Science Project from Scratch - Part 2 (Data Collection)
+    duration_seconds: 1678
+    rationale: Video 'Data Science Project from Scratch - Part 2 (Data Collection)'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phân
+      tích nâng cao & báo cáo dashboard chuyên nghiệp của tuần 3, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: fc22eb8e-0821-4bd8-aec9-504305e5defd
+    video_id: fhi4dOhmW-g
+    title: Data Science Project from Scratch - Part 3 (Data Cleaning)
+    duration_seconds: 2632
+    rationale: Video 'Data Science Project from Scratch - Part 3 (Data Cleaning)'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hoàn
+      thiện tài liệu kiến trúc & báo cáo nghiệm thu của tuần 4, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 7575fd21-8ea7-4d28-99a5-fda967238ba3
+    video_id: 7O4dpR9QMIM
+    title: Data Science Project from Scratch  - Part 5 (Model Building)
+    duration_seconds: 2734
+    rationale: Video 'Data Science Project from Scratch  - Part 5 (Model Building)'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm hoàn
+      thiện tài liệu kiến trúc & báo cáo nghiệm thu của tuần 4, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: b55ad307-40c6-4840-bfc5-bc02bbf55579
+    video_id: nUOh_lDMHOU
+    title: Data Science Project from Scratch -  Part 6 (Putting the Model into Production)
+    duration_seconds: 2207
+    rationale: Video 'Data Science Project from Scratch -  Part 6 (Putting the Model
+      into Production)' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm hoàn thiện tài liệu kiến trúc & báo cáo nghiệm thu của tuần 4, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3

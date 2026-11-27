@@ -1,0 +1,211 @@
+module_code: FND-02
+module_title: Lập trình C/C++ nâng cao & OOP
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 0429f01b-dfde-4804-b257-78e900683bb4
+    video_id: tLZypRFV-Xk
+    title: '[DSLK Bài 1]. Giới Thiệu Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 1]. Giới Thiệu Danh Sách Liên Kết' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm con trỏ nâng cao, cấp phát
+      động & quản lý bộ nhớ của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 362433f9-d80b-4e3a-a1b6-8c103253386b
+    video_id: rhr874Z8jCc
+    title: '[DSLK Bài 2]. Cấu Trúc Tự Trỏ'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 2]. Cấu Trúc Tự Trỏ' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm con trỏ nâng cao, cấp phát động &
+      quản lý bộ nhớ của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 341697b4-16d8-40ec-a196-90c9713d4aad
+    video_id: V1vGAplbxUY
+    title: '[DSLK Bài 3]. Thêm Node Vào Đầu Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 3]. Thêm Node Vào Đầu Danh Sách Liên Kết' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm con trỏ nâng
+      cao, cấp phát động & quản lý bộ nhớ của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 5f3497cb-e9fb-431b-81d5-fa3d27fcd026
+    video_id: VYx1HjA4QnE
+    title: '[DSLK Bài 4]. Thêm Node Vào Cuối Danh Sách Liên Kết'
+    duration_seconds: 716
+    rationale: Video '[DSLK Bài 4]. Thêm Node Vào Cuối Danh Sách Liên Kết' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm con trỏ nâng
+      cao, cấp phát động & quản lý bộ nhớ của tuần 1, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: c3b34ec9-24be-4ff3-a64e-d4c5aba060de
+    video_id: hVpG34sxq8w
+    title: '[DSLK Bài 5]. Chèn Node Vào Giữa Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 5]. Chèn Node Vào Giữa Danh Sách Liên Kết' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểu dữ liệu
+      tự định nghĩa & file i/o của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 2d7fe4b0-8ad6-4eb4-a8cd-a59ec3b23eb1
+    video_id: 0s5finKz8bY
+    title: '[DSLK Bài 6]. Xóa Node Khỏi Đầu Và Cuối Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 6]. Xóa Node Khỏi Đầu Và Cuối Danh Sách Liên Kết'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểu
+      dữ liệu tự định nghĩa & file i/o của tuần 2, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 0bdc91ff-347e-483d-94e9-967154d00da3
+    video_id: NvD_fFg-nPY
+    title: '[DSLK Bài 7]. Xóa Node Giữa Trong Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 7]. Xóa Node Giữa Trong Danh Sách Liên Kết' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiểu dữ liệu
+      tự định nghĩa & file i/o của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 426a1997-46f9-4663-83ea-191a2c40aadc
+    video_id: ejriCox6FJE
+    title: '[DSLK Bài 8]. Cài Đặt Ngăn Xếp Bằng Danh Sách Liên Kết Và Mảng 1 Chiều'
+    duration_seconds: 1352
+    rationale: Video '[DSLK Bài 8]. Cài Đặt Ngăn Xếp Bằng Danh Sách Liên Kết Và Mảng
+      1 Chiều' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm kiểu dữ liệu tự định nghĩa & file i/o của tuần 2, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 894a6aea-7e9c-4755-9972-53ce7cdb426f
+    video_id: Y4JgOv6N_WY
+    title: '[DSLK Bài 9]. Cài Đặt Hàng Đợi Bằng Danh Sách Liên Kết Và Mảng 1 Chiều'
+    duration_seconds: 1053
+    rationale: Video '[DSLK Bài 9]. Cài Đặt Hàng Đợi Bằng Danh Sách Liên Kết Và Mảng
+      1 Chiều' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm con trỏ hàm & thư viện chuẩn c++ stl của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 4ab7ed82-0c2d-414b-b3e0-a99890116551
+    video_id: 2BcPm4yGWEo
+    title: '[DSLK Bài 10]. Sắp Xếp Danh Sách Liên Kết Đơn'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 10]. Sắp Xếp Danh Sách Liên Kết Đơn' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm con trỏ hàm & thư
+      viện chuẩn c++ stl của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 8faa3a89-94c7-409f-9cae-3e0408c0dac4
+    video_id: 8HVcqRJ_HN0
+    title: '[DSLK Bài 11]. Danh Sách Liên Kết Đôi'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 11]. Danh Sách Liên Kết Đôi' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm con trỏ hàm & thư viện chuẩn
+      c++ stl của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: d560ea1b-cf01-4310-8059-21d0f8e9908f
+    video_id: mxMGiGbMrXc
+    title: Lập trình C - 01. Giới thiệu cơ bản về lập trình C
+    duration_seconds: 0
+    rationale: Video 'Lập trình C - 01. Giới thiệu cơ bản về lập trình C' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm con trỏ hàm &
+      thư viện chuẩn c++ stl của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: c49cfd33-1dc0-4c1d-b54f-618a561de9e6
+    video_id: oWnQHqarKXU
+    title: Lập trình C - 02. Kiểu dữ liệu và cách khai báo biến trong lập trình C
+    duration_seconds: 0
+    rationale: 'Video ''Lập trình C - 02. Kiểu dữ liệu và cách khai báo biến trong
+      lập trình C'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm lập trình hướng đối tượng: class & kế thừa của tuần 4, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: e242db9d-f5da-47f0-baf7-34bd09c5cc78
+    video_id: 0gl3uzdAV4E
+    title: Lập trình C - 03. Cách xuất dữ liệu ra màn hình lập trình C
+    duration_seconds: 0
+    rationale: 'Video ''Lập trình C - 03. Cách xuất dữ liệu ra màn hình lập trình
+      C'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm
+      lập trình hướng đối tượng: class & kế thừa của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: cd5b1f31-4706-48d1-bcdd-cf616b3682e9
+    video_id: fdbdie2u3BM
+    title: Lập trình C - 04. Cách nhập dữ liệu từ bàn phím trong lập trình C
+    duration_seconds: 0
+    rationale: 'Video ''Lập trình C - 04. Cách nhập dữ liệu từ bàn phím trong lập
+      trình C'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm lập trình hướng đối tượng: class & kế thừa của tuần 4, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 32ca3d2e-6b93-44dc-972c-a025d7c05839
+    video_id: o5pXZVrusb4
+    title: Lập trình C - 05. Các phép toán cơ bản trong lập trình C
+    duration_seconds: 0
+    rationale: 'Video ''Lập trình C - 05. Các phép toán cơ bản trong lập trình C''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm lập
+      trình hướng đối tượng: class & kế thừa của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: fb6c5ca4-0bab-4638-ae2a-a12e0f69526c
+    video_id: midaMwS_N-Y
+    title: Lập trình C - 06. Phép toán ++ và -- trong lập trình C
+    duration_seconds: 0
+    rationale: Video 'Lập trình C - 06. Phép toán ++ và -- trong lập trình C' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm đa hình,
+      abstract class & xử lý ngoại lệ của tuần 5, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: d130b4bb-e6c1-4653-9627-c991461d4365
+    video_id: GJ6jV5o4jB8
+    title: Lập trình C - 07. Các toán tử so sánh trong lập trình C
+    duration_seconds: 0
+    rationale: Video 'Lập trình C - 07. Các toán tử so sánh trong lập trình C' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm đa hình,
+      abstract class & xử lý ngoại lệ của tuần 5, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: dabafc07-5907-4158-8010-bf59933b0db4
+    video_id: Q8kT4rXlxqo
+    title: Lập trình C - 08. Toán tử điều kiện, bài tập kiểm tra số chẳn số lẻ trong
+      lập trình C
+    duration_seconds: 514
+    rationale: Video 'Lập trình C - 08. Toán tử điều kiện, bài tập kiểm tra số chẳn
+      số lẻ trong lập trình C' cung cấp bài giảng trực quan, phân tích chi tiết về
+      kiến thức trọng tâm đa hình, abstract class & xử lý ngoại lệ của tuần 5, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 77a8e4ee-bafe-4659-b01a-55cbea995f27
+    video_id: PZ-pdEYx3YI
+    title: Lập trình C - 09. Bài tập tìm số nhỏ nhất số lớn nhất giữa hai số a và
+      b
+    duration_seconds: 0
+    rationale: Video 'Lập trình C - 09. Bài tập tìm số nhỏ nhất số lớn nhất giữa hai
+      số a và b' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm đa hình, abstract class & xử lý ngoại lệ của tuần 5, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

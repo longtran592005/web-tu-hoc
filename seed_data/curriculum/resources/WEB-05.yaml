@@ -1,0 +1,202 @@
+module_code: WEB-05
+module_title: Triển khai, Docker cơ bản & dự án cuối khóa
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 8351089d-11df-414a-b5dc-29fbd1645346
+    video_id: jPdIRX6q4jA
+    title: What is Docker? Docker container concept explained
+    duration_seconds: 0
+    rationale: Video 'What is Docker? Docker container concept explained' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm docker hóa ứng
+      dụng fullstack của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: a348d5ce-35fb-4df0-814d-2fd84b2c5c0d
+    video_id: GeqaTjKMWeY
+    title: What is a Docker Container? Docker Demo
+    duration_seconds: 0
+    rationale: Video 'What is a Docker Container? Docker Demo' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm docker hóa ứng dụng fullstack
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 88ba175d-9c31-48c0-8f38-983c166666dd
+    video_id: wH9XesmPUOk
+    title: How to install docker? Step by Step
+    duration_seconds: 0
+    rationale: Video 'How to install docker? Step by Step' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm docker hóa ứng dụng fullstack
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: cd54dd5c-d5be-44f2-8e30-476e489e7d05
+    video_id: xGn7cFR3ARU
+    title: 8 Basic Docker Commands
+    duration_seconds: 0
+    rationale: Video '8 Basic Docker Commands' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm docker hóa ứng dụng fullstack của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: b76f4786-c027-4fdf-9d76-c9014cbb32af
+    url: https://docs.docker.com/get-started/
+    title: 'Docker Documentation: Get Started with Containers'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Docker Documentation: Get Started with Containers''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về docker
+      hóa ứng dụng fullstack cho tuần 1, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: c929fef1-03f1-4a6c-954c-8bf62dd31321
+    video_id: tLK9nNFHWH8
+    title: Debugging Docker Containers with docker exec and docker logs
+    duration_seconds: 0
+    rationale: Video 'Debugging Docker Containers with docker exec and docker logs'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm ci/cd
+      & triển khai lên cloud của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 6098cc72-b6b1-4a78-b70e-6224a2b8fc2a
+    video_id: 5GanJdbHlAA
+    title: Docker vs Virtual Machine
+    duration_seconds: 0
+    rationale: Video 'Docker vs Virtual Machine' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm ci/cd & triển khai lên cloud của tuần 2,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 87e9fda2-0b65-427e-b037-b7c6fcacf61e
+    video_id: YdKUkDe22RA
+    title: Overview of Workflow with Docker - Docker in Practice
+    duration_seconds: 0
+    rationale: Video 'Overview of Workflow with Docker - Docker in Practice' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm ci/cd & triển
+      khai lên cloud của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 57ca0df6-7689-47a1-a47d-d04ee679f992
+    video_id: 6YisG2GcXaw
+    title: Developing with Docker - Docker in Practice
+    duration_seconds: 0
+    rationale: Video 'Developing with Docker - Docker in Practice' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm ci/cd & triển khai lên
+      cloud của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 244d1d4b-4d5a-4790-836f-a4ac27cd423b
+    url: https://docs.docker.com/get-started/
+    title: 'Docker Documentation: Get Started with Containers'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Docker Documentation: Get Started with Containers''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về ci/cd
+      & triển khai lên cloud cho tuần 2, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: ae3063a9-02ba-4b98-aed7-65e5393ed848
+    video_id: MVIcrmeV_6c
+    title: Docker Compose Tutorial - Docker in Practice
+    duration_seconds: 0
+    rationale: Video 'Docker Compose Tutorial - Docker in Practice' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa, giám sát &
+      bảo mật môi trường prod của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 37f8083c-4507-452e-a39a-9103fe945968
+    video_id: WmcdMiyqfZs
+    title: Dockerfile Tutorial - Docker in Practice
+    duration_seconds: 0
+    rationale: Video 'Dockerfile Tutorial - Docker in Practice' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm tối ưu hóa, giám sát &
+      bảo mật môi trường prod của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: c677324a-f845-46c9-9c60-691e3d45aee1
+    video_id: vWSRWpOPHws
+    title: Private Repository explained
+    duration_seconds: 0
+    rationale: Video 'Private Repository explained' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tối ưu hóa, giám sát & bảo mật môi
+      trường prod của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 93392ac9-79f7-4bcc-ab3a-6ef110de45da
+    video_id: ZowjOhpAcIc
+    title: Deploying the containerized application with Docker Compose
+    duration_seconds: 0
+    rationale: Video 'Deploying the containerized application with Docker Compose'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm tối
+      ưu hóa, giám sát & bảo mật môi trường prod của tuần 3, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: b76f4786-c027-4fdf-9d76-c9014cbb32af
+    url: https://docs.docker.com/get-started/
+    title: 'Docker Documentation: Get Started with Containers'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Docker Documentation: Get Started with Containers''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về tối
+      ưu hóa, giám sát & bảo mật môi trường prod cho tuần 3, hỗ trợ sinh viên tra
+      cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: f1365e86-982b-41b7-be39-d0627f420871
+    video_id: p2PH_YPCsis
+    title: Docker Volumes explained in 6 minutes
+    duration_seconds: 363
+    rationale: Video 'Docker Volumes explained in 6 minutes' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm dự án fullstack capstone & bảo
+      vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: primary
+    ord: 1
+  - unit_id: c11b2803-6c41-4a3b-a1b1-f541f729c35f
+    video_id: SBUCYJgg4Mk
+    title: Docker Volumes Demo
+    duration_seconds: 0
+    rationale: Video 'Docker Volumes Demo' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm dự án fullstack capstone & bảo vệ của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: ad99a02b-afe1-40b6-99f3-09fd7e6d3818
+    video_id: Krpb44XR0bk
+    title: Kubernetes Components explained! Pods, Services, Secrets, ConfigMap
+    duration_seconds: 0
+    rationale: Video 'Kubernetes Components explained! Pods, Services, Secrets, ConfigMap'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dự án
+      fullstack capstone & bảo vệ của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 6b58325f-3052-4d49-8a02-f089033c6405
+    video_id: umXEmn3cMWY
+    title: Kubernetes Architecture explained
+    duration_seconds: 0
+    rationale: Video 'Kubernetes Architecture explained' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm dự án fullstack capstone & bảo vệ
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 244d1d4b-4d5a-4790-836f-a4ac27cd423b
+    url: https://docs.docker.com/get-started/
+    title: 'Docker Documentation: Get Started with Containers'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Docker Documentation: Get Started with Containers''
+      cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về dự
+      án fullstack capstone & bảo vệ cho tuần 4, hỗ trợ sinh viên tra cứu sâu các
+      khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

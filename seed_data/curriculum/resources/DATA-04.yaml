@@ -1,0 +1,149 @@
+module_code: DATA-04
+module_title: SQL nâng cao & kho dữ liệu
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 022029ca-9e9c-459b-9949-f672a8b99203
+    video_id: 420SocHACCE
+    title: 'SQL for Data Analytics: Database Load Issues (Advanced Chapter)'
+    duration_seconds: 391
+    rationale: 'Video ''SQL for Data Analytics: Database Load Issues (Advanced Chapter)''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm window
+      functions trong sql của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 1d370d88-f60c-4932-9d28-c5be2b3b53ad
+    video_id: B9HJGN07FrQ
+    title: Error Calculating net_revenue - Intermediate SQL Course
+    duration_seconds: 221
+    rationale: Video 'Error Calculating net_revenue - Intermediate SQL Course' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm window functions
+      trong sql của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  2:
+  - unit_id: 773f5c3d-3ce1-4717-a293-0cbb123699b6
+    video_id: 7GVFYt6_ZFM
+    title: Install SQL Server 2019 Step by Step
+    duration_seconds: 0
+    rationale: Video 'Install SQL Server 2019 Step by Step' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kỹ thuật sql phân tích phức
+      tạp của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: primary
+    ord: 1
+  - unit_id: 97bacae3-7e8f-4883-87f3-011a63948a5e
+    video_id: ZNObiptSMSI
+    title: Connecting to SQL Server using SSMS - Part 1
+    duration_seconds: 580
+    rationale: Video 'Connecting to SQL Server using SSMS - Part 1' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ thuật sql phân tích
+      phức tạp của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 6d26c406-109c-48d0-a0f5-cdc255b190c8
+    video_id: TuxuHHacIWU
+    title: Creating altering and dropping a database - Part 2
+    duration_seconds: 917
+    rationale: Video 'Creating altering and dropping a database - Part 2' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ thuật sql
+      phân tích phức tạp của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 0379715e-dc5a-4303-b8d8-811b35f02331
+    video_id: JLeaM8pK8dE
+    title: Creating and working with tables - Part 3
+    duration_seconds: 1208
+    rationale: Video 'Creating and working with tables - Part 3' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ thuật sql phân tích
+      phức tạp của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 765ef621-6cb3-4a5a-81a9-5463591327b2
+    video_id: dwSqHhMl32Y
+    title: Adding a default constraint - Part 4
+    duration_seconds: 634
+    rationale: Video 'Adding a default constraint - Part 4' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc kho dữ liệu (data
+      warehouse architecture) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 6901193d-edfb-4594-a49f-f705afac153e
+    video_id: ETepOVi7Xk8
+    title: Cascading referential integrity constraint - Part 5
+    duration_seconds: 500
+    rationale: Video 'Cascading referential integrity constraint - Part 5' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc kho
+      dữ liệu (data warehouse architecture) của tuần 3, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: e5795674-fc88-4ec4-92c5-b70b036612f7
+    video_id: 9Zj5ODhv0b0
+    title: Adding a check constraint - Part 6
+    duration_seconds: 699
+    rationale: Video 'Adding a check constraint - Part 6' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc kho dữ liệu (data
+      warehouse architecture) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 3fd03971-7863-4e65-9d1f-5c0e6e59c3e8
+    video_id: aOkFE6NLGCQ
+    title: Identity Column in SQL Server - Part 7
+    duration_seconds: 912
+    rationale: Video 'Identity Column in SQL Server - Part 7' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc kho dữ liệu (data
+      warehouse architecture) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: c32f3524-0a01-4d08-8edf-98e5a201e2f6
+    video_id: n1iwngG_zNY
+    title: How to get the last generated identity column value in SQL Server - Part
+      8
+    duration_seconds: 770
+    rationale: Video 'How to get the last generated identity column value in SQL Server
+      - Part 8' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm quản lý thay đổi dữ liệu theo thời gian (scd) của tuần 4, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 50372382-6b4b-4af1-83e9-4e73b593f8fa
+    video_id: oqrsfatxTYE
+    title: Unique key constraint - Part 9
+    duration_seconds: 492
+    rationale: Video 'Unique key constraint - Part 9' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm quản lý thay đổi dữ liệu theo thời
+      gian (scd) của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: b0c074b0-f5db-4dda-8ab2-5d4195351d70
+    video_id: R9pXnHIFj_8
+    title: Select statement in sql server - Part 10
+    duration_seconds: 1314
+    rationale: Video 'Select statement in sql server - Part 10' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm quản lý thay đổi dữ liệu
+      theo thời gian (scd) của tuần 4, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 75cf91cd-6b02-4221-81d2-df0786437122
+    video_id: FKSSOpQe5Jc
+    title: Group by in sql server - Part 11
+    duration_seconds: 1064
+    rationale: Video 'Group by in sql server - Part 11' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm quản lý thay đổi dữ liệu theo thời
+      gian (scd) của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4

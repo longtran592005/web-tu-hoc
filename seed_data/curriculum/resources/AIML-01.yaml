@@ -1,0 +1,202 @@
+module_code: AIML-01
+module_title: 'Toán cho ML: đại số tuyến tính, giải tích, xác suất thống kê'
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 5540607b-4457-4311-8d2d-01682e640a59
+    video_id: fNk_zzaMoSs
+    title: Vectors
+    duration_seconds: 0
+    rationale: 'Video ''Vectors'' cung cấp bài giảng trực quan, phân tích chi tiết
+      về kiến thức trọng tâm đại số tuyến tính: vector, ma trận & phép toán của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 398a7e30-48d6-48fb-864b-7c0e5c1e5df9
+    video_id: k7RM-ot2NWY
+    title: Linear combinations, span, and basis vectors
+    duration_seconds: 0
+    rationale: 'Video ''Linear combinations, span, and basis vectors'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm đại số tuyến tính:
+      vector, ma trận & phép toán của tuần 1, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 60d04d8f-43e5-4dbb-9567-b714609ac10b
+    video_id: kYB8IZa5AuE
+    title: Linear transformations and matrices
+    duration_seconds: 0
+    rationale: 'Video ''Linear transformations and matrices'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm đại số tuyến tính: vector, ma
+      trận & phép toán của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: e6f00186-6880-4d3f-b403-f1e41bcbacf7
+    video_id: XkY2DOUCWMU
+    title: Matrix multiplication as composition
+    duration_seconds: 0
+    rationale: 'Video ''Matrix multiplication as composition'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm đại số tuyến tính: vector,
+      ma trận & phép toán của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 585c639c-fe01-46bd-9258-bbd50d0ab3d2
+    video_id: rHLEWRxRGiM
+    title: Three-dimensional linear transformations
+    duration_seconds: 0
+    rationale: Video 'Three-dimensional linear transformations' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm phép biến đổi tuyến tính,
+      giá trị riêng & vector riêng của tuần 2, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 9040997d-a764-4c21-b7ea-42e32ab25fa9
+    video_id: Ip3X9LOh2dk
+    title: The determinant
+    duration_seconds: 0
+    rationale: Video 'The determinant' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm phép biến đổi tuyến tính, giá trị riêng & vector
+      riêng của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 065b2f43-6cc4-48c2-a6ed-62a05199c637
+    video_id: uQhTuRlWMxw
+    title: Inverse matrices, column space and null space
+    duration_seconds: 0
+    rationale: Video 'Inverse matrices, column space and null space' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phép biến đổi tuyến
+      tính, giá trị riêng & vector riêng của tuần 2, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 8b15a16a-6af2-452d-8a75-8a0cc6536216
+    video_id: v8VSDg_WQlA
+    title: Nonsquare matrices as transformations between dimensions
+    duration_seconds: 0
+    rationale: Video 'Nonsquare matrices as transformations between dimensions' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm phép biến
+      đổi tuyến tính, giá trị riêng & vector riêng của tuần 2, giúp sinh viên nắm
+      vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: de173d14-2ca7-4190-b835-d6c751fda8bc
+    video_id: LyGKycYT2v0
+    title: Dot products and duality
+    duration_seconds: 0
+    rationale: Video 'Dot products and duality' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm giải tích đa biến & tối ưu hóa đạo hàm
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 4bb04eaa-422d-4e52-b4f9-8f7ea2708c84
+    video_id: eu6i7WJeinw
+    title: Cross products
+    duration_seconds: 0
+    rationale: Video 'Cross products' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm giải tích đa biến & tối ưu hóa đạo hàm của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 0f440c85-f519-4b72-8401-bdde59fd539b
+    video_id: BaM7OCEm3G0
+    title: Cross products in the light of linear transformations
+    duration_seconds: 0
+    rationale: Video 'Cross products in the light of linear transformations' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm giải tích
+      đa biến & tối ưu hóa đạo hàm của tuần 3, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 9d940308-8d84-40c4-aa06-520d8f537a44
+    video_id: jBsC34PxzoM
+    title: Cramer's rule, explained geometrically
+    duration_seconds: 0
+    rationale: Video 'Cramer's rule, explained geometrically' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm giải tích đa biến & tối ưu hóa
+      đạo hàm của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: 9ac35794-28f9-4dac-b0a5-f71329b651e2
+    video_id: P2LTAUO1TdA
+    title: Change of basis
+    duration_seconds: 0
+    rationale: Video 'Change of basis' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm xác suất thống kê cho machine learning của tuần
+      4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 9417b393-de28-4464-b772-d25ac07abb12
+    video_id: PFDu9oVAE-g
+    title: Eigenvectors and eigenvalues
+    duration_seconds: 0
+    rationale: Video 'Eigenvectors and eigenvalues' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm xác suất thống kê cho machine learning
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: f17f6741-2290-4a30-a7f8-134d064ded91
+    video_id: e50Bj7jn9IQ
+    title: A quick trick for computing eigenvalues
+    duration_seconds: 0
+    rationale: Video 'A quick trick for computing eigenvalues' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm xác suất thống kê cho machine
+      learning của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: a05eadcb-3914-4d36-8f39-741874f1ad3e
+    video_id: TgKwz5Ikpc8
+    title: Abstract vector spaces
+    duration_seconds: 0
+    rationale: Video 'Abstract vector spaces' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm xác suất thống kê cho machine learning của tuần
+      4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: 7afcb3b8-f70f-420d-95f0-f3d5909ffce2
+    video_id: WUvTyaaNkzM
+    title: The essence of calculus
+    duration_seconds: 1025
+    rationale: Video 'The essence of calculus' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm kiểm định giả thuyết & thống kê suy diễn
+      của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: ea878677-f126-4428-8a62-d3379bcee456
+    video_id: 9vKqVkMQHKk
+    title: The paradox of the derivative
+    duration_seconds: 0
+    rationale: Video 'The paradox of the derivative' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm kiểm định giả thuyết & thống kê suy
+      diễn của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 7bb3d7ca-d196-4ef8-b0ca-0c772c83a91b
+    video_id: S0_qX4VJhMQ
+    title: Derivative formulas through geometry
+    duration_seconds: 0
+    rationale: Video 'Derivative formulas through geometry' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiểm định giả thuyết & thống
+      kê suy diễn của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: c809405a-5b8f-4c8e-a0dd-4ca291c69995
+    video_id: YG15m2VwSjA
+    title: Visualizing the chain rule and product rule
+    duration_seconds: 0
+    rationale: Video 'Visualizing the chain rule and product rule' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kiểm định giả thuyết &
+      thống kê suy diễn của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4

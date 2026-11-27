@@ -1,0 +1,90 @@
+module_code: WEB-03
+module_title: React + TypeScript
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 7e328e87-4e3a-4a5b-8c98-022d99fd0529
+    video_id: jUOwicA-IQ0
+    title: Demo Khóa Học React Hook  - Những Kiến Thức Về React.JS Cho Beginners
+    duration_seconds: 1007
+    rationale: Video 'Demo Khóa Học React Hook  - Những Kiến Thức Về React.JS Cho
+      Beginners' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm typescript nền tảng cho lập trình web của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: d23c4cdf-37ca-4e2d-8f09-272c9e77fe61
+    video_id: IBiE47MjOEo
+    title: Hướng Dẫn Cách Học Hiệu Quả - Khóa Học React Hook Hiện Đại với Hỏi Dân
+      IT
+    duration_seconds: 222
+    rationale: Video 'Hướng Dẫn Cách Học Hiệu Quả - Khóa Học React Hook Hiện Đại với
+      Hỏi Dân IT' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm typescript nền tảng cho lập trình web của tuần 1, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  2:
+  - unit_id: b3520b18-5826-4ac7-afcc-f63da0726279
+    video_id: F8n4Y9Y9xpk
+    title: 'Chapter 4.2: Setup Dự Án Backend (Không Dùng Docker)'
+    duration_seconds: 2176
+    rationale: 'Video ''Chapter 4.2: Setup Dự Án Backend (Không Dùng Docker)'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm react core:
+      jsx, components & props của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 5c7f95c3-c7ee-43a5-b8c1-8128362dc525
+    video_id: KqE1QgYm_RA
+    title: 'Chapter 4.3: Setup Dự Án Backend (Dùng với Docker)'
+    duration_seconds: 2869
+    rationale: 'Video ''Chapter 4.3: Setup Dự Án Backend (Dùng với Docker)'' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm react core:
+      jsx, components & props của tuần 2, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  3: []
+  4: []
+  5:
+  - unit_id: 8b0df57b-8909-4588-b4d7-c35ac5c666db
+    video_id: srHXInN0ygk
+    title: '#1. React ES6 Variables - Cách Sử Dụng Biến Của Javascript'
+    duration_seconds: 1498
+    rationale: Video '#1. React ES6 Variables - Cách Sử Dụng Biến Của Javascript'
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm quản
+      lý trạng thái toàn cục & tối ưu hiệu năng của tuần 5, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 2def4691-a080-44ba-b5ef-5439f101b20a
+    video_id: fIfyT14tjto
+    title: '#2. React ES6 Classes - Sử Dụng Class'
+    duration_seconds: 981
+    rationale: Video '#2. React ES6 Classes - Sử Dụng Class' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm quản lý trạng thái toàn cục
+      & tối ưu hiệu năng của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 0961d876-bdc6-4083-b712-5f017bdfd243
+    video_id: 2MJCwaytpZ0
+    title: '#3. React Object - Sử Dụng Đối Tượng Object'
+    duration_seconds: 1070
+    rationale: Video '#3. React Object - Sử Dụng Đối Tượng Object' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm quản lý trạng thái toàn
+      cục & tối ưu hiệu năng của tuần 5, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 022806e5-fdbc-4d5f-ab31-8b88e301a46a
+    video_id: deWinukLlKA
+    title: '#4  React ES6 Arrow Functions'
+    duration_seconds: 418
+    rationale: Video '#4  React ES6 Arrow Functions' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm quản lý trạng thái toàn cục & tối
+      ưu hiệu năng của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4

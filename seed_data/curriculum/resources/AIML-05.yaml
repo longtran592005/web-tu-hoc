@@ -1,0 +1,202 @@
+module_code: AIML-05
+module_title: 'NLP & LLM: embedding, RAG, prompt, Hugging Face'
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 9772f791-bd8b-4bfa-95b3-f140a0d11e26
+    video_id: 00GKzGyWFEs
+    title: Welcome to the Hugging Face course
+    duration_seconds: 273
+    rationale: 'Video ''Welcome to the Hugging Face course'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc transformer: self-attention
+      & multi-head của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 8689b7b3-cc8c-4979-a4a6-26b9fc43aa29
+    video_id: tiZFewofSLM
+    title: The pipeline function
+    duration_seconds: 276
+    rationale: 'Video ''The pipeline function'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm kiến trúc transformer: self-attention &
+      multi-head của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 2280b8dc-b8dc-4eb1-b650-9adbd55d9592
+    video_id: ftWlj4FBHTg
+    title: The carbon footprint of Transformers
+    duration_seconds: 324
+    rationale: 'Video ''The carbon footprint of Transformers'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kiến trúc transformer:
+      self-attention & multi-head của tuần 1, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: f494a9cc-3c08-4dee-a652-77ad666f0c67
+    video_id: BqqfQnyjmgg
+    title: What is Transfer Learning?
+    duration_seconds: 246
+    rationale: 'Video ''What is Transfer Learning?'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm kiến trúc transformer: self-attention
+      & multi-head của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: fd7249b9-ac18-4cb3-82d8-78ff4634b1ae
+    video_id: H39Z_720T5s
+    title: The Transformer architecture
+    duration_seconds: 165
+    rationale: Video 'The Transformer architecture' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tokenization & vector embedding của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: b7994133-dafc-419e-a57e-2aedf0ce074a
+    video_id: MUqNwgPjJvQ
+    title: 'Transformer models: Encoders'
+    duration_seconds: 286
+    rationale: 'Video ''Transformer models: Encoders'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tokenization & vector embedding của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 3ef13d1d-01c0-44d3-965e-3ac13afc9b69
+    video_id: d_ixlCubqQw
+    title: 'Transformer models: Decoders'
+    duration_seconds: 267
+    rationale: 'Video ''Transformer models: Decoders'' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tokenization & vector embedding của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: d8173df6-8df8-4812-818d-d89eff6a6666
+    video_id: 0_4KEb08xrE
+    title: 'Transformer models: Encoder-Decoders'
+    duration_seconds: 407
+    rationale: 'Video ''Transformer models: Encoder-Decoders'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm tokenization & vector embedding
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: 85a34bf7-927a-4549-b99c-cb1922fec36d
+    video_id: 1pedAIvTWXk
+    title: What happens inside the pipeline function? (PyTorch)
+    duration_seconds: 293
+    rationale: Video 'What happens inside the pipeline function? (PyTorch)' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ nghệ prompt
+      (prompt engineering) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f237ed61-5415-439c-90a8-38e3bb81e66c
+    video_id: wVN12smEvqg
+    title: What happens inside the pipeline function? (TensorFlow)
+    duration_seconds: 300
+    rationale: Video 'What happens inside the pipeline function? (TensorFlow)' cung
+      cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ nghệ prompt
+      (prompt engineering) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: bbfe27ac-4630-41d6-8eea-8999255393d5
+    video_id: AhChOFRegn4
+    title: Instantiate a Transformers model (PyTorch)
+    duration_seconds: 200
+    rationale: Video 'Instantiate a Transformers model (PyTorch)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ nghệ prompt (prompt
+      engineering) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: d549f2af-c771-4e81-840d-96952c8417b3
+    video_id: d3JVgghSOew
+    title: Instantiate a Transformers model (TensorFlow)
+    duration_seconds: 195
+    rationale: Video 'Instantiate a Transformers model (TensorFlow)' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm kỹ nghệ prompt (prompt
+      engineering) của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: 41c1426e-51e2-461d-b962-952729c21290
+    video_id: VFp38yj8h3A
+    title: Tokenizers Overview
+    duration_seconds: 56
+    rationale: Video 'Tokenizers Overview' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm retrieval-augmented generation (rag) toàn diện
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 325dd512-9dce-45eb-a3ce-4658eb61c582
+    video_id: nhJxYji1aho
+    title: Word-based tokenizers
+    duration_seconds: 173
+    rationale: Video 'Word-based tokenizers' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm retrieval-augmented generation (rag) toàn diện
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 7beab4ee-8368-45b6-97f6-229909691ef8
+    video_id: ssLq_EK2jLE
+    title: Character-based tokenizers
+    duration_seconds: 181
+    rationale: Video 'Character-based tokenizers' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm retrieval-augmented generation (rag) toàn
+      diện của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 30c8646a-e935-4dad-b106-3bf57f0fd5fd
+    video_id: zHvTiHr506c
+    title: Subword-based tokenizers
+    duration_seconds: 209
+    rationale: Video 'Subword-based tokenizers' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm retrieval-augmented generation (rag) toàn
+      diện của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  5:
+  - unit_id: cdbf50b8-dd28-448e-b731-8ea7d6b56d8f
+    video_id: Yffk5aydLzg
+    title: The tokenization pipeline
+    duration_seconds: 203
+    rationale: Video 'The tokenization pipeline' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm fine-tuning mô hình ngôn ngữ nhỏ (peft/lora)
+      của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 9005add6-154f-489f-a7e9-77eaee9f83e1
+    video_id: M6adb1j2jPI
+    title: Batching inputs together (PyTorch)
+    duration_seconds: 172
+    rationale: Video 'Batching inputs together (PyTorch)' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm fine-tuning mô hình ngôn ngữ
+      nhỏ (peft/lora) của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 7021dfc6-965d-4537-98ec-83e76681836d
+    video_id: ROxrFOEbsQE
+    title: Batching inputs together (TensorFlow)
+    duration_seconds: 171
+    rationale: Video 'Batching inputs together (TensorFlow)' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm fine-tuning mô hình ngôn ngữ
+      nhỏ (peft/lora) của tuần 5, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: dce91bb3-b561-4369-8d28-aed575220f33
+    video_id: _BZearw7f0w
+    title: Hugging Face Datasets overview (Pytorch)
+    duration_seconds: 205
+    rationale: Video 'Hugging Face Datasets overview (Pytorch)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm fine-tuning mô hình ngôn
+      ngữ nhỏ (peft/lora) của tuần 5, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4

@@ -1,0 +1,194 @@
+module_code: WEB-01
+module_title: HTML/CSS responsive
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 5b0f9bd8-c2f2-4d8a-80ed-ccaeaddeaf16
+    video_id: R6plN3FvzFY
+    title: Tổng quan về khóa học HTML CSS tại F8
+    duration_seconds: 0
+    rationale: Video 'Tổng quan về khóa học HTML CSS tại F8' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm html5 chuẩn ngữ nghĩa & cấu
+      trúc trang của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: e5961cdc-6410-43b3-8c84-67e890169fcb
+    video_id: zwsPND378OQ
+    title: HTML CSS là gì?
+    duration_seconds: 0
+    rationale: Video 'HTML CSS là gì?' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm html5 chuẩn ngữ nghĩa & cấu trúc trang của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: cfc08674-dbe1-4c1b-8227-217c77c9b73e
+    video_id: 7BJiPyN4zZ0
+    title: Làm quen với Dev tools
+    duration_seconds: 0
+    rationale: Video 'Làm quen với Dev tools' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm html5 chuẩn ngữ nghĩa & cấu trúc trang của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 33b3b916-2dbf-4cb4-aff6-83f4dc3113f6
+    video_id: LYnrFSGLCl8
+    title: Cấu trúc file HTML
+    duration_seconds: 0
+    rationale: Video 'Cấu trúc file HTML' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm html5 chuẩn ngữ nghĩa & cấu trúc trang của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: f0d19b93-5ba1-4c1a-a853-c427dfb9c25a
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+    title: 'MDN: Structuring and Styling Content for the Web'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MDN: Structuring and Styling Content for the
+      Web'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về html5 chuẩn ngữ nghĩa & cấu trúc trang cho tuần 1, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  2:
+  - unit_id: 2249a1e5-9ba1-4bfd-a58f-bf1a264981e8
+    video_id: JG0pdfdKjgQ
+    title: Comments trong HTML
+    duration_seconds: 0
+    rationale: Video 'Comments trong HTML' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm css3 core, box model & định dạng hiển thị của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: d5c510ba-0ae7-4947-8aab-cea48ca42487
+    video_id: AzmdwZ6e_aM
+    title: Những thẻ HTML thông dụng
+    duration_seconds: 668
+    rationale: Video 'Những thẻ HTML thông dụng' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm css3 core, box model & định dạng hiển thị
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 3d9321ef-b99d-4fd8-bdc3-956c20ba182f
+    video_id: UYpIh5pIkSA
+    title: Attributes trong HTML
+    duration_seconds: 0
+    rationale: Video 'Attributes trong HTML' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm css3 core, box model & định dạng hiển thị của
+      tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: b7b6f1dc-bb52-4522-9993-1a2dca9eaa57
+    video_id: NsSsJTg29oE
+    title: Cách sử dụng CSS trong HTML
+    duration_seconds: 0
+    rationale: Video 'Cách sử dụng CSS trong HTML' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm css3 core, box model & định dạng hiển thị
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 948f2d22-214f-4be3-8d8c-03875fb8fc30
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+    title: 'MDN: Structuring and Styling Content for the Web'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MDN: Structuring and Styling Content for the
+      Web'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về css3 core, box model & định dạng hiển thị cho tuần 2, hỗ trợ sinh viên tra
+      cứu sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  3:
+  - unit_id: e0e0bd81-ac8b-4b28-83cd-25a9f8e5da59
+    video_id: 4J6d8cr0X48
+    title: ID và Class trong CSS selectors
+    duration_seconds: 258
+    rationale: Video 'ID và Class trong CSS selectors' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm css flexbox & css grid bố cục hiện
+      đại của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: primary
+    ord: 1
+  - unit_id: aab5a390-4112-4c25-bcff-b8db9782eeac
+    video_id: AgZ0PX28bnA
+    title: Mức độ ưu tiên trong CSS
+    duration_seconds: 631
+    rationale: Video 'Mức độ ưu tiên trong CSS' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm css flexbox & css grid bố cục hiện đại
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 472d0bf8-3c1e-43e3-962b-97ba73bc7728
+    video_id: x9fnxVTkpP4
+    title: CSS Variable là gì?
+    duration_seconds: 0
+    rationale: Video 'CSS Variable là gì?' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm css flexbox & css grid bố cục hiện đại của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 2d9d8c69-513d-4d2d-ba48-b4a1ca38d6a5
+    video_id: pcUiTt6eBk0
+    title: CSS Units là gì?
+    duration_seconds: 0
+    rationale: Video 'CSS Units là gì?' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm css flexbox & css grid bố cục hiện đại của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: f0d19b93-5ba1-4c1a-a853-c427dfb9c25a
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+    title: 'MDN: Structuring and Styling Content for the Web'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MDN: Structuring and Styling Content for the
+      Web'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về css flexbox & css grid bố cục hiện đại cho tuần 3, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5
+  4:
+  - unit_id: 03c29f2c-7ab4-4bdf-bf50-79d597c6f17b
+    video_id: aj-lD4XXr8A
+    title: Thuộc tính Padding trong CSS
+    duration_seconds: 0
+    rationale: Video 'Thuộc tính Padding trong CSS' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm responsive web design & tailwind css
+      của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 6117d81a-6681-49d9-b4ae-21dd9ba071e3
+    video_id: VbzOimNAOxE
+    title: Thuộc tính Border trong CSS
+    duration_seconds: 0
+    rationale: Video 'Thuộc tính Border trong CSS' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm responsive web design & tailwind css của
+      tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: dffa424d-bbcf-401b-8294-ac30ccf1c3f4
+    video_id: 8X48l0CK5_4
+    title: Thuộc tính Margin trong CSS
+    duration_seconds: 0
+    rationale: Video 'Thuộc tính Margin trong CSS' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm responsive web design & tailwind css của
+      tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 84722595-0936-408e-af98-8f0e8dd14618
+    video_id: bv16wjxgV4U
+    title: CSS Box-sizing
+    duration_seconds: 0
+    rationale: Video 'CSS Box-sizing' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm responsive web design & tailwind css của tuần 4,
+      giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  - unit_id: 948f2d22-214f-4be3-8d8c-03875fb8fc30
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+    title: 'MDN: Structuring and Styling Content for the Web'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''MDN: Structuring and Styling Content for the
+      Web'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về responsive web design & tailwind css cho tuần 4, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

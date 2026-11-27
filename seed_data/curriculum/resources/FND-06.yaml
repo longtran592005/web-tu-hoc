@@ -1,0 +1,87 @@
+module_code: FND-06
+module_title: Git, Linux & dòng lệnh
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 950b106a-d1fc-4b24-aa40-4f76240f32ad
+    video_id: Z56Jmr9Z34Q
+    title: 'Lecture 1: Course Overview + The Shell (2020)'
+    duration_seconds: 2897
+    rationale: 'Video ''Lecture 1: Course Overview + The Shell (2020)'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dòng lệnh linux &
+      quản trị hệ thống cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 637761f2-900d-4692-864b-6dae6d40f55d
+    video_id: kgII-YWo3Zw
+    title: 'Lecture 2: Shell Tools and Scripting (2020)'
+    duration_seconds: 2936
+    rationale: 'Video ''Lecture 2: Shell Tools and Scripting (2020)'' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm dòng lệnh linux &
+      quản trị hệ thống cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: d16563ce-28e3-4e55-9348-959d6f3114f9
+    video_id: a6Q8Na575qc
+    title: 'Lecture 3: Editors (Vim) (2020)'
+    duration_seconds: 2907
+    rationale: 'Video ''Lecture 3: Editors (Vim) (2020)'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm dòng lệnh linux & quản trị hệ
+      thống cơ bản của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 98e9de3b-573f-4a8a-8c28-83da5531e8b5
+    url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: 'Pro Git: About Version Control'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pro Git: About Version Control'' cung cấp hệ
+      thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về dòng lệnh linux
+      & quản trị hệ thống cơ bản cho tuần 1, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 4
+  2:
+  - unit_id: 59e8c620-63af-4ede-9f8e-c699f91c4cce
+    video_id: _Ms1Z4xfqv4
+    title: 'Lecture 8: Metaprogramming (2020)'
+    duration_seconds: 2993
+    rationale: 'Video ''Lecture 8: Metaprogramming (2020)'' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm git cơ bản: branching, merging
+      & quản lý lịch sử của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: e3aeb0c1-188e-49b6-8443-a02b0805914a
+    url: https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control
+    title: 'Pro Git: About Version Control'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pro Git: About Version Control'' cung cấp hệ
+      thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về git cơ bản: branching,
+      merging & quản lý lịch sử cho tuần 2, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 2
+  3:
+  - unit_id: 3a12f673-e52c-407a-95d5-0478ddc92e54
+    video_id: -BtolPy15fg
+    title: '#1 What and Why Git - Tại Sao Chúng Ta Học Git'
+    duration_seconds: 0
+    rationale: Video '#1 What and Why Git - Tại Sao Chúng Ta Học Git' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm git remote, pull
+      request & bash scripting của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: b7dcf4ef-c8f3-40d7-8bd0-4f226338dd32
+    url: https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository
+    title: 'Pro Git: Getting a Git Repository'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Pro Git: Getting a Git Repository'' cung cấp
+      hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về git remote,
+      pull request & bash scripting cho tuần 3, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 2

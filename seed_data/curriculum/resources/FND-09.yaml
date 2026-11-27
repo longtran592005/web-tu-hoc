@@ -1,0 +1,117 @@
+module_code: FND-09
+module_title: Python cơ bản
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 755db047-36af-4842-9f83-ec2abb31ce0f
+    video_id: OvKCESUCWII
+    title: CS50P - Introduction
+    duration_seconds: 257
+    rationale: Video 'CS50P - Introduction' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm cú pháp python & kiểu dữ liệu động của tuần
+      1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: cdb57404-6d29-43ee-ad1b-6a18a0970b8b
+    url: https://docs.python.org/3/tutorial/introduction.html
+    title: 'Python Tutorial: An Informal Introduction to Python'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Tutorial: An Informal Introduction to
+      Python'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về cú pháp python & kiểu dữ liệu động cho tuần 1, hỗ trợ sinh viên tra cứu sâu
+      các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 2
+  2:
+  - unit_id: 857312a5-a6e8-4046-9214-49c64f86163c
+    video_id: LW7g1169v7w
+    title: CS50P - Lecture 3 - Exceptions
+    duration_seconds: 2676
+    rationale: Video 'CS50P - Lecture 3 - Exceptions' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm cấu trúc dữ liệu có sẵn trong python
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: f39f9287-02e5-4dae-a711-1f2f0c7f1b8d
+    url: https://docs.python.org/3/tutorial/introduction.html
+    title: 'Python Tutorial: An Informal Introduction to Python'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Tutorial: An Informal Introduction to
+      Python'' cung cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức
+      về cấu trúc dữ liệu có sẵn trong python cho tuần 2, hỗ trợ sinh viên tra cứu
+      sâu các khái niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 2
+  3:
+  - unit_id: 783fd329-2a4d-42a1-89fd-d5f09fd91ca5
+    video_id: NZj6LI5a9vc
+    title: '[Khóa học lập trình Python cơ bản] - Bài 1: Giới thiệu ngôn ngữ lập trình
+      Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 1: Giới thiệu ngôn
+      ngữ lập trình Python'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến
+      thức trọng tâm hàm, tham số, module & xử lý ngoại lệ của tuần 3, giúp sinh viên
+      nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: acc83cc9-73f4-44c9-bee9-5cb3bad208e3
+    url: https://docs.python.org/3/tutorial/controlflow.html
+    title: 'Python Tutorial: More Control Flow Tools'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Tutorial: More Control Flow Tools'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về hàm, tham
+      số, module & xử lý ngoại lệ cho tuần 3, hỗ trợ sinh viên tra cứu sâu các khái
+      niệm kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 2
+  4:
+  - unit_id: 86b56a35-7ba8-410b-9e4a-b96d5cc95dfb
+    video_id: QFxqY8qv42E
+    title: '[Khóa học lập trình Python cơ bản] - Bài 3: Chạy file Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 3: Chạy file Python''
+      cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm oop
+      trong python & thao tác file của tuần 4, giúp sinh viên nắm vững nguyên lý và
+      phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 455cf9df-2cb3-4ffc-95b8-7d45d2bd9067
+    video_id: t3dERE9T5yg
+    title: '[Khóa học lập trình Python cơ bản] - Bài 4: Comment trong Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 4: Comment trong
+      Python'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm oop trong python & thao tác file của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 10ccf21f-f2a7-4670-9e67-9b07708e45cc
+    video_id: nclE18Yl-kA
+    title: '[Khóa học lập trình Python cơ bản] - Bài 5: Biến(Variable) trong Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 5: Biến(Variable)
+      trong Python'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức
+      trọng tâm oop trong python & thao tác file của tuần 4, giúp sinh viên nắm vững
+      nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: e8bd6860-78f1-46aa-aa03-a66dbc595ff0
+    video_id: IAVvgqDBiv0
+    title: '[Khóa học lập trình Python cơ bản] - Bài 6: Kiểu số trong Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 6: Kiểu số trong
+      Python'' cung cấp bài giảng trực quan, phân tích chi tiết về kiến thức trọng
+      tâm oop trong python & thao tác file của tuần 4, giúp sinh viên nắm vững nguyên
+      lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  - unit_id: 842ec115-bbb0-4913-a7d2-bb631da6e0bf
+    url: https://docs.python.org/3/tutorial/controlflow.html
+    title: 'Python Tutorial: More Control Flow Tools'
+    duration_seconds: 0
+    rationale: 'Tài liệu giáo trình ''Python Tutorial: More Control Flow Tools'' cung
+      cấp hệ thống lý thuyết chuẩn tắc và tài liệu tham khảo chính thức về oop trong
+      python & thao tác file cho tuần 4, hỗ trợ sinh viên tra cứu sâu các khái niệm
+      kỹ thuật và chuẩn công nghệ.'
+    role: textbook
+    ord: 5

@@ -1,0 +1,158 @@
+module_code: FND-07
+module_title: Hệ điều hành
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: 03ff33d5-c2bd-43c2-8379-d5df98c779e0
+    video_id: vBURTt97EkA
+    title: Introduction to Operating Systems
+    duration_seconds: 1005
+    rationale: Video 'Introduction to Operating Systems' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tiến trình (process) & luồng (thread)
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 2c741f63-04c3-4d9b-b4e4-1e195c5d6510
+    video_id: VjPgYcQqqN0
+    title: Basics of OS (Computer System Operation)
+    duration_seconds: 1089
+    rationale: Video 'Basics of OS (Computer System Operation)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm tiến trình (process) &
+      luồng (thread) của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: cba3bdc7-8854-46b7-8a20-63cec40d5123
+    video_id: YcRd3WMbXnE
+    title: Basics of OS (Storage Structure)
+    duration_seconds: 603
+    rationale: Video 'Basics of OS (Storage Structure)' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tiến trình (process) & luồng (thread)
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 8049d2d4-d17f-4ff7-8973-d4c3a33e5c52
+    video_id: F18RiREDkwE
+    title: Basics of OS (I/O Structure)
+    duration_seconds: 765
+    rationale: Video 'Basics of OS (I/O Structure)' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm tiến trình (process) & luồng (thread)
+      của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 5df1c717-00fc-4cec-bcff-8103a605d150
+    video_id: So9SR3qpWsM
+    title: Computer System Architecture
+    duration_seconds: 834
+    rationale: Video 'Computer System Architecture' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm lập lịch cpu & điều độ tiến trình
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: b776f759-85d4-432c-a749-46fcf0b07177
+    video_id: fvN98a_7AT4
+    title: Operating System Structure
+    duration_seconds: 737
+    rationale: Video 'Operating System Structure' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm lập lịch cpu & điều độ tiến trình của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: db09d424-532f-45ef-828d-0a1a7ea8f495
+    video_id: TQWERtMoKbI
+    title: Operating System Services
+    duration_seconds: 797
+    rationale: Video 'Operating System Services' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm lập lịch cpu & điều độ tiến trình của tuần
+      2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 1ac72f35-ff58-46ad-a66e-56535ec47cce
+    video_id: psDpbWscPuE
+    title: User Operating System Interface
+    duration_seconds: 814
+    rationale: Video 'User Operating System Interface' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm lập lịch cpu & điều độ tiến trình
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: f00c02dc-a466-4b36-979a-92806fe757a7
+    video_id: lhToWeuWWfw
+    title: System Calls
+    duration_seconds: 759
+    rationale: 'Video ''System Calls'' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm quản lý bộ nhớ: phân đoạn, phân trang & ảo hóa của
+      tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: primary
+    ord: 1
+  - unit_id: 58f05853-fb3b-4a71-a3d5-7737f4f78edc
+    video_id: EavqupVh8ls
+    title: Types of System Calls
+    duration_seconds: 683
+    rationale: 'Video ''Types of System Calls'' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm quản lý bộ nhớ: phân đoạn, phân trang &
+      ảo hóa của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.'
+    role: supplementary
+    ord: 2
+  - unit_id: 5d3114fc-6553-4bf5-b66e-1e51bbb98ea5
+    video_id: UWDzhz8MVqc
+    title: System Programs
+    duration_seconds: 731
+    rationale: 'Video ''System Programs'' cung cấp bài giảng trực quan, phân tích
+      chi tiết về kiến thức trọng tâm quản lý bộ nhớ: phân đoạn, phân trang & ảo hóa
+      của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 3
+  - unit_id: 0ee07e0d-de94-42e9-a10b-297828138527
+    video_id: t_McsJ1RGQg
+    title: Operating System Design & Implementation
+    duration_seconds: 796
+    rationale: 'Video ''Operating System Design & Implementation'' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm quản lý bộ nhớ: phân đoạn,
+      phân trang & ảo hóa của tuần 3, giúp sinh viên nắm vững nguyên lý và phương
+      pháp thực hành cốt lõi.'
+    role: supplementary
+    ord: 4
+  4:
+  - unit_id: c76cf36b-15dd-48ee-9503-b81d91ac47c0
+    video_id: XXPBl20J22w
+    title: Structures of Operating System
+    duration_seconds: 1167
+    rationale: Video 'Structures of Operating System' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm đồng bộ tiến trình, deadlock & hệ
+      thống tệp của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 2fc21412-b3c3-470f-8efc-6dce99064e46
+    video_id: daDbY2iDmU0
+    title: Virtual Machines
+    duration_seconds: 683
+    rationale: Video 'Virtual Machines' cung cấp bài giảng trực quan, phân tích chi
+      tiết về kiến thức trọng tâm đồng bộ tiến trình, deadlock & hệ thống tệp của
+      tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: d995c7c4-fb20-43c7-98a4-082bd895847f
+    video_id: wD0PrF3fGSY
+    title: Operating System Generation and System Boot
+    duration_seconds: 731
+    rationale: Video 'Operating System Generation and System Boot' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm đồng bộ tiến trình, deadlock
+      & hệ thống tệp của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 6e3d4486-26ec-44bb-acec-355d0d4bb525
+    video_id: OrM7nZcxXZU
+    title: Process Management (Processes and Threads)
+    duration_seconds: 452
+    rationale: Video 'Process Management (Processes and Threads)' cung cấp bài giảng
+      trực quan, phân tích chi tiết về kiến thức trọng tâm đồng bộ tiến trình, deadlock
+      & hệ thống tệp của tuần 4, giúp sinh viên nắm vững nguyên lý và phương pháp
+      thực hành cốt lõi.
+    role: supplementary
+    ord: 4

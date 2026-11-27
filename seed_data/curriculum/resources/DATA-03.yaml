@@ -1,0 +1,129 @@
+module_code: DATA-03
+module_title: BI & dashboard
+updated_at: '2026-11-27T05:10:17.121958+00:00'
+weeks_map:
+  1:
+  - unit_id: f05195e8-486a-45ff-9bee-b19a11fed002
+    video_id: g0m5sEHPU-s
+    title: How to Install Power BI
+    duration_seconds: 0
+    rationale: Video 'How to Install Power BI' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm mô hình hóa dữ liệu bi & star/snowflake
+      schema của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 16affddb-c257-4566-ba71-3ac53fec0c90
+    video_id: gP-AxNi6uxo
+    title: How to use Power Query in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use Power Query in Power BI' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm mô hình hóa dữ liệu bi & star/snowflake
+      schema của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 1bd61d51-81a7-4b6f-8959-4f1151dfc70f
+    video_id: sW5LoDA1ssM
+    title: How to Create and Manage Relationships in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to Create and Manage Relationships in Power BI' cung cấp
+      bài giảng trực quan, phân tích chi tiết về kiến thức trọng tâm mô hình hóa dữ
+      liệu bi & star/snowflake schema của tuần 1, giúp sinh viên nắm vững nguyên lý
+      và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 8810d03f-006b-4111-bcff-62c3cef9d9d5
+    video_id: vcijg0gUXSg
+    title: How to use DAX in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use DAX in Power BI' cung cấp bài giảng trực quan, phân
+      tích chi tiết về kiến thức trọng tâm mô hình hóa dữ liệu bi & star/snowflake
+      schema của tuần 1, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành
+      cốt lõi.
+    role: supplementary
+    ord: 4
+  2:
+  - unit_id: 57abe047-045f-4333-8b13-04eb8ab78375
+    video_id: ulFY20KTzFQ
+    title: How to use Drill Down in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use Drill Down in Power BI' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm biểu thức dax & tính toán nâng cao
+      của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 4740ba4e-8bd4-43cd-912b-7d9dac5882fb
+    video_id: m0h3Ghl6mgY
+    title: How to use Conditional Formatting in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use Conditional Formatting in Power BI' cung cấp bài
+      giảng trực quan, phân tích chi tiết về kiến thức trọng tâm biểu thức dax & tính
+      toán nâng cao của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 5e6eb38f-4c65-4b43-9bad-018212bb1694
+    video_id: 9j_EBt3RNrs
+    title: How to use Bins and Lists in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use Bins and Lists in Power BI' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm biểu thức dax & tính toán nâng
+      cao của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 79379e15-537e-43ec-a5a4-8b61562f133e
+    video_id: 3NV5Jtbhfcw
+    title: Popular Visualizations in Power BI
+    duration_seconds: 0
+    rationale: Video 'Popular Visualizations in Power BI' cung cấp bài giảng trực
+      quan, phân tích chi tiết về kiến thức trọng tâm biểu thức dax & tính toán nâng
+      cao của tuần 2, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt
+      lõi.
+    role: supplementary
+    ord: 4
+  3:
+  - unit_id: c1f76969-d52c-499b-a885-ef52af44dc2b
+    video_id: pixlHHe_lNQ
+    title: Full Power BI Guided Project
+    duration_seconds: 0
+    rationale: Video 'Full Power BI Guided Project' cung cấp bài giảng trực quan,
+      phân tích chi tiết về kiến thức trọng tâm thiết kế dashboard tương tác & xuất
+      bản báo cáo của tuần 3, giúp sinh viên nắm vững nguyên lý và phương pháp thực
+      hành cốt lõi.
+    role: primary
+    ord: 1
+  - unit_id: 7d7613a3-bd4f-4940-b971-4c626e46c11c
+    video_id: 9tF1IrfLflg
+    title: Your first 10 minutes of Power BI - A no-nonsense getting started tutorial
+      for beginners
+    duration_seconds: 675
+    rationale: Video 'Your first 10 minutes of Power BI - A no-nonsense getting started
+      tutorial for beginners' cung cấp bài giảng trực quan, phân tích chi tiết về
+      kiến thức trọng tâm thiết kế dashboard tương tác & xuất bản báo cáo của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 2
+  - unit_id: 74583190-ca61-44c5-869e-c48e7e35e19d
+    video_id: uwe8C7K8fXY
+    title: Beginner to PRO Data Analysis with Power BI - Full Length Course (with
+      sample files!)
+    duration_seconds: 2570
+    rationale: Video 'Beginner to PRO Data Analysis with Power BI - Full Length Course
+      (with sample files!)' cung cấp bài giảng trực quan, phân tích chi tiết về kiến
+      thức trọng tâm thiết kế dashboard tương tác & xuất bản báo cáo của tuần 3, giúp
+      sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 3
+  - unit_id: 2f5b4f17-bb9e-44e0-b470-bfa03faed4d4
+    video_id: UAFExySaSPY
+    title: How to use Power Query in Excel - Perfect Guide for Beginners (with FREE
+      Sample Data)
+    duration_seconds: 1125
+    rationale: Video 'How to use Power Query in Excel - Perfect Guide for Beginners
+      (with FREE Sample Data)' cung cấp bài giảng trực quan, phân tích chi tiết về
+      kiến thức trọng tâm thiết kế dashboard tương tác & xuất bản báo cáo của tuần
+      3, giúp sinh viên nắm vững nguyên lý và phương pháp thực hành cốt lõi.
+    role: supplementary
+    ord: 4
