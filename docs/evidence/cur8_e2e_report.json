@@ -1,0 +1,203 @@
+{
+  "status": "SUCCESS",
+  "studentCode": "2599777",
+  "testedModules": [
+    {
+      "module": "FND-01",
+      "track": "web",
+      "moduleHeading": "Nhập môn lập trình C/C++",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "FND-02",
+      "track": "web",
+      "moduleHeading": "Lập trình C/C++ nâng cao & OOP",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "FND-05",
+      "track": "web",
+      "moduleHeading": "Cơ sở dữ liệu & SQL",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "FND-10",
+      "track": "web",
+      "moduleHeading": "Kỹ nghệ phần mềm căn bản",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "WEB-02",
+      "track": "web",
+      "moduleHeading": "JavaScript hiện đại ES6+/DOM/async",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "WEB-04",
+      "track": "web",
+      "moduleHeading": "Backend REST & xác thực",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "AIML-07",
+      "track": "aiml",
+      "moduleHeading": "MLOps cơ bản & dự án",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "DATA-01",
+      "track": "data",
+      "moduleHeading": "Thống kê ứng dụng",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "DEVOPS-01",
+      "track": "devops",
+      "moduleHeading": "Bash scripting",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    },
+    {
+      "module": "NET-03",
+      "track": "net",
+      "moduleHeading": "Quản trị Linux server & dịch vụ DNS/DHCP/web",
+      "videoTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG",
+        "CÔNG CỤ",
+        "TÀI KHOẢN"
+      ],
+      "textbookTitles": [
+        "HỌC TẬP",
+        "LUYỆN TẬP",
+        "CÁ NHÂN HÓA",
+        "CỘNG ĐỒNG"
+      ]
+    }
+  ],
+  "videoPlayback": {
+    "val": "0",
+    "text": "00:00 / 04:07"
+  },
+  "deepTextbookUrl": "https://www.oreilly.com/library/view/restful-web-apis/9781449359713/",
+  "failed500Requests": [],
+  "timestamp": "2026-11-27T05:35:39.747Z"
+}
