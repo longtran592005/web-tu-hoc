@@ -180,7 +180,7 @@ services:
     user: "1000:1000"
     read_only: true
     tmpfs:
-      - /tmp:rw,nosuid,size=64m
+      - /tmp:rw,exec,nosuid,size=64m
     cap_drop:
       - ALL
     security_opt:

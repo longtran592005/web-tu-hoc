@@ -1,6 +1,6 @@
 # CUR-9: Code Practice Overhaul (LeetCode Style) & Curriculum Management — Progress
 
-## Status: Phase A Complete (Pha A Xanh)
+## Status: Phase B Complete (Pha B Xanh)
 - **Phase A (`cur-9a`)**: Tái hiện và Sửa gốc lỗi Luyện Code & Bảo mật Sandbox:
   - Bằng chứng Playwright qua UI sinh viên mới (`2599779`), thực hiện Chạy thử và Nộp bài cả code sai và code đúng (`docs/evidence/cur9_a1_repro.txt`, `docs/evidence/cur9_a2_fix_evidence.txt`).
   - Chốt 3 nguyên nhân gốc tại `docs/evidence/cur9_a1_root_cause.md`:
@@ -14,6 +14,17 @@
   - An ninh sandbox: Chạy lại toàn bộ 25 bài test tấn công trong `test_sandbox_attacks.py`, **25/25 PASSED** (`docs/evidence/cur9_a3_sandbox_security.txt`).
   - Test baselines: Backend 498 tests (nền $\ge 463$), Vitest 1.106 tests (nền $\ge 1.106$).
   - Nhánh `cur-9a` đã merge vào `main` và gắn tag `cur-9a-v1`.
+
+- **Phase B (`cur-9b`)**: Luyện code kiểu LeetCode (Đề bài, I/O, Test Cases, Sandbox, UI 2 cột):
+  - Database: Alembic migration `0025_curriculum9_leetcode_code_practice.py` mở rộng bảng `code_problems`, `code_test_cases`, `code_submissions` với đầy đủ trường chuẩn LeetCode (`statement_md`, `constraints_md`, `input_format`, `output_format`, `topic_tags`, `time_limit_ms`, `memory_limit_mb`, `languages_allowed`, `starter_code`, `reference_solution`, `editorial_md`, `status`, `author_id`, `module_code`, `week_number`, `ord`, `is_sample`, `explanation_md`, `runtime_ms`, `memory_kb`, `test_results`).
+  - Kho 16 bài tập chất lượng cao: 6 bài Python (`py-two-sum`, `py-palindrome-str`, `py-valid-parentheses`, `py-merge-sorted-lists`, `py-fibonacci-dp`, `py-coin-change`), 5 bài C (`c-sum-of-integers`, `c-prime-check`, `c-reverse-array`, `c-binary-search`, `c-max-subarray-sum`), 5 bài SQL (`sql-select-all-students`, `sql-count-courses-per-dept`, `sql-inner-join-enrollment`, `sql-subquery-top-scorers`, `sql-group-by-having`). Mỗi bài có $\ge 3$ sample test cases có giải thích và $\ge 5$ hidden test cases bao phủ toàn bộ trường hợp biên.
+  - Tự động kiểm thử lời giải tham khảo (`scripts/validate_code_problems.py`): **128/128 (100.0%)** test case đạt trạng thái accepted, lưu báo cáo kiểm chứng vào `docs/evidence/cur9_b5_validation.txt`.
+  - Nâng cấp sandbox: Container `alh_sandbox` tích hợp GCC compiler, musl-dev, Python signature harness tự động phân tích tham số (đặc biệt xử lý các dạng input rỗng, số nguyên, mảng), SQLite in-memory runner an toàn; hỗ trợ so sánh output chuẩn hóa khoảng trắng và float epsilon $10^{-6}$.
+  - Chống gian lận & quá tải: Chống nộp trùng (anti-duplicate 5s window per user/problem/code hash) và giới hạn tần suất (rate limit 10 nộp/phút) qua Redis.
+  - Giao diện LeetCode: Bố cục 2 cột, phím tắt Ctrl+Enter chạy thử / Ctrl+Shift+Enter nộp bài, custom input, tự động lưu nháp, hiển thị ví dụ test case trực quan.
+  - Playwright E2E THẬT (`scripts/verify_cur9_b_e2e.mjs`): Chạy thử & nộp bài thành công cả Python và C, tăng điểm/XP và gắn trạng thái hoàn thành vào lộ trình, lưu 5 ảnh chụp: `cur9_b_problem_list.png`, `cur9_b_py_run.png`, `cur9_b_py_submit.png`, `cur9_b_c_submit.png`, `cur9_b_roadmap.png`.
+  - Test baselines: Backend unit tests 184/184 passed, Vitest 1.106/1.106 passed.
+  - Nhánh `cur-9b` đã merge vào `main` và gắn tag `cur-9b-v1`.
 
 ---
 

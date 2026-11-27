@@ -1,0 +1,105 @@
+=== [CUR-9 PHA B5] KẾT QUẢ KIỂM THỬ TỰ ĐỘNG BÀI TẬP VÀ LỜI GIẢI THAM KHẢO ===
+
+### Bài c-binary-search (C - medium): Tìm kiếm nhị phân (Binary Search)
+- Lộ trình: FND-02 - Tuần 4
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài c-max-subarray-sum (C - medium): Đoạn con có tổng lớn nhất (Kadane Algorithm)
+- Lộ trình: FND-02 - Tuần 5
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài c-prime-check (C - easy): Kiểm tra số nguyên tố (Prime Number Check)
+- Lộ trình: FND-02 - Tuần 2
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài c-reverse-array (C - medium): Đảo ngược mảng tại chỗ (Reverse Array In-Place)
+- Lộ trình: FND-02 - Tuần 3
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài c-sum-of-integers (C - easy): Tính tổng hai số nguyên lớn (Sum of Integers)
+- Lộ trình: FND-02 - Tuần 1
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-coin-change (PYTHON - medium): Đổi tiền xu tối ưu (Coin Change)
+- Lộ trình: FND-03 - Tuần 5
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-fibonacci-dp (PYTHON - medium): Số Fibonacci thứ N (Fibonacci with DP)
+- Lộ trình: FND-03 - Tuần 4
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-merge-sorted-lists (PYTHON - medium): Hợp nhất hai dãy đã sắp xếp (Merge Sorted Lists)
+- Lộ trình: FND-03 - Tuần 1
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-palindrome-str (PYTHON - easy): Kiểm tra chuỗi đối xứng (Valid Palindrome)
+- Lộ trình: FND-01 - Tuần 3
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-two-sum (PYTHON - easy): Tổng hai số nguyên (Two Sum)
+- Lộ trình: FND-01 - Tuần 2
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài py-valid-parentheses (PYTHON - easy): Kiểm tra dấu ngoặc hợp lệ (Valid Parentheses)
+- Lộ trình: FND-03 - Tuần 2
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài sql-count-courses-per-dept (SQL - easy): Thống kê số học phần theo khoa (Courses Per Department)
+- Lộ trình: FND-05 - Tuần 2
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài sql-group-by-having (SQL - medium): Lọc khoa theo điểm trung bình (Department Having High GPA)
+- Lộ trình: FND-05 - Tuần 5
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài sql-inner-join-enrollment (SQL - medium): Kết nối bảng sinh viên và điểm thi (Inner Join Enrollment)
+- Lộ trình: FND-05 - Tuần 3
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài sql-select-all-students (SQL - easy): Lọc sinh viên giỏi (Filter Top GPA Students)
+- Lộ trình: FND-05 - Tuần 1
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+### Bài sql-subquery-top-scorers (SQL - medium): Sinh viên trên điểm trung bình (Students Above Average)
+- Lộ trình: FND-05 - Tuần 4
+- Tiêu chí: Đề bài=True, Sample=3/3, Hidden=5/5
+- Chấm test case: 8/8 (100.0%)
+  * [SUCCESS] 100% test cases ĐẠT (Accepted).
+
+----------------------------------------------------
+TỔNG KẾT BẢO ĐẢM CHẤT LƯỢNG:
+- Tổng số bài tập kiểm chứng: 16/16
+- Tổng số test case đã chạy: 128
+- Số test case đạt chuẩn: 128/128 (100.0%)
+- Số bài tập lỗi: 0
+----------------------------------------------------
