@@ -1,6 +1,6 @@
 # CUR-9: Code Practice Overhaul (LeetCode Style) & Curriculum Management — Progress
 
-## Status: Phase D Complete (Pha D Xanh)
+## Status: Phase E Complete (100% Hoàn thành CUR-9)
 - **Phase A (`cur-9a`)**: Tái hiện và Sửa gốc lỗi Luyện Code & Bảo mật Sandbox:
   - Bằng chứng Playwright qua UI sinh viên mới (`2599779`), thực hiện Chạy thử và Nộp bài cả code sai và code đúng (`docs/evidence/cur9_a1_repro.txt`, `docs/evidence/cur9_a2_fix_evidence.txt`).
   - Chốt 3 nguyên nhân gốc tại `docs/evidence/cur9_a1_root_cause.md`:
@@ -49,7 +49,21 @@
     - Trạng thái hoàn thành đánh dấu xanh ngay khi sinh viên nộp bài Accepted, tiến độ cũ được bảo toàn 100%.
   - Component tests: `src/components/features/curriculum/__tests__/curriculum-editor.test.tsx` (6/6 PASSED).
   - Test baselines: Vitest 1.112 tests passed (nền $\ge 1.106$).
-  - Nhánh `cur-9d` sẵn sàng merge vào `main` và gắn tag `cur-9d-v1`.
+  - Nhánh `cur-9d` đã merge vào `main` và gắn tag `cur-9d-v1`.
+
+- **Phase E (`cur-9e`)**: Kiểm chứng tổng thể, Production Build & Báo cáo:
+  - Docker Production Build: Images web và api chạy với `ENVIRONMENT=production` và `BUILD_COMMIT = git rev-parse --short HEAD`.
+  - Health probe: `curl http://localhost:8080/health` trả về đúng commit git thật và `environment: "production"`.
+  - Kiểm thử E2E Playwright qua giao diện thật (`scripts/verify_cur9_e_e2e.mjs`): Chạy thành công 100% cả 5 luồng người dùng:
+    1. Admin đăng nhập, mở `/vi/admin/curriculum`, thêm học liệu từ Thư viện, thêm bài tập LeetCode vào Tuần 1, xuất bản phiên bản với changelog. Chụp ảnh `cur9_e2e_flow1_admin_publish.png`.
+    2. Giảng viên phụ trách đăng nhập (`GV0219`), mở `/vi/teacher/curriculum`, quản trị học phần được phân công (`FND-01`), kiểm tra bảo vệ phân quyền học phần không phụ trách (403). Chụp ảnh `cur9_e2e_flow2_teacher_scope.png`.
+    3. Sinh viên đăng nhập (`2300273`), xem lộ trình 2 khối tại `/vi/weeks/1`, mở `/vi/code/py-two-sum`, chạy thử, nộp bài Accepted 100%, quay lại lộ trình xác nhận đánh dấu hoàn thành. Chụp ảnh `cur9_e2e_flow3_student_practice.png`.
+    4. Admin sửa đổi lộ trình tuần 1, sinh viên truy cập lại xác nhận tiến độ học tập cũ được bảo toàn nguyên vẹn. Chụp ảnh `cur9_e2e_flow4_progress_preservation.png`.
+    5. Admin mở Lịch sử phiên bản, khôi phục phiên bản trước (rollback), xác nhận bảng audit log và giao diện cập nhật. Chụp ảnh `cur9_e2e_flow5_rollback.png`.
+  - Bộ kiểm thử hồi quy:
+    - Frontend Vitest: **1.112 passed across 109 test files (0 failed)** (nền $\ge 1.106$).
+    - Backend Pytest: **463 passed, 1 skipped, 0 failed** (nền $\ge 463$).
+  - Nhánh `cur-9e` đã merge vào `main` và gắn tag `cur-9e-v1`.
 
 ---
 
