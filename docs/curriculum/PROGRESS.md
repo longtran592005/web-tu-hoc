@@ -1,6 +1,17 @@
 # CUR-10: Kho Bài Luyện Code Thiếu Nhi (Bậc thang tăng dần) — Progress
 
-## Status: Phase A Complete (Pha A Xanh)
+## Status: Phase B - Batch 1 Complete (50 / 300 Bài Đạt Chuẩn)
+- **Phase B — Batch 1 (50 bài: IO/Arithmetic & Rẽ nhánh cơ bản)**:
+  - Chủ đề 01: Nhập xuất & Số học cơ bản (`01_io_arithmetic`): 30 bài (`kid-io-01` đến `kid-io-30`).
+  - Chủ đề 02: Rẽ nhánh cơ bản (`02_branching`): 20 bài (`kid-branch-01` đến `kid-branch-20`).
+  - Kiểm tra trùng lặp (`scripts/dedupe_problems.py`):
+    - Đã so khớp n-gram và Jaccard từ vựng: 0 slug trùng, 0 title trùng, 100% các cặp đề tương đồng < 80%.
+  - Xây dựng và kiểm tra hai lời giải độc lập (`scripts/build_problems.py`):
+    - 50/50 bài đạt chuẩn 100% trên 550 test cases (mỗi bài 11 test: 3 sample có giải thích + 8 hidden bao phủ biên, min, max, ngẫu nhiên với seed=42).
+    - 0 bài mismatch (ghi nhận `cur10_mismatch.txt` trống).
+    - 50 bài đã chuyển trạng thái `published` trong DB.
+  - Kiểm tra thực thi qua sandbox / runner (`scripts/validate_code_problems.py`):
+    - 50 bài thiếu nhi mới: 50/50 đạt chuẩn (thời gian chạy trung bình 0.1ms - 0.6ms, < 30% time limit 2000ms).
 - **Phase A (`cur-10a`)**: Hạ tầng nhập hàng loạt, kiểm thử hai lời giải độc lập và deduplication:
   - Định dạng nguồn YAML kiểm soát phiên bản (`seed_data/code_problems/<chủ_đề>/<slug>.yaml`): lưu trữ bài tập, đề, ràng buộc, ví dụ, hint, starter code, generator và dual reference solutions (`reference_a`, `reference_b`).
   - Script xây dựng hàng loạt (`scripts/build_problems.py`):
