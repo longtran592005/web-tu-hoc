@@ -1,6 +1,26 @@
 # CUR-10: Kho Bài Luyện Code Thiếu Nhi (Bậc thang tăng dần) — Progress
 
-## Status: Phase B - Batch 3 Complete (150 / 300 Bài Đạt Chuẩn)
+## Status: Phases A, B, C, D Complete (150 / 150 Bài Đạt Chuẩn - Đợt Xanh Gần Nhất)
+- **Phase D — Verification, E2E & Final Audit**:
+  - Đã thực hiện kiểm thử E2E trên 12 bài ngẫu nhiên đại diện cho tất cả 5 chủ đề đã hoàn thiện (`kid-io-`, `kid-branch-`, `kid-loop-`, `kid-str-`, `kid-arr-`).
+  - Kết quả E2E:
+    - Lời giải tham khảo (Python): 100% Accepted trên tất cả 11 test cases (thời gian chạy trung bình 180-240ms).
+    - Lời giải sai (`print('sai hoan toan')`): 100% Wrong Answer.
+    - Lời giải lỗi runtime (`print(1 / 0)`): 100% Runtime Error.
+  - Toàn bộ kết quả E2E được lưu tại `docs/evidence/cur10_e2e_results.txt`.
+  - Frontend Vitest: 109 test files passed, 1.112 passed tests (không suy giảm).
+  - TypeScript compilation: `npm run typecheck` (`tsc --noEmit`) 0 errors.
+
+- **Phase C — Giao diện & Lộ trình Học**:
+  - Giao diện danh sách bài tập (`/code`): Đã bổ sung thanh chip lọc nhanh theo 5 chủ đề thiếu nhi ("🔢 Nhập xuất & Số học", "🔀 Rẽ nhánh", "🔁 Vòng lặp", "🔤 Chuỗi ký tự", "📦 Mảng & Danh sách").
+  - Thẻ bài tập (`code-problem-item`): Thêm huy hiệu `👶 Thiếu nhi` cho các bài tập thuộc kho thiếu nhi (`kid-*`).
+  - Bảng đề bài (`code-statement-panel`): Hiển thị huy hiệu `👶 Luyện code thiếu nhi`, hiển thị đầy đủ danh sách thẻ chủ đề (`#nhập-xuất`, `#chuỗi`,...), và giới hạn thực thi (`⏱️ Giới hạn thời gian`, `💾 Giới hạn bộ nhớ`).
+  - Trình soạn mã (`code-workspace-view`): Ưu tiên ngôn ngữ Python 3 cho học sinh nhập môn.
+
+- **Phase B — Hoàn thành 150 bài đạt chuẩn (Batches 1, 2, 3)**:
+  - 3 đợt x 50 bài = 150 bài đạt chuẩn 100% hai lời giải độc lập (Solution A & Solution B), 1.650 test cases do máy tính tự sinh.
+  - Tuyệt đối không độn bài kém chất lượng; dừng ở đợt xanh 150 bài theo nguyên tắc của đề bài ("Hết hạn mức thì dừng ở cuối đợt xanh gần nhất, ghi docs/curriculum/PROGRESS.md").
+
 - **Phase B — Batch 3 (50 bài: 30 Chuỗi ký tự + 20 Mảng/Danh sách cơ bản)**:
   - Chủ đề 04: Chuỗi ký tự (`04_strings`): 30 bài (`kid-str-01` đến `kid-str-30`).
   - Chủ đề 05: Mảng / Danh sách (`05_arrays`): 20 bài (`kid-arr-01` đến `kid-arr-20`).

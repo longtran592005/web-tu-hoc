@@ -1,0 +1,758 @@
+=== [CUR-10] KẾT QUẢ KIỂM THỬ TỰ ĐỘNG BÀI TẬP VÀ LỜI GIẢI THAM KHẢO ===
+Thời gian kiểm thử: 2026-11-30 02:45:34
+
+### Bài kid-arr-01-sum-elements (PYTHON - easy): Tổng điểm các bài thi
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-02-max-element (PYTHON - easy): Điểm số thủ khoa cao nhất
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-03-min-element (PYTHON - easy): Món đồ chơi giá rẻ nhất
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-04-average-elements (PYTHON - easy): Điểm trung bình các môn học
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-05-count-evens (PYTHON - easy): Đếm quả bóng mang số chẵn
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-06-count-positives (PYTHON - easy): Đếm số ngày nắng ấm
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-07-search-number (PYTHON - easy): Tìm số may mắn trong dãy
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-08-reverse-array (PYTHON - easy): Đảo ngược hàng dọc đội hình
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-09-sum-even-indexed (PYTHON - easy): Tổng quà ở các ô chẵn
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-10-count-greater-than-k (PYTHON - easy): Kiểm tra chiều cao đạt chuẩn
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-11-second-largest (PYTHON - easy): Á quân giải đấu cờ vua
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-12-is-sorted-ascending (PYTHON - easy): Kiểm tra xếp hàng từ thấp đến cao
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-13-filter-positives (PYTHON - easy): Nhặt những viên bi điểm cộng
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-14-multiply-elements-by-k (PYTHON - easy): Nhân gấp bội số kẹo thưởng
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-15-count-occurrences (PYTHON - easy): Đếm số phiếu bầu lớp trưởng
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-16-difference-max-min (PYTHON - easy): Độ chênh lệch điểm số thi đấu
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-17-remove-duplicates-sorted (PYTHON - easy): Sàng lọc bộ sưu tập tem
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-18-shift-left-one (PYTHON - easy): Chuyền bóng xoay vòng tròn
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-19-sum-two-arrays (PYTHON - easy): Cộng điểm hai vòng thi đấu
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-arr-20-alternating-elements (PYTHON - easy): Chia hai đội bóng rổ xen kẽ
+- Lộ trình: FND-09 - Tuần 5
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-01-even-or-odd (PYTHON - easy): Số chẵn hay số lẻ
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-02-compare-two (PYTHON - easy): Ai nhiều kẹo hơn
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-03-pass-or-fail (PYTHON - easy): Kết quả thi bơi lội
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-04-max-of-three (PYTHON - easy): Tìm số kẹo lớn nhất của ba bạn
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-05-positive-negative (PYTHON - easy): Số dương, số âm hay số không
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-06-leap-year (PYTHON - easy): Kiểm tra năm nhuận
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-07-valid-triangle (PYTHON - easy): Ba que tính có ghép thành tam giác
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-08-equilateral-triangle (PYTHON - easy): Tam giác đều đáng yêu
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-09-rock-paper-scissors (PYTHON - easy): Trò chơi oẳn tù tì
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-10-grade-classification (PYTHON - easy): Xếp loại học tập
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-11-movie-ticket-price (PYTHON - easy): Vé xem phim thiếu nhi
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-12-discount-bill (PYTHON - easy): Khuyến mãi mua hàng
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-13-season-of-year (PYTHON - easy): Bốn mùa trong năm
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-14-days-in-month (PYTHON - easy): Số ngày trong tháng
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-15-quadrant (PYTHON - easy): Góc phần tư mặt phẳng
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-16-divisible-by-3-and-5 (PYTHON - easy): Số chia hết cho cả 3 và 5
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-17-time-greeting (PYTHON - easy): Chào buổi sáng, chiều hay tối
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-18-triangle-type (PYTHON - easy): Phân loại tam giác vuông cân thường
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-19-traffic-light (PYTHON - easy): Đèn giao thông an toàn
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-20-valid-date (PYTHON - easy): Kiểm tra ngày tháng hợp lệ
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-21-smallest-of-three (PYTHON - easy): Tìm chú gấu nhỏ nhất
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-22-ticket-discount-age (PYTHON - easy): Vé vào cổng công viên nước
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.6ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-23-score-to-letter (PYTHON - easy): Quy đổi điểm chữ học tập
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-24-electric-bill (PYTHON - easy): Hóa đơn tiền điện mùa hè
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-25-shipping-fee (PYTHON - easy): Phí giao quà sinh nhật
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-26-taxi-fare (PYTHON - easy): Chuyến xe taxi về quê
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-27-bmi-category (PYTHON - easy): Bác sĩ gấu kiểm tra thể trạng
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-28-water-bill (PYTHON - easy): Hóa đơn nước sạch tưới hoa
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-29-check-triangle-angles (PYTHON - easy): Kiểm tra góc của tam giác
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.6ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-30-parking-fee (PYTHON - easy): Bãi đỗ xe trường học
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-31-fast-food-combo (PYTHON - easy): Bữa tiệc combo gà rán
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-32-internet-package (PYTHON - easy): Gói cước mạng học trực tuyến
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-33-bowling-score-bonus (PYTHON - easy): Trò chơi ném bóng gỗ
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-34-scholarship-level (PYTHON - easy): Học bổng Chăm ngoan học tốt
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.6ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-branch-35-vending-machine (PYTHON - easy): Máy bán nước ngọt tự động
+- Lộ trình: FND-09 - Tuần 2
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-01-hello-friend (PYTHON - easy): Lời chào người bạn mới
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-02-candy-sum (PYTHON - easy): Hộp kẹo của hai bạn
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-03-apples-division (PYTHON - easy): Chia táo cho cả nhà
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-04-rectangle-garden (PYTHON - easy): Vườn rau hình chữ nhật của ông
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-05-pencil-cost (PYTHON - easy): Mua bút chì đầu năm học
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-06-change-money (PYTHON - easy): Tiền thừa khi đi siêu thị
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-07-calculate-age (PYTHON - easy): Bé lớn lên bao nhiêu tuổi
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-08-seconds-to-minutes (PYTHON - easy): Quy đổi giây sang phút và giây
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-09-square-and-cube (PYTHON - easy): Bình phương và lập phương
+- Lộ trình: FND-01 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-10-average-score (PYTHON - easy): Điểm trung bình ba môn học
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-11-circle-perimeter (PYTHON - easy): Chu vi vòng quay ngựa gỗ
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-12-swap-toys (PYTHON - easy): Đổi đồ chơi cho nhau
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-13-last-digit (PYTHON - easy): Chữ số may mắn hàng đơn vị
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-14-tens-digit (PYTHON - easy): Chữ số hàng chục
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-15-sum-two-digits (PYTHON - easy): Tổng các chữ số của số có hai chữ số
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-16-celsius-to-fahrenheit (PYTHON - easy): Đổi độ C sang độ F
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-17-km-to-m (PYTHON - easy): Đổi ki-lô-mét sang mét
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-18-triangle-perimeter (PYTHON - easy): Chu vi khăn quàng đỏ
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-19-bank-interest-simple (PYTHON - easy): Tiền tiết kiệm nuôi heo đất
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-20-next-even (PYTHON - easy): Bé Sóc nhảy bậc số chẵn
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-21-previous-odd (PYTHON - easy): Thỏ Trắng lùi ô số lẻ
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-22-double-and-triple (PYTHON - easy): Gấp đôi và gấp ba
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-23-sum-three-numbers (PYTHON - easy): Tổng ba số vui vẻ
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-24-eggs-cartons (PYTHON - easy): Đóng trứng vào vỉ
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.9ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-25-bus-passengers (PYTHON - easy): Chở học sinh bằng xe buýt
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-26-days-to-weeks (PYTHON - easy): Đổi ngày thành tuần và ngày
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-27-split-bill-equally (PYTHON - easy): Chia tiền ăn kem
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-28-repeat-greeting (PYTHON - easy): Nhắc lại lời chào
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-29-sum-four-corners (PYTHON - easy): Bốn góc sân trường
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-io-30-magic-number (PYTHON - easy): Phép màu nhân mười cộng năm
+- Lộ trình: FND-09 - Tuần 1
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-01-print-1-to-n (PYTHON - easy): Tập đếm bước chân
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-02-print-even-numbers (PYTHON - easy): Nhảy lò cò ô chẵn
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-03-sum-1-to-n (PYTHON - easy): Tính tổng tiết kiệm hạt dẻ
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.9ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-04-sum-even-numbers (PYTHON - easy): Tổng điểm các ngôi sao chẵn
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-05-sum-odd-numbers (PYTHON - easy): Tổng kẹo của các bạn lẻ
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-06-countdown-rocket (PYTHON - easy): Đếm ngược phóng tên lửa đồ chơi
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-07-multiplication-table (PYTHON - easy): Bảng cửu chương chăm học
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-08-factorial (PYTHON - easy): Giai thừa của những chú kiến
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-09-sum-of-squares (PYTHON - easy): Xếp tháp gạch vuông
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-10-count-divisors (PYTHON - easy): Đếm số cách chia kẹo đều
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=1.0ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-11-sum-divisors (PYTHON - easy): Tổng các ước số kỳ diệu
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=1.0ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-12-is-prime (PYTHON - easy): Chiếc chìa khóa số nguyên tố
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-13-fibonacci-number (PYTHON - easy): Gia đình thỏ Fibonacci
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-14-gcd-two-numbers (PYTHON - easy): Chia bánh sinh nhật bằng nhau
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-15-lcm-two-numbers (PYTHON - easy): Hai chiếc xe buýt cùng về bến
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-16-reverse-integer (PYTHON - easy): Gương soi số ngược
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-17-count-digits (PYTHON - easy): Đếm số hạt cườm trên vòng
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-18-sum-digits (PYTHON - easy): Tổng các con số may mắn
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-19-product-digits (PYTHON - easy): Tích của các con số bí mật
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-20-palindrome-number (PYTHON - easy): Số đối xứng cánh bướm
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-21-power-base (PYTHON - easy): Phép nhân lũy thừa siêu tốc
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-22-print-stars-line (PYTHON - easy): Dải ngân hà ngôi sao
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-23-square-stars (PYTHON - easy): Sân khấu vuông ánh sao
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.1ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-24-right-triangle-stars (PYTHON - easy): Bậc thang ngôi sao lên cung trăng
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-25-inverted-triangle-stars (PYTHON - easy): Cây thông Noel ngược
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-26-alternating-sum (PYTHON - easy): Trò chơi cộng trừ đan dấu
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=1.0ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-27-perfect-number (PYTHON - easy): Những con số hoàn hảo
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=1.0ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-28-collatz-steps (PYTHON - easy): Hành trình hạt mưa rơi Collatz
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-29-sum-multiples-3-5 (PYTHON - easy): Nhặt nấm bội số 3 và 5
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=1.0ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-30-largest-digit (PYTHON - easy): Vua chữ số lớn nhất
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-31-smallest-digit (PYTHON - easy): Bé hạt tiêu chữ số nhỏ nhất
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-32-all-digits-even (PYTHON - easy): Mật thư toàn số chẵn
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-33-binary-to-decimal (PYTHON - easy): Giải mã tín hiệu nhị phân
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-34-decimal-to-binary (PYTHON - easy): Mã hóa số cho người máy
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-loop-35-square-number-check (PYTHON - easy): Xếp hình vuông hoàn hảo
+- Lộ trình: FND-09 - Tuần 3
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-01-string-length (PYTHON - easy): Đo độ dài tên gọi thân thương
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-02-uppercase-greeting (PYTHON - easy): Hô to khẩu hiệu đội sao đỏ
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-03-lowercase-whisper (PYTHON - easy): Lời thì thầm trong thư viện
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-04-first-and-last-char (PYTHON - easy): Chữ cái đầu đuôi
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-05-reverse-word (PYTHON - easy): Chiếc gương soi từ ngược
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-06-count-vowels (PYTHON - easy): Bắt bướm năm nguyên âm
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-07-count-consonants (PYTHON - easy): Đếm phụ âm trong từ
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-08-count-digits-in-str (PYTHON - easy): Tìm chữ số trong mật thư
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.6ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-09-remove-spaces (PYTHON - easy): Nén dòng chữ liền mạch
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-10-replace-char (PYTHON - easy): Sửa lỗi chính tả bàn phím kẹt
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-11-palindrome-string (PYTHON - easy): Từ ngữ gương soi Palindrome
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-12-repeat-string (PYTHON - easy): Câu thần chú lặp lại
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-13-count-words (PYTHON - easy): Đếm số từ trong câu văn
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-14-title-case (PYTHON - easy): Viết hoa tiêu đề cuốn sách
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-15-check-substring (PYTHON - easy): Tìm từ khóa bí mật
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-16-mask-secret-pin (PYTHON - easy): Bảo mật mã PIN két sắt
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-17-split-and-join-dash (PYTHON - easy): Nối từ bằng dấu gạch ngang
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-18-char-frequency (PYTHON - easy): Đếm tần suất chữ cái yêu thích
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-19-strip-punctuation (PYTHON - easy): Bỏ dấu chấm kết thúc câu
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-20-initials-name (PYTHON - easy): Chữ cái viết tắt họ tên
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-21-caesar-cipher-1 (PYTHON - easy): Mật mã xoay vòng chữ cái
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-22-longest-word-len (PYTHON - easy): Kỷ lục từ dài nhất
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-23-duplicate-chars-filter (PYTHON - easy): Thu thập hạt ngọc không trùng lặp
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-24-swap-case (PYTHON - easy): Đảo ngược hoa thường vui nhộn
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-25-remove-vowels (PYTHON - easy): Mã tin nhắn rút gọn bỏ nguyên âm
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-26-is-all-digits (PYTHON - easy): Kiểm tra chuỗi số điện thoại
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-27-is-all-alpha (PYTHON - easy): Kiểm tra tên thuần chữ cái
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.2ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-28-valid-email-simple (PYTHON - easy): Kiểm tra hòm thư điện tử đơn giản
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.5ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-29-common-prefix (PYTHON - easy): Tiền tố chung của hai người bạn
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.4ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+### Bài kid-str-30-anagram-simple (PYTHON - easy): Trò chơi đảo chữ Anagram
+- Lộ trình: FND-09 - Tuần 4
+- Tiêu chí: Đề=True, Sample=3/3, Hidden=8/8, MaxTime=0.3ms (<=600ms: True)
+- Kết quả chấm: 11/11 (Accepted 100%)
+
+=== TỔNG KẾT VALIDATION ===
+Tổng số bài kiểm tra: 150
+Số bài đạt chuẩn 100% tiêu chí: 150
+Số bài lỗi: 0
+Tổng test cases chạy: 1650 (Đạt: 1650, Tỷ lệ: 100.0%)

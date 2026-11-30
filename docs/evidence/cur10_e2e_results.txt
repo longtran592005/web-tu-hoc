@@ -1,0 +1,20 @@
+=== CUR-10 E2E TEST VERIFICATION REPORT ===
+Thời gian: 2026-11-30 02:49:47
+Tổng số bài kiểm thử E2E: 12
+-----------------------------------------------------------------------------------------------
+Slug                                | Ref (Python)   | Wrong Answer   | Runtime Err    | Time (ms)
+-----------------------------------------------------------------------------------------------
+kid-arr-07-search-number            | Accepted 100%  | Wrong Answer   | Runtime Error  | 188.3ms
+kid-arr-18-shift-left-one           | Accepted 100%  | Wrong Answer   | Runtime Error  | 179.5ms
+kid-arr-11-second-largest           | Accepted 100%  | Wrong Answer   | Runtime Error  | 178.2ms
+kid-branch-24-electric-bill         | Accepted 100%  | Wrong Answer   | Runtime Error  | 179.6ms
+kid-branch-35-vending-machine       | Accepted 100%  | Wrong Answer   | Runtime Error  | 180.4ms
+kid-branch-04-max-of-three          | Accepted 100%  | Wrong Answer   | Runtime Error  | 183.2ms
+kid-io-08-seconds-to-minutes        | Accepted 100%  | Wrong Answer   | Runtime Error  | 198.2ms
+kid-io-22-double-and-triple         | Accepted 100%  | Wrong Answer   | Runtime Error  | 208.8ms
+kid-io-15-sum-two-digits            | Accepted 100%  | Wrong Answer   | Runtime Error  | 188.9ms
+kid-loop-16-reverse-integer         | Accepted 100%  | Wrong Answer   | Runtime Error  | 186.3ms
+kid-loop-22-print-stars-line        | Accepted 100%  | Wrong Answer   | Runtime Error  | 183.1ms
+kid-loop-24-right-triangle-stars    | Accepted 100%  | Wrong Answer   | Runtime Error  | 228.2ms
+-----------------------------------------------------------------------------------------------
+Kết luận: 12/12 bài đạt chuẩn E2E (Accepted 100%, Wrong Answer 0%, Runtime Error chuẩn xác).

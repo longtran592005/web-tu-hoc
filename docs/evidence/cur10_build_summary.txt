@@ -1,0 +1,156 @@
+=== BÁO CÁO XÂY DỰNG KHO BÀI TẬP CUR-10 ===
+Tổng số tệp quét: 150
+Số bài đạt published (2 lời giải khớp 100%): 150
+Số bài chuyển draft (chưa đạt/lệch đáp án): 0
+
+Chi tiết từng bài:
+ - [PUBLISHED] kid-io-01-hello-friend (Lời chào người bạn mới) - 11 tests - OK
+ - [PUBLISHED] kid-io-02-candy-sum (Hộp kẹo của hai bạn) - 11 tests - OK
+ - [PUBLISHED] kid-io-03-apples-division (Chia táo cho cả nhà) - 11 tests - OK
+ - [PUBLISHED] kid-io-04-rectangle-garden (Vườn rau hình chữ nhật của ông) - 11 tests - OK
+ - [PUBLISHED] kid-io-05-pencil-cost (Mua bút chì đầu năm học) - 11 tests - OK
+ - [PUBLISHED] kid-io-06-change-money (Tiền thừa khi đi siêu thị) - 11 tests - OK
+ - [PUBLISHED] kid-io-07-calculate-age (Bé lớn lên bao nhiêu tuổi) - 11 tests - OK
+ - [PUBLISHED] kid-io-08-seconds-to-minutes (Quy đổi giây sang phút và giây) - 11 tests - OK
+ - [PUBLISHED] kid-io-09-square-and-cube (Bình phương và lập phương) - 11 tests - OK
+ - [PUBLISHED] kid-io-10-average-score (Điểm trung bình ba môn học) - 11 tests - OK
+ - [PUBLISHED] kid-io-11-circle-perimeter (Chu vi vòng quay ngựa gỗ) - 11 tests - OK
+ - [PUBLISHED] kid-io-12-swap-toys (Đổi đồ chơi cho nhau) - 11 tests - OK
+ - [PUBLISHED] kid-io-13-last-digit (Chữ số may mắn hàng đơn vị) - 11 tests - OK
+ - [PUBLISHED] kid-io-14-tens-digit (Chữ số hàng chục) - 11 tests - OK
+ - [PUBLISHED] kid-io-15-sum-two-digits (Tổng các chữ số của số có hai chữ số) - 11 tests - OK
+ - [PUBLISHED] kid-io-16-celsius-to-fahrenheit (Đổi độ C sang độ F) - 11 tests - OK
+ - [PUBLISHED] kid-io-17-km-to-m (Đổi ki-lô-mét sang mét) - 11 tests - OK
+ - [PUBLISHED] kid-io-18-triangle-perimeter (Chu vi khăn quàng đỏ) - 11 tests - OK
+ - [PUBLISHED] kid-io-19-bank-interest-simple (Tiền tiết kiệm nuôi heo đất) - 11 tests - OK
+ - [PUBLISHED] kid-io-20-next-even (Bé Sóc nhảy bậc số chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-io-21-previous-odd (Thỏ Trắng lùi ô số lẻ) - 11 tests - OK
+ - [PUBLISHED] kid-io-22-double-and-triple (Gấp đôi và gấp ba) - 11 tests - OK
+ - [PUBLISHED] kid-io-23-sum-three-numbers (Tổng ba số vui vẻ) - 11 tests - OK
+ - [PUBLISHED] kid-io-24-eggs-cartons (Đóng trứng vào vỉ) - 11 tests - OK
+ - [PUBLISHED] kid-io-25-bus-passengers (Chở học sinh bằng xe buýt) - 11 tests - OK
+ - [PUBLISHED] kid-io-26-days-to-weeks (Đổi ngày thành tuần và ngày) - 11 tests - OK
+ - [PUBLISHED] kid-io-27-split-bill-equally (Chia tiền ăn kem) - 11 tests - OK
+ - [PUBLISHED] kid-io-28-repeat-greeting (Nhắc lại lời chào) - 11 tests - OK
+ - [PUBLISHED] kid-io-29-sum-four-corners (Bốn góc sân trường) - 11 tests - OK
+ - [PUBLISHED] kid-io-30-magic-number (Phép màu nhân mười cộng năm) - 11 tests - OK
+ - [PUBLISHED] kid-branch-01-even-or-odd (Số chẵn hay số lẻ) - 11 tests - OK
+ - [PUBLISHED] kid-branch-02-compare-two (Ai nhiều kẹo hơn) - 11 tests - OK
+ - [PUBLISHED] kid-branch-03-pass-or-fail (Kết quả thi bơi lội) - 11 tests - OK
+ - [PUBLISHED] kid-branch-04-max-of-three (Tìm số kẹo lớn nhất của ba bạn) - 11 tests - OK
+ - [PUBLISHED] kid-branch-05-positive-negative (Số dương, số âm hay số không) - 11 tests - OK
+ - [PUBLISHED] kid-branch-06-leap-year (Kiểm tra năm nhuận) - 11 tests - OK
+ - [PUBLISHED] kid-branch-07-valid-triangle (Ba que tính có ghép thành tam giác) - 11 tests - OK
+ - [PUBLISHED] kid-branch-08-equilateral-triangle (Tam giác đều đáng yêu) - 11 tests - OK
+ - [PUBLISHED] kid-branch-09-rock-paper-scissors (Trò chơi oẳn tù tì) - 11 tests - OK
+ - [PUBLISHED] kid-branch-10-grade-classification (Xếp loại học tập) - 11 tests - OK
+ - [PUBLISHED] kid-branch-11-movie-ticket-price (Vé xem phim thiếu nhi) - 11 tests - OK
+ - [PUBLISHED] kid-branch-12-discount-bill (Khuyến mãi mua hàng) - 11 tests - OK
+ - [PUBLISHED] kid-branch-13-season-of-year (Bốn mùa trong năm) - 11 tests - OK
+ - [PUBLISHED] kid-branch-14-days-in-month (Số ngày trong tháng) - 11 tests - OK
+ - [PUBLISHED] kid-branch-15-quadrant (Góc phần tư mặt phẳng) - 11 tests - OK
+ - [PUBLISHED] kid-branch-16-divisible-by-3-and-5 (Số chia hết cho cả 3 và 5) - 11 tests - OK
+ - [PUBLISHED] kid-branch-17-time-greeting (Chào buổi sáng, chiều hay tối) - 11 tests - OK
+ - [PUBLISHED] kid-branch-18-triangle-type (Phân loại tam giác vuông cân thường) - 11 tests - OK
+ - [PUBLISHED] kid-branch-19-traffic-light (Đèn giao thông an toàn) - 11 tests - OK
+ - [PUBLISHED] kid-branch-20-valid-date (Kiểm tra ngày tháng hợp lệ) - 11 tests - OK
+ - [PUBLISHED] kid-branch-21-smallest-of-three (Tìm chú gấu nhỏ nhất) - 11 tests - OK
+ - [PUBLISHED] kid-branch-22-ticket-discount-age (Vé vào cổng công viên nước) - 11 tests - OK
+ - [PUBLISHED] kid-branch-23-score-to-letter (Quy đổi điểm chữ học tập) - 11 tests - OK
+ - [PUBLISHED] kid-branch-24-electric-bill (Hóa đơn tiền điện mùa hè) - 11 tests - OK
+ - [PUBLISHED] kid-branch-25-shipping-fee (Phí giao quà sinh nhật) - 11 tests - OK
+ - [PUBLISHED] kid-branch-26-taxi-fare (Chuyến xe taxi về quê) - 11 tests - OK
+ - [PUBLISHED] kid-branch-27-bmi-category (Bác sĩ gấu kiểm tra thể trạng) - 11 tests - OK
+ - [PUBLISHED] kid-branch-28-water-bill (Hóa đơn nước sạch tưới hoa) - 11 tests - OK
+ - [PUBLISHED] kid-branch-29-check-triangle-angles (Kiểm tra góc của tam giác) - 11 tests - OK
+ - [PUBLISHED] kid-branch-30-parking-fee (Bãi đỗ xe trường học) - 11 tests - OK
+ - [PUBLISHED] kid-branch-31-fast-food-combo (Bữa tiệc combo gà rán) - 11 tests - OK
+ - [PUBLISHED] kid-branch-32-internet-package (Gói cước mạng học trực tuyến) - 11 tests - OK
+ - [PUBLISHED] kid-branch-33-bowling-score-bonus (Trò chơi ném bóng gỗ) - 11 tests - OK
+ - [PUBLISHED] kid-branch-34-scholarship-level (Học bổng Chăm ngoan học tốt) - 11 tests - OK
+ - [PUBLISHED] kid-branch-35-vending-machine (Máy bán nước ngọt tự động) - 11 tests - OK
+ - [PUBLISHED] kid-loop-01-print-1-to-n (Tập đếm bước chân) - 11 tests - OK
+ - [PUBLISHED] kid-loop-02-print-even-numbers (Nhảy lò cò ô chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-loop-03-sum-1-to-n (Tính tổng tiết kiệm hạt dẻ) - 11 tests - OK
+ - [PUBLISHED] kid-loop-04-sum-even-numbers (Tổng điểm các ngôi sao chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-loop-05-sum-odd-numbers (Tổng kẹo của các bạn lẻ) - 11 tests - OK
+ - [PUBLISHED] kid-loop-06-countdown-rocket (Đếm ngược phóng tên lửa đồ chơi) - 11 tests - OK
+ - [PUBLISHED] kid-loop-07-multiplication-table (Bảng cửu chương chăm học) - 11 tests - OK
+ - [PUBLISHED] kid-loop-08-factorial (Giai thừa của những chú kiến) - 11 tests - OK
+ - [PUBLISHED] kid-loop-09-sum-of-squares (Xếp tháp gạch vuông) - 11 tests - OK
+ - [PUBLISHED] kid-loop-10-count-divisors (Đếm số cách chia kẹo đều) - 11 tests - OK
+ - [PUBLISHED] kid-loop-11-sum-divisors (Tổng các ước số kỳ diệu) - 11 tests - OK
+ - [PUBLISHED] kid-loop-12-is-prime (Chiếc chìa khóa số nguyên tố) - 11 tests - OK
+ - [PUBLISHED] kid-loop-13-fibonacci-number (Gia đình thỏ Fibonacci) - 11 tests - OK
+ - [PUBLISHED] kid-loop-14-gcd-two-numbers (Chia bánh sinh nhật bằng nhau) - 11 tests - OK
+ - [PUBLISHED] kid-loop-15-lcm-two-numbers (Hai chiếc xe buýt cùng về bến) - 11 tests - OK
+ - [PUBLISHED] kid-loop-16-reverse-integer (Gương soi số ngược) - 11 tests - OK
+ - [PUBLISHED] kid-loop-17-count-digits (Đếm số hạt cườm trên vòng) - 11 tests - OK
+ - [PUBLISHED] kid-loop-18-sum-digits (Tổng các con số may mắn) - 11 tests - OK
+ - [PUBLISHED] kid-loop-19-product-digits (Tích của các con số bí mật) - 11 tests - OK
+ - [PUBLISHED] kid-loop-20-palindrome-number (Số đối xứng cánh bướm) - 11 tests - OK
+ - [PUBLISHED] kid-loop-21-power-base (Phép nhân lũy thừa siêu tốc) - 11 tests - OK
+ - [PUBLISHED] kid-loop-22-print-stars-line (Dải ngân hà ngôi sao) - 11 tests - OK
+ - [PUBLISHED] kid-loop-23-square-stars (Sân khấu vuông ánh sao) - 11 tests - OK
+ - [PUBLISHED] kid-loop-24-right-triangle-stars (Bậc thang ngôi sao lên cung trăng) - 11 tests - OK
+ - [PUBLISHED] kid-loop-25-inverted-triangle-stars (Cây thông Noel ngược) - 11 tests - OK
+ - [PUBLISHED] kid-loop-26-alternating-sum (Trò chơi cộng trừ đan dấu) - 11 tests - OK
+ - [PUBLISHED] kid-loop-27-perfect-number (Những con số hoàn hảo) - 11 tests - OK
+ - [PUBLISHED] kid-loop-28-collatz-steps (Hành trình hạt mưa rơi Collatz) - 11 tests - OK
+ - [PUBLISHED] kid-loop-29-sum-multiples-3-5 (Nhặt nấm bội số 3 và 5) - 11 tests - OK
+ - [PUBLISHED] kid-loop-30-largest-digit (Vua chữ số lớn nhất) - 11 tests - OK
+ - [PUBLISHED] kid-loop-31-smallest-digit (Bé hạt tiêu chữ số nhỏ nhất) - 11 tests - OK
+ - [PUBLISHED] kid-loop-32-all-digits-even (Mật thư toàn số chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-loop-33-binary-to-decimal (Giải mã tín hiệu nhị phân) - 11 tests - OK
+ - [PUBLISHED] kid-loop-34-decimal-to-binary (Mã hóa số cho người máy) - 11 tests - OK
+ - [PUBLISHED] kid-loop-35-square-number-check (Xếp hình vuông hoàn hảo) - 11 tests - OK
+ - [PUBLISHED] kid-str-01-string-length (Đo độ dài tên gọi thân thương) - 11 tests - OK
+ - [PUBLISHED] kid-str-02-uppercase-greeting (Hô to khẩu hiệu đội sao đỏ) - 11 tests - OK
+ - [PUBLISHED] kid-str-03-lowercase-whisper (Lời thì thầm trong thư viện) - 11 tests - OK
+ - [PUBLISHED] kid-str-04-first-and-last-char (Chữ cái đầu đuôi) - 11 tests - OK
+ - [PUBLISHED] kid-str-05-reverse-word (Chiếc gương soi từ ngược) - 11 tests - OK
+ - [PUBLISHED] kid-str-06-count-vowels (Bắt bướm năm nguyên âm) - 11 tests - OK
+ - [PUBLISHED] kid-str-07-count-consonants (Đếm phụ âm trong từ) - 11 tests - OK
+ - [PUBLISHED] kid-str-08-count-digits-in-str (Tìm chữ số trong mật thư) - 11 tests - OK
+ - [PUBLISHED] kid-str-09-remove-spaces (Nén dòng chữ liền mạch) - 11 tests - OK
+ - [PUBLISHED] kid-str-10-replace-char (Sửa lỗi chính tả bàn phím kẹt) - 11 tests - OK
+ - [PUBLISHED] kid-str-11-palindrome-string (Từ ngữ gương soi Palindrome) - 11 tests - OK
+ - [PUBLISHED] kid-str-12-repeat-string (Câu thần chú lặp lại) - 11 tests - OK
+ - [PUBLISHED] kid-str-13-count-words (Đếm số từ trong câu văn) - 11 tests - OK
+ - [PUBLISHED] kid-str-14-title-case (Viết hoa tiêu đề cuốn sách) - 11 tests - OK
+ - [PUBLISHED] kid-str-15-check-substring (Tìm từ khóa bí mật) - 11 tests - OK
+ - [PUBLISHED] kid-str-16-mask-secret-pin (Bảo mật mã PIN két sắt) - 11 tests - OK
+ - [PUBLISHED] kid-str-17-split-and-join-dash (Nối từ bằng dấu gạch ngang) - 11 tests - OK
+ - [PUBLISHED] kid-str-18-char-frequency (Đếm tần suất chữ cái yêu thích) - 11 tests - OK
+ - [PUBLISHED] kid-str-19-strip-punctuation (Bỏ dấu chấm kết thúc câu) - 11 tests - OK
+ - [PUBLISHED] kid-str-20-initials-name (Chữ cái viết tắt họ tên) - 11 tests - OK
+ - [PUBLISHED] kid-str-21-caesar-cipher-1 (Mật mã xoay vòng chữ cái) - 11 tests - OK
+ - [PUBLISHED] kid-str-22-longest-word-len (Kỷ lục từ dài nhất) - 11 tests - OK
+ - [PUBLISHED] kid-str-23-duplicate-chars-filter (Thu thập hạt ngọc không trùng lặp) - 11 tests - OK
+ - [PUBLISHED] kid-str-24-swap-case (Đảo ngược hoa thường vui nhộn) - 11 tests - OK
+ - [PUBLISHED] kid-str-25-remove-vowels (Mã tin nhắn rút gọn bỏ nguyên âm) - 11 tests - OK
+ - [PUBLISHED] kid-str-26-is-all-digits (Kiểm tra chuỗi số điện thoại) - 11 tests - OK
+ - [PUBLISHED] kid-str-27-is-all-alpha (Kiểm tra tên thuần chữ cái) - 11 tests - OK
+ - [PUBLISHED] kid-str-28-valid-email-simple (Kiểm tra hòm thư điện tử đơn giản) - 11 tests - OK
+ - [PUBLISHED] kid-str-29-common-prefix (Tiền tố chung của hai người bạn) - 11 tests - OK
+ - [PUBLISHED] kid-str-30-anagram-simple (Trò chơi đảo chữ Anagram) - 11 tests - OK
+ - [PUBLISHED] kid-arr-01-sum-elements (Tổng điểm các bài thi) - 11 tests - OK
+ - [PUBLISHED] kid-arr-02-max-element (Điểm số thủ khoa cao nhất) - 11 tests - OK
+ - [PUBLISHED] kid-arr-03-min-element (Món đồ chơi giá rẻ nhất) - 11 tests - OK
+ - [PUBLISHED] kid-arr-04-average-elements (Điểm trung bình các môn học) - 11 tests - OK
+ - [PUBLISHED] kid-arr-05-count-evens (Đếm quả bóng mang số chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-arr-06-count-positives (Đếm số ngày nắng ấm) - 11 tests - OK
+ - [PUBLISHED] kid-arr-07-search-number (Tìm số may mắn trong dãy) - 11 tests - OK
+ - [PUBLISHED] kid-arr-08-reverse-array (Đảo ngược hàng dọc đội hình) - 11 tests - OK
+ - [PUBLISHED] kid-arr-09-sum-even-indexed (Tổng quà ở các ô chẵn) - 11 tests - OK
+ - [PUBLISHED] kid-arr-10-count-greater-than-k (Kiểm tra chiều cao đạt chuẩn) - 11 tests - OK
+ - [PUBLISHED] kid-arr-11-second-largest (Á quân giải đấu cờ vua) - 11 tests - OK
+ - [PUBLISHED] kid-arr-12-is-sorted-ascending (Kiểm tra xếp hàng từ thấp đến cao) - 11 tests - OK
+ - [PUBLISHED] kid-arr-13-filter-positives (Nhặt những viên bi điểm cộng) - 11 tests - OK
+ - [PUBLISHED] kid-arr-14-multiply-elements-by-k (Nhân gấp bội số kẹo thưởng) - 11 tests - OK
+ - [PUBLISHED] kid-arr-15-count-occurrences (Đếm số phiếu bầu lớp trưởng) - 11 tests - OK
+ - [PUBLISHED] kid-arr-16-difference-max-min (Độ chênh lệch điểm số thi đấu) - 11 tests - OK
+ - [PUBLISHED] kid-arr-17-remove-duplicates-sorted (Sàng lọc bộ sưu tập tem) - 11 tests - OK
+ - [PUBLISHED] kid-arr-18-shift-left-one (Chuyền bóng xoay vòng tròn) - 11 tests - OK
+ - [PUBLISHED] kid-arr-19-sum-two-arrays (Cộng điểm hai vòng thi đấu) - 11 tests - OK
+ - [PUBLISHED] kid-arr-20-alternating-elements (Chia hai đội bóng rổ xen kẽ) - 11 tests - OK
