@@ -1,6 +1,19 @@
 # CUR-10: Kho Bài Luyện Code Thiếu Nhi (Bậc thang tăng dần) — Progress
 
-## Status: Phase B - Batch 2 Complete (100 / 300 Bài Đạt Chuẩn)
+## Status: Phase B - Batch 3 Complete (150 / 300 Bài Đạt Chuẩn)
+- **Phase B — Batch 3 (50 bài: 30 Chuỗi ký tự + 20 Mảng/Danh sách cơ bản)**:
+  - Chủ đề 04: Chuỗi ký tự (`04_strings`): 30 bài (`kid-str-01` đến `kid-str-30`).
+  - Chủ đề 05: Mảng / Danh sách (`05_arrays`): 20 bài (`kid-arr-01` đến `kid-arr-20`).
+  - Kiểm tra trùng lặp (`scripts/dedupe_problems.py`):
+    - Đã so khớp n-gram và Jaccard từ vựng trên toàn bộ 150 bài: 0 slug trùng, 0 title trùng, 100% các cặp đề tương đồng < 80%.
+  - Xây dựng và kiểm tra hai lời giải độc lập (`scripts/build_problems.py`):
+    - 50/50 bài mới (tổng 150/150 bài) đạt chuẩn 100% trên 1.650 test cases (mỗi bài 11 test: 3 sample có giải thích + 8 hidden bao phủ biên, min, max, ngẫu nhiên với seed=42).
+    - 0 bài mismatch (ghi nhận `cur10_mismatch.txt` trống).
+    - 150 bài đã chuyển trạng thái `published` trong DB.
+  - Kiểm tra thực thi qua sandbox / runner (`scripts/validate_code_problems.py`):
+    - 150 bài thiếu nhi: 150/150 đạt chuẩn (thời gian chạy trung bình 0.2ms - 0.7ms, < 30% time limit 2000ms).
+    - Đạt 1650/1650 test cases của các bài mới.
+
 - **Phase B — Batch 2 (50 bài: 15 Rẽ nhánh nâng cao + 35 Vòng lặp cơ bản)**:
   - Chủ đề 02: Rẽ nhánh (`02_branching`): 15 bài bổ sung (`kid-branch-21` đến `kid-branch-35`).
   - Chủ đề 03: Vòng lặp cơ bản (`03_loops`): 35 bài (`kid-loop-01` đến `kid-loop-35`).
