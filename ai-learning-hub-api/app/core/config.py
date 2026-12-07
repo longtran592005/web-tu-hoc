@@ -118,7 +118,14 @@ class Settings(BaseSettings):
     @property
     def database_url_async(self) -> str:
         """URL asyncpg sinh từ URL sync (dùng cho SQLAlchemy async)."""
-        return self.database_url_sync.replace("postgresql://", "postgresql+asyncpg://")
+        url = self.database_url_sync
+        if url.startswith("postgresql+asyncpg://"):
+            return url
+        if url.startswith("postgresql://"):
+            return "postgresql+asyncpg://" + url.removeprefix("postgresql://")
+        if url.startswith("postgres://"):
+            return "postgresql+asyncpg://" + url.removeprefix("postgres://")
+        return url
 
 
 @lru_cache

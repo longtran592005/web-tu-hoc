@@ -37,9 +37,12 @@ class Base(DeclarativeBase):
 
 def create_engine_for_url(url: str) -> AsyncEngine:
     """Tạo engine async (luôn dùng driver asyncpg — ít phụ thuộc nhất)."""
-    url = "postgresql+asyncpg://" + url.removeprefix("postgresql://").removeprefix(
-        "postgresql+asyncpg://"
-    )
+    if url.startswith("postgres://"):
+        url = "postgresql+asyncpg://" + url.removeprefix("postgres://")
+    elif url.startswith("postgresql://"):
+        url = "postgresql+asyncpg://" + url.removeprefix("postgresql://")
+    elif not url.startswith("postgresql+asyncpg://"):
+        url = "postgresql+asyncpg://" + url
     return create_async_engine(url, pool_pre_ping=True, pool_recycle=300)
 
 
