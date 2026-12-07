@@ -38,8 +38,8 @@ class Base(DeclarativeBase):
     """Base chung cho mọi model."""
 
 
-def create_engine_for_url(url: str) -> AsyncEngine:
-    """Tạo engine async (luôn dùng driver asyncpg — chuẩn hóa SSL & serverless pool)."""
+def prepare_asyncpg_url(url: str) -> tuple[str, dict[str, Any]]:
+    """Chuẩn hóa URL PostgreSQL sang asyncpg và tách sslmode/channel_binding."""
     if url.startswith("postgres://"):
         url = "postgresql+asyncpg://" + url.removeprefix("postgres://")
     elif url.startswith("postgresql://"):
@@ -62,6 +62,12 @@ def create_engine_for_url(url: str) -> AsyncEngine:
     clean_url = urlunsplit(
         (parts.scheme, parts.netloc, parts.path, urlencode(filtered_pairs), parts.fragment)
     )
+    return clean_url, connect_args
+
+
+def create_engine_for_url(url: str) -> AsyncEngine:
+    """Tạo engine async (luôn dùng driver asyncpg — chuẩn hóa SSL & serverless pool)."""
+    clean_url, connect_args = prepare_asyncpg_url(url)
 
     if os.environ.get("VERCEL"):
         return create_async_engine(

@@ -94,14 +94,16 @@ class Settings(BaseSettings):
     smtp_from_name: str = "Hệ thống Tự học ALH"
     smtp_use_tls: bool = False
     mail_dev_mode: bool = True
-    mail_outbox_dir: str = "data/outbox"
+    mail_outbox_dir: str = Field(
+        default_factory=lambda: "/tmp/alh_outbox" if os.environ.get("VERCEL") else "data/outbox",
+    )
 
     # Token đặt lại mật khẩu (dùng 1 lần)
     reset_token_expire_minutes: int = 30
 
     # Học liệu & Lưu trữ tệp (B2a)
     storage_dir: str = Field(
-        default="data/storage",
+        default_factory=lambda: "/tmp/alh_storage" if os.environ.get("VERCEL") else "data/storage",
         validation_alias=AliasChoices("STORAGE_DIR"),
     )
     max_upload_size_bytes: int = Field(

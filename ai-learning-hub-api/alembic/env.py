@@ -10,24 +10,25 @@ import os
 from logging.config import fileConfig
 
 from sqlalchemy import pool
-from sqlalchemy.ext.asyncio import async_engine_from_config
+from sqlalchemy.ext.asyncio import create_async_engine
 
 from alembic import context
 from app.core.config import settings
+from app.core.db import prepare_asyncpg_url
 from app.models import metadata
 
 config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-url = (
-    os.environ.get("DATABASE_URL_SYNC")
+raw_url = (
+    os.environ.get("DATABASE_URL")
+    or os.environ.get("DATABASE_URL_SYNC")
     or settings.database_url_sync
     or config.get_main_option("sqlalchemy.url")
     or ""
 )
-if url.startswith("postgresql://"):
-    url = "postgresql+asyncpg://" + url.removeprefix("postgresql://")
+url, _alembic_connect_args = prepare_asyncpg_url(raw_url)
 config.set_main_option("sqlalchemy.url", url)
 
 target_metadata = metadata
@@ -66,10 +67,10 @@ def _do_run_migrations(connection) -> None:  # type: ignore[no-untyped-def]
 
 
 async def _run_async_migrations() -> None:
-    connectable = async_engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
+    connectable = create_async_engine(
+        url,
         poolclass=pool.NullPool,
+        connect_args=_alembic_connect_args,
     )
     async with connectable.connect() as connection:
         await connection.run_sync(_do_run_migrations)

@@ -1,5 +1,6 @@
 """Dịch vụ lưu trữ tệp (Storage layer) với bảo vệ path traversal và HTTP Range."""
 
+import contextlib
 import uuid
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -44,7 +45,9 @@ class LocalStorageBackend(StorageBackend):
     def __init__(self, base_dir: str | Path | None = None) -> None:
         raw_dir = base_dir or settings.storage_dir
         self.root_path = Path(raw_dir).resolve()
-        self.root_path.mkdir(parents=True, exist_ok=True)
+        # Tránh crash lúc import khi filesystem ở chế độ chỉ đọc (vd Vercel /var/task)
+        with contextlib.suppress(OSError):
+            self.root_path.mkdir(parents=True, exist_ok=True)
 
     def _sanitize_extension(self, filename: str) -> str:
         """Trích xuất và làm sạch phần mở rộng."""
