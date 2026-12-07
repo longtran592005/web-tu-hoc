@@ -1,6 +1,7 @@
 """Cấu hình tập trung cho backend, đọc biến môi trường (12-factor)."""
 
 import json
+import os
 from functools import lru_cache
 from typing import Any, Literal
 
@@ -26,17 +27,32 @@ class Settings(BaseSettings):
     )
     redis_url: str = "redis://localhost:6379/0"
 
-    secret_key: str
+    secret_key: str = Field(
+        validation_alias=AliasChoices("SECRET_KEY", "JWT_SECRET_KEY", "JWT_SECRET"),
+    )
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
 
     cookie_session_name: str = "alh_session"
     cookie_refresh_name: str = "alh_refresh"
-    cookie_secure: bool = False
+    cookie_secure: bool = Field(default_factory=lambda: bool(os.environ.get("VERCEL")))
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
 
     allowed_origins: list[str] = Field(
-        default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"],
+        default_factory=lambda: [
+            origin
+            for origin in [
+                "http://localhost:3000",
+                "http://127.0.0.1:3000",
+                f"https://{os.environ['VERCEL_URL']}" if os.environ.get("VERCEL_URL") else "",
+                (
+                    f"https://{os.environ['VERCEL_PROJECT_PRODUCTION_URL']}"
+                    if os.environ.get("VERCEL_PROJECT_PRODUCTION_URL")
+                    else ""
+                ),
+            ]
+            if origin
+        ],
         validation_alias=AliasChoices("CORS_ORIGINS", "ALLOWED_ORIGINS"),
     )
 

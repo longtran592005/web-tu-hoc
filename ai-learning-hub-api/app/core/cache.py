@@ -6,6 +6,7 @@ sống (xem app.main.lifespan → raise khi ping thất bại).
 """
 
 import logging
+import os
 import time
 from typing import Any, TypedDict
 
@@ -309,13 +310,20 @@ class RuntimeState:
     """Chiến lược runtime 1 lần khởi động (redis or fallback)."""
 
     def __init__(self) -> None:
-        """Trạng thái false lúc init; set trong lifespan."""
+        """Trạng thái false lúc init; set trong lifespan (Vercel serverless khởi tạo sẵn fallback)."""
         self.redis_ready = False
         self.redis_url = ""
         self.redis_client: aioredis.Redis | None = None
-        self.limiter: RedisRateLimiter | MemoryRateLimiter | None = None
-        self.token_bucket: TokenBucketRateLimiter | MemoryTokenBucketRateLimiter | None = None
-        self.lockout: RedisLockoutManager | MemoryLockoutManager | None = None
+        if os.environ.get("VERCEL"):
+            self.limiter: RedisRateLimiter | MemoryRateLimiter | None = MemoryRateLimiter()
+            self.token_bucket: TokenBucketRateLimiter | MemoryTokenBucketRateLimiter | None = (
+                MemoryTokenBucketRateLimiter()
+            )
+            self.lockout: RedisLockoutManager | MemoryLockoutManager | None = MemoryLockoutManager()
+        else:
+            self.limiter = None
+            self.token_bucket = None
+            self.lockout = None
 
     @property
     def redis(self) -> aioredis.Redis | None:

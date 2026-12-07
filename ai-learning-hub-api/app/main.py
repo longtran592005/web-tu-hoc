@@ -49,31 +49,39 @@ redis_mgr = RedisManager(settings.redis_url)
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """Mở Redis khi bắt đầu; đóng kết nối khi dừng."""
-    await redis_mgr.connect()
-    if await redis_mgr.ping():
-        client = redis_mgr.client
-        if client is not None:
-            runtime_state.set_redis(client, RedisRateLimiter(client), RedisLockoutManager(client))
-            logger.info("Redis: kết nối thành công (%s).", settings.redis_url)
-            if not settings.is_production:
-                try:
-                    from scripts.unlock_demo_accounts import unlock_demo_accounts  # noqa: PLC0415
-
-                    await unlock_demo_accounts()
-                except Exception as exc:
-                    logger.warning("Không thể xóa lockout demo lúc khởi động: %s", exc)
-    else:
-        if settings.is_production:
-            await redis_mgr.close()
-            raise RuntimeError(
-                "REDIS không khả dụng — môi trường production YÊU CẦU Redis "
-                "(rate limit + lockout + cache). Vui lòng khởi động Redis rồi thử lại.",
-            )
+    on_vercel = bool(os.environ.get("VERCEL"))
+    redis_is_localhost = "localhost" in settings.redis_url or "127.0.0.1" in settings.redis_url
+    if on_vercel and redis_is_localhost:
         logger.warning(
-            "REDIS không khả dụng — dùng in-memory fallback CHỈ trong DEVELOPMENT "
-            "(rate limit / lockout lưu trong RAM, mất khi restart).",
+            "Vercel serverless: chưa cấu hình REDIS_URL bên ngoài — dùng in-memory fallback.",
         )
         runtime_state.set_fallback(MemoryRateLimiter(), MemoryLockoutManager())
+    else:
+        await redis_mgr.connect()
+        if await redis_mgr.ping():
+            client = redis_mgr.client
+            if client is not None:
+                runtime_state.set_redis(client, RedisRateLimiter(client), RedisLockoutManager(client))
+                logger.info("Redis: kết nối thành công (%s).", settings.redis_url)
+                if not settings.is_production:
+                    try:
+                        from scripts.unlock_demo_accounts import unlock_demo_accounts  # noqa: PLC0415
+
+                        await unlock_demo_accounts()
+                    except Exception as exc:
+                        logger.warning("Không thể xóa lockout demo lúc khởi động: %s", exc)
+        else:
+            if settings.is_production and not on_vercel:
+                await redis_mgr.close()
+                raise RuntimeError(
+                    "REDIS không khả dụng — môi trường production YÊU CẦU Redis "
+                    "(rate limit + lockout + cache). Vui lòng khởi động Redis rồi thử lại.",
+                )
+            logger.warning(
+                "REDIS không khả dụng — dùng in-memory fallback "
+                "(rate limit / lockout lưu trong RAM).",
+            )
+            runtime_state.set_fallback(MemoryRateLimiter(), MemoryLockoutManager())
     try:
         yield
     finally:

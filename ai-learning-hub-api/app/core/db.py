@@ -2,9 +2,11 @@
 
 import contextlib
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextvars import ContextVar
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from sqlalchemy import event, text
 from sqlalchemy.engine import Connection
@@ -15,6 +17,7 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
 
@@ -36,14 +39,42 @@ class Base(DeclarativeBase):
 
 
 def create_engine_for_url(url: str) -> AsyncEngine:
-    """Tạo engine async (luôn dùng driver asyncpg — ít phụ thuộc nhất)."""
+    """Tạo engine async (luôn dùng driver asyncpg — chuẩn hóa SSL & serverless pool)."""
     if url.startswith("postgres://"):
         url = "postgresql+asyncpg://" + url.removeprefix("postgres://")
     elif url.startswith("postgresql://"):
         url = "postgresql+asyncpg://" + url.removeprefix("postgresql://")
     elif not url.startswith("postgresql+asyncpg://"):
         url = "postgresql+asyncpg://" + url
-    return create_async_engine(url, pool_pre_ping=True, pool_recycle=300)
+
+    parts = urlsplit(url)
+    query_pairs = parse_qsl(parts.query, keep_blank_values=True)
+    connect_args: dict[str, Any] = {}
+    filtered_pairs: list[tuple[str, str]] = []
+    for k, v in query_pairs:
+        if k.lower() == "sslmode":
+            if v.lower() in {"require", "verify-ca", "verify-full", "prefer"}:
+                connect_args["ssl"] = "require"
+        elif k.lower() == "channel_binding":
+            continue
+        else:
+            filtered_pairs.append((k, v))
+    clean_url = urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, urlencode(filtered_pairs), parts.fragment)
+    )
+
+    if os.environ.get("VERCEL"):
+        return create_async_engine(
+            clean_url,
+            poolclass=NullPool,
+            connect_args=connect_args,
+        )
+    return create_async_engine(
+        clean_url,
+        pool_pre_ping=True,
+        pool_recycle=300,
+        connect_args=connect_args,
+    )
 
 
 engine: AsyncEngine = create_engine_for_url(settings.database_url_async)
