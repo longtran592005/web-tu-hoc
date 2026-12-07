@@ -1,0 +1,41 @@
+module_code: DATA-06
+module_title: Dự án dữ liệu cuối khóa
+updated_at: '2026-11-27T04:03:07.716465+00:00'
+weeks_map:
+  1:
+  - unit_id: f88c469c-b535-4749-b056-dccfaa74b2ae
+    video_id: qfyynHBFOsM
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' giải thích cụ thể về nội dung
+      khảo sát và xác định bài toán phân tích kinh doanh, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: ec2f67e9-e070-47b6-8ba2-4485ee68bd2a
+    video_id: QILNlRvJlfQ
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' giải thích cụ thể về nội dung
+      thu thập, làm sạch và phân tích khám phá eda, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 8e33dd31-0442-4406-a754-755816a02a4a
+    video_id: ammCGdzSoag
+    title: Building a Burrito Dashboard - Data Science Project from Scratch with atoti
+    duration_seconds: 2968
+    rationale: Video 'Building a Burrito Dashboard - Data Science Project from Scratch
+      with atoti' giải thích cụ thể về nội dung xây dựng mô hình phân tích và bảng
+      điều khiển trực quan, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 36d36b31-c752-4280-bada-eae5e2c3d677
+    video_id: 8rO7ztF4NtU
+    title: Data Analyst Portfolio Project
+    duration_seconds: 0
+    rationale: Video 'Data Analyst Portfolio Project' giải thích cụ thể về nội dung
+      hoàn thiện báo cáo, đóng gói mã nguồn và nghiệm thu, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary

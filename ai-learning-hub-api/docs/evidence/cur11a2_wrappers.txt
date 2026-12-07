@@ -1,0 +1,7 @@
+﻿=== CUR-11a2 WRAPPER REMOVAL EVIDENCE ===
+Before:
+  DB wrapper_count: 26
+  YAML ref_a_wrap: 56, ref_b_wrap: 63, any_wrap: 93
+After:
+  DB wrapper_count: 0 
+  YAML wrapper_count (ref_a or ref_b): 

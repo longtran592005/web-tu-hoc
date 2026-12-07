@@ -1,0 +1,118 @@
+slug: kid-str-23-duplicate-chars-filter
+title: Thu thập hạt ngọc không trùng lặp
+difficulty: easy
+topic_tags:
+- chuỗi
+- lọc
+- tập-hợp
+module_code: FND-09
+week_number: 4
+statement_md: Bé Mai nhặt các viên đá quý có khắc chữ cái từ chuỗi s. Mai chỉ muốn
+  giữ lại những chữ cái độc nhất theo thứ tự xuất hiện ban đầu, tức là nếu một chữ
+  cái đã từng xuất hiện trước đó rồi thì bỏ qua không lấy lần thứ hai. Cho chuỗi s,
+  hãy in ra chuỗi các ký tự sau khi loại bỏ mọi lần lặp lại.
+input_format: Một dòng chứa chuỗi ký tự s.
+output_format: In ra chuỗi chỉ chứa các ký tự xuất hiện lần đầu tiên theo đúng thứ
+  tự.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Dùng tập hợp seen = set() để ghi nhớ các ký tự đã gặp.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    res = []\n    for c in s:\n        if\
+  \ c not in res:\n            res.append(c)\n    return ''.join(res)"
+reference_b: "def solve(s: str) -> str:\n    seen = set()\n    ans = []\n    for c\
+  \ in s:\n        if c not in seen:\n            seen.add(c)\n            ans.append(c)\n\
+  \    return ''.join(ans)"
+test_cases:
+- input: 'banana
+
+    '
+  is_sample: true
+  explanation: '''b'', ''a'', ''n'' (các chữ ''a'', ''n'' sau bị trùng) -> ''ban''.'
+  args_json:
+  - banana
+  expected_json: ban
+- input: 'hello
+
+    '
+  is_sample: true
+  explanation: '''h'', ''e'', ''l'', ''o'' (chữ ''l'' thứ 2 bị bỏ) -> ''helo''.'
+  args_json:
+  - hello
+  expected_json: helo
+- input: 'abc
+
+    '
+  is_sample: true
+  explanation: Không có ký tự trùng, giữ nguyên 'abc'.
+  args_json:
+  - abc
+  expected_json: abc
+- input: 'aaaaa
+
+    '
+  is_hidden: true
+  args_json:
+  - aaaaa
+  expected_json: a
+- input: 'mississippi
+
+    '
+  is_hidden: true
+  args_json:
+  - mississippi
+  expected_json: misp
+- input: 'programming
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  expected_json: progamin
+- input: 'antigravity
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  expected_json: antigrvy
+- input: 'xyzxyz
+
+    '
+  is_hidden: true
+  args_json:
+  - xyzxyz
+  expected_json: xyz
+- input: 'z
+
+    '
+  is_hidden: true
+  args_json:
+  - z
+  expected_json: z
+- input: 'abacaba
+
+    '
+  is_hidden: true
+  args_json:
+  - abacaba
+  expected_json: abc
+- input: 'google
+
+    '
+  is_hidden: true
+  args_json:
+  - google
+  expected_json: gole
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

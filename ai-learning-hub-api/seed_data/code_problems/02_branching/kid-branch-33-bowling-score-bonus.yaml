@@ -1,0 +1,136 @@
+slug: kid-branch-33-bowling-score-bonus
+title: Trò chơi ném bóng gỗ
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- trò-chơi
+- toán-học
+module_code: FND-09
+week_number: 2
+statement_md: 'Trong câu lạc bộ giải trí thiếu nhi, trò chơi ném bóng gỗ bowling có
+  luật chấm điểm ở mỗi lượt ném gồm tối đa 2 lần ném: Nếu lần 1 hạ gục cả 10 chai
+  gỗ (s1 = 10) thì đạt cú đánh ''STRIKE'' và được thưởng thêm 10 điểm (tổng 20 điểm).
+  Nếu lần 1 chưa đổ hết nhưng tổng cả hai lần hạ gục đủ 10 chai (s1 + s2 = 10) thì
+  đạt cú đánh ''SPARE'' và được thưởng 5 điểm (tổng 15 điểm). Trường hợp còn lại gọi
+  là ''OPEN'' với số điểm bằng s1 + s2. Cho biết s1 và s2, hãy in ra tên cú đánh và
+  tổng điểm.'
+input_format: Một dòng chứa hai số nguyên s1 và s2 cách nhau bởi dấu cách.
+output_format: 'In ra trên một dòng: `<TEN_CU_DANH> <TONG_DIEM>`.'
+constraints_md: '- 0 <= s1 <= 10.
+
+  - 0 <= s2 <= 10 và nếu s1 < 10 thì s1 + s2 <= 10; nếu s1 == 10 thì s2 = 0.'
+hints:
+- Kiểm tra s1 == 10 trước, sau đó s1 + s2 == 10, ngược lại là OPEN.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> str:\n    s1, s2 = a, b\n    if s1 == 10:\n\
+  \        return str('STRIKE 20')\n    elif s1 + s2 == 10:\n        return str('SPARE\
+  \ 15')\n    else:\n        return str(f'OPEN {s1 + s2}')\n"
+reference_b: "def solve(a: int, b: int) -> str:\n    s1 = a\n    s2 = b\n    status,\
+  \ score = ('STRIKE', 20) if s1 == 10 else (('SPARE', 15) if s1 + s2 == 10 else ('OPEN',\
+  \ s1 + s2))\n    return f'{status} {score}'"
+test_cases:
+- input: '10 0
+
+    '
+  is_sample: true
+  explanation: Lần 1 đổ hết 10 chai gỗ là STRIKE với 20 điểm.
+  args_json:
+  - 10
+  - 0
+  expected_json: STRIKE 20
+- input: '7 3
+
+    '
+  is_sample: true
+  explanation: 7 + 3 = 10 chai là SPARE với 15 điểm.
+  args_json:
+  - 7
+  - 3
+  expected_json: SPARE 15
+- input: '4 3
+
+    '
+  is_sample: true
+  explanation: 4 + 3 = 7 chai là OPEN với 7 điểm.
+  args_json:
+  - 4
+  - 3
+  expected_json: OPEN 7
+- input: '0 10
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  - 10
+  expected_json: SPARE 15
+- input: '0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  - 0
+  expected_json: OPEN 0
+- input: '9 1
+
+    '
+  is_hidden: true
+  args_json:
+  - 9
+  - 1
+  expected_json: SPARE 15
+- input: '5 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - 5
+  expected_json: SPARE 15
+- input: '8 1
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - 1
+  expected_json: OPEN 9
+- input: '1 8
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 8
+  expected_json: OPEN 9
+- input: '2 7
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - 7
+  expected_json: OPEN 9
+- input: '6 2
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - 2
+  expected_json: OPEN 8
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: str
+style: function

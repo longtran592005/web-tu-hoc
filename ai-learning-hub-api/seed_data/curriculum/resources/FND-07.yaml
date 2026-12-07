@@ -1,0 +1,40 @@
+module_code: FND-07
+module_title: Hệ điều hành
+updated_at: '2026-11-27T04:03:07.022485+00:00'
+weeks_map:
+  1:
+  - unit_id: bf02815f-da53-47d7-bbdb-9e45fc1170dc
+    video_id: 8duV1LLHHJU
+    title: 'L-1.10: User mode and Kernel mode in operating system in hindi'
+    duration_seconds: 406
+    rationale: 'Video ''L-1.10: User mode and Kernel mode in operating system in hindi''
+      giải thích cụ thể về nội dung tổng quan kiến trúc hệ điều hành, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.'
+    role: primary
+  2:
+  - unit_id: e671d850-db52-498f-ac36-df10cbf5bedd
+    video_id: TxjIlNYRZ5M
+    title: 'L-2.7: Round Robin(RR) CPU Scheduling Algorithm with  Example'
+    duration_seconds: 983
+    rationale: 'Video ''L-2.7: Round Robin(RR) CPU Scheduling Algorithm with  Example''
+      giải thích cụ thể về nội dung lập lịch cpu scheduling, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 0ecf9e66-26b2-4456-88ab-08fcf44b1a58
+    video_id: ph2awKa8r5Y
+    title: Process Synchronization
+    duration_seconds: 1286
+    rationale: Video 'Process Synchronization' giải thích cụ thể về nội dung đồng
+      bộ tiến trình và deadlock, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 762b5829-eebe-4036-8303-22fbab28d549
+    video_id: puobwv1xjqc
+    title: Virtual Memory
+    duration_seconds: 0
+    rationale: Video 'Virtual Memory' giải thích cụ thể về nội dung quản lý bộ nhớ
+      và bộ nhớ ảo, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực
+      hành của tuần 4.
+    role: primary

@@ -1,0 +1,291 @@
+{
+  "generatedAt": "2026-10-27T05:08:02.404Z",
+  "chrome": {
+    "pid": 12296,
+    "port": 55475,
+    "process": {
+      "_events": {},
+      "_eventsCount": 0,
+      "_closesNeeded": 1,
+      "_closesGot": 0,
+      "connected": false,
+      "signalCode": null,
+      "exitCode": null,
+      "killed": false,
+      "spawnfile": "C:/Users/lenovo/AppData/Local/ms-playwright/chromium-1248/chrome-win64/chrome.exe",
+      "_handle": {
+        "pid": 12296
+      },
+      "spawnargs": [
+        "C:/Users/lenovo/AppData/Local/ms-playwright/chromium-1248/chrome-win64/chrome.exe",
+        "--disable-features=Translate,OptimizationHints,MediaRouter,DialMediaRouteProvider,CalculateNativeWinOcclusion,InterestFeedContentSuggestions,CertificateTransparencyComponentUpdater,AutofillServerCommunication,PrivacySandboxSettings4,RenderDocument",
+        "--disable-extensions",
+        "--disable-component-extensions-with-background-pages",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-client-side-phishing-detection",
+        "--disable-sync",
+        "--metrics-recording-only",
+        "--disable-default-apps",
+        "--mute-audio",
+        "--no-default-browser-check",
+        "--no-first-run",
+        "--disable-backgrounding-occluded-windows",
+        "--disable-renderer-backgrounding",
+        "--disable-background-timer-throttling",
+        "--disable-ipc-flooding-protection",
+        "--password-store=basic",
+        "--use-mock-keychain",
+        "--force-fieldtrials=*BackgroundTracing/default/",
+        "--disable-hang-monitor",
+        "--disable-prompt-on-repost",
+        "--disable-domain-reliability",
+        "--propagate-iph-for-testing",
+        "--remote-debugging-port=0",
+        "--user-data-dir=C:\\Users\\lenovo\\AppData\\Local\\Temp\\lighthouse.GiyqHf",
+        "--headless=new",
+        "--no-sandbox",
+        "--disable-gpu",
+        "--disable-dev-shm-usage",
+        "about:blank"
+      ],
+      "pid": 12296,
+      "stdin": null,
+      "stdout": null,
+      "stderr": null,
+      "stdio": [
+        null,
+        null,
+        null
+      ]
+    },
+    "remoteDebuggingPipes": null
+  },
+  "lighthouse": "13.5.0",
+  "runs": {
+    "desktop": {
+      "dashboard": {
+        "scores": {
+          "performance": 61,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 269.071250793457,
+        "lcpMs": 1782.7499726867675,
+        "tbtMs": 742.5419863433838,
+        "cls": 0.0770563112933276,
+        "siMs": 2092.4429956371423,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/dashboard",
+        "fetchTime": "2026-10-27T05:08:09.472Z"
+      },
+      "library": {
+        "scores": {
+          "performance": 67,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 221.57475079345704,
+        "lcpMs": 1495.1422499999999,
+        "tbtMs": 541,
+        "cls": 0.004334141142177982,
+        "siMs": 2310.2052863157223,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/library",
+        "fetchTime": "2026-10-27T05:08:36.046Z"
+      },
+      "video": {
+        "scores": {
+          "performance": 48,
+          "accessibility": 100,
+          "best-practices": 96,
+          "seo": 100
+        },
+        "fcpMs": 216.86495079345704,
+        "lcpMs": 1138.4622500000003,
+        "tbtMs": 8755,
+        "cls": 0.21326459329205502,
+        "siMs": 4988.000214816892,
+        "lcpElement": null,
+        "warnings": [
+          "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+        ],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/video/doc_dsa_youtube_linkedlist",
+        "fetchTime": "2026-10-27T05:08:58.403Z"
+      },
+      "advisor": {
+        "scores": {
+          "performance": 64,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 218.811,
+        "lcpMs": 1178.7613894500735,
+        "tbtMs": 445.5000000000001,
+        "cls": 0.21569360702085588,
+        "siMs": 2055.078486977418,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/advisor",
+        "fetchTime": "2026-10-27T05:11:40.321Z"
+      },
+      "code": {
+        "scores": {
+          "performance": 62,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 215.038,
+        "lcpMs": 1122.6018894500733,
+        "tbtMs": 1571.5,
+        "cls": 0.01873271988023093,
+        "siMs": 2748.901277649339,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/code/cp_c_01",
+        "fetchTime": "2026-10-27T05:11:59.557Z"
+      },
+      "admin-ai": {
+        "scores": {
+          "performance": 87,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 201.655,
+        "lcpMs": 661.9649999999999,
+        "tbtMs": 181.00000000000003,
+        "cls": 0.10117558063932033,
+        "siMs": 2474.943360718486,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/admin/ai",
+        "fetchTime": "2026-10-27T05:17:29.420Z"
+      }
+    },
+    "mobile": {
+      "dashboard": {
+        "scores": {
+          "performance": 46,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 713.5395,
+        "lcpMs": 4828.955189468384,
+        "tbtMs": 4124,
+        "cls": 0.0006696366468707962,
+        "siMs": 7121.150879750497,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/dashboard",
+        "fetchTime": "2026-10-27T05:12:23.954Z"
+      },
+      "library": {
+        "scores": {
+          "performance": 63,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 680.2525,
+        "lcpMs": 3112.87875,
+        "tbtMs": 2428,
+        "cls": 0.0006696366468707962,
+        "siMs": 4284.09802875891,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/library",
+        "fetchTime": "2026-10-27T05:12:48.912Z"
+      },
+      "video": {
+        "scores": {
+          "performance": 33,
+          "accessibility": 100,
+          "best-practices": 77,
+          "seo": 100
+        },
+        "fcpMs": 779.9860000000001,
+        "lcpMs": 5412.371999999999,
+        "tbtMs": 47007.5,
+        "cls": 0.1687295376110908,
+        "siMs": 16020.570513508597,
+        "lcpElement": null,
+        "warnings": [
+          "The page loaded too slowly to finish within the time limit. Results may be incomplete."
+        ],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/video/doc_dsa_youtube_linkedlist",
+        "fetchTime": "2026-10-27T05:13:05.643Z"
+      },
+      "advisor": {
+        "scores": {
+          "performance": 56,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 724.638,
+        "lcpMs": 3910.6694140319823,
+        "tbtMs": 3652.5,
+        "cls": 0.0006696366468707962,
+        "siMs": 4275.890915915024,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/advisor",
+        "fetchTime": "2026-10-27T05:15:48.876Z"
+      },
+      "code": {
+        "scores": {
+          "performance": 51,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 727.477,
+        "lcpMs": 4263.021889450073,
+        "tbtMs": 10549,
+        "cls": 0.0006696366468707962,
+        "siMs": 5374.7647026190825,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/code/cp_c_01",
+        "fetchTime": "2026-10-27T05:16:05.523Z"
+      },
+      "admin-ai": {
+        "scores": {
+          "performance": 79,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100
+        },
+        "fcpMs": 699.889250793457,
+        "lcpMs": 2108.08,
+        "tbtMs": 857.02,
+        "cls": 0.00106315839083922,
+        "siMs": 2175.4550090768416,
+        "lcpElement": null,
+        "warnings": [],
+        "lighthouseVersion": "13.5.0",
+        "finalDisplayedUrl": "http://localhost:3000/vi/admin/ai",
+        "fetchTime": "2026-10-27T05:17:45.356Z"
+      }
+    }
+  }
+}

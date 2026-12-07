@@ -1,0 +1,11 @@
+=== RUNTIME ENDPOINTS COVERAGE (2026-11-24 07:58:06) ===
+
+================================================================================
+BACKEND REAL ENDPOINTS TEST COVERAGE AUDIT — RUNTIME HTTP CALLS (ĐO BẰNG LỜI GỌI HTTP THẬT)
+================================================================================
+Tổng số endpoint THẬT / THẬT-TỐI-THIỂU: 351
+Số endpoint đã có test tích hợp:        351
+Số endpoint CÒN THIẾU test tích hợp:    0
+================================================================================
+
+HOÀN THÀNH: 100% endpoint THẬT đều có test tích hợp! 0 endpoint thiếu.

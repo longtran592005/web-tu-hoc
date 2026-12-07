@@ -1,0 +1,99 @@
+{
+  "frontend": [
+    "cpt_web_html",
+    "cpt_web_css",
+    "cpt_web_js",
+    "cpt_web_dom",
+    "cpt_web_react",
+    "cpt_web_hooks",
+    "cpt_web_rest_api"
+  ],
+  "backend": [
+    "cpt_dsa_complexity",
+    "cpt_dsa_hash",
+    "cpt_db_sql_basic",
+    "cpt_db_join",
+    "cpt_db_index",
+    "cpt_web_rest_api",
+    "cpt_web_auth",
+    "cpt_java_jdbc"
+  ],
+  "fullstack": [
+    "cpt_web_html",
+    "cpt_web_js",
+    "cpt_web_react",
+    "cpt_web_rest_api",
+    "cpt_web_auth",
+    "cpt_db_sql_basic",
+    "cpt_db_join",
+    "cpt_web_deploy"
+  ],
+  "mobile": [
+    "cpt_java_class",
+    "cpt_java_inheritance",
+    "cpt_java_polymorphism",
+    "cpt_java_interface",
+    "cpt_java_collection",
+    "cpt_java_exception",
+    "cpt_web_rest_api"
+  ],
+  "ai-ml": [
+    "cpt_py_syntax",
+    "cpt_py_numpy",
+    "cpt_ai_ml",
+    "cpt_ai_neural",
+    "cpt_ai_eval",
+    "cpt_ai_nlp",
+    "cpt_dsa_complexity"
+  ],
+  "data-engineer": [
+    "cpt_db_sql_basic",
+    "cpt_db_sql_advanced",
+    "cpt_db_join",
+    "cpt_db_index",
+    "cpt_db_normalization",
+    "cpt_py_pandas",
+    "cpt_py_visualization"
+  ],
+  "devops": [
+    "cpt_os_process",
+    "cpt_os_filesystem",
+    "cpt_net_osi",
+    "cpt_net_ip",
+    "cpt_net_security",
+    "cpt_web_deploy",
+    "cpt_py_scripting"
+  ],
+  "testing": [
+    "cpt_c_debug",
+    "cpt_db_sql_basic",
+    "cpt_web_js",
+    "cpt_java_exception",
+    "cpt_web_deploy",
+    "cpt_dsa_complexity"
+  ],
+  "security": [
+    "cpt_net_security",
+    "cpt_net_transport",
+    "cpt_net_ip",
+    "cpt_web_auth",
+    "cpt_os_process",
+    "cpt_os_filesystem",
+    "cpt_db_transaction"
+  ],
+  "game-dev": [
+    "cpt_dsa_graph",
+    "cpt_dsa_dp",
+    "cpt_java_polymorphism",
+    "cpt_ai_agents",
+    "cpt_dsa_complexity"
+  ],
+  "embedded": [
+    "cpt_c_syntax",
+    "cpt_c_pointer",
+    "cpt_c_malloc",
+    "cpt_c_struct",
+    "cpt_os_process",
+    "cpt_os_scheduling"
+  ]
+}

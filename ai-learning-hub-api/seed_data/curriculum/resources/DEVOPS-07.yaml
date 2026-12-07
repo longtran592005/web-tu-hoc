@@ -1,0 +1,137 @@
+module_code: DEVOPS-07
+module_title: Dự án
+updated_at: '2026-11-26T13:02:00.269503+00:00'
+resource_sets:
+- id: devops07-vs-1
+  kind: video_series
+  title: DevOps & Cloud Infrastructure Tutorial (DEVOPS-07)
+  creator: TechWorld with Nana
+  url: https://www.youtube.com/playlist?list=PLy7NrYWoggjwPggqtFsI_zMAwvG0SqYCb
+  language: en
+  level: intermediate
+  is_default: true
+  quality_note: 'Học DevOps bài bản: Linux, Container, Kubernetes, CI/CD và kiến trúc
+    Microservices.'
+  unit_count: 33
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Video bài giảng 1-3 giải thích trực quan chủ đề: Dự án - Phần 1:
+        Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Video bài giảng 4-6 giải thích trực quan chủ đề: Dự án - Phần 2:
+        Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Video bài giảng 7-9 giải thích trực quan chủ đề: Dự án - Phần 3:
+        Kỹ năng & Thực hành chuyên sâu'
+- id: devops07-vs-2
+  kind: video_series
+  title: Complete DevOps Bootcamp (DEVOPS-07)
+  creator: Kunal Kushwaha
+  url: https://www.youtube.com/playlist?list=PL9gnSGHSqcnqFfl_V3k1cQ4aXncmQZ18K
+  language: en
+  level: intermediate
+  is_default: false
+  quality_note: 'Khóa học DevOps toàn diện: Git, Docker, Kubernetes, Terraform và
+    Cloud Automation.'
+  unit_count: 9
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Chuỗi video thực hành 1-3 minh họa bài tập tuần 1: Dự án - Phần
+        1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Chuỗi video thực hành 4-6 minh họa bài tập tuần 2: Dự án - Phần
+        2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Chuỗi video thực hành 7-9 minh họa bài tập tuần 3: Dự án - Phần
+        3: Kỹ năng & Thực hành chuyên sâu'
+- id: devops07-tb-1
+  kind: textbook
+  title: Kubernetes Documentation (Official) (DEVOPS-07)
+  creator: Cloud Native Computing Foundation (CNCF)
+  url: https://kubernetes.io/docs/home/
+  language: en
+  level: advanced
+  is_default: true
+  quality_note: Đặc tả chuẩn mực về điều phối container và quản trị cụm Kubernetes.
+  unit_count: 6
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Chương 1-2 trong tài liệu chính thức bao quát: Dự án - Phần 1: Kỹ
+        năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Chương 3-4 trong tài liệu chính thức bao quát: Dự án - Phần 2: Kỹ
+        năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Chương 5-6 trong tài liệu chính thức bao quát: Dự án - Phần 3: Kỹ
+        năng & Thực hành chuyên sâu'
+- id: devops07-doc-2
+  kind: docs
+  title: Terraform Documentation & Tutorials (DEVOPS-07)
+  creator: HashiCorp
+  url: https://developer.hashicorp.com/terraform/docs
+  language: en
+  level: intermediate
+  is_default: false
+  quality_note: Cẩm nang Quản lý Hạ tầng dưới dạng Mã nguồn (Infrastructure as Code
+    - IaC).
+  unit_count: 6
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Phần chuyên khảo 1-2 hướng dẫn chuyên sâu: Dự án - Phần 1: Kỹ năng
+        & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Phần chuyên khảo 3-4 hướng dẫn chuyên sâu: Dự án - Phần 2: Kỹ năng
+        & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Phần chuyên khảo 5-6 hướng dẫn chuyên sâu: Dự án - Phần 3: Kỹ năng
+        & Thực hành chuyên sâu'
+- id: devops07-sys-textbook
+  kind: system_textbook
+  title: 'Giáo trình Hệ thống: Dự án'
+  creator: Hệ thống Tự học ALH (AI hỗ trợ biên soạn)
+  url: null
+  language: vi
+  level: intermediate
+  is_default: false
+  quality_note: 'Giáo trình nội bộ theo sát toàn diện đề cương môn DEVOPS-07: Dự án.'
+  unit_count: 3
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 1
+      rationale: 'Chương 1: Dự án - Phần 1: Kỹ năng & Thực hành chuyên sâu (Giáo trình
+        độc quyền hệ thống)'
+    2:
+      unit_from: 2
+      unit_to: 2
+      rationale: 'Chương 2: Dự án - Phần 2: Kỹ năng & Thực hành chuyên sâu (Giáo trình
+        độc quyền hệ thống)'
+    3:
+      unit_from: 3
+      unit_to: 3
+      rationale: 'Chương 3: Dự án - Phần 3: Kỹ năng & Thực hành chuyên sâu (Giáo trình
+        độc quyền hệ thống)'

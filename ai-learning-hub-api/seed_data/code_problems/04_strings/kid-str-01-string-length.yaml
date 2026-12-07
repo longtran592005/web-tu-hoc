@@ -1,0 +1,117 @@
+slug: kid-str-01-string-length
+title: Đo độ dài tên gọi thân thương
+difficulty: easy
+topic_tags:
+- chuỗi
+- cơ-bản
+- độ-dài
+module_code: FND-09
+week_number: 4
+statement_md: Trong ngày hội giao lưu kết bạn, các bạn nhỏ viết tên của mình lên thẻ
+  tên cài áo. Bạn lớp trưởng muốn biết tên của mỗi bạn dài bao nhiêu ký tự để chọn
+  cỡ giấy in thẻ phù hợp. Cho một chuỗi ký tự s biểu diễn tên hoặc biệt danh của bạn
+  nhỏ (không chứa dấu cách), hãy in ra độ dài của chuỗi đó.
+input_format: Một dòng duy nhất chứa chuỗi ký tự s không có khoảng trắng.
+output_format: In ra một số nguyên là số lượng ký tự của chuỗi s.
+constraints_md: '- 1 <= len(s) <= 100.
+
+  - s chỉ gồm các chữ cái in hoa và in thường tiếng Anh.'
+hints:
+- Trong Python em có thể dùng hàm len(s) để đếm số ký tự.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> int:\n    return len(s)"
+reference_b: "def solve(s: str) -> int:\n    cnt = 0\n    for c in s:\n        cnt\
+  \ += 1\n    return cnt"
+test_cases:
+- input: 'Hello
+
+    '
+  is_sample: true
+  explanation: Chuỗi 'Hello' có 5 ký tự.
+  args_json:
+  - Hello
+  expected_json: 5
+- input: 'A
+
+    '
+  is_sample: true
+  explanation: Chuỗi 'A' có độ dài là 1.
+  args_json:
+  - A
+  expected_json: 1
+- input: 'Python
+
+    '
+  is_sample: true
+  explanation: Chuỗi 'Python' có 6 ký tự.
+  args_json:
+  - Python
+  expected_json: 6
+- input: 'Na
+
+    '
+  is_hidden: true
+  args_json:
+  - Na
+  expected_json: 2
+- input: 'ThoTrang
+
+    '
+  is_hidden: true
+  args_json:
+  - ThoTrang
+  expected_json: 8
+- input: 'MeoConDangYeu
+
+    '
+  is_hidden: true
+  args_json:
+  - MeoConDangYeu
+  expected_json: 13
+- input: 'ProgrammingIsFun
+
+    '
+  is_hidden: true
+  args_json:
+  - ProgrammingIsFun
+  expected_json: 16
+- input: 'Supercalifragilistic
+
+    '
+  is_hidden: true
+  args_json:
+  - Supercalifragilistic
+  expected_json: 20
+- input: 'AntigravityLearningPlatform
+
+    '
+  is_hidden: true
+  args_json:
+  - AntigravityLearningPlatform
+  expected_json: 27
+- input: 'Z
+
+    '
+  is_hidden: true
+  args_json:
+  - Z
+  expected_json: 1
+- input: 'AbCdEfGhIjKlMnOpQrStUvWxYz
+
+    '
+  is_hidden: true
+  args_json:
+  - AbCdEfGhIjKlMnOpQrStUvWxYz
+  expected_json: 26
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: int
+style: function

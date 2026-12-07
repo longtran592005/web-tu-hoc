@@ -1,0 +1,123 @@
+slug: kid-io-06-change-money
+title: Tiền thừa khi đi siêu thị
+difficulty: easy
+topic_tags:
+- số-học
+- phép-trừ
+- tiền-tệ
+module_code: FND-09
+week_number: 1
+description: Bé Bi được mẹ nhờ cầm tờ tiền mệnh giá P đồng ra cửa hàng tiện lợi mua
+  bánh sữa. Tổng hóa đơn tiền hàng là C đồng (với C <= P). Cô thu ngân sẽ trả lại
+  cho Bi số tiền thừa là bao nhiêu?
+input_format: Một dòng chứa hai số nguyên dương P và C cách nhau một dấu cách.
+output_format: Một số nguyên duy nhất là số tiền thừa cô thu ngân trả lại cho Bi.
+constraints: '- 1000 <= C <= P <= 10^7'
+hints:
+- Tiền thừa = Tiền đưa - Tổng hóa đơn.
+starter_code:
+  python: "def solve(a: int, b: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> int:\n    p = a\n    c = b\n    return\
+  \ p - c"
+reference_b: "def solve(a: int, b: int) -> int:\n    p = a\n    c = b\n    diff =\
+  \ p - c\n    return str(diff)"
+test_cases:
+- input: '50000 32000
+
+    '
+  is_sample: true
+  explanation: 50000 - 32000 = 18000 đồng tiền thừa.
+  args_json:
+  - 50000
+  - 32000
+  expected_json: 18000
+- input: '100000 100000
+
+    '
+  is_sample: true
+  explanation: Đưa vừa đủ tiền nên tiền thừa là 0 đồng.
+  args_json:
+  - 100000
+  - 100000
+  expected_json: 0
+- input: '20000 15500
+
+    '
+  is_sample: true
+  explanation: 20000 - 15500 = 4500 đồng.
+  args_json:
+  - 20000
+  - 15500
+  expected_json: 4500
+- input: '1000 1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  - 1000
+  expected_json: 0
+- input: '500000 125000
+
+    '
+  is_hidden: true
+  args_json:
+  - 500000
+  - 125000
+  expected_json: 375000
+- input: '10000000 9999000
+
+    '
+  is_hidden: true
+  args_json:
+  - 10000000
+  - 9999000
+  expected_json: 1000
+- input: '200000 45000
+
+    '
+  is_hidden: true
+  args_json:
+  - 200000
+  - 45000
+  expected_json: 155000
+- input: '10000 8000
+
+    '
+  is_hidden: true
+  args_json:
+  - 10000
+  - 8000
+  expected_json: 2000
+- input: '50000 49999
+
+    '
+  is_hidden: true
+  args_json:
+  - 50000
+  - 49999
+  expected_json: 1
+- input: '2000000 1500000
+
+    '
+  is_hidden: true
+  args_json:
+  - 2000000
+  - 1500000
+  expected_json: 500000
+- input: '75000 50000
+
+    '
+  is_hidden: true
+  args_json:
+  - 75000
+  - 50000
+  expected_json: 25000
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: int
+style: function

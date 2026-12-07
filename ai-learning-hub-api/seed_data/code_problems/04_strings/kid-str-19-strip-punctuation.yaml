@@ -1,0 +1,116 @@
+slug: kid-str-19-strip-punctuation
+title: Bỏ dấu chấm kết thúc câu
+difficulty: easy
+topic_tags:
+- chuỗi
+- xử-lý-chuỗi
+- cắt-chuỗi
+module_code: FND-09
+week_number: 4
+statement_md: Trong một hệ thống đọc truyện tự động, câu văn cuối thường bị dính các
+  dấu chấm câu như dấu chấm '.', dấu chấm than '!', dấu hỏi '?' ở cuối cùng. Để lấy
+  nội dung cốt lõi của câu, hệ thống cần loại bỏ ký tự dấu câu đó nếu nó nằm ở vị
+  trí cuối cùng của câu s. Cho một câu s, nếu ký tự cuối cùng là '.', '!' hoặc '?'
+  thì hãy bỏ đi, ngược lại giữ nguyên.
+input_format: Một dòng chứa chuỗi ký tự s.
+output_format: In ra chuỗi sau khi đã loại bỏ dấu chấm câu ở cuối (nếu có).
+constraints_md: '- 1 <= len(s) <= 150.'
+hints:
+- Kiểm tra s[-1] in '.!?' và lấy lát cắt s[:-1].
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    if s and s[-1] in '.!?':\n        return\
+  \ str(s[:-1])\n    else:\n        return str(s)\n"
+reference_b: "def solve(s: str) -> str:\n    return s.rstrip('.!?')"
+test_cases:
+- input: 'Xin chao.
+
+    '
+  is_sample: true
+  explanation: Bỏ dấu '.' ở cuối thành 'Xin chao'.
+  args_json:
+  - Xin chao.
+  expected_json: Xin chao
+- input: 'Tuyet voi qua!
+
+    '
+  is_sample: true
+  explanation: Bỏ dấu '!' thành 'Tuyet voi qua'.
+  args_json:
+  - Tuyet voi qua!
+  expected_json: Tuyet voi qua
+- input: 'Ban ten la gi?
+
+    '
+  is_sample: true
+  explanation: Bỏ dấu '?' thành 'Ban ten la gi'.
+  args_json:
+  - Ban ten la gi?
+  expected_json: Ban ten la gi
+- input: 'Khong co dau cau
+
+    '
+  is_hidden: true
+  args_json:
+  - Khong co dau cau
+  expected_json: Khong co dau cau
+- input: 'A.
+
+    '
+  is_hidden: true
+  args_json:
+  - A.
+  expected_json: A
+- input: 'Hello!
+
+    '
+  is_hidden: true
+  args_json:
+  - Hello!
+  expected_json: Hello
+- input: 'Why?
+
+    '
+  is_hidden: true
+  args_json:
+  - Why?
+  expected_json: Why
+- input: 'Good job.
+
+    '
+  is_hidden: true
+  args_json:
+  - Good job.
+  expected_json: Good job
+- input: 'Wow!
+
+    '
+  is_hidden: true
+  args_json:
+  - Wow!
+  expected_json: Wow
+- input: 'Yes
+
+    '
+  is_hidden: true
+  args_json:
+  - 'Yes'
+  expected_json: 'Yes'
+- input: 'Done.
+
+    '
+  is_hidden: true
+  args_json:
+  - Done.
+  expected_json: Done
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

@@ -1,0 +1,534 @@
+[
+  {
+    "id": "cpt_dsa_complexity",
+    "slug": "dsa-complexity",
+    "courseId": "crs_dsa",
+    "name": "Phân tích độ phức tạp",
+    "nameEn": "Complexity analysis"
+  },
+  {
+    "id": "cpt_dsa_list",
+    "slug": "dsa-linked-list",
+    "courseId": "crs_dsa",
+    "name": "Danh sách liên kết",
+    "nameEn": "Linked list"
+  },
+  {
+    "id": "cpt_dsa_stack_queue",
+    "slug": "dsa-stack-queue",
+    "courseId": "crs_dsa",
+    "name": "Ngăn xếp và hàng đợi",
+    "nameEn": "Stack and queue"
+  },
+  {
+    "id": "cpt_dsa_tree",
+    "slug": "dsa-tree",
+    "courseId": "crs_dsa",
+    "name": "Cây và duyệt cây",
+    "nameEn": "Trees and traversal"
+  },
+  {
+    "id": "cpt_dsa_bst",
+    "slug": "dsa-bst",
+    "courseId": "crs_dsa",
+    "name": "Cây nhị phân tìm kiếm",
+    "nameEn": "Binary search tree"
+  },
+  {
+    "id": "cpt_dsa_hash",
+    "slug": "dsa-hash",
+    "courseId": "crs_dsa",
+    "name": "Bảng băm",
+    "nameEn": "Hash table"
+  },
+  {
+    "id": "cpt_dsa_sort_search",
+    "slug": "dsa-sorting",
+    "courseId": "crs_dsa",
+    "name": "Sắp xếp và tìm kiếm",
+    "nameEn": "Sorting and searching"
+  },
+  {
+    "id": "cpt_dsa_graph",
+    "slug": "dsa-graph",
+    "courseId": "crs_dsa",
+    "name": "Đồ thị, BFS và DFS",
+    "nameEn": "Graphs, BFS and DFS"
+  },
+  {
+    "id": "cpt_dsa_shortest_path",
+    "slug": "dsa-dijkstra",
+    "courseId": "crs_dsa",
+    "name": "Đường đi ngắn nhất (Dijkstra)",
+    "nameEn": "Shortest path (Dijkstra)"
+  },
+  {
+    "id": "cpt_dsa_dp",
+    "slug": "dsa-dp",
+    "courseId": "crs_dsa",
+    "name": "Quy hoạch động",
+    "nameEn": "Dynamic programming"
+  },
+  {
+    "id": "cpt_db_model",
+    "slug": "db-relational-model",
+    "courseId": "crs_db",
+    "name": "Mô hình quan hệ",
+    "nameEn": "Relational model"
+  },
+  {
+    "id": "cpt_db_algebra",
+    "slug": "db-relational-algebra",
+    "courseId": "crs_db",
+    "name": "Đại số quan hệ",
+    "nameEn": "Relational algebra"
+  },
+  {
+    "id": "cpt_db_sql_basic",
+    "slug": "db-sql-basic",
+    "courseId": "crs_db",
+    "name": "SQL cơ bản",
+    "nameEn": "Basic SQL"
+  },
+  {
+    "id": "cpt_db_join",
+    "slug": "db-sql-join",
+    "courseId": "crs_db",
+    "name": "Kết nối bảng (JOIN)",
+    "nameEn": "SQL joins"
+  },
+  {
+    "id": "cpt_db_sql_advanced",
+    "slug": "db-sql-advanced",
+    "courseId": "crs_db",
+    "name": "Truy vấn nâng cao",
+    "nameEn": "Advanced SQL"
+  },
+  {
+    "id": "cpt_db_normalization",
+    "slug": "db-normalization",
+    "courseId": "crs_db",
+    "name": "Chuẩn hoá dữ liệu",
+    "nameEn": "Normalization"
+  },
+  {
+    "id": "cpt_db_transaction",
+    "slug": "db-transaction",
+    "courseId": "crs_db",
+    "name": "Giao dịch và ACID",
+    "nameEn": "Transactions and ACID"
+  },
+  {
+    "id": "cpt_db_index",
+    "slug": "db-index",
+    "courseId": "crs_db",
+    "name": "Chỉ mục và tối ưu truy vấn",
+    "nameEn": "Indexing and query tuning"
+  },
+  {
+    "id": "cpt_net_osi",
+    "slug": "net-osi",
+    "courseId": "crs_net",
+    "name": "Mô hình OSI và TCP/IP",
+    "nameEn": "OSI and TCP/IP models"
+  },
+  {
+    "id": "cpt_net_application",
+    "slug": "net-application",
+    "courseId": "crs_net",
+    "name": "Tầng ứng dụng (HTTP, DNS)",
+    "nameEn": "Application layer"
+  },
+  {
+    "id": "cpt_net_transport",
+    "slug": "net-transport-tcp",
+    "courseId": "crs_net",
+    "name": "TCP, UDP và điều khiển tắc nghẽn",
+    "nameEn": "TCP and UDP"
+  },
+  {
+    "id": "cpt_net_ip",
+    "slug": "net-ip-subnet",
+    "courseId": "crs_net",
+    "name": "Địa chỉ IP và chia mạng con",
+    "nameEn": "IP addressing and subnetting"
+  },
+  {
+    "id": "cpt_net_routing",
+    "slug": "net-routing",
+    "courseId": "crs_net",
+    "name": "Định tuyến",
+    "nameEn": "Routing"
+  },
+  {
+    "id": "cpt_net_link",
+    "slug": "net-link-ethernet",
+    "courseId": "crs_net",
+    "name": "Tầng liên kết và Ethernet",
+    "nameEn": "Link layer and Ethernet"
+  },
+  {
+    "id": "cpt_net_wireless",
+    "slug": "net-wireless",
+    "courseId": "crs_net",
+    "name": "Mạng không dây",
+    "nameEn": "Wireless networks"
+  },
+  {
+    "id": "cpt_net_security",
+    "slug": "net-security",
+    "courseId": "crs_net",
+    "name": "An toàn mạng",
+    "nameEn": "Network security"
+  },
+  {
+    "id": "cpt_os_process",
+    "slug": "os-process",
+    "courseId": "crs_os",
+    "name": "Tiến trình và lời gọi hệ thống",
+    "nameEn": "Processes and system calls"
+  },
+  {
+    "id": "cpt_os_thread",
+    "slug": "os-thread",
+    "courseId": "crs_os",
+    "name": "Luồng (thread)",
+    "nameEn": "Threads"
+  },
+  {
+    "id": "cpt_os_scheduling",
+    "slug": "os-scheduling",
+    "courseId": "crs_os",
+    "name": "Định thời CPU",
+    "nameEn": "CPU scheduling"
+  },
+  {
+    "id": "cpt_os_sync",
+    "slug": "os-sync",
+    "courseId": "crs_os",
+    "name": "Đồng bộ hoá tiến trình",
+    "nameEn": "Process synchronization"
+  },
+  {
+    "id": "cpt_os_deadlock",
+    "slug": "os-deadlock",
+    "courseId": "crs_os",
+    "name": "Bế tắc (deadlock)",
+    "nameEn": "Deadlock"
+  },
+  {
+    "id": "cpt_os_memory",
+    "slug": "os-memory",
+    "courseId": "crs_os",
+    "name": "Quản lý bộ nhớ",
+    "nameEn": "Memory management"
+  },
+  {
+    "id": "cpt_os_virtual_memory",
+    "slug": "os-virtual-memory",
+    "courseId": "crs_os",
+    "name": "Bộ nhớ ảo",
+    "nameEn": "Virtual memory"
+  },
+  {
+    "id": "cpt_os_filesystem",
+    "slug": "os-filesystem",
+    "courseId": "crs_os",
+    "name": "Hệ thống tập tin và nhập xuất",
+    "nameEn": "File systems and I/O"
+  },
+  {
+    "id": "cpt_c_syntax",
+    "slug": "c-syntax",
+    "courseId": "crs_c",
+    "name": "Cú pháp C cơ bản",
+    "nameEn": "C syntax basics"
+  },
+  {
+    "id": "cpt_c_function",
+    "slug": "c-function",
+    "courseId": "crs_c",
+    "name": "Hàm và đệ quy",
+    "nameEn": "Functions and recursion"
+  },
+  {
+    "id": "cpt_c_array_string",
+    "slug": "c-array-string",
+    "courseId": "crs_c",
+    "name": "Mảng và chuỗi",
+    "nameEn": "Arrays and strings"
+  },
+  {
+    "id": "cpt_c_pointer",
+    "slug": "c-pointer",
+    "courseId": "crs_c",
+    "name": "Con trỏ",
+    "nameEn": "Pointers"
+  },
+  {
+    "id": "cpt_c_struct",
+    "slug": "c-struct",
+    "courseId": "crs_c",
+    "name": "Struct và union",
+    "nameEn": "Structs and unions"
+  },
+  {
+    "id": "cpt_c_malloc",
+    "slug": "c-malloc",
+    "courseId": "crs_c",
+    "name": "Cấp phát động",
+    "nameEn": "Dynamic allocation"
+  },
+  {
+    "id": "cpt_c_file",
+    "slug": "c-file-io",
+    "courseId": "crs_c",
+    "name": "Tệp và tiền xử lý",
+    "nameEn": "File I/O and preprocessor"
+  },
+  {
+    "id": "cpt_c_debug",
+    "slug": "c-debug",
+    "courseId": "crs_c",
+    "name": "Gỡ lỗi và kỹ thuật tốt",
+    "nameEn": "Debugging and good practices"
+  },
+  {
+    "id": "cpt_java_class",
+    "slug": "java-class",
+    "courseId": "crs_java",
+    "name": "Lớp và đối tượng",
+    "nameEn": "Classes and objects"
+  },
+  {
+    "id": "cpt_java_inheritance",
+    "slug": "java-inheritance",
+    "courseId": "crs_java",
+    "name": "Kế thừa",
+    "nameEn": "Inheritance"
+  },
+  {
+    "id": "cpt_java_polymorphism",
+    "slug": "java-polymorphism",
+    "courseId": "crs_java",
+    "name": "Đa hình",
+    "nameEn": "Polymorphism"
+  },
+  {
+    "id": "cpt_java_interface",
+    "slug": "java-interface",
+    "courseId": "crs_java",
+    "name": "Giao diện và lớp trừu tượng",
+    "nameEn": "Interfaces and abstract classes"
+  },
+  {
+    "id": "cpt_java_collection",
+    "slug": "java-collection",
+    "courseId": "crs_java",
+    "name": "Collection và Generic",
+    "nameEn": "Collections and generics"
+  },
+  {
+    "id": "cpt_java_exception",
+    "slug": "java-exception",
+    "courseId": "crs_java",
+    "name": "Xử lý ngoại lệ",
+    "nameEn": "Exception handling"
+  },
+  {
+    "id": "cpt_java_io",
+    "slug": "java-io",
+    "courseId": "crs_java",
+    "name": "Nhập xuất và tuần tự hoá",
+    "nameEn": "Java I/O and serialization"
+  },
+  {
+    "id": "cpt_java_thread",
+    "slug": "java-thread",
+    "courseId": "crs_java",
+    "name": "Đa luồng trong Java",
+    "nameEn": "Java multithreading"
+  },
+  {
+    "id": "cpt_java_jdbc",
+    "slug": "java-jdbc",
+    "courseId": "crs_java",
+    "name": "JDBC và mẫu thiết kế",
+    "nameEn": "JDBC and design patterns"
+  },
+  {
+    "id": "cpt_web_html",
+    "slug": "web-html",
+    "courseId": "crs_web",
+    "name": "HTML và cấu trúc trang",
+    "nameEn": "HTML and page structure"
+  },
+  {
+    "id": "cpt_web_css",
+    "slug": "web-css",
+    "courseId": "crs_web",
+    "name": "CSS và bố cục hiện đại",
+    "nameEn": "CSS and modern layout"
+  },
+  {
+    "id": "cpt_web_js",
+    "slug": "web-javascript",
+    "courseId": "crs_web",
+    "name": "JavaScript cơ bản",
+    "nameEn": "JavaScript basics"
+  },
+  {
+    "id": "cpt_web_dom",
+    "slug": "web-dom",
+    "courseId": "crs_web",
+    "name": "DOM và sự kiện",
+    "nameEn": "DOM and events"
+  },
+  {
+    "id": "cpt_web_react",
+    "slug": "web-react",
+    "courseId": "crs_web",
+    "name": "React và thành phần",
+    "nameEn": "React components"
+  },
+  {
+    "id": "cpt_web_hooks",
+    "slug": "web-react-hooks",
+    "courseId": "crs_web",
+    "name": "React hooks",
+    "nameEn": "React hooks"
+  },
+  {
+    "id": "cpt_web_rest_api",
+    "slug": "web-rest-api",
+    "courseId": "crs_web",
+    "name": "REST API",
+    "nameEn": "REST API"
+  },
+  {
+    "id": "cpt_web_auth",
+    "slug": "web-auth",
+    "courseId": "crs_web",
+    "name": "Xác thực và bảo mật web",
+    "nameEn": "Web authentication and security"
+  },
+  {
+    "id": "cpt_web_deploy",
+    "slug": "web-deploy",
+    "courseId": "crs_web",
+    "name": "Triển khai và tối ưu",
+    "nameEn": "Deployment and optimization"
+  },
+  {
+    "id": "cpt_py_syntax",
+    "slug": "py-syntax",
+    "courseId": "crs_py",
+    "name": "Cú pháp Python",
+    "nameEn": "Python syntax"
+  },
+  {
+    "id": "cpt_py_collections",
+    "slug": "py-collections",
+    "courseId": "crs_py",
+    "name": "Cấu trúc dữ liệu trong Python",
+    "nameEn": "Python data structures"
+  },
+  {
+    "id": "cpt_py_module",
+    "slug": "py-module-file",
+    "courseId": "crs_py",
+    "name": "Module, tệp và ngoại lệ",
+    "nameEn": "Modules, files and exceptions"
+  },
+  {
+    "id": "cpt_py_oop",
+    "slug": "py-oop",
+    "courseId": "crs_py",
+    "name": "Lập trình hướng đối tượng trong Python",
+    "nameEn": "OOP in Python"
+  },
+  {
+    "id": "cpt_py_numpy",
+    "slug": "py-numpy",
+    "courseId": "crs_py",
+    "name": "NumPy",
+    "nameEn": "NumPy"
+  },
+  {
+    "id": "cpt_py_pandas",
+    "slug": "py-pandas",
+    "courseId": "crs_py",
+    "name": "pandas",
+    "nameEn": "pandas"
+  },
+  {
+    "id": "cpt_py_visualization",
+    "slug": "py-visualization",
+    "courseId": "crs_py",
+    "name": "Trực quan hoá dữ liệu",
+    "nameEn": "Data visualization"
+  },
+  {
+    "id": "cpt_py_scripting",
+    "slug": "py-scripting",
+    "courseId": "crs_py",
+    "name": "Tự động hoá và scripting",
+    "nameEn": "Automation scripting"
+  },
+  {
+    "id": "cpt_ai_agents",
+    "slug": "ai-agents",
+    "courseId": "crs_ai",
+    "name": "Tác tử và môi trường",
+    "nameEn": "Agents and environments"
+  },
+  {
+    "id": "cpt_ai_search",
+    "slug": "ai-search",
+    "courseId": "crs_ai",
+    "name": "Tìm kiếm mù và có thông tin",
+    "nameEn": "Search algorithms"
+  },
+  {
+    "id": "cpt_ai_logic",
+    "slug": "ai-logic",
+    "courseId": "crs_ai",
+    "name": "Logic và biểu diễn tri thức",
+    "nameEn": "Logic and knowledge representation"
+  },
+  {
+    "id": "cpt_ai_ml",
+    "slug": "ai-ml-supervised",
+    "courseId": "crs_ai",
+    "name": "Học có giám sát",
+    "nameEn": "Supervised learning"
+  },
+  {
+    "id": "cpt_ai_eval",
+    "slug": "ai-model-eval",
+    "courseId": "crs_ai",
+    "name": "Đánh giá mô hình",
+    "nameEn": "Model evaluation"
+  },
+  {
+    "id": "cpt_ai_neural",
+    "slug": "ai-neural-net",
+    "courseId": "crs_ai",
+    "name": "Mạng nơ-ron và học sâu",
+    "nameEn": "Neural networks and deep learning"
+  },
+  {
+    "id": "cpt_ai_nlp",
+    "slug": "ai-nlp",
+    "courseId": "crs_ai",
+    "name": "Xử lý ngôn ngữ tự nhiên",
+    "nameEn": "Natural language processing"
+  },
+  {
+    "id": "cpt_ai_llm",
+    "slug": "ai-llm",
+    "courseId": "crs_ai",
+    "name": "Mô hình ngôn ngữ lớn & GenAI",
+    "nameEn": "Large language models & GenAI"
+  }
+]

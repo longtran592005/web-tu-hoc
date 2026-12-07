@@ -1,0 +1,132 @@
+slug: kid-io-27-split-bill-equally
+title: Chia tiền ăn kem
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: Nhóm bốn bạn nhỏ cùng nhau đi ăn kem hết tổng cộng T đồng. Bốn bạn đồng
+  ý chia đều số tiền này cho mỗi người trả như nhau. Hãy tính số tiền mỗi bạn phải
+  góp.
+input_format: Một số nguyên dương T là tổng tiền kem (chia hết cho 4).
+output_format: Một số nguyên duy nhất là phần tiền mỗi bạn cần trả.
+constraints: '- 4000 <= T <= 10^6
+
+  - T chia hết cho 4'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    t = n\n    return t // 4"
+reference_b: "def solve(n: int) -> int:\n    t = n\n    return int(t / 4)"
+test_cases:
+- ord: 1
+  input: '40000
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''40000'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 40000
+  expected_json: 10000
+- ord: 2
+  input: '64000
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''64000'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 64000
+  expected_json: 16000
+- ord: 3
+  input: '8000
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''8000'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 8000
+  expected_json: 2000
+- ord: 4
+  input: '4000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4000
+  expected_json: 1000
+- ord: 5
+  input: '12000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 12000
+  expected_json: 3000
+- ord: 6
+  input: '20000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 20000
+  expected_json: 5000
+- ord: 7
+  input: '500000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 500000
+  expected_json: 125000
+- ord: 8
+  input: '100000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100000
+  expected_json: 25000
+- ord: 9
+  input: '160000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 160000
+  expected_json: 40000
+- ord: 10
+  input: '240000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 240000
+  expected_json: 60000
+- ord: 11
+  input: '320000
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 320000
+  expected_json: 80000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

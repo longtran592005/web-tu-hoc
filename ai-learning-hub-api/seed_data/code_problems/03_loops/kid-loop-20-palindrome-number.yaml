@@ -1,0 +1,121 @@
+slug: kid-loop-20-palindrome-number
+title: Số đối xứng cánh bướm
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- đối-xứng
+module_code: FND-09
+week_number: 3
+statement_md: 'Đôi cánh bướm trong khu vườn hoa có hai bên họa tiết giống hệt nhau.
+  Trong toán học, một số nguyên dương được gọi là ''số đối xứng'' (palindrome) nếu
+  đọc từ trái sang phải hay từ phải sang trái đều ra cùng một số (ví dụ: 121, 1331,
+  7). Cho một số nguyên dương n, hãy kiểm tra xem n có phải là số đối xứng không.
+  In ''YES'' nếu đúng, ngược lại in ''NO''.'
+input_format: Một số nguyên dương n.
+output_format: In ra `YES` nếu n đối xứng, ngược lại in `NO`.
+constraints_md: '- 1 <= n <= 10^12.'
+hints:
+- So sánh chuỗi s với chuỗi đảo ngược s[::-1].
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    s = str(n)\n    return str('YES' if s\
+  \ == s[::-1] else 'NO')\n"
+reference_b: "def solve(n: int) -> str:\n    orig = n\n    rev = 0\n    while n >\
+  \ 0:\n        rev = rev * 10 + n % 10\n        n //= 10\n    return 'YES' if rev\
+  \ == orig else 'NO'"
+test_cases:
+- input: '121
+
+    '
+  is_sample: true
+  explanation: 121 đọc ngược lại vẫn là 121 -> YES.
+  args_json:
+  - 121
+  expected_json: 'YES'
+- input: '123
+
+    '
+  is_sample: true
+  explanation: 123 đọc ngược là 321 khác 123 -> NO.
+  args_json:
+  - 123
+  expected_json: 'NO'
+- input: '1331
+
+    '
+  is_sample: true
+  explanation: 1331 là số đối xứng -> YES.
+  args_json:
+  - 1331
+  expected_json: 'YES'
+- input: '5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: 'YES'
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 'NO'
+- input: '99
+
+    '
+  is_hidden: true
+  args_json:
+  - 99
+  expected_json: 'YES'
+- input: '1001
+
+    '
+  is_hidden: true
+  args_json:
+  - 1001
+  expected_json: 'YES'
+- input: '12321
+
+    '
+  is_hidden: true
+  args_json:
+  - 12321
+  expected_json: 'YES'
+- input: '12345
+
+    '
+  is_hidden: true
+  args_json:
+  - 12345
+  expected_json: 'NO'
+- input: '1000000001
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000000001
+  expected_json: 'YES'
+- input: '123454321
+
+    '
+  is_hidden: true
+  args_json:
+  - 123454321
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function
+reference_c: "def solve(n: int) -> str:\n    # Two-pointer digit list comparison\n\
+  \    ds = list(str(n))\n    l, r = 0, len(ds) - 1\n    while l < r:\n        if\
+  \ ds[l] != ds[r]: return 'NO'\n        l += 1; r -= 1\n    return 'YES'\n"

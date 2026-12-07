@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+pytest.ini
+reports
+README.md
+sec_audit.md
+tests
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,77 @@
+module_code: FND-03
+module_title: Cấu trúc dữ liệu & Giải thuật
+updated_at: '2026-11-27T04:03:06.864129+00:00'
+weeks_map:
+  1:
+  - unit_id: 044e05db-dba4-49bb-a2fb-fc70994b3cfa
+    video_id: ZEJ6MKuUZds
+    title: '[CTDL & GT]. Buổi 1. Vector, Iterator, Pair, Set Trong C++'
+    duration_seconds: 6714
+    rationale: Video '[CTDL & GT]. Buổi 1. Vector, Iterator, Pair, Set Trong C++'
+      giải thích cụ thể về nội dung độ phức tạp thuật toán, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 4e68ff32-c26b-4aec-ae89-618e8b563c9f
+    video_id: cAZ8CyDY56s
+    title: Linked List in C/C++ - Inserting a node at beginning
+    duration_seconds: 770
+    rationale: Video 'Linked List in C/C++ - Inserting a node at beginning' giải thích
+      cụ thể về nội dung danh sách liên kết đơn và đôi, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: e1303d97-4c88-4b1c-8f9b-0e2a815dbbef
+    video_id: MoD_cqJ9s6g
+    title: '#33 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Hai Đầu'
+    duration_seconds: 0
+    rationale: Video '#33 [C++]. Cấu Trúc Dữ Liệu Hàng Đợi Hai Đầu' giải thích cụ
+      thể về nội dung ngăn xếp stack và hàng đợi queue, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 92d522b7-28dd-48a0-b570-f2215433480b
+    video_id: Pju2Y69Q6ew
+    title: '[CTDL & GT]. Buổi 2. Hàm sort, binary_search, lower_bound, upper_bound'
+    duration_seconds: 6444
+    rationale: Video '[CTDL & GT]. Buổi 2. Hàm sort, binary_search, lower_bound, upper_bound'
+      giải thích cụ thể về nội dung bảng băm hash table, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: a6d433fe-ebed-49cb-9102-9a1074cdbcc6
+    video_id: LEy9NdrlEGo
+    title: '[CTDL & GT]. Cây Chỉ Số Nhị Phân - Fenwick Tree'
+    duration_seconds: 2914
+    rationale: Video '[CTDL & GT]. Cây Chỉ Số Nhị Phân - Fenwick Tree' giải thích
+      cụ thể về nội dung cây nhị phân tìm kiếm bst, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary
+  6:
+  - unit_id: 02dd428d-2261-4118-838a-f16f0aae481d
+    video_id: DMrd-RnLeJI
+    title: '#23 [Lý thuyết đồ thị'
+    duration_seconds: 0
+    rationale: Video '#23 [Lý thuyết đồ thị' giải thích cụ thể về nội dung duyệt đồ
+      thị bfs và dfs, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực
+      hành của tuần 6.
+    role: primary
+  7:
+  - unit_id: ee985722-aa58-447f-96ce-9b5e47e363e1
+    video_id: 0_4s88NLOmw
+    title: '[CTDL & GT]. Buổi 3. String Và Các Dạng Bài Tập Xử Lý Xâu Thường Gặp'
+    duration_seconds: 6565
+    rationale: Video '[CTDL & GT]. Buổi 3. String Và Các Dạng Bài Tập Xử Lý Xâu Thường
+      Gặp' giải thích cụ thể về nội dung lý thuyết đồ thị & thuật toán duyệt, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 7.
+    role: primary
+  8:
+  - unit_id: 831a8290-2928-4aed-8900-5851a438de0b
+    video_id: sdosjI25u5c
+    title: '[CTDL & GT]. Buổi 4. Mảng Cộng Dồn, Mảng Hiệu, Kỹ Thuật Loang Trên Mảng
+      2 Chiều'
+    duration_seconds: 6576
+    rationale: Video '[CTDL & GT]. Buổi 4. Mảng Cộng Dồn, Mảng Hiệu, Kỹ Thuật Loang
+      Trên Mảng 2 Chiều' giải thích cụ thể về nội dung quy hoạch động nhập môn, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 8.
+    role: primary

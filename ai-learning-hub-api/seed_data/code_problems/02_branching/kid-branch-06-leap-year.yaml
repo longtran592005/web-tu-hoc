@@ -1,0 +1,133 @@
+slug: kid-branch-06-leap-year
+title: Kiểm tra năm nhuận
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: Năm nhuận là năm có 366 ngày, trong đó tháng 2 có 29 ngày. Một năm dương
+  lịch Y là năm nhuận nếu chia hết cho 400, hoặc chia hết cho 4 nhưng không chia hết
+  cho 100. Hãy kiểm tra năm Y có phải là năm nhuận không.
+input_format: Một số nguyên dương Y là năm cần kiểm tra.
+output_format: In ra `YES` nếu là năm nhuận, ngược lại in ra `NO`.
+constraints: '- 1 <= Y <= 3000'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    y = n\n    if (y % 400 == 0) or (y %\
+  \ 4 == 0 and y % 100 != 0):\n        return str('YES')\n    else:\n        return\
+  \ str('NO')\n"
+reference_b: "def solve(n: int) -> str:\n    y = n\n    is_leap = (y % 400 == 0) or\
+  \ (y % 4 == 0 and y % 100 != 0)\n    return 'YES' if is_leap else 'NO'"
+test_cases:
+- ord: 1
+  input: '2024
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''2024'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2024
+  expected_json: 'YES'
+- ord: 2
+  input: '2023
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''2023'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2023
+  expected_json: 'NO'
+- ord: 3
+  input: '2000
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''2000'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2000
+  expected_json: 'YES'
+- ord: 4
+  input: '1900
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1900
+  expected_json: 'NO'
+- ord: 5
+  input: '2004
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2004
+  expected_json: 'YES'
+- ord: 6
+  input: '2100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2100
+  expected_json: 'NO'
+- ord: 7
+  input: '2400
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2400
+  expected_json: 'YES'
+- ord: 8
+  input: '1996
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1996
+  expected_json: 'YES'
+- ord: 9
+  input: '1999
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1999
+  expected_json: 'NO'
+- ord: 10
+  input: '2028
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2028
+  expected_json: 'YES'
+- ord: 11
+  input: '1800
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1800
+  expected_json: 'NO'
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

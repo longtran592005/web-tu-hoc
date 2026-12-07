@@ -1,0 +1,67 @@
+[
+  {
+    "url": "/code/submit",
+    "sampleHidden": {
+      "index": 4,
+      "status": "accepted",
+      "passed": true,
+      "input": "*",
+      "expectedOutput": "*",
+      "actualOutput": "*",
+      "timeMs": 18,
+      "isHidden": true
+    }
+  },
+  {
+    "url": "/code/submit",
+    "sampleHidden": {
+      "index": 4,
+      "status": "wrong_answer",
+      "passed": false,
+      "input": "*",
+      "expectedOutput": "*",
+      "actualOutput": "*",
+      "timeMs": 17,
+      "isHidden": true
+    }
+  },
+  {
+    "url": "/code/submit",
+    "sampleHidden": {
+      "index": 4,
+      "status": "time_limit",
+      "passed": false,
+      "input": "*",
+      "expectedOutput": "*",
+      "actualOutput": "*",
+      "timeMs": 0,
+      "isHidden": true
+    }
+  },
+  {
+    "url": "/code/submit",
+    "sampleHidden": {
+      "index": 4,
+      "status": "compile_error",
+      "passed": false,
+      "input": "*",
+      "expectedOutput": "*",
+      "actualOutput": "*",
+      "timeMs": 0,
+      "isHidden": true
+    }
+  },
+  {
+    "url": "/code/submit",
+    "sampleHidden": {
+      "index": 4,
+      "status": "runtime_error",
+      "passed": false,
+      "input": "*",
+      "expectedOutput": "*",
+      "actualOutput": "*",
+      "timeMs": 18,
+      "isHidden": true
+    }
+  }
+]

@@ -1,0 +1,59 @@
+module_code: FND-01
+module_title: Nhập môn lập trình C/C++
+updated_at: '2026-11-27T04:03:06.779226+00:00'
+weeks_map:
+  1:
+  - unit_id: 602f3b9a-f4e9-4962-b63f-07836e030633
+    video_id: 9_uoKY0AwqE
+    title: 2. Cài đặt công cụ viết code - Dev C++
+    duration_seconds: 0
+    rationale: Video '2. Cài đặt công cụ viết code - Dev C++' giải thích cụ thể về
+      nội dung biến và kiểu dữ liệu cơ bản, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 39964a38-6f6b-4747-a921-1db9bfa99dd5
+    video_id: THAJMtm53ZQ
+    title: 8. Toán tử gán và toán tử số học trong C++
+    duration_seconds: 654
+    rationale: Video '8. Toán tử gán và toán tử số học trong C++' giải thích cụ thể
+      về nội dung nhập xuất và toán tử, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 93b45e05-4d4f-4a19-b990-38b2dbed46de
+    video_id: _w1vLXiQPEg
+    title: '#4 [C++]. Giải Bài Tập Cấu Trúc Rẽ Nhánh IF ELSE và SWITCH CASE Ngôn Ngữ
+      C++'
+    duration_seconds: 5256
+    rationale: Video '#4 [C++]. Giải Bài Tập Cấu Trúc Rẽ Nhánh IF ELSE và SWITCH CASE
+      Ngôn Ngữ C++' giải thích cụ thể về nội dung cấu trúc rẽ nhánh điều khiển, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: ba52dd60-abdf-4b92-bbbc-d2300682eb89
+    video_id: 7uHfTAj3Vao
+    title: 15. Vòng lặp trong C++
+    duration_seconds: 0
+    rationale: Video '15. Vòng lặp trong C++' giải thích cụ thể về nội dung vòng lặp
+      và lặp lồng nhau, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: 1669500d-57a8-4d47-bf42-fb71a3335dde
+    video_id: F74kzmhQRA8
+    title: 54. Hàm bạn (Friend function) trong C++
+    duration_seconds: 440
+    rationale: Video '54. Hàm bạn (Friend function) trong C++' giải thích cụ thể về
+      nội dung hàm và phạm vi biến, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 5.
+    role: primary
+  6:
+  - unit_id: b25137e2-21aa-49fe-8d4b-6a9aaedce019
+    video_id: 89W1oyXfqgo
+    title: 19. Mảng một chiều
+    duration_seconds: 0
+    rationale: Video '19. Mảng một chiều' giải thích cụ thể về nội dung mảng và chuỗi
+      ký tự, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của
+      tuần 6.
+    role: primary

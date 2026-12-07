@@ -1,0 +1,114 @@
+slug: kid-loop-08-factorial
+title: Giai thừa của những chú kiến
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- giai-thừa
+module_code: FND-09
+week_number: 3
+statement_md: 'Trong đàn kiến chăm chỉ, tổ kiến chia sẻ quy tắc tính số cách xếp hàng
+  của n chú kiến bằng phép tính giai thừa: n! = 1 * 2 * 3 * ... * n (với quy ước 0!
+  = 1). Cho biết số tự nhiên n, hãy tính và in ra giá trị của n!.'
+input_format: Một số nguyên n.
+output_format: In ra một số nguyên là kết quả n!.
+constraints_md: '- 0 <= n <= 15.'
+hints:
+- Khởi tạo ans = 1, duyệt i từ 1 đến n và nhân ans *= i.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    ans = 1\n    for i in range(1, n + 1):\n\
+  \        ans *= i\n    return ans"
+reference_b: "def solve(n: int) -> int:\n    import math\n    return math.factorial(n)"
+test_cases:
+- input: '4
+
+    '
+  is_sample: true
+  explanation: 4! = 1 * 2 * 3 * 4 = 24.
+  args_json:
+  - 4
+  expected_json: 24
+- input: '0
+
+    '
+  is_sample: true
+  explanation: 0! theo quy ước bằng 1.
+  args_json:
+  - 0
+  expected_json: 1
+- input: '5
+
+    '
+  is_sample: true
+  explanation: 5! = 1 * 2 * 3 * 4 * 5 = 120.
+  args_json:
+  - 5
+  expected_json: 120
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 1
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 2
+- input: '3
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  expected_json: 6
+- input: '6
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  expected_json: 720
+- input: '7
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  expected_json: 5040
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 3628800
+- input: '12
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 479001600
+- input: '15
+
+    '
+  is_hidden: true
+  args_json:
+  - 15
+  expected_json: 1307674368000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

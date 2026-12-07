@@ -1,0 +1,126 @@
+slug: kid-loop-27-perfect-number
+title: Những con số hoàn hảo
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- ước-số
+module_code: FND-09
+week_number: 3
+statement_md: Trong toán học, một số nguyên dương n được gọi là 'Số hoàn hảo' nếu
+  tổng của tất cả các ước số thực sự của nó (tức các ước số nhỏ hơn n, bao gồm số
+  1) bằng chính nó. Ví dụ số 6 có các ước nhỏ hơn nó là 1, 2, 3 và 1 + 2 + 3 = 6 nên
+  6 là số hoàn hảo. Cho biết số nguyên dương n, hãy kiểm tra xem n có phải là số hoàn
+  hảo không. In 'YES' nếu đúng, ngược lại in 'NO'.
+input_format: Một số nguyên dương n.
+output_format: In ra `YES` nếu n là số hoàn hảo, ngược lại in `NO`.
+constraints_md: '- 1 <= n <= 10000.'
+hints:
+- Tính tổng các i < n sao cho n % i == 0. Nếu tổng == n thì in YES.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    s = sum(i for i in range(1, n) if n %\
+  \ i == 0)\n    return 'YES' if s == n else 'NO'"
+reference_b: "def solve(n: int) -> str:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    if n <= 1:\n        _alh_print('NO')\n    else:\n        tot = 0\n \
+  \       for i in range(1, n):\n            if n % i == 0: tot += i\n        _alh_print('YES'\
+  \ if tot == n else 'NO')\n    _res = ''.join(_out_buf).rstrip('\\n')\n    return\
+  \ _res.splitlines()[0] if _res else ''\n"
+test_cases:
+- input: '6
+
+    '
+  is_sample: true
+  explanation: Các ước < 6 là 1, 2, 3 có tổng = 6 -> YES.
+  args_json:
+  - 6
+  expected_json: 'YES'
+- input: '28
+
+    '
+  is_sample: true
+  explanation: Các ước < 28 là 1, 2, 4, 7, 14 có tổng = 28 -> YES.
+  args_json:
+  - 28
+  expected_json: 'YES'
+- input: '10
+
+    '
+  is_sample: true
+  explanation: Ước < 10 là 1 + 2 + 5 = 8 != 10 -> NO.
+  args_json:
+  - 10
+  expected_json: 'NO'
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 'NO'
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 'NO'
+- input: '12
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 'NO'
+- input: '496
+
+    '
+  is_hidden: true
+  args_json:
+  - 496
+  expected_json: 'YES'
+- input: '500
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  expected_json: 'NO'
+- input: '1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  expected_json: 'NO'
+- input: '8128
+
+    '
+  is_hidden: true
+  args_json:
+  - 8128
+  expected_json: 'YES'
+- input: '9999
+
+    '
+  is_hidden: true
+  args_json:
+  - 9999
+  expected_json: 'NO'
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function
+reference_c: "def solve(n: int) -> str:\n    # O(sqrt(n)) proper divisor sum\n   \
+  \ if n <= 1: return 'NO'\n    total = 1\n    i = 2\n    while i * i <= n:\n    \
+  \    if n % i == 0:\n            total += i\n            if i * i != n:\n      \
+  \          total += n // i\n        i += 1\n    return 'YES' if total == n else\
+  \ 'NO'\n"

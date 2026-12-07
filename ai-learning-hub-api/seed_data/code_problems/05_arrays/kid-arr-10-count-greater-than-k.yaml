@@ -1,0 +1,214 @@
+slug: kid-arr-10-count-greater-than-k
+title: Kiểm tra chiều cao đạt chuẩn
+difficulty: easy
+topic_tags:
+- mảng
+- so-sánh
+- đếm
+module_code: FND-09
+week_number: 5
+statement_md: Để tham gia đội tuyển bóng rổ nhí của trường, các bạn học sinh phải
+  đạt chiều cao lớn hơn k cm. Bác bảo vệ đo chiều cao của n bạn đăng ký dự tuyển được
+  các số h1, h2, ..., hn. Em hãy viết chương trình đếm xem có bao nhiêu bạn học sinh
+  có chiều cao đạt chuẩn (lớn hơn k).
+input_format: 'Dòng 1 chứa hai số nguyên n và k cách nhau bởi dấu cách.
+
+  Dòng 2 chứa n số nguyên là chiều cao của các bạn (cm).'
+output_format: In ra một số nguyên là số bạn có chiều cao > k.
+constraints_md: '- 1 <= n <= 1000.
+
+  - 50 <= k, hi <= 200.'
+hints:
+- 'Đếm số phần tử h > k trong mảng: sum(1 for x in a if x > k).'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int, nums: list[int]) -> int:\n    # Viết code của\
+    \ bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int, nums: list[int]) -> int:\n    n = a\n    k\
+  \ = b\n    a = nums\n    return sum(1 for x in a if x > k)"
+reference_b: "def solve(a: int, b: int, nums: list[int]) -> int:\n    n, k = a, b\n\
+  \    a = nums\n    return int(len([x for x in a if x > k]))\n"
+test_cases:
+- input: '5 130
+
+    125 135 140 128 132
+
+    '
+  is_sample: true
+  explanation: Các bạn cao hơn 130 cm là 135, 140, 132 (có 3 bạn).
+  args_json:
+  - 5
+  - 130
+  - - 125
+    - 135
+    - 140
+    - 128
+    - 132
+  expected_json: 3
+- input: '3 150
+
+    140 145 150
+
+    '
+  is_sample: true
+  explanation: Không có bạn nào cao hơn 150 cm (150 không tính vì phải lớn hơn hẳn)
+    -> 0.
+  args_json:
+  - 3
+  - 150
+  - - 140
+    - 145
+    - 150
+  expected_json: 0
+- input: '4 120
+
+    121 122 123 124
+
+    '
+  is_sample: true
+  explanation: Cả 4 bạn đều cao hơn 120 cm -> 4.
+  args_json:
+  - 4
+  - 120
+  - - 121
+    - 122
+    - 123
+    - 124
+  expected_json: 4
+- input: '1 100
+
+    110
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 100
+  - - 110
+  expected_json: 1
+- input: '1 100
+
+    90
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 100
+  - - 90
+  expected_json: 0
+- input: '6 140
+
+    130 140 150 160 135 145
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - 140
+  - - 130
+    - 140
+    - 150
+    - 160
+    - 135
+    - 145
+  expected_json: 3
+- input: '8 120
+
+    110 115 125 130 120 135 118 140
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - 120
+  - - 110
+    - 115
+    - 125
+    - 130
+    - 120
+    - 135
+    - 118
+    - 140
+  expected_json: 4
+- input: '10 100
+
+    101 102 103 104 105 106 107 108 109 110
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - 100
+  - - 101
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+  expected_json: 10
+- input: '5 160
+
+    150 155 158 159 160
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - 160
+  - - 150
+    - 155
+    - 158
+    - 159
+    - 160
+  expected_json: 0
+- input: '7 135
+
+    136 134 137 133 138 132 139
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - 135
+  - - 136
+    - 134
+    - 137
+    - 133
+    - 138
+    - 132
+    - 139
+  expected_json: 4
+- input: '2 170
+
+    165 175
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - 170
+  - - 165
+    - 175
+  expected_json: 1
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function
+reference_c: "def solve(a: int, b: int, nums: list[int]) -> int:\n    # bisect after\
+  \ sorting\n    import bisect\n    s = sorted(nums)\n    return len(s) - bisect.bisect_right(s,\
+  \ b)\n"

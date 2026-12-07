@@ -1,0 +1,329 @@
+[
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Vì sao cần danh sách liên kết?",
+    "startSeconds": 0,
+    "endSeconds": 265,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Cấu trúc node và con trỏ next",
+    "startSeconds": 265,
+    "endSeconds": 722,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Chèn đầu, chèn cuối, chèn giữa",
+    "startSeconds": 722,
+    "endSeconds": 1356,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Xoá node và giải phóng bộ nhớ",
+    "startSeconds": 1356,
+    "endSeconds": 1940,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Danh sách liên kết đôi và vòng",
+    "startSeconds": 1940,
+    "endSeconds": 2512,
+    "orderIndex": 4
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "title": "Tổng kết và bài tập về nhà",
+    "startSeconds": 2512,
+    "endSeconds": 3126,
+    "orderIndex": 5
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "title": "Sắp xếp nổi bọt và sắp xếp chèn",
+    "startSeconds": 0,
+    "endSeconds": 420,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "title": "Sắp xếp trộn (merge sort)",
+    "startSeconds": 420,
+    "endSeconds": 1080,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "title": "Sắp xếp nhanh (quick sort)",
+    "startSeconds": 1080,
+    "endSeconds": 1800,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "title": "Sắp xếp vun đống và so sánh",
+    "startSeconds": 1800,
+    "endSeconds": 2418,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "title": "useState và vòng đời render",
+    "startSeconds": 0,
+    "endSeconds": 540,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "title": "useEffect và dọn dẹp",
+    "startSeconds": 540,
+    "endSeconds": 1260,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "title": "useMemo, useCallback và tối ưu",
+    "startSeconds": 1260,
+    "endSeconds": 2100,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "title": "Custom hook và tách logic",
+    "startSeconds": 2100,
+    "endSeconds": 2880,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "title": "Bẫy thường gặp khi làm đồ án",
+    "startSeconds": 2880,
+    "endSeconds": 3642,
+    "orderIndex": 4
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "title": "Window function cơ bản",
+    "startSeconds": 0,
+    "endSeconds": 720,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "title": "Index và kế hoạch thực thi",
+    "startSeconds": 720,
+    "endSeconds": 1560,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "title": "Tối ưu truy vấn chậm",
+    "startSeconds": 1560,
+    "endSeconds": 2964,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "title": "Cài đặt môi trường và cú pháp",
+    "startSeconds": 0,
+    "endSeconds": 900,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "title": "list, dict, set và comprehension",
+    "startSeconds": 900,
+    "endSeconds": 2100,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "title": "Hàm, module và xử lý tệp",
+    "startSeconds": 2100,
+    "endSeconds": 3300,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "title": "Giới thiệu pandas",
+    "startSeconds": 3300,
+    "endSeconds": 4318,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "title": "Mở đầu và mục tiêu bài giảng",
+    "startSeconds": 0,
+    "endSeconds": 3,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "title": "Ví dụ minh hoạ",
+    "startSeconds": 3,
+    "endSeconds": 7,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "title": "Tổng kết",
+    "startSeconds": 7,
+    "endSeconds": 10,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 1. Tổng quan và phân tích độ phức tạp",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 9,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 2. Danh sách liên kết",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 41,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 3. Ngăn xếp và hàng đợi",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 92,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 4. Cây và cây nhị phân tìm kiếm",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 132,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 5. Bảng băm",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 196,
+    "orderIndex": 4
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 6. Đồ thị và thuật toán đồ thị",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 218,
+    "orderIndex": 5
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "title": "Chương 7. Sắp xếp, tìm kiếm và quy hoạch động",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 286,
+    "orderIndex": 6
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 1. Tổng quan hệ cơ sở dữ liệu",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 11,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 2. Mô hình quan hệ và đại số quan hệ",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 45,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 3. Ngôn ngữ SQL",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 82,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 4. Chuẩn hoá dữ liệu",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 142,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 5. Giao dịch và điều khiển đồng thời",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 176,
+    "orderIndex": 4
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "title": "Chương 6. Chỉ mục và tối ưu truy vấn",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 208,
+    "orderIndex": 5
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 1. HTML và cấu trúc trang",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 8,
+    "orderIndex": 0
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 2. CSS và bố cục hiện đại",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 40,
+    "orderIndex": 1
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 3. JavaScript và DOM",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 76,
+    "orderIndex": 2
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 4. React và thành phần",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 136,
+    "orderIndex": 3
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 5. REST API và xác thực",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 178,
+    "orderIndex": 4
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "title": "Chương 6. Triển khai và tối ưu",
+    "startSeconds": null,
+    "endSeconds": null,
+    "pageNumber": 214,
+    "orderIndex": 5
+  }
+]

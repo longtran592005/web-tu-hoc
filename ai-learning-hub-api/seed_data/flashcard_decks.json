@@ -1,0 +1,118 @@
+[
+  {
+    "id": "deck_dsa_core",
+    "ownerCode": "2300273",
+    "courseId": "crs_dsa",
+    "name": "CTDL&GT - Khái niệm cốt lõi",
+    "description": "Bộ thẻ tóm tắt độ phức tạp, danh sách liên kết, ngăn xếp, hàng đợi và cây.",
+    "colorHex": "#2563eb",
+    "tags": [
+      "Độ phức tạp",
+      "Danh sách liên kết",
+      "Cây"
+    ],
+    "isPublic": false,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_dsa_graph",
+    "ownerCode": "2300273",
+    "courseId": "crs_dsa",
+    "name": "CTDL&GT - Đồ thị và thuật toán đồ thị",
+    "description": "BFS, DFS, Dijkstra, cây khung nhỏ nhất và các dạng bài tập đồ thị.",
+    "colorHex": "#2563eb",
+    "tags": [
+      "Đồ thị",
+      "Dijkstra",
+      "MST"
+    ],
+    "isPublic": false,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_db_sql",
+    "ownerCode": "2300273",
+    "courseId": "crs_db",
+    "name": "CSDL - SQL và chuẩn hoá",
+    "description": "Câu lệnh SQL, JOIN, chuẩn hoá 1NF - BCNF, giao dịch và ACID.",
+    "colorHex": "#7c3aed",
+    "tags": [
+      "SQL",
+      "Chuẩn hoá",
+      "Giao dịch"
+    ],
+    "isPublic": false,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_db_index",
+    "ownerCode": "2300273",
+    "courseId": "crs_db",
+    "name": "CSDL - Chỉ mục và tối ưu truy vấn",
+    "description": "B-cây, index bao phủ, kế hoạch thực thi và nguyên tắc sargable.",
+    "colorHex": "#7c3aed",
+    "tags": [
+      "Chỉ mục",
+      "Tối ưu truy vấn"
+    ],
+    "isPublic": true,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_os_process",
+    "ownerCode": "2300273",
+    "courseId": "crs_os",
+    "name": "Hệ điều hành - Tiến trình và định thời",
+    "description": "Trạng thái tiến trình, thuật toán định thời, đồng bộ hoá và bế tắc.",
+    "colorHex": "#db2777",
+    "tags": [
+      "Tiến trình",
+      "Định thời",
+      "Bế tắc"
+    ],
+    "isPublic": false,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_net_tcp",
+    "ownerCode": "2300273",
+    "courseId": "crs_net",
+    "name": "Mạng máy tính - TCP/IP và định tuyến",
+    "description": "Bắt tay ba bước, cửa sổ trượt, subnetting và giao thức định tuyến.",
+    "colorHex": "#0891b2",
+    "tags": [
+      "TCP/IP",
+      "Định tuyến"
+    ],
+    "isPublic": false,
+    "sourceDocumentId": null
+  },
+  {
+    "id": "deck_ai_shared_ml",
+    "ownerCode": "2300273",
+    "courseId": "crs_ai",
+    "name": "[Kho dùng chung] AI - Học máy cơ bản",
+    "description": "Bộ thẻ do AI sinh sẵn từ giáo trình Trí tuệ nhân tạo, đã được giảng viên duyệt.",
+    "colorHex": "#9333ea",
+    "tags": [
+      "Học máy",
+      "Đánh giá mô hình"
+    ],
+    "isPublic": true,
+    "sourceDocumentId": "doc_ai_textbook"
+  },
+  {
+    "id": "deck_web_shared_react",
+    "ownerCode": "2300273",
+    "courseId": "crs_web",
+    "name": "[Kho dùng chung] Web - React hooks",
+    "description": "Bộ thẻ do AI sinh sẵn từ video React hooks, sinh viên chỉ cần duyệt và thêm vào bộ của mình.",
+    "colorHex": "#4f46e5",
+    "tags": [
+      "React",
+      "Hooks"
+    ],
+    "isPublic": true,
+    "sourceDocumentId": "doc_my_yt_react"
+  }
+]

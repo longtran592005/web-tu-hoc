@@ -1,0 +1,118 @@
+slug: kid-str-04-first-and-last-char
+title: Chữ cái đầu đuôi
+difficulty: easy
+topic_tags:
+- chuỗi
+- truy-xuất
+- cơ-bản
+module_code: FND-09
+week_number: 4
+statement_md: Trong một trò chơi nối chữ, người chơi chỉ quan tâm đến chữ cái mở đầu
+  và chữ cái kết thúc của một từ. Ví dụ với từ 'robot', chữ cái đầu là 'r' và chữ
+  cái cuối là 't'. Cho một từ s có độ dài ít nhất 1 ký tự, hãy in ra chữ cái đầu tiên
+  và chữ cái cuối cùng của từ đó, cách nhau bởi một dấu cách (nếu từ chỉ có 1 ký tự
+  thì chữ cái đầu và cuối trùng nhau).
+input_format: Một dòng chứa từ s (chỉ gồm các chữ cái, không dấu cách).
+output_format: 'In ra hai chữ cái: ký tự đầu tiên và ký tự cuối cùng cách nhau bởi
+  một dấu cách.'
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Ký tự đầu là s[0], ký tự cuối là s[-1]. In print(s[0], s[-1]).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return ' '.join(str(_x) for _x in (s[0],\
+  \ s[-1]))\n"
+reference_b: "def solve(s: str) -> str:\n    first = s[0]\n    last = s[len(s) - 1]\n\
+  \    return f'{first} {last}'"
+test_cases:
+- input: 'robot
+
+    '
+  is_sample: true
+  explanation: Chữ cái đầu là 'r', chữ cái cuối là 't' -> 'r t'.
+  args_json:
+  - robot
+  expected_json: r t
+- input: 'a
+
+    '
+  is_sample: true
+  explanation: Từ chỉ có 1 chữ cái 'a' nên đầu và cuối đều là 'a a'.
+  args_json:
+  - a
+  expected_json: a a
+- input: 'sunshine
+
+    '
+  is_sample: true
+  explanation: Chữ cái đầu 's', cuối 'e' -> 's e'.
+  args_json:
+  - sunshine
+  expected_json: s e
+- input: 'ab
+
+    '
+  is_hidden: true
+  args_json:
+  - ab
+  expected_json: a b
+- input: 'elephant
+
+    '
+  is_hidden: true
+  args_json:
+  - elephant
+  expected_json: e t
+- input: 'computer
+
+    '
+  is_hidden: true
+  args_json:
+  - computer
+  expected_json: c r
+- input: 'programming
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  expected_json: p g
+- input: 'z
+
+    '
+  is_hidden: true
+  args_json:
+  - z
+  expected_json: z z
+- input: 'ant
+
+    '
+  is_hidden: true
+  args_json:
+  - ant
+  expected_json: a t
+- input: 'banana
+
+    '
+  is_hidden: true
+  args_json:
+  - banana
+  expected_json: b a
+- input: 'watermelon
+
+    '
+  is_hidden: true
+  args_json:
+  - watermelon
+  expected_json: w n
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

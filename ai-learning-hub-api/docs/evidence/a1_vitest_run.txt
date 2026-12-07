@@ -1,0 +1,359 @@
+=== VITEST RUN (2026-11-24 07:58:06) ===
+
+
+ RUN  v2.1.9 D:/1_Tran Van Long/NCKH/WEB-TU-HOC/tuhoc-opencode
+
+ ✓ src/services/__tests__/api-contracts-zod.test.ts (17 tests) 16ms
+ ✓ src/components/common/__tests__/confirm-dialog-render.test.tsx (21 tests) 775ms
+ ✓ src/services/mock/__tests__/gamification-store.test.ts (16 tests) 274ms
+ ✓ src/lib/__tests__/study-clock.test.ts (20 tests) 23ms
+ ✓ src/lib/__tests__/roadmap.test.ts (15 tests) 22ms
+ ✓ src/services/mock/__tests__/ai-router.test.ts (23 tests) 71ms
+ ✓ src/components/features/code/__tests__/code-ui.test.tsx (16 tests) 3975ms
+   ✓ HintPanel · gợi ý theo tầng > đủ điều kiện thì mở được lời giải và hiện mã kèm cảnh báo mất điểm thưởng 445ms
+   ✓ AiExplainPanel · AI giải thích lỗi > xem trước đúng dữ liệu gửi đi trước khi tốn lượt 1024ms
+   ✓ AiExplainPanel · AI giải thích lỗi > gửi lại lỗi y hệt thì dùng lại kho chung miễn phí 1888ms
+ ✓ src/components/features/advisor/__tests__/advisor-ui.test.tsx (21 tests) 1184ms
+   ✓ ChatComposer · ô soạn câu hỏi > Enter gửi câu hỏi đã gõ 324ms
+   ✓ ChatMessage · chip trích dẫn [n] (mục 4) > bấm chip [1] thì mở đúng nguồn 376ms
+ ✓ src/lib/__tests__/rag-evaluation.test.ts (6 tests) 9ms
+ ✓ src/lib/__tests__/class-analytics.test.ts (6 tests) 9ms
+ ✓ src/lib/__tests__/quiz-scoring.test.ts (19 tests) 9ms
+ ✓ src/lib/__tests__/early-warning.test.ts (16 tests) 9ms
+ ✓ src/components/features/teacher/__tests__/teacher-ui-7b.test.tsx (10 tests) 2371ms
+   ✓ Mốc 7b · Giao diện Giảng viên (Teacher UI) > xem chi tiết sinh viên ghi nhận AuditLog 572ms
+   ✓ Mốc 7b · Giao diện Giảng viên (Teacher UI) > người duyệt không được tự duyệt bài của chính mình (nút Duyệt bị khoá/cảnh báo) 337ms
+   ✓ Mốc 7b · Giao diện Giảng viên (Teacher UI) > giảng viên xem được test ẩn và lời giải trong quản lý code 1060ms
+ ✓ src/services/judge/__tests__/mock-judge.test.ts (10 tests) 84ms
+ ✓ src/lib/__tests__/mastery.test.ts (19 tests) 9ms
+ ✓ src/services/mock/__tests__/teacher-7b.test.ts (22 tests) 9314ms
+   ✓ 7b · AuditLog xem chi tiet rui ro > ghi AuditLog moi lan xem chi tiet sinh vien 492ms
+   ✓ 7b · AuditLog xem chi tiet rui ro > tom hop lop khong chua noi dung chat ca nhan sinh vien 460ms
+   ✓ 7b · bao mat test an va loi giai > sinh vien khong nhan duoc test an 666ms
+   ✓ 7b · bao mat test an va loi giai > giang vien nhan duoc day du test case 637ms
+   ✓ 7b · AuditLog va tu duyet bi chan > tu duyet dong gop cua chinh minh BI CHAN 659ms
+   ✓ 7b · AuditLog va tu duyet bi chan > duyet dong gop nguoi khac ghi AuditLog 648ms
+   ✓ 7b · AuditLog va tu duyet bi chan > tu choi dong gop ghi AuditLog 632ms
+   ✓ 7b · saveToFaq end-to-end > tra loi voi saveToFaq=true -> status=promoted-to-faq 390ms
+   ✓ 7b · saveToFaq end-to-end > sau saveToFaq, FAQ moi xuat hien trong danh sach FAQ 714ms
+   ✓ 7b · saveToFaq end-to-end > ghi AuditLog khi tra loi hop thu 445ms
+   ✓ 7b.1 · các chức năng quản lý nội dung & hộp thư mở rộng > Học liệu: ẩn/hiện học liệu và lọc tài liệu chưa có ghi chú bài giảng 722ms
+   ✓ 7b.1 · các chức năng quản lý nội dung & hộp thư mở rộng > Hộp thư: gán cho giảng viên khác và cập nhật trạng thái 465ms
+   ✓ 7b.1 · các chức năng quản lý nội dung & hộp thư mở rộng > Ngân hàng câu hỏi: tạo câu hỏi mới và duyệt câu hỏi AI sinh sẵn 548ms
+ ✓ src/services/mock/__tests__/admin-security-and-features.test.ts (19 tests) 9844ms
+   ✓ Admin Security & Features Verification (7c.1) > 6a: AI Conversation Privacy & Admin Isolation > AiService listConversations is strictly owner-scoped and cannot be accessed across users 507ms
+   ✓ Admin Security & Features Verification (7c.1) > 6a: AI Conversation Privacy & Admin Isolation > adminService.listUsers returns accounts without conversation or prompt history 322ms
+   ✓ Admin Security & Features Verification (7c.1) > 6a: AI Conversation Privacy & Admin Isolation > adminService.getAiCostAnalytics exposes only aggregated tokens/cost, never prompt content 453ms
+   ✓ Admin Security & Features Verification (7c.1) > 6b: AI Config persistence and runtime effect on router > saveAiConfig updates db.aiConfig and logs to AuditLog 713ms
+   ✓ Admin Security & Features Verification (7c.1) > 6b: AI Config persistence and runtime effect on router > disabling a feature flag via aiConfig disables the service behavior 1249ms
+   ✓ Admin Security & Features Verification (7c.1) > 6b: AI Config persistence and runtime effect on router > changing cache threshold updates router configuration state 1256ms
+   ✓ Admin Security & Features Verification (7c.1) > 6c: Teacher student search scoped to assigned classes > teacher cannot find a student outside assigned classes even by exact student code 764ms
+   ✓ Admin Security & Features Verification (7c.1) > 6d: AI Cost Analytics Data Integrity & SimulatedDataBadge > returns cumulativeTrends with 14 daily points strictly non-decreasing 436ms
+   ✓ Admin Security & Features Verification (7c.1) > 6d: AI Cost Analytics Data Integrity & SimulatedDataBadge > returns costByCohort with valid cohort entries and normalized percentages 486ms
+   ✓ Admin Security & Features Verification (7c.1) > 6d: AI Cost Analytics Data Integrity & SimulatedDataBadge > returns refusedQuestions with valid reasons and structure 491ms
+   ✓ Admin Security & Features Verification (7c.1) > Document Processing Pipeline Queue (/admin/jobs) > retryJob resets a failed job back to extracting/processing state 542ms
+   ✓ Admin Security & Features Verification (7c.1) > Document Processing Pipeline Queue (/admin/jobs) > cancelJob marks an in-progress job as failed with cancellation message 527ms
+   ✓ Admin Security & Features Verification (7c.1) > Password Reset & Concept Assignment (/admin/users & /admin/courses) > resetUserPassword sends reset link and never returns or logs a password 314ms
+   ✓ Admin Security & Features Verification (7c.1) > Password Reset & Concept Assignment (/admin/users & /admin/courses) > assignCourseConcepts updates concepts and logs to AuditLog 748ms
+ ✓ src/services/mock/__tests__/teacher-7b-services.test.ts (21 tests) 10054ms
+   ✓ mốc 7b.1 · học liệu chính thống (documents.mock) > đăng phiên bản mới: tăng x.y, ghi nhật ký isCurrent, bản cũ mất cờ hiện tại 318ms
+   ✓ mốc 7b.1 · học liệu chính thống (documents.mock) > upload tệp PDF: tạo tài liệu trong đúng môn, có trạng thái xử lý và xuất hiện ở danh sách 1195ms
+   ✓ mốc 7b.1 · học liệu chính thống (documents.mock) > summary loader ẩn/hiện được đưa ra cho cổng giảng viên (isVisibleToStudents) 430ms
+   ✓ mốc 7b.1 · gán học liệu vào khái niệm (knowledge.mock) > gán/bỏ gán tài liệu khỏi khái niệm cùng môn; sinh viên bị từ chối 361ms
+   ✓ mốc 7b.1 · thống kê chất lượng câu hỏi (quiz.mock) > seed cố định: gọi 2 lần cho cùng bộ kết quả (không đổi khi reset db) 468ms
+   ✓ mốc 7b.1 · tạo đề bài tự luận (essays.mock) > tạo đề chuẩn: rubric 4 tiêu chí (trọng số 40-25-20-15), hạn nộp, số lần nộp lại, status open 414ms
+   ✓ mốc 7b.1 · tạo đề bài tự luận (essays.mock) > từ chối dữ liệu không hợp lệ: thiếu tên / điểm <= 0 / số lần nộp < 1 715ms
+   ✓ mốc 7b.1 · hộp thư: gán giảng viên khác + trạng thái xử lý (ai.mock) > gán cho giảng viên khác đặt trạng thái "in-progress" + ghi tên người phụ trách 479ms
+   ✓ mốc 7b.1 · hộp thư: gán giảng viên khác + trạng thái xử lý (ai.mock) > đổi trạng thái qua tông "mới → đang xử lý → đã trả lời → đóng" 604ms
+   ✓ mốc 7b.1 · hộp thư: gán giảng viên khác + trạng thái xử lý (ai.mock) > lưu vào FAQ ghi kho DÙNG CHUNG: tải lại trang vẫn còn FAQ + trạng thái hộp thư 695ms
+   ✓ mốc 7b.1 · bài code: JudgeProvider chấm thử bài giảng viên vừa tạo > sửa bài: cập nhật nội dung + test, từ chối nếu bỏ hết test ẩn; xoá bài chạy sau xác nhận 778ms
+   ✓ mốc 7b.1 · bài code: JudgeProvider chấm thử bài giảng viên vừa tạo > bài code mới của giảng viên vẫn bị lược test ẩn và lời giải khi sinh viên xem 887ms
+   ✓ mốc 7c.0 · kiểm tra đầy đủ AuditLog cho 5 nghiệp vụ giảng viên > xác nhận AuditLog ghi nhận đúng cho cả 5 sự kiện 1161ms
+ ✓ src/lib/__tests__/sm2.test.ts (22 tests) 12ms
+ ✓ src/lib/__tests__/placement.test.ts (16 tests) 19ms
+ ✓ src/lib/__tests__/xp.test.ts (17 tests) 11ms
+ ✓ src/services/mock/__tests__/community-services.test.ts (20 tests) 13077ms
+   ✓ forum.mock · danh sách và chi tiết > có đúng 30 bài hỏi mẫu; lọc trạng thái và tìm kiếm không dấu hoạt động 1666ms
+   ✓ forum.mock · danh sách và chi tiết > chi tiết câu hỏi: đáp án được chấp nhận đứng trước + số lượt xem tăng 444ms
+   ✓ forum.mock · điều hành và thưởng XP > từ chối đăng bài chứa từ bị cấm (mốc 6, mục 2) 436ms
+   ✓ forum.mock · điều hành và thưởng XP > đăng câu hỏi ghi sự kiện; người khác chọn đáp án của B ⇒ duy nhất B nhận 50 XP + thông báo 2818ms
+   ✓ forum.mock · điều hành và thưởng XP > gợi ý đáp án bằng AI tiêu 1 lượt AI (mốc 3) 772ms
+   ✓ groups.mock · tham gia, gửi tin, điều hành > lọc "nhóm của tôi" chỉ gồm nhóm đã tham gia / chờ duyệt 444ms
+   ✓ groups.mock · tham gia, gửi tin, điều hành > chặn tin nhắn chứa từ bị cấm; cho phép tin nhắn hợp lệ của thành viên 472ms
+   ✓ notes.mock · ghi chú riêng tư theo tài khoản > tạo ghi chú và cách ly: tài khoản khác không thấy ghi chú của A 663ms
+   ✓ search.mock · Ctrl+K toàn cục > tìm "quick sort" trả kết quả diễn đàn + tài liệu, có nhóm (group) dạng g 305ms
+   ✓ search.mock · Ctrl+K toàn cục > truy vấn rỗng mở nhanh đường dẫn (quick links) mà không trả kết quả 500ms
+   ✓ calendar.mock · deadline theo giờ Việt Nam > tự tính daysLeft cho sự kiện cá nhân, tổng hợp deadline 7 ngày 444ms
+   ✓ calendar.mock · deadline theo giờ Việt Nam > sự kiện trong 3 ngày tới sinh thông báo deadline tất định (không lặp khi đọc lại) 473ms
+   ✓ pomodoro · cài đặt và phiên > phiên tập trung hoàn thành được lưu và ghi nhật ký học tập 403ms
+   ✓ contributions.mock · đóng góp tài liệu > sinh viên nộp tài liệu ⇒ trạng thái pending + sự kiện 411ms
+   ✓ contributions.mock · đóng góp tài liệu > sinh viên không được duyệt; giảng viên duyệt ⇒ người đóng góp nhận 40 XP + thông báo 900ms
+   ✓ contributions.mock · đóng góp tài liệu > chấm điểm chỉ áp dụng cho bản đã duyệt; yêu cầu chỉnh sửa phải có ghi chú 1134ms
+ ✓ src/components/features/flashcards/__tests__/card-session.test.tsx (5 tests) 1194ms
+   ✓ ReviewSessionView · phiên ôn thẻ > Space lật thẻ, 4 nút đánh giá kèm xem trước khoảng ôn 388ms
+   ✓ ReviewSessionView · phiên ôn thẻ > phím 1–4 chấm điểm đúng nút tương ứng và chuyển sang thẻ kế tiếp 300ms
+ ✓ src/services/mock/__tests__/code-services.test.ts (26 tests) 13836ms
+   ✓ code.mock · danh sách bài > lọc theo độ khó và sắp xếp theo tỉ lệ đạt 474ms
+   ✓ code.mock · danh sách bài > lọc theo chương và khái niệm 638ms
+   ✓ code.mock · đề bài không rò rỉ đáp án > chỉ trả test công khai, KHÔNG trả lời giải tham khảo 407ms
+   ✓ code.mock · chạy thử và nộp bài > chạy thử không tính điểm và không ghi lịch sử nộp 355ms
+   ✓ code.mock · chạy thử và nộp bài > nộp đúng ⇒ accepted, cập nhật trạng thái và lịch sử 465ms
+   ✓ code.mock · chạy thử và nộp bài > chặn nộp liên tục trong thời gian cooldown 333ms
+   ✓ code.mock · chạy thử và nộp bài > đạt bài code tự hoàn thành mục lộ trình cùng khái niệm (mốc 6) 472ms
+   ✓ code.mock · gợi ý theo tầng > mở gợi ý phải theo thứ tự 1 → 2 → 3 527ms
+   ✓ code.mock · gợi ý theo tầng > lời giải cần đã mở Gợi ý 2 và đủ số lần nộp 1166ms
+   ✓ code.mock · gợi ý theo tầng > đủ điều kiện thì xem được lời giải và bị đánh dấu solutionViewed 1605ms
+   ✓ code.mock · gợi ý theo tầng > bài đạt sau khi xem lời giải được ghi nhận là solutionViewed 1652ms
+   ✓ code.mock · AI giải thích lỗi > lần đầu trừ đúng 1 lượt AI và chỉ ra loại lỗi 944ms
+   ✓ code.mock · AI giải thích lỗi > lỗi y hệt được giải thích lại MIỄN PHÍ từ kho chung 1660ms
+   ✓ code.mock · AI giải thích lỗi > hết lượt ⇒ không trừ, trả về trạng thái hết lượt (outOfQuota) 805ms
+   ✓ code.mock · AI giải thích lỗi > đánh dấu bài đã dùng AI giải thích 938ms
+ ✓ src/services/__tests__/service-contract.test.ts (28 tests) 3317ms
+   ✓ hợp đồng service: mock + http cùng chữ ký > ai.service.ts xuất mock, http và service đã chọn 2958ms
+ ✓ src/lib/__tests__/judge.test.ts (26 tests) 11ms
+ ✓ src/lib/__tests__/career.test.ts (12 tests) 18ms
+ ✓ src/lib/__tests__/school.test.ts (18 tests) 13ms
+ ✓ src/components/features/essays/__tests__/essay-ui.test.tsx (7 tests) 3940ms
+   ✓ EssayComposer · trình soạn bài tự luận > đếm từ theo nội dung và tự lưu bản nháp 1297ms
+   ✓ EssayComposer · trình soạn bài tự luận > tự kiểm tra miễn phí hiện checklist mà KHÔNG trừ lượt AI 507ms
+   ✓ EssayComposer · trình soạn bài tự luận > chỉ nhận tệp .pdf/.docx đúng dung lượng 390ms
+   ✓ EssayComposer · trình soạn bài tự luận > nộp bài phải qua hộp thoại xác nhận và KHÔNG trừ lượt AI 790ms
+   ✓ EssayComposer · trình soạn bài tự luận > giảng viên mở lại bài thì mở khoá nút nộp dù đã hết lượt 722ms
+ ✓ src/lib/__tests__/knowledge-gaps.test.ts (13 tests) 25ms
+ ✓ src/services/mock/__tests__/admin-7c2-requirements.test.ts (36 tests) 17510ms
+   ✓ REQ-3: costByCohort – chỉ nhãn DH{2 chữ số}-CNTT > getAiCostAnalytics().costByCohort tất cả cohort khớp DH\d{2}-CNTT 483ms
+   ✓ REQ-3: costByCohort – chỉ nhãn DH{2 chữ số}-CNTT > costByClass tất cả className khớp DH\d{2}-CNTT 480ms
+   ✓ REQ-3: costByCohort – chỉ nhãn DH{2 chữ số}-CNTT > suy lớp từ mã sinh viên: 23→DH12, 24→DH13, 25→DH14, 26→DH15 979ms
+   ✓ REQ-5: saveAiConfig → hành vi ai-router thật > (b) tắt codeExplain → db.aiConfig phản ảnh ngay 1334ms
+   ✓ REQ-5: saveAiConfig → hành vi ai-router thật > (c) hạ quota sinh viên → db.aiConfig.defaultQuotaByRole cập nhật 1354ms
+   ✓ REQ-5: saveAiConfig → hành vi ai-router thật > (a) hạ ngưỡng cache → db.aiConfig.cacheSimilarityThreshold cập nhật 1368ms
+   ✓ REQ-5: saveAiConfig → hành vi ai-router thật > saveAiConfig luôn ghi AuditLog với action=ai_config.update 1368ms
+   ✓ REQ-5b: lưu cấu hình qua adminService tác động THẬT tới ai-router > (a) hạ ngưỡng cache 0,3 → câu gần giống trả "Từ cache", billed=false 2326ms
+   ✓ REQ-5b: lưu cấu hình qua adminService tác động THẬT tới ai-router > (b) tắt codeExplain → service giải thích lỗi từ chối với trạng thái "tạm tắt" 2173ms
+   ✓ REQ-5b: lưu cấu hình qua adminService tác động THẬT tới ai-router > (c) hạ quota sinh viên xuống 7 → getQuotaState đổi ngay 1395ms
+   ✓ REQ-6: Ctrl+K – giảng viên không tìm được học sinh ngoài lớp mình > giảng viên đổi tài khoản đăng nhập → phạm vi đổi theo db.currentUserId, không có tham số teacherId 499ms
+   ✓ REQ-8: adminService – không rò nội dung hội thoại/prompt (quét đệ quy) > listUsers không chứa conversation/prompt 313ms
+   ✓ REQ-8: adminService – không rò nội dung hội thoại/prompt (quét đệ quy) > listCourses không chứa conversation/prompt 335ms
+   ✓ REQ-8: adminService – không rò nội dung hội thoại/prompt (quét đệ quy) > getAiCostAnalytics không chứa conversation/prompt 468ms
+   ✓ REQ-8: adminService – không rò nội dung hội thoại/prompt (quét đệ quy) > listAuditLogs không chứa conversation/prompt 331ms
+   ✓ REQ-8: adminService – không rò nội dung hội thoại/prompt (quét đệ quy) > getSusAnalytics không chứa conversation/prompt 327ms
+ ✓ src/components/features/auth/__tests__/login-form-errors.test.tsx (4 tests) 749ms
+   ✓ LoginForm - Error Handling & Vietnamese Messages > hiển thị lỗi mất kết nối máy chủ và có nút "Thử lại" 460ms
+ ✓ src/components/features/__tests__/personal-data-isolation-ui.test.tsx (1 test) 2441ms
+   ✓ Cách ly dữ liệu cá nhân ở tầng UI (mốc 6.1, mục 2) > đổi tài khoản A → B: XP, ghi chú, lịch, thông báo, điểm ghi nhớ của A không còn trong UI của B 2440ms
+ ✓ src/i18n/__tests__/i18n-static-audit.test.ts (4 tests) 61ms
+ ✓ src/components/features/flashcards/__tests__/learning-components.test.tsx (8 tests) 372ms
+ ✓ src/services/mock/__tests__/pomodoro-study-time.test.ts (4 tests) 3175ms
+   ✓ pomodoro.mock × study.mock · chống cộng đôi thời gian học (mốc 6.1, mục 1) > phiên Pomodoro chạy song song video (10 phút) + đọc PDF (20 phút) ⇒ /stats chỉ cộng đúng 30 phút, không thành 55 942ms
+   ✓ pomodoro.mock × study.mock · chống cộng đôi thời gian học (mốc 6.1, mục 1) > /stats hôm nay không tính trùng: phiên Pomodoro "ngừng giữa chừng" cũng không thành phiên học 821ms
+   ✓ pomodoro.mock × study.mock · chống cộng đôi thời gian học (mốc 6.1, mục 1) > sự kiện pomodoro-complete KHÔNG cộng XP kể cả sau processPendingEvents (chống lạm dụng) 363ms
+   ✓ pomodoro.mock × study.mock · chống cộng đôi thời gian học (mốc 6.1, mục 1) > đổi tài khoản: phút Pomodoro và /stats cũng cách ly theo người dùng (sibling của mục cách ly UI) 1047ms
+ ✓ src/services/mock/__tests__/essay-services.test.ts (18 tests) 20504ms
+   ✓ essays.mock · danh sách đề tự luận > lọc theo môn, trạng thái và từ khoá không dấu 1492ms
+   ✓ essays.mock · tự kiểm tra miễn phí > chạy tự kiểm tra KHÔNG trừ lượt AI 310ms
+   ✓ essays.mock · tự kiểm tra miễn phí > nộp bài KHÔNG tự động gọi AI nếu không được yêu cầu 653ms
+   ✓ essays.mock · phản hồi AI theo rubric > trừ đúng 1 lượt AI và dán nhãn điểm tham khảo 1616ms
+   ✓ essays.mock · phản hồi AI theo rubric > gọi lại cùng bài ⇒ dùng lại phản hồi cũ MIỄN PHÍ 2313ms
+   ✓ essays.mock · phản hồi AI theo rubric > hết lượt ⇒ không trừ, trả về outOfQuota và vẫn giữ bài đã nộp 1700ms
+   ✓ essays.mock · phản hồi AI theo rubric > từ chối khi bài nộp không tồn tại 764ms
+   ✓ essays.mock · giảng viên chốt điểm > sinh viên không có quyền vào hàng đợi chấm bài 978ms
+   ✓ essays.mock · giảng viên chốt điểm > hàng đợi chấm bài có bài vừa nộp và cho phép chốt điểm 2667ms
+   ✓ essays.mock · giảng viên chốt điểm > kẹp điểm chốt trong thang điểm của đề 1181ms
+   ✓ essays.mock · giảng viên chốt điểm > sinh viên thấy điểm chính thức khác điểm AI và không nộp lại được 2853ms
+   ✓ essays.mock · giảng viên chốt điểm > chặn nộp vượt số lần tối đa 2408ms
+   ✓ essays.mock · giảng viên chốt điểm > chặn nộp bài vượt giới hạn cứng số từ 433ms
+   ✓ essays.mock · bản nháp > nộp bài sẽ xoá bản nháp của đề đó 668ms
+ ✓ src/components/features/contributions/__tests__/contributions-ui.test.tsx (4 tests) 1768ms
+   ✓ ContributionsView — vai trò & quyền duyệt > giảng viên duyệt qua ConfirmDialog: bài chuyển "Đã duyệt" và XP event thuộc về người đóng góp 653ms
+   ✓ ContributionsView — vai trò & quyền duyệt > sinh viên khác chấm được điểm sao (aria-checked phản ánh) 617ms
+ ✓ src/components/common/__tests__/confirm-dialog.test.ts (4 tests) 8ms
+ ✓ src/lib/__tests__/pomodoro.test.ts (10 tests) 7ms
+ ✓ src/lib/__tests__/study-time.test.ts (24 tests) 11ms
+ ✓ src/lib/__tests__/ai-quota.test.ts (12 tests) 6ms
+ ✓ src/lib/__tests__/explain-guard.test.ts (12 tests) 9ms
+ ✓ src/services/mock/__tests__/ai-config.test.ts (14 tests) 8795ms
+   ✓ ai-config · hạ ngưỡng cache làm router THẬT đổi kênh trả lời > với ngưỡng mặc định 0,86: câu gần-giống cache → rơi tiếp tới model (mất 1 lượt) 976ms
+   ✓ ai-config · hạ ngưỡng cache làm router THẬT đổi kênh trả lời > admin hạ ngưỡng cache xuống 0,3: đúng câu đó → TRẢ MIỄN PHÍ từ cache, không mất lượt 1027ms
+   ✓ ai-config · tắt kênh diễn đàn làm router đổi hành vi > mặc định: câu khớp diễn đàn được trả miễn phí 952ms
+   ✓ ai-config · tắt kênh diễn đàn làm router đổi hành vi > admin tắt routing.forumFallback: cùng câu hỏi đó phải tốn lượt (không còn kênh diễn đàn) 983ms
+   ✓ ai-config · tắt tính năng/tắt AI > features.summary = false → sinh tóm tắt chương bị chặn 907ms
+   ✓ ai-config · tắt tính năng/tắt AI > features.codeExplain = false → chế độ "giải thích code" bị chặn ngay khi gửi 1074ms
+   ✓ ai-config · tắt tính năng/tắt AI > enabled = false (test gán trực tiếp db) → mọi luồng AI bị chặn 1746ms
+ ✓ src/services/mock/__tests__/admin-services.test.ts (11 tests) 9008ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Quản lý người dùng & import CSV > listUsers hỗ trợ tìm kiếm và lọc vai trò 1048ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Quản lý người dùng & import CSV > import CSV: kiểm tra mã SV khớp ^(23|24|25|26)\d{5}$ và suy ra lớp từ mã 681ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Quản lý người dùng & import CSV > khóa/mở khóa tài khoản hoạt động và đổi vai trò ghi AuditLog 1069ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Quản lý học phần > không cho xóa môn học đang có sinh viên theo học 846ms
+   ✓ AdminService — mock implementation (Mốc 7c) > AI Cost & Analytics > getAiCostAnalytics tính toán tiết kiệm từ cache và công thức 433ms
+   ✓ AdminService — mock implementation (Mốc 7c) > AI Cost & Analytics > top người dùng ẩn danh mặc định; mở tên ghi AuditLog 733ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Cấu hình AI > ước tính tác động trước khi lưu và lưu cấu hình ghi AuditLog 791ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Đánh giá RAG > chạy đánh giá RAG tạo lần chạy mới và xuất CSV có UTF-8 BOM 1868ms
+   ✓ AdminService — mock implementation (Mốc 7c) > Khảo sát SUS chuẩn Brooke 1996 > chấm điểm chính xác theo công thức câu lẻ (r-1) và câu chẵn (5-r) * 2.5 1264ms
+ ✓ src/lib/__tests__/audit-log.test.ts (9 tests) 58ms
+ ✓ src/components/features/calendar/__tests__/calendar-ui.test.tsx (4 tests) 2848ms
+   ✓ CalendarView — vai trò sự kiện > sự kiện giảng viên KHÔNG xoá/hoàn thành được; sự kiện cá nhân thì được 863ms
+   ✓ CalendarView — vai trò sự kiện > xoá sự kiện cá nhân qua ConfirmDialog — Huỷ không xoá, Xoá mới xoá 837ms
+   ✓ CalendarView — tạo sự kiện & xuất ICS > tạo sự kiện cá nhân qua dialog và lưu vào lịch 807ms
+   ✓ CalendarView — tạo sự kiện & xuất ICS > nút Xuất .ics gọi buildIcs và tải tệp (.ics) 340ms
+ ✓ src/services/mock/__tests__/anti-cheat-integration.test.ts (7 tests) 2109ms
+   ✓ chống gian lận · thời gian xem video > tua nhanh tới cuối video không đủ điều kiện hoàn thành 334ms
+   ✓ chống gian lận · dữ liệu học tập > không cho chấm lặp cùng một thẻ trong một phiên ôn 656ms
+   ✓ chống gian lận · dữ liệu học tập > chặn tự bầu cho câu hỏi do chính mình đăng 560ms
+ ✓ src/lib/__tests__/essay-precheck.test.ts (12 tests) 12ms
+ ✓ src/lib/__tests__/csv-import.test.ts (12 tests) 14ms
+ ✓ src/services/mock/__tests__/ai-service.test.ts (15 tests) 16520ms
+   ✓ ai.mock · quota chỉ bị trừ khi gọi model > câu hỏi khớp FAQ trả lời miễn phí và không trừ lượt 972ms
+   ✓ ai.mock · quota chỉ bị trừ khi gọi model > câu hỏi dựa trên tài liệu tốn đúng 1 lượt và có trích dẫn 925ms
+   ✓ ai.mock · quota chỉ bị trừ khi gọi model > ghi nhật ký sử dụng cho mỗi lượt xử lý (dashboard mốc 7) 1234ms
+   ✓ ai.mock · khi hết lượt AI > chuyển sang liệt kê đoạn tài liệu liên quan, không gọi model 1097ms
+   ✓ ai.mock · khi hết lượt AI > vẫn dùng được FAQ miễn phí 987ms
+   ✓ ai.mock · khi hết lượt AI > câu hỏi ngoài phạm vi vẫn từ chối lịch sự và miễn phí 957ms
+   ✓ ai.mock · cache dùng chung > câu trả lời mới được ghi lại và lần hỏi sau lấy từ cache, miễn phí 1980ms
+   ✓ ai.mock · cache dùng chung > cùng câu hỏi ở chế độ khác vẫn dùng được cache dùng chung, miễn phí 1960ms
+   ✓ ai.mock · quản lý hội thoại > tạo, đổi tên, ghim và xoá hội thoại 1315ms
+   ✓ ai.mock · quản lý hội thoại > lưu tin nhắn vào hội thoại và đọc lại được chi tiết 1264ms
+   ✓ ai.mock · phản hồi, báo lỗi và chuyển giảng viên > ghi nhận like và dislike cho câu trả lời 1090ms
+   ✓ ai.mock · phản hồi, báo lỗi và chuyển giảng viên > báo câu trả lời sai và ghi lý do 1184ms
+   ✓ ai.mock · gợi ý trước khi gửi và đặt lại dữ liệu demo > đặt lại dữ liệu demo xoá hội thoại và quota về mặc định 1214ms
+ ✓ src/lib/__tests__/graph-layout.test.ts (14 tests) 24ms
+ ✓ src/lib/__tests__/ai-questions.test.ts (14 tests) 12ms
+ ✓ src/lib/__tests__/ai-citations.test.ts (10 tests) 10ms
+ ✓ src/lib/__tests__/ai-savings.test.ts (7 tests) 5ms
+ ✓ src/components/features/forum/__tests__/forum-ui.test.tsx (4 tests) 2959ms
+   ✓ ForumView — danh sách câu hỏi > tìm kiếm thu hẹp danh sách về đúng câu hỏi và nút đặt câu hỏi luôn hiện 614ms
+   ✓ ForumView — danh sách câu hỏi > dialog "Đặt câu hỏi" gợi ý câu hỏi tương tự trước khi đăng 1106ms
+   ✓ QuestionDetailView — kiểm soát chọn đáp án > khoá nút "Chọn đáp án" cho người không phải chủ câu hỏi 570ms
+   ✓ QuestionDetailView — kiểm soát chọn đáp án > người hỏi có thể chọn đáp án người khác NHƯNG khoá với đáp án do chính mình viết và đáp án AI 665ms
+ ✓ src/lib/__tests__/study-match.test.ts (10 tests) 10ms
+ ✓ src/components/features/about/__tests__/about-ui.test.tsx (6 tests) 825ms
+ ✓ src/components/features/__tests__/i18n-admin-teacher.test.ts (2 tests) 277ms
+ ✓ src/lib/__tests__/ics.test.ts (12 tests) 11ms
+ ✓ src/lib/__tests__/streak.test.ts (13 tests) 17ms
+ ✓ src/services/mock/__tests__/learning-services.test.ts (36 tests) 29398ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > chấm "Được" một thẻ mới sẽ đẩy ngày tới hạn sang ngày mai và tăng số lượt ôn 692ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > chấm "Quên" làm tăng số lần quên và trả thẻ về trạng thái học lại 437ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > hoàn tác lần chấm gần nhất trả thẻ về trạng thái trước đó 701ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > kết thúc phiên trả về tóm tắt và phát sự kiện học tập (không cộng XP) 1299ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > xuất/nhập CSV giữ đúng nội dung thẻ 1463ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > duyệt thẻ AI sinh sẵn là miễn phí, nhưng "Sinh mới" tốn đúng 1 lượt AI 2680ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > thiếu xác nhận chi phí thì không sinh thẻ 785ms
+   ✓ flashcards.mock · ôn thẻ theo SM-2 > hết lượt AI thì "Sinh mới" không trừ lượt mà chuyển sang thẻ có sẵn 1605ms
+   ✓ quiz.mock · luyện tập và thi thử > luyện tập trả về đúng số câu và trộn đáp án tất định theo seed 743ms
+   ✓ quiz.mock · luyện tập và thi thử > nộp bài chấm điểm đúng, lưu lịch sử và phát sự kiện quiz-submit 1207ms
+   ✓ quiz.mock · luyện tập và thi thử > bản nháp giữ qua F5 và bị xoá khi nộp bài 1208ms
+   ✓ quiz.mock · luyện tập và thi thử > câu sai có thể đưa vào flashcard hoặc danh sách ôn lại (đều miễn phí) 1653ms
+   ✓ quiz.mock · luyện tập và thi thử > đề thi thử theo môn có đồng hồ và mã đề ổn định 347ms
+   ✓ placement.mock · kiểm tra đầu vào thích ứng > bắt đầu bài mới rồi làm tiếp vẫn giữ nguyên lượt và câu trả lời 736ms
+   ✓ placement.mock · kiểm tra đầu vào thích ứng > nộp bài trả kết quả theo chủ đề, theo khái niệm và lưu lại 1368ms
+   ✓ placement.mock · kiểm tra đầu vào thích ứng > câu hỏi kế tiếp thích ứng: trả lời đúng liên tiếp thì độ khó không giảm 614ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > sinh lộ trình bằng luật: không vượt số phút mỗi tuần và không vi phạm tiên quyết 533ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > mục tiêu khác nhau cho lộ trình khác nhau 1069ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > đánh dấu hoàn thành cập nhật tiến độ và phát sự kiện 991ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > đổi thứ tự cảnh báo khi vi phạm tiên quyết nhưng vẫn giữ thứ tự người học chọn 793ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > "Tinh chỉnh bằng AI" tốn đúng 1 lượt và trả về gợi ý so sánh 1529ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > hết lượt AI thì tinh chỉnh không trừ lượt và không đổi lộ trình 1407ms
+   ✓ roadmap.mock · lộ trình cá nhân hoá > tạo lộ trình trực tiếp từ kết quả kiểm tra đầu vào 550ms
+   ✓ career.mock · cố vấn nghề nghiệp > nộp khảo sát chấm điểm bằng luật, sắp xếp giảm dần và phát sự kiện 662ms
+   ✓ career.mock · cố vấn nghề nghiệp > chi tiết hướng nghề liệt kê khái niệm then chốt và kỹ năng còn thiếu 725ms
+   ✓ career.mock · cố vấn nghề nghiệp > tạo lộ trình cho hướng nghề tạo ra LearningPath hợp lệ 1591ms
+ ✓ src/lib/__tests__/judge-sim.test.ts (14 tests) 9ms
+ ✓ src/lib/__tests__/search-rank.test.ts (10 tests) 31ms
+ ✓ src/services/__tests__/http-client.test.ts (6 tests) 27ms
+ ✓ src/lib/__tests__/moderation.test.ts (14 tests) 11ms
+ ✓ src/lib/__tests__/ai-analytics.test.ts (8 tests) 7ms
+ ✓ src/components/layout/__tests__/pomodoro-widget.test.tsx (3 tests) 1323ms
+   ✓ PomodoroWidget · hiển thị và điều khiển nhanh > hiển thị thời lượng mặc định 25:00 khi rảnh 323ms
+   ✓ PomodoroWidget · hiển thị và điều khiển nhanh > Bắt đầu ⇒ pha focus chạy; Tạm dừng ⇒ dừng lại và đếm lần pause 774ms
+ ✓ src/lib/__tests__/segments.test.ts (13 tests) 17ms
+ ✓ src/lib/__tests__/hints.test.ts (12 tests) 8ms
+ ✓ src/lib/__tests__/quests.test.ts (8 tests) 7ms
+ ✓ src/lib/__tests__/badges.test.ts (8 tests) 22ms
+ ✓ src/services/mock/__tests__/admin-privacy-recursive.test.ts (1 test) 14167ms
+   ✓ REQ-8: adminService không rò nội dung AI ở bất kỳ phương thức nào > gọi lần lượt mọi phương thức adminService và quét đệ quy kết quả 14166ms
+ ✓ src/lib/__tests__/rubric.test.ts (6 tests) 560ms
+ ✓ src/components/features/gamification/__tests__/achievements-ui.test.tsx (3 tests) 2787ms
+   ✓ AchievementsView · dữ liệu cá nhân theo tài khoản (cách ly A/B) > A hiện XP của A; đổi sang B hiển thị 0 — tuyệt đối không kế thừa XP của A 1314ms
+   ✓ AchievementsView · bảng xếp hạng (loại giảng viên + ẩn danh) > không có giảng viên nào trong bảng xếp hạng 498ms
+   ✓ AchievementsView · bảng xếp hạng (loại giảng viên + ẩn danh) > bật ẩn danh ⇒ dòng "của bạn" chuyển sang ẩn danh với người khác nhưng vẫn rõ tên với chính mình 974ms
+ ✓ src/components/common/__tests__/markdown-xss.test.tsx (3 tests) 251ms
+ ✓ src/services/__tests__/ai-stream.test.ts (2 tests) 10ms
+ ✓ src/lib/__tests__/permissions.test.ts (10 tests) 7ms
+ ✓ src/components/features/groups/__tests__/groups-ui.test.tsx (3 tests) 3566ms
+   ✓ GroupsView — danh sách nhóm > hiển thị nhóm đang có và tham gia được nhóm khác 1014ms
+   ✓ GroupDetailView — tin nhắn nhóm > thành viên gửi được tin nhắn bình thường và nhìn thấy nó trong luồng 1759ms
+   ✓ GroupDetailView — tin nhắn nhóm > từ bị cấm bị từ chối với báo lỗi rõ ràng (moderation) 789ms
+ ✓ src/lib/__tests__/forum-similarity.test.ts (8 tests) 24ms
+ ✓ src/lib/__tests__/security-secrets.test.ts (3 tests) 155ms
+ ✓ src/services/__tests__/api-contract-paths.test.ts (1 test) 12ms
+ ✓ src/lib/__tests__/learning-evaluation.test.ts (5 tests) 6ms
+ ✓ src/__tests__/security-headers.test.ts (6 tests) 5ms
+ ✓ src/lib/__tests__/levels.test.ts (6 tests) 6ms
+ ✓ src/services/mock/__tests__/teacher-analytics.test.ts (6 tests) 2740ms
+   ✓ teacher-analytics · phân quyền > sinh viên KHÔNG được xem phân tích lớp học (forbidden) 702ms
+   ✓ teacher-analytics · phân quyền > giảng viên và admin được xem phân tích lớp học 410ms
+   ✓ teacher-analytics · cảnh báo sớm và dữ liệu mô phỏng > tổng hợp lớp học mang nhãn mô phỏng seed cố định 431ms
+   ✓ teacher-analytics · cảnh báo sớm và dữ liệu mô phỏng > hỗ trợ lọc theo lớp học className 470ms
+   ✓ teacher-analytics · cảnh báo sớm và dữ liệu mô phỏng > báo cáo đánh giá tác động học tập trả kết quả có so sánh xu hướng 473ms
+ ✓ src/components/common/__tests__/robustness-states.test.tsx (3 tests) 236ms
+ ✓ src/services/__tests__/student-data-isolation.test.ts (2 tests) 3050ms
+   ✓ cách ly dữ liệu sinh viên (Mốc 8b) > không trả test ẩn/lời giải qua listProblems, getProblem và submissions 2537ms
+   ✓ cách ly dữ liệu sinh viên (Mốc 8b) > đăng xuất xoá phiên khỏi bộ nhớ và sessionStorage 512ms
+ ✓ src/lib/__tests__/pwa-assets.test.ts (2 tests) 5ms
+ ✓ src/__tests__/under-development.test.tsx (5 tests) 202ms
+ ✓ src/__tests__/sidebar-unimplemented.test.tsx (2 tests) 236ms
+ ✓ src/i18n/__tests__/route-messages.test.ts (4 tests) 6ms
+ ✓ src/lib/__tests__/sus.test.ts (6 tests) 5ms
+ ✓ src/components/features/notes/__tests__/notes-ui.test.tsx (3 tests) 3587ms
+   ✓ NotesView — thao tác ghi chú > tạo ghi chú mới qua dialog và hiện trong danh sách 1982ms
+   ✓ NotesView — thao tác ghi chú > ghim ghi chú gọi update { pinned } đúng hướng 679ms
+   ✓ NotesView — thao tác ghi chú > xoá ghi chú yêu cầu xác nhận — bấm Huỷ KHÔNG xoá, bấm Xoá mới xoá 924ms
+ ✓ src/components/common/__tests__/simulated-data-badge.test.tsx (3 tests) 121ms
+ ✓ src/lib/__tests__/study-session-lock-423.test.ts (2 tests) 4ms
+ ✓ src/services/__tests__/session-expiry.test.ts (1 test) 9ms
+ ✓ src/components/features/profile/__tests__/profile-school-info.test.tsx (1 test) 54ms
+ ✓ src/components/providers/__tests__/offline-provider.test.tsx (1 test) 75ms
+ ✓ src/components/features/search/__tests__/search-ui.test.tsx (2 tests) 2257ms
+   ✓ GlobalSearchView — truy vấn & lọc > tìm "Deadlock" trả kết quả tổng hợp nhiều nguồn 880ms
+   ✓ GlobalSearchView — truy vấn & lọc > ghi lại lịch sử khi tìm kiếm và xoá được lịch sử 1375ms
+ ✓ src/components/features/lecture-notes/__tests__/lecture-notes-autosave.test.tsx (2 tests) 3226ms
+   ✓ LectureNotesEditor — tự lưu nháp qua service > lưu lên server sau debounce 2 giây 2552ms
+   ✓ LectureNotesEditor — tự lưu nháp qua service > F5 giữa lúc soạn: pagehide flush ngay và mở lại vẫn còn nội dung 672ms
+
+ Test Files  101 passed (101)
+      Tests  1058 passed (1058)
+   Start at  07:59:47
+   Duration  53.57s (transform 6.17s, setup 23.25s, collect 177.56s, tests 231.89s, environment 81.03s, prepare 11.23s)
+
+
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+stderr | src/components/features/essays/__tests__/essay-ui.test.tsx > EssayPrecheckPanel · khung tự kiểm tra miễn phí > ghi rõ miễn phí và không phải điểm chính thức
+Warning: validateDOMNesting(...): <div> cannot appear as a descendant of <p>.
+    at div
+    at D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\src\components\ui\badge.tsx:26:6
+    at p
+    at div
+    at li
+    at ul
+    at div
+    at EssayPrecheckPanel (D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\src\components\features\essays\essay-precheck-panel.tsx:21:31)
+    at Provider (file:///D:/1_Tran%20Van%20Long/NCKH/WEB-TU-HOC/tuhoc-opencode/node_modules/@radix-ui/react-context/dist/index.mjs:38:15)
+    at TooltipProvider (file:///D:/1_Tran%20Van%20Long/NCKH/WEB-TU-HOC/tuhoc-opencode/node_modules/@radix-ui/react-tooltip/dist/index.mjs:33:5)
+    at IntlProvider (D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\node_modules\use-intl\dist\development\_IntlProvider.js:16:5)
+    at NextIntlClientProvider (D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\node_modules\next-intl\dist\development\shared\NextIntlClientProvider.js:16:5)
+    at QueryClientProvider (file:///D:/1_Tran%20Van%20Long/NCKH/WEB-TU-HOC/tuhoc-opencode/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:41:32)
+    at Wrapper (D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\src\test\render-with-providers.tsx:16:22)
+
+stderr | src/components/features/flashcards/__tests__/learning-components.test.tsx > RadarScoreChart · biểu đồ radar kết quả đầu vào > biểu đồ có role img kèm bảng dữ liệu thay thế cho trình đọc màn hình
+The width(0) and height(0) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+
+stderr | src/services/__tests__/http-client.test.ts > http-client > ánh xạ 401 từ envelope lỗi thành AppError UNAUTHORIZED
+[HTTP 401] /private code=UNAUTHORIZED reqId=N/A
+
+stderr | src/services/__tests__/ai-stream.test.ts > httpAiService.streamMessage fallback > gọi onError với mã lỗi từ envelope khi server trả 401
+[HTTP 401] /ai/messages code=UNAUTHORIZED reqId=application/json
+
+stderr | src/services/__tests__/session-expiry.test.ts > xử lý phiên hết hạn > phát sự kiện SESSION_EXPIRED_EVENT khi backend trả 401
+[HTTP 401] /private code=UNAUTHORIZED reqId=N/A

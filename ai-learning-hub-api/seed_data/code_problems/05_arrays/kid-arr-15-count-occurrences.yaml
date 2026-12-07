@@ -1,0 +1,223 @@
+slug: kid-arr-15-count-occurrences
+title: Đếm số phiếu bầu lớp trưởng
+difficulty: easy
+topic_tags:
+- mảng
+- đếm
+- tần-suất
+module_code: FND-09
+week_number: 5
+statement_md: Trong buổi sinh hoạt lớp bầu chọn lớp trưởng, n bạn học sinh bỏ phiếu
+  ghi mã số ứng viên mà mình ủng hộ. Bạn Nam mang mã số số x muốn biết mình đã nhận
+  được bao nhiêu phiếu bầu. Cho danh sách n phiếu bầu và mã số x, hãy đếm số lần x
+  xuất hiện trong danh sách.
+input_format: 'Dòng 1 chứa hai số nguyên n và x cách nhau bởi dấu cách.
+
+  Dòng 2 chứa n số nguyên là các phiếu bầu.'
+output_format: In ra một số nguyên là số phiếu mà ứng viên x nhận được.
+constraints_md: '- 1 <= n <= 1000.
+
+  - 1 <= x, ai <= 100.'
+hints:
+- Sử dụng a.count(x) trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int, nums: list[int]) -> int:\n    # Viết code của\
+    \ bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int, nums: list[int]) -> int:\n    n = a\n    x\
+  \ = b\n    a = nums\n    return a.count(x)"
+reference_b: "def solve(a: int, b: int, nums: list[int]) -> int:\n    n, x = a, b\n\
+  \    a = nums\n    return int(sum(1 for v in a if v == x))\n"
+test_cases:
+- input: '6 2
+
+    1 2 3 2 4 2
+
+    '
+  is_sample: true
+  explanation: Mã số 2 xuất hiện 3 lần trong danh sách.
+  args_json:
+  - 6
+  - 2
+  - - 1
+    - 2
+    - 3
+    - 2
+    - 4
+    - 2
+  expected_json: 3
+- input: '4 5
+
+    1 2 3 4
+
+    '
+  is_sample: true
+  explanation: Mã số 5 không xuất hiện lần nào -> 0.
+  args_json:
+  - 4
+  - 5
+  - - 1
+    - 2
+    - 3
+    - 4
+  expected_json: 0
+- input: '1 1
+
+    1
+
+    '
+  is_sample: true
+  explanation: Xuất hiện 1 lần.
+  args_json:
+  - 1
+  - 1
+  - - 1
+  expected_json: 1
+- input: '5 7
+
+    7 7 7 7 7
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - 7
+  - - 7
+    - 7
+    - 7
+    - 7
+    - 7
+  expected_json: 5
+- input: '8 3
+
+    1 3 2 3 4 3 5 3
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - 3
+  - - 1
+    - 3
+    - 2
+    - 3
+    - 4
+    - 3
+    - 5
+    - 3
+  expected_json: 4
+- input: '10 1
+
+    1 2 1 2 1 2 1 2 1 2
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - 1
+  - - 1
+    - 2
+    - 1
+    - 2
+    - 1
+    - 2
+    - 1
+    - 2
+    - 1
+    - 2
+  expected_json: 5
+- input: '3 10
+
+    20 30 40
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - 10
+  - - 20
+    - 30
+    - 40
+  expected_json: 0
+- input: '7 9
+
+    9 8 9 8 9 8 9
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - 9
+  - - 9
+    - 8
+    - 9
+    - 8
+    - 9
+    - 8
+    - 9
+  expected_json: 4
+- input: '6 4
+
+    4 1 2 3 4 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - 4
+  - - 4
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  expected_json: 2
+- input: '4 6
+
+    1 2 3 4
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  - 6
+  - - 1
+    - 2
+    - 3
+    - 4
+  expected_json: 0
+- input: '9 5
+
+    5 1 5 2 5 3 5 4 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 9
+  - 5
+  - - 5
+    - 1
+    - 5
+    - 2
+    - 5
+    - 3
+    - 5
+    - 4
+    - 5
+  expected_json: 5
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function
+reference_c: "def solve(a: int, b: int, nums: list[int]) -> int:\n    # Counter frequency\
+  \ table\n    from collections import Counter\n    return Counter(nums)[b]\n"

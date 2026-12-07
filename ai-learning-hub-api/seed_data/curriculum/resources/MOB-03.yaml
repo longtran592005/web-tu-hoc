@@ -1,0 +1,187 @@
+module_code: MOB-03
+module_title: State, điều hướng, gọi REST API
+updated_at: '2026-11-26T13:02:10.746606+00:00'
+resource_sets:
+- id: mob03-vs-1
+  kind: video_series
+  title: Flutter & Dart Complete Course (MOB-03)
+  creator: The Net Ninja
+  url: https://www.youtube.com/playlist?list=PL4cUxeGkcC9jLYyp2Aoh6hcWuxFDX6PBJ
+  language: en
+  level: beginner
+  is_default: true
+  quality_note: Khóa học xây dựng ứng dụng di động đa nền tảng với Flutter & Dart
+    từ cơ bản tới hoàn chỉnh.
+  unit_count: 36
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Video bài giảng 1-3 giải thích trực quan chủ đề: Điều hướng màn
+        hình & Routing nâng cao'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Video bài giảng 4-6 giải thích trực quan chủ đề: Quản lý trạng thái
+        với Provider / Riverpod'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Video bài giảng 7-9 giải thích trực quan chủ đề: Mô hình BLoC /
+        Cubit cho doanh nghiệp'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Video bài giảng 10-12 giải thích trực quan chủ đề: Kết nối REST
+        API với Dio / Http'
+    5:
+      unit_from: 13
+      unit_to: 15
+      rationale: 'Video bài giảng 13-15 giải thích trực quan chủ đề: Xử lý lỗi mạng,
+        Timeout & Trạng thái tải'
+- id: mob03-vs-2
+  kind: video_series
+  title: Flutter Tutorial for Beginners (MOB-03)
+  creator: freeCodeCamp.org
+  url: https://www.youtube.com/playlist?list=PLWKjhJtqVAbnkXauNox51832Tdp9P02q8
+  language: en
+  level: beginner
+  is_default: false
+  quality_note: 'Lập trình ứng dụng di động đa nền tảng Flutter: Widget, Layout, State
+    và REST API.'
+  unit_count: 15
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Chuỗi video thực hành 1-3 minh họa bài tập tuần 1: Điều hướng màn
+        hình & Routing nâng cao'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Chuỗi video thực hành 4-6 minh họa bài tập tuần 2: Quản lý trạng
+        thái với Provider / Riverpod'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Chuỗi video thực hành 7-9 minh họa bài tập tuần 3: Mô hình BLoC
+        / Cubit cho doanh nghiệp'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Chuỗi video thực hành 10-12 minh họa bài tập tuần 4: Kết nối REST
+        API với Dio / Http'
+    5:
+      unit_from: 13
+      unit_to: 15
+      rationale: 'Chuỗi video thực hành 13-15 minh họa bài tập tuần 5: Xử lý lỗi mạng,
+        Timeout & Trạng thái tải'
+- id: mob03-tb-1
+  kind: textbook
+  title: Flutter Documentation & Codelabs (MOB-03)
+  creator: Google Flutter Team
+  url: https://docs.flutter.dev
+  language: en
+  level: beginner
+  is_default: true
+  quality_note: Tài liệu và Codelab chính thức từ nhóm phát triển Google Flutter.
+  unit_count: 10
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Chương 1-2 trong tài liệu chính thức bao quát: Điều hướng màn hình
+        & Routing nâng cao'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Chương 3-4 trong tài liệu chính thức bao quát: Quản lý trạng thái
+        với Provider / Riverpod'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Chương 5-6 trong tài liệu chính thức bao quát: Mô hình BLoC / Cubit
+        cho doanh nghiệp'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Chương 7-8 trong tài liệu chính thức bao quát: Kết nối REST API
+        với Dio / Http'
+    5:
+      unit_from: 9
+      unit_to: 10
+      rationale: 'Chương 9-10 trong tài liệu chính thức bao quát: Xử lý lỗi mạng,
+        Timeout & Trạng thái tải'
+- id: mob03-doc-2
+  kind: docs
+  title: Dart Programming Language Guide (MOB-03)
+  creator: Google Dart Team
+  url: https://dart.dev/guides
+  language: en
+  level: intermediate
+  is_default: false
+  quality_note: Cẩm nang tra cứu cú pháp ngôn ngữ Dart chuẩn mực.
+  unit_count: 10
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Phần chuyên khảo 1-2 hướng dẫn chuyên sâu: Điều hướng màn hình &
+        Routing nâng cao'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Phần chuyên khảo 3-4 hướng dẫn chuyên sâu: Quản lý trạng thái với
+        Provider / Riverpod'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Phần chuyên khảo 5-6 hướng dẫn chuyên sâu: Mô hình BLoC / Cubit
+        cho doanh nghiệp'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Phần chuyên khảo 7-8 hướng dẫn chuyên sâu: Kết nối REST API với
+        Dio / Http'
+    5:
+      unit_from: 9
+      unit_to: 10
+      rationale: 'Phần chuyên khảo 9-10 hướng dẫn chuyên sâu: Xử lý lỗi mạng, Timeout
+        & Trạng thái tải'
+- id: mob03-sys-textbook
+  kind: system_textbook
+  title: 'Giáo trình Hệ thống: State, điều hướng, gọi REST API'
+  creator: Hệ thống Tự học ALH (AI hỗ trợ biên soạn)
+  url: null
+  language: vi
+  level: beginner
+  is_default: false
+  quality_note: 'Giáo trình nội bộ theo sát toàn diện đề cương môn MOB-03: State,
+    điều hướng, gọi REST API.'
+  unit_count: 5
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 1
+      rationale: 'Chương 1: Điều hướng màn hình & Routing nâng cao (Giáo trình độc
+        quyền hệ thống)'
+    2:
+      unit_from: 2
+      unit_to: 2
+      rationale: 'Chương 2: Quản lý trạng thái với Provider / Riverpod (Giáo trình
+        độc quyền hệ thống)'
+    3:
+      unit_from: 3
+      unit_to: 3
+      rationale: 'Chương 3: Mô hình BLoC / Cubit cho doanh nghiệp (Giáo trình độc
+        quyền hệ thống)'
+    4:
+      unit_from: 4
+      unit_to: 4
+      rationale: 'Chương 4: Kết nối REST API với Dio / Http (Giáo trình độc quyền
+        hệ thống)'
+    5:
+      unit_from: 5
+      unit_to: 5
+      rationale: 'Chương 5: Xử lý lỗi mạng, Timeout & Trạng thái tải (Giáo trình độc
+        quyền hệ thống)'

@@ -1,0 +1,201 @@
+slug: kid-arr-04-average-elements
+title: Điểm trung bình các môn học
+difficulty: easy
+topic_tags:
+- mảng
+- toán-học
+- trung-bình
+module_code: FND-09
+week_number: 5
+statement_md: 'Sau đợt thi học kỳ, bạn Lan có n đầu điểm các môn học. Lan muốn biết
+  điểm trung bình học tập của mình để báo cáo với bố mẹ. Điểm trung bình được tính
+  bằng tổng các điểm chia cho n, làm tròn 1 chữ số thập phân theo hàm `round(avg,
+  1)` (trả về số thực kiểu `float`, ví dụ `9.0` hoặc `7.5`). Hàm `solve(n, nums)`
+  nhận số phần tử `n` và danh sách điểm `nums`, trả về điểm trung bình (`float`).
+
+
+  **Ví dụ biên:**
+
+  - Input: `n = 3, nums = [7, 8, 8]` -> Output: `7.7` (`23 / 3 = 7.666...`, `round(...,
+  1)` trả về `7.7`).'
+input_format: 'Dòng 1 chứa số nguyên dương n.
+
+  Dòng 2 chứa n số nguyên điểm số cách nhau bởi dấu cách.'
+output_format: 'Trả về số thực (`float`) là điểm trung bình làm tròn 1 chữ số thập
+  phân bằng `round(avg, 1)` (ví dụ: `8.5`).'
+constraints_md: '- 1 <= n <= 100.
+
+  - 0 <= ai <= 100.'
+hints:
+- Tính avg = sum(nums) / n và trả về round(avg, 1) (kiểu float).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> float:\n    # Viết code của bạn ở\
+    \ đây\n    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> float:\n    return round(sum(nums)\
+  \ / n, 1)\n"
+reference_b: "def solve(n: int, nums: list[int]) -> float:\n    avg = sum(nums) /\
+  \ len(nums)\n    return float(f'{avg:.1f}')\n"
+test_cases:
+- input: '3
+
+    8 9 10
+
+    '
+  is_sample: true
+  explanation: (8 + 9 + 10) / 3 = 27 / 3 = 9.0.
+  args_json:
+  - 3
+  - - 8
+    - 9
+    - 10
+  expected_json: 9.0
+- input: '2
+
+    7 8
+
+    '
+  is_sample: true
+  explanation: (7 + 8) / 2 = 15 / 2 = 7.5.
+  args_json:
+  - 2
+  - - 7
+    - 8
+  expected_json: 7.5
+- input: '4
+
+    10 10 10 10
+
+    '
+  is_sample: true
+  explanation: Điểm trung bình là 10.0.
+  args_json:
+  - 4
+  - - 10
+    - 10
+    - 10
+    - 10
+  expected_json: 10.0
+- input: '1
+
+    9
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - - 9
+  expected_json: 9.0
+- input: '5
+
+    6 7 8 9 10
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  expected_json: 8.0
+- input: '4
+
+    5 6 7 8
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  - - 5
+    - 6
+    - 7
+    - 8
+  expected_json: 6.5
+- input: '6
+
+    10 20 30 40 50 60
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 60
+  expected_json: 35.0
+- input: '3
+
+    1 2 4
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - - 1
+    - 2
+    - 4
+  expected_json: 2.3
+- input: '10
+
+    85 90 78 92 88 76 95 89 84 91
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - - 85
+    - 90
+    - 78
+    - 92
+    - 88
+    - 76
+    - 95
+    - 89
+    - 84
+    - 91
+  expected_json: 86.8
+- input: '5
+
+    0 0 0 0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - 0
+    - 0
+    - 0
+    - 0
+    - 0
+  expected_json: 0.0
+- input: '2
+
+    0 100
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - - 0
+    - 100
+  expected_json: 50.0
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: float
+style: function
+reference_c: "def solve(n: int, nums: list[int]) -> float:\n    # statistics.fmean\
+  \ rounded to 1 decimal\n    import statistics\n    return round(statistics.fmean(nums),\
+  \ 1)\n"

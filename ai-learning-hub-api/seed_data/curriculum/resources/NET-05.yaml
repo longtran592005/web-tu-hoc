@@ -1,0 +1,162 @@
+module_code: NET-05
+module_title: Ảo hóa & mạng cloud
+updated_at: '2026-11-26T13:02:13.775166+00:00'
+resource_sets:
+- id: net05-vs-1
+  kind: video_series
+  title: Free CCNA 200-301 Complete Course (NET-05)
+  creator: Jeremy's IT Lab
+  url: https://www.youtube.com/playlist?list=PLxbwE86jKRgMpuZuLBivzlM8s2Dk5lXBQ
+  language: en
+  level: intermediate
+  is_default: true
+  quality_note: Khóa học định tuyến, chuyển mạch và quản trị mạng Cisco CCNA chuẩn
+    hóa.
+  unit_count: 50
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Video bài giảng 1-3 giải thích trực quan chủ đề: Ảo hóa & mạng cloud
+        - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Video bài giảng 4-6 giải thích trực quan chủ đề: Ảo hóa & mạng cloud
+        - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Video bài giảng 7-9 giải thích trực quan chủ đề: Ảo hóa & mạng cloud
+        - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Video bài giảng 10-12 giải thích trực quan chủ đề: Ảo hóa & mạng
+        cloud - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: net05-vs-2
+  kind: video_series
+  title: NetworkChuck Complete Networking Course (NET-05)
+  creator: NetworkChuck
+  url: https://www.youtube.com/playlist?list=PLIhvC56v63IJVXv0GJcl9vO5CU6znNEb1
+  language: en
+  level: beginner
+  is_default: false
+  quality_note: Bài giảng mạng máy tính phong cách sinh động, dễ hiểu về router, switch
+    và subnet.
+  unit_count: 12
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Chuỗi video thực hành 1-3 minh họa bài tập tuần 1: Ảo hóa & mạng
+        cloud - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Chuỗi video thực hành 4-6 minh họa bài tập tuần 2: Ảo hóa & mạng
+        cloud - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Chuỗi video thực hành 7-9 minh họa bài tập tuần 3: Ảo hóa & mạng
+        cloud - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Chuỗi video thực hành 10-12 minh họa bài tập tuần 4: Ảo hóa & mạng
+        cloud - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: net05-tb-1
+  kind: textbook
+  title: Cisco Networking Academy CCNA Study Guide (NET-05)
+  creator: Cisco Systems
+  url: https://www.cisco.com/c/en/us/training-events/career-certifications.html
+  language: en
+  level: intermediate
+  is_default: true
+  quality_note: Cẩm nang hướng dẫn thi chứng chỉ và thực hành mạng Cisco chính thức.
+  unit_count: 8
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Chương 1-2 trong tài liệu chính thức bao quát: Ảo hóa & mạng cloud
+        - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Chương 3-4 trong tài liệu chính thức bao quát: Ảo hóa & mạng cloud
+        - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Chương 5-6 trong tài liệu chính thức bao quát: Ảo hóa & mạng cloud
+        - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Chương 7-8 trong tài liệu chính thức bao quát: Ảo hóa & mạng cloud
+        - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: net05-doc-2
+  kind: docs
+  title: Beej's Guide to Network Programming (NET-05)
+  creator: Brian 'Beej Jorgensen' Hall
+  url: https://beej.us/guide/bgnet/
+  language: en
+  level: intermediate
+  is_default: false
+  quality_note: Cẩm nang lập trình mạng Socket C/C++ kinh điển.
+  unit_count: 8
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Phần chuyên khảo 1-2 hướng dẫn chuyên sâu: Ảo hóa & mạng cloud -
+        Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Phần chuyên khảo 3-4 hướng dẫn chuyên sâu: Ảo hóa & mạng cloud -
+        Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Phần chuyên khảo 5-6 hướng dẫn chuyên sâu: Ảo hóa & mạng cloud -
+        Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Phần chuyên khảo 7-8 hướng dẫn chuyên sâu: Ảo hóa & mạng cloud -
+        Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: net05-sys-textbook
+  kind: system_textbook
+  title: 'Giáo trình Hệ thống: Ảo hóa & mạng cloud'
+  creator: Hệ thống Tự học ALH (AI hỗ trợ biên soạn)
+  url: null
+  language: vi
+  level: intermediate
+  is_default: false
+  quality_note: 'Giáo trình nội bộ theo sát toàn diện đề cương môn NET-05: Ảo hóa
+    & mạng cloud.'
+  unit_count: 4
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 1
+      rationale: 'Chương 1: Ảo hóa & mạng cloud - Phần 1: Kỹ năng & Thực hành chuyên
+        sâu (Giáo trình độc quyền hệ thống)'
+    2:
+      unit_from: 2
+      unit_to: 2
+      rationale: 'Chương 2: Ảo hóa & mạng cloud - Phần 2: Kỹ năng & Thực hành chuyên
+        sâu (Giáo trình độc quyền hệ thống)'
+    3:
+      unit_from: 3
+      unit_to: 3
+      rationale: 'Chương 3: Ảo hóa & mạng cloud - Phần 3: Kỹ năng & Thực hành chuyên
+        sâu (Giáo trình độc quyền hệ thống)'
+    4:
+      unit_from: 4
+      unit_to: 4
+      rationale: 'Chương 4: Ảo hóa & mạng cloud - Phần 4: Kỹ năng & Thực hành chuyên
+        sâu (Giáo trình độc quyền hệ thống)'

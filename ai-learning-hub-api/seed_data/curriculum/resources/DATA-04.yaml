@@ -1,0 +1,43 @@
+module_code: DATA-04
+module_title: SQL nâng cao & kho dữ liệu
+updated_at: '2026-11-27T04:03:07.689151+00:00'
+weeks_map:
+  1:
+  - unit_id: a87a0190-6c34-4546-ab9f-5778391ee2e7
+    video_id: 7mz73uXD9DA
+    title: SQL for Data Analytics - Learn SQL in 4 Hours
+    duration_seconds: 14921
+    rationale: Video 'SQL for Data Analytics - Learn SQL in 4 Hours' giải thích cụ
+      thể về nội dung hàm cửa sổ window functions trong sql, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 7af894be-fd54-43f3-87c3-a7dcabf79969
+    video_id: FwcAkH8UyEA
+    title: Derived tables and common table expressions in sql server   Part 48
+    duration_seconds: 1073
+    rationale: Video 'Derived tables and common table expressions in sql server   Part
+      48' giải thích cụ thể về nội dung biểu thức bảng chung cte và truy vấn đệ quy,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      2.
+    role: primary
+  3:
+  - unit_id: c4f43f39-63cc-4451-8eee-426667fa2684
+    video_id: vN4sy5nHn6k
+    title: LEFT, RIGHT, CHARINDEX and SUBSTRING functions in sql server   Part 23
+    duration_seconds: 897
+    rationale: Video 'LEFT, RIGHT, CHARINDEX and SUBSTRING functions in sql server   Part
+      23' giải thích cụ thể về nội dung tối ưu hóa truy vấn và lập chỉ mục index,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      3.
+    role: primary
+  4:
+  - unit_id: 022029ca-9e9c-459b-9949-f672a8b99203
+    video_id: 420SocHACCE
+    title: 'SQL for Data Analytics: Database Load Issues (Advanced Chapter)'
+    duration_seconds: 391
+    rationale: 'Video ''SQL for Data Analytics: Database Load Issues (Advanced Chapter)''
+      giải thích cụ thể về nội dung kiến trúc kho dữ liệu và quy trình trích xuất
+      etl, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của
+      tuần 4.'
+    role: primary

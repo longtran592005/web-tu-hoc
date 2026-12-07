@@ -1,0 +1,86 @@
+[
+  {
+    "id": "fv_1",
+    "voterCode": "2600091",
+    "targetType": "question",
+    "targetId": "q_01",
+    "value": 1
+  },
+  {
+    "id": "fv_2",
+    "voterCode": "2400523",
+    "targetType": "question",
+    "targetId": "q_01",
+    "value": 1
+  },
+  {
+    "id": "fv_3",
+    "voterCode": "2600091",
+    "targetType": "answer",
+    "targetId": "as_q_01_1",
+    "value": 1
+  },
+  {
+    "id": "fv_4",
+    "voterCode": "2600310",
+    "targetType": "answer",
+    "targetId": "as_q_02_1",
+    "value": 1
+  },
+  {
+    "id": "fv_5",
+    "voterCode": "2400158",
+    "targetType": "question",
+    "targetId": "q_08",
+    "value": 1
+  },
+  {
+    "id": "fv_6",
+    "voterCode": "2400776",
+    "targetType": "question",
+    "targetId": "q_08",
+    "value": 1
+  },
+  {
+    "id": "fv_7",
+    "voterCode": "2500342",
+    "targetType": "question",
+    "targetId": "q_16",
+    "value": 1
+  },
+  {
+    "id": "fv_8",
+    "voterCode": "2600338",
+    "targetType": "question",
+    "targetId": "q_16",
+    "value": 1
+  },
+  {
+    "id": "fv_9",
+    "voterCode": "2400158",
+    "targetType": "question",
+    "targetId": "q_15",
+    "value": -1
+  },
+  {
+    "id": "fv_10",
+    "voterCode": "2400523",
+    "targetType": "question",
+    "targetId": "q_15",
+    "value": -1
+  },
+  {
+    "id": "fv_11",
+    "voterCode": "2300417",
+    "targetType": "question",
+    "targetId": "q_21",
+    "value": 1
+  },
+  {
+    "id": "fv_12",
+    "voterCode": "2400523",
+    "targetType": "answer",
+    "targetId": "as_q_08_1",
+    "value": 1
+  }
+]

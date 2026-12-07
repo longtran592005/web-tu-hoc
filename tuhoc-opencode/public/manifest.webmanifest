@@ -1,0 +1,51 @@
+{
+  "name": "AI Learning Hub",
+  "short_name": "AI Learning Hub",
+  "description": "Nền tảng học tập cá nhân hóa cho sinh viên CNTT — theo dõi thời gian học thực, luyện tập thích ứng và trợ lý AI tiết kiệm.",
+  "id": "/",
+  "start_url": "/vi",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2563eb",
+  "lang": "vi",
+  "dir": "ltr",
+  "categories": ["education", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tổng quan",
+      "short_name": "Tổng quan",
+      "url": "/vi/dashboard",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Trang cá nhân",
+      "short_name": "Cá nhân",
+      "url": "/vi/profile",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Cài đặt",
+      "short_name": "Cài đặt",
+      "url": "/vi/settings",
+      "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

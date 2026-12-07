@@ -1,0 +1,132 @@
+slug: kid-branch-03-pass-or-fail
+title: Kết quả thi bơi lội
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: Trong kỳ thi bơi lội mùa hè, học sinh đạt từ 5.0 điểm trở lên sẽ được
+  cấp chứng chỉ Đạt. Cho điểm thi s của bé An, hãy in ra `DAT` nếu s >= 5.0, ngược
+  lại in ra `CHUA DAT`.
+input_format: Một số thực s biểu thị điểm thi.
+output_format: In ra `DAT` hoặc `CHUA DAT`.
+constraints: '- 0.0 <= s <= 10.0'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(x: float) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(x: float) -> str:\n    s = x\n    return 'DAT' if s >= 5.0\
+  \ else 'CHUA DAT'"
+reference_b: "def solve(x: float) -> str:\n    s = x\n    if s >= 5.0:\n        return\
+  \ str('DAT')\n    else:\n        return str('CHUA DAT')\n"
+test_cases:
+- ord: 1
+  input: '7.5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''7.5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 7.5
+  expected_json: DAT
+- ord: 2
+  input: '4.8
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''4.8'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 4.8
+  expected_json: CHUA DAT
+- ord: 3
+  input: '5.0
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''5.0'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 5.0
+  expected_json: DAT
+- ord: 4
+  input: '0.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 0.0
+  expected_json: CHUA DAT
+- ord: 5
+  input: '10.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10.0
+  expected_json: DAT
+- ord: 6
+  input: '4.9
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4.9
+  expected_json: CHUA DAT
+- ord: 7
+  input: '5.1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5.1
+  expected_json: DAT
+- ord: 8
+  input: '6.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6.5
+  expected_json: DAT
+- ord: 9
+  input: '3.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 3.0
+  expected_json: CHUA DAT
+- ord: 10
+  input: '8.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 8.5
+  expected_json: DAT
+- ord: 11
+  input: '4.99
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4.99
+  expected_json: CHUA DAT
+function_name: solve
+params:
+- name: x
+  type: float
+return_type: str
+style: function

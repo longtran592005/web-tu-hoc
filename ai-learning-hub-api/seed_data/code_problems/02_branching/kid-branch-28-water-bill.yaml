@@ -1,0 +1,120 @@
+slug: kid-branch-28-water-bill
+title: Hóa đơn nước sạch tưới hoa
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- toán-học
+- đời-sống
+module_code: FND-09
+week_number: 2
+statement_md: 'Vườn ươm hoa của trường sử dụng nước sạch để tưới cây. Giá nước sinh
+  hoạt được tính như sau: 10 khối nước đầu tiên (từ 1 đến 10 m3) có giá 6000 đồng/m3;
+  từ khối thứ 11 đến khối thứ 20 có giá 8000 đồng/m3; từ khối thứ 21 trở lên có giá
+  12000 đồng/m3. Cho biết số khối nước m đã dùng trong tháng, hãy tính tổng tiền nước.'
+input_format: Một số nguyên không âm m là số khối nước tiêu thụ.
+output_format: In ra một số nguyên là số tiền nước cần trả (đồng).
+constraints_md: '- 0 <= m <= 1000.'
+hints:
+- 'Chia làm 3 bậc: m <= 10, 10 < m <= 20, và m > 20.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    m = n\n    if m <= 10:\n        return\
+  \ int(m * 6000)\n    elif m <= 20:\n        return int(10 * 6000 + (m - 10) * 8000)\n\
+  \    else:\n        return int(10 * 6000 + 10 * 8000 + (m - 20) * 12000)\n"
+reference_b: "def solve(n: int) -> int:\n    m = n\n    b1 = min(m, 10) * 6000\n \
+  \   b2 = min(max(0, m - 10), 10) * 8000\n    b3 = max(0, m - 20) * 12000\n    return\
+  \ b1 + b2 + b3"
+test_cases:
+- input: '8
+
+    '
+  is_sample: true
+  explanation: '8 m3 <= 10: 8 * 6000 = 48000 đồng.'
+  args_json:
+  - 8
+  expected_json: 48000
+- input: '15
+
+    '
+  is_sample: true
+  explanation: '15 m3: 10 khối đầu * 6000 = 60000; 5 khối sau * 8000 = 40000. Tổng
+    là 100000 đồng.'
+  args_json:
+  - 15
+  expected_json: 100000
+- input: '25
+
+    '
+  is_sample: true
+  explanation: '25 m3: 10*6000 + 10*8000 + 5*12000 = 60000 + 80000 + 60000 = 200000
+    đồng.'
+  args_json:
+  - 25
+  expected_json: 200000
+- input: '0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: 0
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 60000
+- input: '11
+
+    '
+  is_hidden: true
+  args_json:
+  - 11
+  expected_json: 68000
+- input: '20
+
+    '
+  is_hidden: true
+  args_json:
+  - 20
+  expected_json: 140000
+- input: '21
+
+    '
+  is_hidden: true
+  args_json:
+  - 21
+  expected_json: 152000
+- input: '50
+
+    '
+  is_hidden: true
+  args_json:
+  - 50
+  expected_json: 500000
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 1100000
+- input: '500
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  expected_json: 5900000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

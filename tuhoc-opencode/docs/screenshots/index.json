@@ -1,0 +1,242 @@
+[
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-light/student-dashboard.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "library",
+    "file": "docs/screenshots/desktop-light/student-library.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "video",
+    "file": "docs/screenshots/desktop-light/student-video.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "advisor",
+    "file": "docs/screenshots/desktop-light/student-advisor.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "code",
+    "file": "docs/screenshots/desktop-light/student-code.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "flashcards",
+    "file": "docs/screenshots/desktop-light/student-flashcards.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "forum",
+    "file": "docs/screenshots/desktop-light/student-forum.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "student",
+    "page": "settings",
+    "file": "docs/screenshots/desktop-light/student-settings.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "teacher",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-light/teacher-dashboard.png"
+  },
+  {
+    "variant": "desktop-light",
+    "role": "admin",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-light/admin-dashboard.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-dark/student-dashboard.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "library",
+    "file": "docs/screenshots/desktop-dark/student-library.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "video",
+    "file": "docs/screenshots/desktop-dark/student-video.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "advisor",
+    "file": "docs/screenshots/desktop-dark/student-advisor.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "code",
+    "file": "docs/screenshots/desktop-dark/student-code.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "flashcards",
+    "file": "docs/screenshots/desktop-dark/student-flashcards.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "forum",
+    "file": "docs/screenshots/desktop-dark/student-forum.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "student",
+    "page": "settings",
+    "file": "docs/screenshots/desktop-dark/student-settings.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "teacher",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-dark/teacher-dashboard.png"
+  },
+  {
+    "variant": "desktop-dark",
+    "role": "admin",
+    "page": "dashboard",
+    "file": "docs/screenshots/desktop-dark/admin-dashboard.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-light/student-dashboard.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "library",
+    "file": "docs/screenshots/mobile-light/student-library.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "video",
+    "file": "docs/screenshots/mobile-light/student-video.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "advisor",
+    "file": "docs/screenshots/mobile-light/student-advisor.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "code",
+    "file": "docs/screenshots/mobile-light/student-code.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "flashcards",
+    "file": "docs/screenshots/mobile-light/student-flashcards.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "forum",
+    "file": "docs/screenshots/mobile-light/student-forum.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "student",
+    "page": "settings",
+    "file": "docs/screenshots/mobile-light/student-settings.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "teacher",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-light/teacher-dashboard.png"
+  },
+  {
+    "variant": "mobile-light",
+    "role": "admin",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-light/admin-dashboard.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-dark/student-dashboard.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "library",
+    "file": "docs/screenshots/mobile-dark/student-library.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "video",
+    "file": "docs/screenshots/mobile-dark/student-video.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "advisor",
+    "file": "docs/screenshots/mobile-dark/student-advisor.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "code",
+    "file": "docs/screenshots/mobile-dark/student-code.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "flashcards",
+    "file": "docs/screenshots/mobile-dark/student-flashcards.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "forum",
+    "file": "docs/screenshots/mobile-dark/student-forum.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "student",
+    "page": "settings",
+    "file": "docs/screenshots/mobile-dark/student-settings.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "teacher",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-dark/teacher-dashboard.png"
+  },
+  {
+    "variant": "mobile-dark",
+    "role": "admin",
+    "page": "dashboard",
+    "file": "docs/screenshots/mobile-dark/admin-dashboard.png"
+  }
+]

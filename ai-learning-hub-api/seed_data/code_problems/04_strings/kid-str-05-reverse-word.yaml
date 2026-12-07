@@ -1,0 +1,114 @@
+slug: kid-str-05-reverse-word
+title: Chiếc gương soi từ ngược
+difficulty: easy
+topic_tags:
+- chuỗi
+- đảo-ngược
+- cơ-bản
+module_code: FND-09
+week_number: 4
+statement_md: Trong thế giới Xứ Sở Thần Tiên, mèo Cheshire nói chuyện bằng cách đảo
+  ngược các từ ngữ để tạo câu đố cho Alice. Ví dụ từ 'cat' khi nói ngược sẽ thành
+  'tac', từ 'flower' thành 'rewolf'. Cho một từ s, em hãy viết chương trình in ra
+  từ s đọc theo thứ tự ngược lại.
+input_format: Một dòng chứa từ s (không có khoảng trắng).
+output_format: In ra từ s sau khi đã đảo ngược.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng lát cắt s[::-1] trong Python để đảo ngược chuỗi.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return s[::-1]"
+reference_b: "def solve(s: str) -> str:\n    return ''.join(reversed(s))"
+test_cases:
+- input: 'cat
+
+    '
+  is_sample: true
+  explanation: '''cat'' đảo ngược thành ''tac''.'
+  args_json:
+  - cat
+  expected_json: tac
+- input: 'hello
+
+    '
+  is_sample: true
+  explanation: '''hello'' đảo ngược thành ''olleh''.'
+  args_json:
+  - hello
+  expected_json: olleh
+- input: 'a
+
+    '
+  is_sample: true
+  explanation: Một chữ cái 'a' đảo ngược vẫn là 'a'.
+  args_json:
+  - a
+  expected_json: a
+- input: 'noon
+
+    '
+  is_hidden: true
+  args_json:
+  - noon
+  expected_json: noon
+- input: 'level
+
+    '
+  is_hidden: true
+  args_json:
+  - level
+  expected_json: level
+- input: 'python
+
+    '
+  is_hidden: true
+  args_json:
+  - python
+  expected_json: nohtyp
+- input: 'algorithm
+
+    '
+  is_hidden: true
+  args_json:
+  - algorithm
+  expected_json: mhtirogla
+- input: 'wonderland
+
+    '
+  is_hidden: true
+  args_json:
+  - wonderland
+  expected_json: dnalrednow
+- input: 'abcdefghijklmnopqrstuvwxyz
+
+    '
+  is_hidden: true
+  args_json:
+  - abcdefghijklmnopqrstuvwxyz
+  expected_json: zyxwvutsrqponmlkjihgfedcba
+- input: 'zz
+
+    '
+  is_hidden: true
+  args_json:
+  - zz
+  expected_json: zz
+- input: 'cheshire
+
+    '
+  is_hidden: true
+  args_json:
+  - cheshire
+  expected_json: erihsehc
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

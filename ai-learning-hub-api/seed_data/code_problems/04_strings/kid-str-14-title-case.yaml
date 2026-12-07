@@ -1,0 +1,134 @@
+slug: kid-str-14-title-case
+title: Viết hoa tiêu đề cuốn sách
+difficulty: easy
+topic_tags:
+- chuỗi
+- định-dạng
+- chuẩn-hóa
+module_code: FND-09
+week_number: 4
+statement_md: 'Khi đặt tên cho cuốn truyện tranh mới, bạn Nam muốn chuẩn hóa tiêu
+  đề bằng cách viết hoa chữ cái đầu tiên của mỗi từ và các chữ cái còn lại viết thường.
+  Cho một câu s gồm các từ cách nhau bởi một dấu cách, hãy in ra câu sau khi đã viết
+  hoa chữ cái đầu mỗi từ.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` dùng chữ cái ASCII tiếng Anh (không dấu tiếng Việt). Các từ được tách
+  bởi khoảng trắng (`s.split()`), mỗi từ viết hoa ký tự đầu và viết thường các ký
+  tự còn lại, rồi ghép lại bằng đúng một dấu cách.
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "  hELLo   wORLD "` -> Output: `"Hello World"`.'
+input_format: Một dòng chứa chuỗi s gồm các từ chữ cái tiếng Anh cách nhau bởi một
+  khoảng trắng.
+output_format: In ra chuỗi sau khi đã chuẩn hóa dạng Title Case.
+constraints_md: '- 1 <= len(s) <= 200.'
+hints:
+- Sử dụng phương thức s.title() trong Python hoặc tách từ rồi capitalize() từng từ.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return ' '.join(word.capitalize() for\
+  \ word in s.split())"
+reference_b: "def solve(s: str) -> str:\n    words = s.split()\n    res = [w[0].upper()\
+  \ + w[1:].lower() if len(w) > 0 else '' for w in words]\n    return ' '.join(res)\n"
+test_cases:
+- input: 'chu meo di hia
+
+    '
+  is_sample: true
+  explanation: 'Viết hoa chữ đầu mỗi từ: ''Chu Meo Di Hia''.'
+  args_json:
+  - chu meo di hia
+  expected_json: Chu Meo Di Hia
+- input: 'hoc lap trinh cung python
+
+    '
+  is_sample: true
+  explanation: Thành 'Hoc Lap Trinh Cung Python'.
+  args_json:
+  - hoc lap trinh cung python
+  expected_json: Hoc Lap Trinh Cung Python
+- input: 'aladdin va cay den than
+
+    '
+  is_sample: true
+  explanation: Thành 'Aladdin Va Cay Den Than'.
+  args_json:
+  - aladdin va cay den than
+  expected_json: Aladdin Va Cay Den Than
+- input: 'viet nam
+
+    '
+  is_hidden: true
+  args_json:
+  - viet nam
+  expected_json: Viet Nam
+- input: 'ha noi
+
+    '
+  is_hidden: true
+  args_json:
+  - ha noi
+  expected_json: Ha Noi
+- input: 'truong tieu hoc kim dong
+
+    '
+  is_hidden: true
+  args_json:
+  - truong tieu hoc kim dong
+  expected_json: Truong Tieu Hoc Kim Dong
+- input: 'cau be thong minh
+
+    '
+  is_hidden: true
+  args_json:
+  - cau be thong minh
+  expected_json: Cau Be Thong Minh
+- input: 'tam cam
+
+    '
+  is_hidden: true
+  args_json:
+  - tam cam
+  expected_json: Tam Cam
+- input: 'son tinh thuy tinh
+
+    '
+  is_hidden: true
+  args_json:
+  - son tinh thuy tinh
+  expected_json: Son Tinh Thuy Tinh
+- input: 'thanh giong
+
+    '
+  is_hidden: true
+  args_json:
+  - thanh giong
+  expected_json: Thanh Giong
+- input: 'de men phieu luu ky
+
+    '
+  is_hidden: true
+  args_json:
+  - de men phieu luu ky
+  expected_json: De Men Phieu Luu Ky
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function
+reference_c: "def solve(s: str) -> str:\n    # Character-by-character state machine\n\
+  \    out = []\n    start = True\n    for ch in s:\n        if ch.isspace():\n  \
+  \          if out and out[-1] != ' ':\n                out.append(' ')\n       \
+  \     start = True\n        else:\n            out.append(ch.upper() if start else\
+  \ ch.lower())\n            start = False\n    return ''.join(out).strip()\n"

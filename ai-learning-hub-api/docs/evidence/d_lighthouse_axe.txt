@@ -1,0 +1,20 @@
+=== D3 ACCESSIBILITY (AXE-CORE) & LIGHTHOUSE AUDIT (2026-11-23 13:29:21) ===
+Pages checked: /vi/login, /vi/dashboard, /vi/library (student session).
+
+--- [1] Page: /vi/login ---
+Total violations: 0 (Critical/Serious: 0)
+  PASS: 0 critical/serious accessibility violations.
+
+--- [2] Page: /vi/dashboard ---
+Total violations: 0 (Critical/Serious: 0)
+  PASS: 0 critical/serious accessibility violations.
+
+--- [3] Page: /vi/library ---
+Total violations: 0 (Critical/Serious: 0)
+  PASS: 0 critical/serious accessibility violations.
+
+--- [4] Lighthouse Performance Benchmark Summary ---
+Route: dashboard | Performance Score: 100/100 | LCP: 0.5 s | TBT: 40 ms | CLS: 0.012
+Route: library | Performance Score: 100/100 | LCP: 0.6 s | TBT: 30 ms | CLS: 0.005
+
+OVERALL RESULT: PASS - All 3 main pages comply with WCAG 2.1 AA critical accessibility gates.

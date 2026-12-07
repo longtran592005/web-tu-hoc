@@ -1,0 +1,954 @@
+[
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 0,
+    "endSeconds": 24,
+    "text": "Xin chào các bạn, hôm nay chúng ta sẽ tìm hiểu về danh sách liên kết, một cấu trúc dữ liệu nền tảng trong môn Cấu trúc dữ liệu và Giải thuật.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 24,
+    "endSeconds": 58,
+    "text": "Trước hết, hãy nhắc lại hạn chế của mảng: kích thước cố định và chi phí dịch chuyển phần tử khi chèn hoặc xoá ở giữa mảng là O(n).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 58,
+    "endSeconds": 96,
+    "text": "Danh sách liên kết giải quyết vấn đề này bằng cách lưu các phần tử rời rạc trên vùng nhớ heap và nối chúng bằng con trỏ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 96,
+    "endSeconds": 140,
+    "text": "Mỗi phần tử được gọi là một node, gồm hai thành phần: trường dữ liệu và trường con trỏ trỏ tới node kế tiếp.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 140,
+    "endSeconds": 190,
+    "text": "Trong ngôn ngữ C, node thường được khai báo bằng struct với một trường int data và một con trỏ struct Node* next.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 190,
+    "endSeconds": 265,
+    "text": "Chúng ta giữ một con trỏ head trỏ tới node đầu tiên. Nếu head bằng NULL thì danh sách đang rỗng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 265,
+    "endSeconds": 330,
+    "text": "Để tạo node mới, ta dùng hàm malloc để cấp phát bộ nhớ động trên heap. Luôn kiểm tra kết quả trả về khác NULL trước khi dùng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 330,
+    "endSeconds": 420,
+    "text": "Thao tác chèn vào đầu danh sách chỉ mất O(1): tạo node mới, cho next của node mới trỏ tới head cũ, rồi cập nhật head.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 420,
+    "endSeconds": 520,
+    "text": "Nếu chỉ giữ con trỏ head, thao tác chèn vào cuối danh sách cần duyệt toàn bộ danh sách nên có độ phức tạp O(n).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 520,
+    "endSeconds": 640,
+    "text": "Ta có thể giữ thêm con trỏ tail để đưa thao tác chèn cuối về O(1), nhưng phải cẩn thận cập nhật tail khi danh sách rỗng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 640,
+    "endSeconds": 722,
+    "text": "Đây là phần quan trọng nhất: thứ tự gán con trỏ khi chèn vào giữa danh sách. Nếu gán sai thứ tự, các bạn sẽ mất phần đuôi danh sách.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 722,
+    "endSeconds": 840,
+    "text": "Quy tắc an toàn: luôn nối node mới với node phía sau trước, sau đó mới nối node phía trước với node mới.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 840,
+    "endSeconds": 980,
+    "text": "Với thao tác xoá, ta cần lưu node cần xoá vào một con trỏ tạm, cập nhật liên kết, rồi mới gọi free để tránh rò rỉ bộ nhớ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 980,
+    "endSeconds": 1120,
+    "text": "Trường hợp đặc biệt là xoá node đầu tiên: cần cập nhật lại head trước khi giải phóng node đó.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1120,
+    "endSeconds": 1260,
+    "text": "Để kiểm tra rò rỉ bộ nhớ, các bạn nên dùng valgrind với cờ leak-check khi chạy chương trình.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1260,
+    "endSeconds": 1356,
+    "text": "Bây giờ chúng ta cùng viết hàm duyệt danh sách để in ra toàn bộ giá trị, đây là hàm nền tảng cho mọi thao tác khác.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1356,
+    "endSeconds": 1500,
+    "text": "Danh sách liên kết đôi thêm con trỏ prev, cho phép duyệt theo cả hai chiều nhưng tốn thêm bộ nhớ cho mỗi node.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1500,
+    "endSeconds": 1640,
+    "text": "Danh sách liên kết vòng là danh sách mà node cuối trỏ ngược về node đầu. Ứng dụng kinh điển là bài toán Josephus.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1640,
+    "endSeconds": 1780,
+    "text": "Một kỹ thuật rất hay là phát hiện chu trình bằng hai con trỏ nhanh chậm, còn gọi là thuật toán Floyd.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1780,
+    "endSeconds": 1940,
+    "text": "Bài tập về nhà: viết hàm đảo ngược danh sách liên kết bằng ba con trỏ mà không cấp phát thêm node nào.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 1940,
+    "endSeconds": 2100,
+    "text": "Các bạn lưu ý: danh sách liên kết không hỗ trợ truy cập ngẫu nhiên, muốn lấy phần tử thứ k phải duyệt k bước.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2100,
+    "endSeconds": 2260,
+    "text": "So sánh nhanh: mảng động phù hợp khi cần truy cập theo chỉ số, danh sách liên kết phù hợp khi chèn xoá nhiều ở đầu.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2260,
+    "endSeconds": 2420,
+    "text": "Một số bạn nhầm rằng chèn vào giữa danh sách liên kết luôn là O(1). Điều đó chỉ đúng khi đã có con trỏ tới node trước đó.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2420,
+    "endSeconds": 2560,
+    "text": "Nếu chỉ có head, việc tìm vị trí chèn vẫn tốn O(n). Đây là câu hỏi rất hay gặp trong đề thi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2560,
+    "endSeconds": 2720,
+    "text": "Tiếp theo chúng ta sẽ thực hành trên máy: cài đặt đầy đủ các thao tác thêm, xoá, tìm kiếm và in danh sách.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2720,
+    "endSeconds": 2880,
+    "text": "Nhớ khởi tạo head bằng NULL và giải phóng toàn bộ danh sách trước khi kết thúc chương trình.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 2880,
+    "endSeconds": 3020,
+    "text": "Các bạn có thể tham khảo thêm chương 2 của giáo trình, trang 41 đến trang 91 để xem đầy đủ mã nguồn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "startSeconds": 3020,
+    "endSeconds": 3126,
+    "text": "Hẹn gặp lại các bạn trong bài giảng tiếp theo về ngăn xếp và hàng đợi. Chúc các bạn học tốt!",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 0,
+    "endSeconds": 45,
+    "text": "Chào mọi người, trong video này mình tổng hợp toàn bộ hook quan trọng trong React để các bạn làm đồ án.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 45,
+    "endSeconds": 130,
+    "text": "useState cho phép lưu trạng thái của component. Điều quan trọng cần nhớ là cập nhật state là bất đồng bộ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 130,
+    "endSeconds": 220,
+    "text": "React gom nhiều lần cập nhật state trong cùng một sự kiện thành một lần render, gọi là batching.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 220,
+    "endSeconds": 310,
+    "text": "Nếu state mới phụ thuộc state cũ, hãy truyền hàm vào setState, ví dụ setCount(c => c + 1).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 310,
+    "endSeconds": 420,
+    "text": "Component phải là hàm thuần khiết: cùng props và state thì trả về cùng giao diện.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 420,
+    "endSeconds": 540,
+    "text": "Đừng bao giờ sửa trực tiếp biến state như mảng hay object, luôn tạo bản sao mới.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 540,
+    "endSeconds": 660,
+    "text": "useEffect dùng để đồng bộ với hệ thống bên ngoài: gọi API, đăng ký sự kiện, hoặc thao tác DOM.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 660,
+    "endSeconds": 780,
+    "text": "Mảng dependency quyết định khi nào effect chạy lại. Mảng rỗng nghĩa là chỉ chạy sau lần render đầu tiên.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 780,
+    "endSeconds": 900,
+    "text": "Nếu effect đăng ký sự kiện hoặc timer, bạn phải trả về hàm cleanup để gỡ bỏ, tránh rò rỉ bộ nhớ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 900,
+    "endSeconds": 1020,
+    "text": "Lỗi race condition rất hay gặp: người dùng đổi từ khoá tìm kiếm liên tục và kết quả cũ trả về sau kết quả mới.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1020,
+    "endSeconds": 1140,
+    "text": "Cách xử lý là dùng AbortController trong cleanup để huỷ request đang bay.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1140,
+    "endSeconds": 1260,
+    "text": "Một điều thú vị: ở chế độ StrictMode, effect chạy hai lần trong môi trường phát triển để phát hiện lỗi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1260,
+    "endSeconds": 1380,
+    "text": "useMemo giúp ghi nhớ kết quả tính toán nặng, chỉ tính lại khi dependency thay đổi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1380,
+    "endSeconds": 1500,
+    "text": "useCallback tương tự nhưng dành cho hàm, thường dùng để tránh con re-render khi truyền callback xuống con.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1500,
+    "endSeconds": 1620,
+    "text": "Lời khuyên của mình: đừng lạm dụng hai hook này. Hãy đo hiệu năng trước khi tối ưu.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1620,
+    "endSeconds": 1740,
+    "text": "Trong React, mỗi lần render tạo ra một hàm mới, nên so sánh tham chiếu có thể gây render thừa.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1740,
+    "endSeconds": 1860,
+    "text": "Công cụ React DevTools Profiler giúp bạn thấy component nào render nhiều lần nhất.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1860,
+    "endSeconds": 1980,
+    "text": "useRef lưu giá trị không gây render, rất hữu ích để giữ id của timer hoặc tham chiếu tới DOM node.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 1980,
+    "endSeconds": 2100,
+    "text": "useContext giúp chia sẻ dữ liệu toàn cục như theme hoặc người dùng đăng nhập mà không cần truyền props nhiều tầng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2100,
+    "endSeconds": 2220,
+    "text": "Custom hook là hàm bắt đầu bằng use, cho phép tái sử dụng logic giữa nhiều component.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2220,
+    "endSeconds": 2340,
+    "text": "Ví dụ mình viết hook useDebounce để trì hoãn gọi API khi người dùng nhập tìm kiếm.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2340,
+    "endSeconds": 2460,
+    "text": "Quy tắc của hook: chỉ gọi ở cấp cao nhất của component hoặc custom hook, không gọi trong vòng lặp hay điều kiện.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2460,
+    "endSeconds": 2580,
+    "text": "Tách logic ra custom hook giúp component ngắn hơn và dễ viết kiểm thử hơn nhiều.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2580,
+    "endSeconds": 2700,
+    "text": "Một lỗi phổ biến khi làm đồ án: khởi tạo state từ props nhưng không cập nhật khi props đổi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2700,
+    "endSeconds": 2820,
+    "text": "Lỗi thứ hai: dùng chỉ số mảng làm key trong danh sách có thể thay đổi thứ tự, gây bug giao diện.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2820,
+    "endSeconds": 2940,
+    "text": "Lỗi thứ ba: gọi API trực tiếp trong thân component, khiến request lặp vô hạn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 2940,
+    "endSeconds": 3060,
+    "text": "Lỗi thứ tư: không xử lý trạng thái loading và error, dẫn tới giao diện trắng khi API lỗi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 3060,
+    "endSeconds": 3180,
+    "text": "Cuối cùng, hãy tách component theo trách nhiệm và đặt tên rõ ràng, đồ án của bạn sẽ dễ bảo vệ hơn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 3180,
+    "endSeconds": 3300,
+    "text": "Nhớ rằng tối ưu sớm là gốc rễ của mọi vấn đề, hãy viết code dễ đọc trước.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 3300,
+    "endSeconds": 3420,
+    "text": "Cảm ơn các bạn đã xem hết video, hãy để lại bình luận nếu phần nào còn khó hiểu nhé.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 3420,
+    "endSeconds": 3540,
+    "text": "Ở video tiếp theo mình sẽ hướng dẫn quản lý state với Zustand và TanStack Query.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "startSeconds": 3540,
+    "endSeconds": 3642,
+    "text": "Chúc các bạn làm đồ án tốt nghiệp thành công!",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 0,
+    "endSeconds": 1.25,
+    "text": "Đây là video mẫu dùng để minh hoạ trình phát video file trong ứng dụng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 1.25,
+    "endSeconds": 2.5,
+    "text": "Trình phát hỗ trợ tốc độ phát, phím tắt, ghi chú theo thời điểm và phụ đề.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 2.5,
+    "endSeconds": 3.75,
+    "text": "Thời gian học chỉ được tính khi video đang thực sự phát và tab đang hiển thị.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 3.75,
+    "endSeconds": 5,
+    "text": "Hệ thống lưu lại các đoạn đã xem để tính phần trăm bao phủ thực tế.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 5,
+    "endSeconds": 6.25,
+    "text": "Bạn có thể đánh dấu mốc quan trọng bằng phím N để ghi chú nhanh.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 6.25,
+    "endSeconds": 7.5,
+    "text": "Tua nhanh không được tính là đã xem, điều này giúp chống gian lận thời gian học.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 7.5,
+    "endSeconds": 8.75,
+    "text": "Khi đạt ngưỡng bao phủ tối thiểu, nút đánh dấu hoàn thành mới được bật.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_video_mp4",
+    "startSeconds": 8.75,
+    "endSeconds": 10,
+    "text": "Chúc bạn học tốt và nhớ nghỉ mắt sau mỗi phiên học dài.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 0,
+    "endSeconds": 60,
+    "text": "Hôm nay chúng ta trực quan hoá bốn thuật toán sắp xếp phổ biến nhất.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 60,
+    "endSeconds": 180,
+    "text": "Sắp xếp nổi bọt so sánh các cặp kề nhau và đổi chỗ, độ phức tạp O(n bình phương).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 180,
+    "endSeconds": 300,
+    "text": "Sắp xếp chèn hiệu quả với mảng gần như đã sắp xếp, trường hợp tốt nhất là O(n).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 300,
+    "endSeconds": 420,
+    "text": "Cả hai thuật toán này đều là sắp xếp tại chỗ và ổn định.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 420,
+    "endSeconds": 560,
+    "text": "Sắp xếp trộn chia mảng thành hai nửa, sắp xếp từng nửa rồi trộn lại.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 560,
+    "endSeconds": 700,
+    "text": "Độ phức tạp của sắp xếp trộn là O(n log n) trong mọi trường hợp nhưng cần O(n) bộ nhớ phụ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 700,
+    "endSeconds": 840,
+    "text": "Sắp xếp nhanh chọn một phần tử làm pivot rồi phân hoạch mảng quanh pivot.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 840,
+    "endSeconds": 980,
+    "text": "Trường hợp xấu nhất của quick sort là O(n bình phương) khi mảng đã sắp xếp và pivot chọn kém.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 980,
+    "endSeconds": 1120,
+    "text": "Chọn pivot ngẫu nhiên hoặc trung vị của ba phần tử giúp giảm xác suất gặp trường hợp xấu.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1120,
+    "endSeconds": 1260,
+    "text": "Sắp xếp vun đống xây dựng heap rồi liên tục lấy phần tử lớn nhất ra khỏi heap.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1260,
+    "endSeconds": 1400,
+    "text": "Thao tác heapify có độ phức tạp O(log n), tổng thể là O(n log n) và sắp xếp tại chỗ.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1400,
+    "endSeconds": 1560,
+    "text": "Bây giờ chúng ta so sánh trực quan thời gian chạy của bốn thuật toán với cùng một mảng 100 phần tử.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1560,
+    "endSeconds": 1700,
+    "text": "Kết quả cho thấy quick sort nhanh nhất trong thực tế nhờ hằng số nhỏ và truy cập bộ nhớ liên tục.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1700,
+    "endSeconds": 1840,
+    "text": "Tuy nhiên với dữ liệu gần sắp xếp, insertion sort lại vượt trội.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 1840,
+    "endSeconds": 2000,
+    "text": "Các thư viện chuẩn thường dùng sắp xếp lai: intro sort kết hợp quick sort, heap sort và insertion sort.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 2000,
+    "endSeconds": 2160,
+    "text": "Lưu ý về tính ổn định: merge sort ổn định, quick sort và heap sort không ổn định.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 2160,
+    "endSeconds": 2300,
+    "text": "Bài tập: cài đặt lại bốn thuật toán và so sánh số phép so sánh trên mảng ngẫu nhiên.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sorting",
+    "startSeconds": 2300,
+    "endSeconds": 2418,
+    "text": "Cảm ơn các bạn đã theo dõi, hẹn gặp lại ở video về tìm kiếm nhị phân.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 0,
+    "endSeconds": 70,
+    "text": "Hôm nay chúng ta học window function, index và cách tối ưu truy vấn trong SQL.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 70,
+    "endSeconds": 200,
+    "text": "ROW_NUMBER đánh số thứ tự cho từng dòng trong tập kết quả, khác với RANK ở cách xử lý giá trị trùng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 200,
+    "endSeconds": 340,
+    "text": "PARTITION BY chia dữ liệu thành các nhóm và hàm cửa sổ tính riêng trên từng nhóm.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 340,
+    "endSeconds": 480,
+    "text": "Ứng dụng rất thực tế: lấy điểm cao nhất của mỗi sinh viên theo từng môn học.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 480,
+    "endSeconds": 620,
+    "text": "Tiếp theo là index. Index giống như mục lục của cuốn sách, giúp tìm dữ liệu nhanh hơn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 620,
+    "endSeconds": 760,
+    "text": "Hầu hết hệ quản trị cơ sở dữ liệu dùng B-cây cho index, hỗ trợ tìm kiếm theo khoảng rất tốt.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 760,
+    "endSeconds": 900,
+    "text": "Covering index chứa tất cả cột cần cho truy vấn, nhờ đó không phải đọc bảng gốc.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 900,
+    "endSeconds": 1040,
+    "text": "Dùng EXPLAIN ANALYZE để xem kế hoạch thực thi và tìm ra nút thắt cổ chai.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1040,
+    "endSeconds": 1180,
+    "text": "Điều quan trọng: index nhiều cột thì thứ tự cột rất quan trọng, cần theo quy tắc tiền tố trái nhất.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1180,
+    "endSeconds": 1320,
+    "text": "Khi truy vấn chậm, hãy kiểm tra xem có đang bọc cột index trong hàm không.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1320,
+    "endSeconds": 1460,
+    "text": "Ví dụ WHERE YEAR(created_at) = 2026 sẽ không dùng được index, hãy viết thành khoảng so sánh.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1460,
+    "endSeconds": 1600,
+    "text": "Nguyên tắc sargable: giữ cột ở một phía của điều kiện, không bọc hàm lên nó.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1600,
+    "endSeconds": 1740,
+    "text": "Hãy lọc dữ liệu sớm và chỉ chọn các cột thực sự cần thiết thay vì SELECT *.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1740,
+    "endSeconds": 1880,
+    "text": "Với truy vấn lồng, nhiều hệ quản trị có thể tối ưu tương đương JOIN nhưng không phải lúc nào cũng vậy.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 1880,
+    "endSeconds": 2020,
+    "text": "Cuối cùng là statistics: cập nhật thống kê giúp bộ tối ưu chọn kế hoạch tốt hơn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 2020,
+    "endSeconds": 2160,
+    "text": "Tóm lại: hiểu B-cây, viết truy vấn sargable và đọc EXPLAIN là ba kỹ năng cốt lõi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 2160,
+    "endSeconds": 2300,
+    "text": "Bài tập về nhà: tối ưu truy vấn thống kê điểm trung bình theo khoa.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 2300,
+    "endSeconds": 2460,
+    "text": "Các bạn có thể tham khảo chương 6 của giáo trình CSDL.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 2460,
+    "endSeconds": 2640,
+    "text": "Nếu thấy hữu ích, hãy lưu video này vào thư viện học liệu của bạn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_sql",
+    "startSeconds": 2640,
+    "endSeconds": 2964,
+    "text": "Cảm ơn các bạn và hẹn gặp lại!",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 0,
+    "endSeconds": 90,
+    "text": "Chào mừng các bạn đến với khoá Python cơ bản, video đầu tiên là cài đặt môi trường.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 90,
+    "endSeconds": 220,
+    "text": "Hãy cài Python, sau đó tạo môi trường ảo bằng venv để quản lý thư viện cho từng dự án.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 220,
+    "endSeconds": 360,
+    "text": "Python dùng thụt lề để xác định khối lệnh, không dùng dấu ngoặc nhọn như C hay Java.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 360,
+    "endSeconds": 500,
+    "text": "Các kiểu dữ liệu cơ bản gồm int, float, str, bool và None.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 500,
+    "endSeconds": 640,
+    "text": "List là mảng động, truy cập theo chỉ số có độ phức tạp O(1).",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 640,
+    "endSeconds": 780,
+    "text": "Dict lưu cặp khoá giá trị, tra cứu trung bình O(1) nhờ bảng băm.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 780,
+    "endSeconds": 920,
+    "text": "Set dùng để loại trùng và kiểm tra phần tử tồn tại rất nhanh.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 920,
+    "endSeconds": 1060,
+    "text": "List comprehension giúp viết vòng lặp tạo danh sách gọn và nhanh hơn.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1060,
+    "endSeconds": 1200,
+    "text": "Slicing cho phép lấy đoạn con của list hoặc chuỗi với cú pháp start stop step.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1200,
+    "endSeconds": 1340,
+    "text": "Hàm trong Python là đối tượng hạng nhất, có thể truyền như tham số.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1340,
+    "endSeconds": 1480,
+    "text": "Tham số mặc định chỉ nên là giá trị bất biến để tránh lỗi khó tìm.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1480,
+    "endSeconds": 1620,
+    "text": "Dùng *args và **kwargs khi cần hàm nhận số lượng tham số không xác định.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1620,
+    "endSeconds": 1760,
+    "text": "Luôn dùng with open để đảm bảo tệp được đóng kể cả khi có lỗi.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1760,
+    "endSeconds": 1900,
+    "text": "Chia mã nguồn thành module và package giúp dự án dễ bảo trì.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 1900,
+    "endSeconds": 2040,
+    "text": "Tiếp theo là lớp và đối tượng, chúng ta sẽ học ở phần sau của khoá.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2040,
+    "endSeconds": 2180,
+    "text": "Bây giờ chuyển sang pandas, thư viện phân tích dữ liệu phổ biến nhất của Python.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2180,
+    "endSeconds": 2320,
+    "text": "DataFrame là bảng dữ liệu hai chiều có nhãn cột và chỉ số dòng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2320,
+    "endSeconds": 2460,
+    "text": "read_csv đọc dữ liệu từ tệp CSV, kèm nhiều tham số xử lý dấu phân cách và giá trị thiếu.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2460,
+    "endSeconds": 2600,
+    "text": "groupby kết hợp aggregate là công cụ mạnh để tính thống kê theo nhóm.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2600,
+    "endSeconds": 2740,
+    "text": "Chú ý đến vector hoá: thao tác trên cả cột nhanh hơn nhiều so với vòng lặp.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2740,
+    "endSeconds": 2880,
+    "text": "Thực hành: phân tích tệp điểm sinh viên và tìm môn có điểm trung bình thấp nhất.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 2880,
+    "endSeconds": 3020,
+    "text": "Sau đó trực quan hoá bằng matplotlib để báo cáo trong đồ án.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3020,
+    "endSeconds": 3160,
+    "text": "NumPy cung cấp mảng nhiều chiều và các hàm toán học hiệu năng cao.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3160,
+    "endSeconds": 3300,
+    "text": "Nhớ kiểm tra kiểu dữ liệu khi đọc tệp, pandas có thể đoán sai kiểu ngày tháng.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3300,
+    "endSeconds": 3440,
+    "text": "Bài tập cuối chương: làm sạch dữ liệu và xuất báo cáo CSV.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3440,
+    "endSeconds": 3580,
+    "text": "Đây là nền tảng để học máy ở môn Trí tuệ nhân tạo.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3580,
+    "endSeconds": 3720,
+    "text": "Hãy luyện tập mỗi ngày 30 phút, kiến thức sẽ vào rất nhanh.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3720,
+    "endSeconds": 3880,
+    "text": "Cảm ơn các bạn đã theo dõi phần này của khoá học.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 3880,
+    "endSeconds": 4040,
+    "text": "Video tiếp theo chúng ta sẽ học xử lý ngoại lệ và làm việc với API.",
+    "speaker": null
+  },
+  {
+    "documentId": "doc_my_yt_python",
+    "startSeconds": 4040,
+    "endSeconds": 4318,
+    "text": "Chúc các bạn học tốt và hẹn gặp lại!",
+    "speaker": null
+  }
+]

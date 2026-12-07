@@ -1,0 +1,133 @@
+slug: kid-loop-15-lcm-two-numbers
+title: Hai chiếc xe buýt cùng về bến
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- bcnn
+module_code: FND-09
+week_number: 3
+statement_md: Tại bến xe trung tâm, xe buýt số 1 cứ sau a phút lại hoàn thành một
+  chuyến về bến; xe buýt số 2 cứ sau b phút lại về bến. Đúng 6 giờ sáng cả hai xe
+  cùng xuất phát từ bến. Sau bao nhiêu phút nữa thì cả hai xe lại cùng lúc gặp nhau
+  tại bến lần tiếp theo? Thời gian đó chính là Bội chung nhỏ nhất (BCNN) của a và
+  b.
+input_format: Một dòng chứa hai số nguyên dương a và b cách nhau bởi dấu cách.
+output_format: In ra một số nguyên là Bội chung nhỏ nhất của a và b.
+constraints_md: '- 1 <= a, b <= 1000.'
+hints:
+- BCNN(a, b) = (a * b) // UCLN(a, b).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> int:\n    import math\n    return math.lcm(a,\
+  \ b)"
+reference_b: "def solve(a: int, b: int) -> int:\n    def gcd(x, y):\n        while\
+  \ y: x, y = y, x % y\n        return x\n    return (a * b) // gcd(a, b)"
+test_cases:
+- input: '4 6
+
+    '
+  is_sample: true
+  explanation: BCNN(4, 6) = 12 phút.
+  args_json:
+  - 4
+  - 6
+  expected_json: 12
+- input: '3 5
+
+    '
+  is_sample: true
+  explanation: BCNN(3, 5) = 15 phút.
+  args_json:
+  - 3
+  - 5
+  expected_json: 15
+- input: '10 20
+
+    '
+  is_sample: true
+  explanation: BCNN(10, 20) = 20 phút.
+  args_json:
+  - 10
+  - 20
+  expected_json: 20
+- input: '1 1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 1
+  expected_json: 1
+- input: '1 50
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 50
+  expected_json: 50
+- input: '12 15
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  - 15
+  expected_json: 60
+- input: '25 35
+
+    '
+  is_hidden: true
+  args_json:
+  - 25
+  - 35
+  expected_json: 175
+- input: '100 150
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  - 150
+  expected_json: 300
+- input: '40 60
+
+    '
+  is_hidden: true
+  args_json:
+  - 40
+  - 60
+  expected_json: 120
+- input: '99 100
+
+    '
+  is_hidden: true
+  args_json:
+  - 99
+  - 100
+  expected_json: 9900
+- input: '500 500
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  - 500
+  expected_json: 500
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: int
+style: function
+reference_c: "def solve(a: int, b: int) -> int:\n    # Stepwise multiple search\n\
+  \    hi, lo = max(a, b), min(a, b)\n    cur = hi\n    while cur % lo != 0:\n   \
+  \     cur += hi\n    return cur\n"

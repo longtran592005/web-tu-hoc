@@ -1,0 +1,150 @@
+slug: kid-branch-20-valid-date
+title: Kiểm tra ngày tháng hợp lệ
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Bé Hà muốn biết ngày d tháng m trong một năm không nhuận có hợp lệ hay
+  không. Biết năm không nhuận: tháng 2 có tối đa 28 ngày; các tháng 4, 6, 9, 11 có
+  30 ngày; các tháng còn lại có 31 ngày. Hãy in ra `HOP LE` nếu ngày d tháng m hợp
+  lệ, ngược lại in `KHONG HOP LE`.'
+input_format: Hai số nguyên d và m cách nhau một dấu cách.
+output_format: In ra `HOP LE` hoặc `KHONG HOP LE`.
+constraints: '- 1 <= m <= 15, 1 <= d <= 35'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(a: int, b: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> str:\n    d, m = a, b\n    days = {1: 31,\
+  \ 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}\n\
+  \    if 1 <= m <= 12 and 1 <= d <= days[m]:\n        return str('HOP LE')\n    else:\n\
+  \        return str('KHONG HOP LE')\n"
+reference_b: "def solve(a: int, b: int) -> str:\n    d = a\n    m = b\n    valid =\
+  \ False\n    if 1 <= m <= 12:\n        max_d = 28 if m == 2 else (30 if m in (4,6,9,11)\
+  \ else 31)\n        if 1 <= d <= max_d:\n            valid = True\n    return 'HOP\
+  \ LE' if valid else 'KHONG HOP LE'"
+test_cases:
+- ord: 1
+  input: '28 2
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''28 2'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 28
+  - 2
+  expected_json: HOP LE
+- ord: 2
+  input: '29 2
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''29 2'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 29
+  - 2
+  expected_json: KHONG HOP LE
+- ord: 3
+  input: '31 4
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''31 4'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 31
+  - 4
+  expected_json: KHONG HOP LE
+- ord: 4
+  input: '31 1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 31
+  - 1
+  expected_json: HOP LE
+- ord: 5
+  input: '30 4
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 30
+  - 4
+  expected_json: HOP LE
+- ord: 6
+  input: '31 6
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 31
+  - 6
+  expected_json: KHONG HOP LE
+- ord: 7
+  input: '31 12
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 31
+  - 12
+  expected_json: HOP LE
+- ord: 8
+  input: '1 1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1
+  - 1
+  expected_json: HOP LE
+- ord: 9
+  input: '30 2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 30
+  - 2
+  expected_json: KHONG HOP LE
+- ord: 10
+  input: '32 5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 32
+  - 5
+  expected_json: KHONG HOP LE
+- ord: 11
+  input: '15 8
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 15
+  - 8
+  expected_json: HOP LE
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: str
+style: function

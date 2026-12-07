@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-10-27T05:47:04.996Z",
+  "url": "http://localhost:3000/vi/login",
+  "manifestUrl": "http://localhost:3000/manifest.webmanifest",
+  "manifestErrors": [],
+  "manifestDataPresent": true,
+  "installabilityErrors": [],
+  "serviceWorker": {
+    "scope": "http://localhost:3000/",
+    "installing": null,
+    "waiting": null,
+    "active": "http://localhost:3000/sw.js",
+    "state": "activated"
+  },
+  "caches": {
+    "names": [
+      "alh-v2-static"
+    ],
+    "entries": {
+      "alh-v2-static": [
+        "http://localhost:3000/offline.html",
+        "http://localhost:3000/manifest.webmanifest",
+        "http://localhost:3000/icons/icon.svg",
+        "http://localhost:3000/icons/icon-maskable.svg"
+      ]
+    }
+  }
+}

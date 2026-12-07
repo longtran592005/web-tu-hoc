@@ -1,0 +1,60 @@
+module_code: AIML-04
+module_title: Deep Learning cơ bản (PyTorch)
+updated_at: '2026-11-27T04:03:07.467814+00:00'
+weeks_map:
+  1:
+  - unit_id: 63ff90da-f6eb-48aa-8d74-7e1619fc69e7
+    video_id: VMj-3S1tku0
+    title: 'The spelled-out intro to neural networks and backpropagation: building
+      micrograd'
+    duration_seconds: 8752
+    rationale: 'Video ''The spelled-out intro to neural networks and backpropagation:
+      building micrograd'' giải thích cụ thể về nội dung mạng nơ-ron nhiều lớp mlp,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      1.'
+    role: primary
+  2:
+  - unit_id: 4f3e85e1-f63c-4284-bcc1-dd723323d57e
+    video_id: PaCmpygFfXo
+    title: 'The spelled-out intro to language modeling: building makemore'
+    duration_seconds: 7065
+    rationale: 'Video ''The spelled-out intro to language modeling: building makemore''
+      giải thích cụ thể về nội dung thuật toán lan truyền ngược và tối ưu hóa, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 5676d7d9-f48a-494a-a186-ab98980426e5
+    video_id: wnK3uWv_WkU
+    title: Pytorch CNN example (Convolutional Neural Network)
+    duration_seconds: 620
+    rationale: Video 'Pytorch CNN example (Convolutional Neural Network)' giải thích
+      cụ thể về nội dung mạng nơ-ron tích chập cnn, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 1b3c3028-e1e8-44c5-8f42-443ba80eb1f7
+    video_id: Gl2WXLIMvKA
+    title: Pytorch RNN example (Recurrent Neural Network)
+    duration_seconds: 861
+    rationale: Video 'Pytorch RNN example (Recurrent Neural Network)' giải thích cụ
+      thể về nội dung mạng nơ-ron hồi quy rnn và lstm, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: c3c055af-b392-4547-bacb-74d7fd180065
+    video_id: TCH_1BHY58I
+    title: 'Building makemore Part 2: MLP'
+    duration_seconds: 4540
+    rationale: 'Video ''Building makemore Part 2: MLP'' giải thích cụ thể về nội dung
+      mạng nơ-ron hồi quy (rnn, lstm, gru) cho chuỗi, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 5.'
+    role: primary
+  6:
+  - unit_id: 4fec30d5-2d61-42fa-87d4-9d1338ab5bf4
+    video_id: P6sfmUTpUmc
+    title: 'Building makemore Part 3: Activations & Gradients, BatchNorm'
+    duration_seconds: 6958
+    rationale: 'Video ''Building makemore Part 3: Activations & Gradients, BatchNorm''
+      giải thích cụ thể về nội dung cơ chế chú ý (attention mechanism) nhập môn, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 6.'
+    role: primary

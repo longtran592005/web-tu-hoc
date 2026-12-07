@@ -1,0 +1,142 @@
+slug: kid-io-12-swap-toys
+title: Đổi đồ chơi cho nhau
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: Bé Nam cầm đồ chơi số a và bé Bình cầm đồ chơi số b. Sau khi chơi chán,
+  hai bạn đổi đồ chơi cho nhau. Hãy in ra số đồ chơi của Nam và Bình sau khi đổi.
+input_format: Hai số nguyên a và b cách nhau một dấu cách.
+output_format: Hai số nguyên b và a cách nhau một dấu cách.
+constraints: '- -10^6 <= a, b <= 10^6'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(a: int, b: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> str:\n    return f'{b} {a}'"
+reference_b: "def solve(a: int, b: int) -> str:\n    return f'{b} {a}'\n"
+test_cases:
+- ord: 1
+  input: '1 2
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''1 2'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 1
+  - 2
+  expected_json: 2 1
+- ord: 2
+  input: '100 200
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''100 200'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 100
+  - 200
+  expected_json: 200 100
+- ord: 3
+  input: '0 5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''0 5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 0
+  - 5
+  expected_json: 5 0
+- ord: 4
+  input: '-5 10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -5
+  - 10
+  expected_json: 10 -5
+- ord: 5
+  input: '10 -5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  - -5
+  expected_json: -5 10
+- ord: 6
+  input: '0 0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 0
+  - 0
+  expected_json: 0 0
+- ord: 7
+  input: '-100 -200
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -100
+  - -200
+  expected_json: -200 -100
+- ord: 8
+  input: '9999 1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 9999
+  - 1
+  expected_json: 1 9999
+- ord: 9
+  input: '50 50
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 50
+  - 50
+  expected_json: 50 50
+- ord: 10
+  input: '12345 67890
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 12345
+  - 67890
+  expected_json: 67890 12345
+- ord: 11
+  input: '-50 -50
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -50
+  - -50
+  expected_json: -50 -50
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: str
+style: function

@@ -1,14 +1,37 @@
-# Hai kho con
-/ai-learning-hub-api/
-/tuhoc-opencode/
+# Kho cũ không dùng trên Vercel
 /tuhoc-opencode-api/
 
 # Biến môi trường & bí mật
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Dữ liệu & volume cục bộ
+# Dữ liệu, cache & dependencies cục bộ
 /data/
+.VSCodeCounter/
 *.log
+*.pyc
+__pycache__/
+.venv/
+**/.venv/
 node_modules/
+**/node_modules/
+.next/
+**/.next/
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+**/.mypy_cache/
+.ruff_cache/
+**/.ruff_cache/
+.hypothesis/
+**/.hypothesis/
+playwright-report/
+test-results/
+coverage/
+
+.git_bak_api/
+.git_bak_web/

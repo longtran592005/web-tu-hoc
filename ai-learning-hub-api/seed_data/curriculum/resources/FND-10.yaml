@@ -1,0 +1,31 @@
+module_code: FND-10
+module_title: Kỹ nghệ phần mềm căn bản
+updated_at: '2026-11-27T04:03:07.112588+00:00'
+weeks_map:
+  1:
+  - unit_id: f9033f52-f6ac-4341-b996-df1f8ec0d2b8
+    video_id: nykOeWgQcHM
+    title: 1. What is Computation?
+    duration_seconds: 2586
+    rationale: Video '1. What is Computation?' giải thích cụ thể về nội dung quy trình
+      phát triển phần mềm và đặc tả, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: e53f7ac6-2396-4b6d-a477-1d68b086d124
+    video_id: vNHpsC5ng_E
+    title: Design Patterns Video Tutorial
+    duration_seconds: 903
+    rationale: Video 'Design Patterns Video Tutorial' giải thích cụ thể về nội dung
+      thiết kế kiến trúc và mẫu hình phần mềm, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: a07c6d2e-5a10-40bd-a609-1b1fb54fef17
+    video_id: 9H6muyZjms0
+    title: 7. Testing, Debugging, Exceptions, and Assertions
+    duration_seconds: 2493
+    rationale: Video '7. Testing, Debugging, Exceptions, and Assertions' giải thích
+      cụ thể về nội dung kiểm thử phần mềm và cải tiến chất lượng mã, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary

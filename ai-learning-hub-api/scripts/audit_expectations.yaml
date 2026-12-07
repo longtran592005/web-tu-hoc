@@ -1,0 +1,142 @@
+# CUR-14 A1: Phân loại và ngưỡng tối thiểu cho toàn bộ bảng PostgreSQL
+version: "2026-12-04"
+
+tables:
+  # === NỘI DUNG (Content tables - must be seeded in production) ===
+  curriculum_tracks: { category: "NỘI DUNG", min_rows: 12, group: "Lộ trình lĩnh vực" }
+  curriculum_modules: { category: "NỘI DUNG", min_rows: 77, group: "Lộ trình lĩnh vực" }
+  curriculum_track_modules: { category: "NỘI DUNG", min_rows: 77, group: "Lộ trình lĩnh vực" }
+  curriculum_module_weeks: { category: "NỘI DUNG", min_rows: 127, group: "Lộ trình lĩnh vực" }
+  curriculum_week_items: { category: "NỘI DUNG", min_rows: 100, group: "Lộ trình lĩnh vực" }
+  curriculum_items: { category: "NỘI DUNG", min_rows: 0, group: "Lộ trình lĩnh vực" }
+  curriculum_module_prerequisites: { category: "NỘI DUNG", min_rows: 10, group: "Lộ trình lĩnh vực" }
+  curriculum_week_concepts: { category: "NỘI DUNG", min_rows: 50, group: "Khái niệm & đồ thị" }
+  curriculum_content_sources: { category: "NỘI DUNG", min_rows: 0, group: "Học liệu" }
+  curriculum_module_resources: { category: "NỘI DUNG", min_rows: 0, group: "Học liệu" }
+  curriculum_week_resources: { category: "NỘI DUNG", min_rows: 0, group: "Học liệu" }
+
+  programs: { category: "NỘI DUNG", min_rows: 1, group: "CTĐT ĐH Thái Bình" }
+  program_courses: { category: "NỘI DUNG", min_rows: 48, group: "CTĐT ĐH Thái Bình" }
+  program_elective_groups: { category: "NỘI DUNG", min_rows: 2, group: "CTĐT ĐH Thái Bình" }
+  program_prerequisites: { category: "NỘI DUNG", min_rows: 26, group: "CTĐT ĐH Thái Bình" }
+  program_course_modules: { category: "NỘI DUNG", min_rows: 20, group: "CTĐT ĐH Thái Bình" }
+  program_versions: { category: "NỘI DUNG", min_rows: 0, group: "CTĐT ĐH Thái Bình" }
+
+  resource_sets: { category: "NỘI DUNG", min_rows: 20, group: "Học liệu" }
+  resource_units: { category: "NỘI DUNG", min_rows: 50, group: "Học liệu" }
+  week_unit_map: { category: "NỘI DUNG", min_rows: 100, group: "Học liệu" }
+  youtube_videos_verified: { category: "NỘI DUNG", min_rows: 50, group: "Học liệu" }
+  link_units_verified: { category: "NỘI DUNG", min_rows: 20, group: "Học liệu" }
+
+  documents: { category: "NỘI DUNG", min_rows: 10, group: "Thư viện học tập" }
+  chapters: { category: "NỘI DUNG", min_rows: 10, group: "Thư viện học tập" }
+  text_chunks: { category: "NỘI DUNG", min_rows: 20, group: "Tư vấn AI (RAG)" }
+  embeddings: { category: "NỘI DUNG", min_rows: 0, group: "Tư vấn AI (RAG)" }
+  transcripts: { category: "NỘI DUNG", min_rows: 0, group: "Thư viện học tập" }
+  document_concepts: { category: "NỘI DUNG", min_rows: 0, group: "Khái niệm & đồ thị" }
+
+  code_problems: { category: "NỘI DUNG", min_rows: 166, group: "Luyện code" }
+  code_test_cases: { category: "NỘI DUNG", min_rows: 300, group: "Luyện code" }
+
+  flashcard_decks: { category: "NỘI DUNG", min_rows: 127, group: "Flashcard" }
+  flashcards: { category: "NỘI DUNG", min_rows: 1270, group: "Flashcard" }
+
+  quiz_questions: { category: "NỘI DUNG", min_rows: 1016, group: "Trắc nghiệm" }
+  placement_tests: { category: "NỘI DUNG", min_rows: 12, group: "Kiểm tra đầu vào" }
+
+  essay_assignments: { category: "NỘI DUNG", min_rows: 18, group: "Tự luận" }
+
+  concepts: { category: "NỘI DUNG", min_rows: 50, group: "Khái niệm & đồ thị" }
+  concept_edges: { category: "NỘI DUNG", min_rows: 30, group: "Khái niệm & đồ thị" }
+
+  career_tracks: { category: "NỘI DUNG", min_rows: 6, group: "Nghề nghiệp" }
+  career_surveys: { category: "SINH TỰ ĐỘNG", min_rows: 0, group: "Nghề nghiệp" }
+  career_survey_questions: { category: "NỘI DUNG", min_rows: 5, group: "Nghề nghiệp" }
+  rag_gold_questions: { category: "NỘI DUNG", min_rows: 10, group: "Tư vấn AI (RAG)" }
+
+  # === THAM CHIẾU (Reference/System config) ===
+  alembic_version: { category: "THAM CHIẾU", min_rows: 1, group: "Hệ thống" }
+  app_settings: { category: "THAM CHIẾU", min_rows: 1, group: "Hệ thống" }
+  faculties: { category: "THAM CHIẾU", min_rows: 1, group: "Thông tin trường/khoa" }
+  majors: { category: "THAM CHIẾU", min_rows: 1, group: "Thông tin trường/khoa" }
+  semesters: { category: "THAM CHIẾU", min_rows: 1, group: "Thông tin trường/khoa" }
+  courses: { category: "THAM CHIẾU", min_rows: 6, group: "Thông tin trường/khoa" }
+
+  # === NGƯỜI DÙNG/DEMO (Dev/Demo accounts & user-generated sample data) ===
+  users: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  student_profiles: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  teacher_profiles: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  admin_profiles: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  enrollments: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  teacher_assignments: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  curriculum_user_enrollments: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  curriculum_user_item_progress: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  student_program_enrollments: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  student_elective_choices: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  user_module_prefs: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  study_groups: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  study_group_members: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  study_group_messages: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  forum_questions: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  forum_answers: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  forum_votes: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  contributions: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  contribution_ratings: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+  teacher_inbox_tickets: { category: "NGƯỜI DÙNG/DEMO", min_rows: 0 }
+
+  # === SINH TỰ ĐỘNG (Runtime/User activity tables) ===
+  sessions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  login_attempts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  password_reset_tokens: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  audit_logs: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  notifications: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  notification_preferences: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  ai_cache: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  ai_conversations: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  ai_messages: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  ai_quota_usage: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  calendar_events: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  career_matches: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  code_drafts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  code_hint_usages: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  code_playground_drafts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  code_submissions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  concept_mastery: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  curriculum_versions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  document_favorites: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  document_notes: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  document_versions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  essay_ai_feedback: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  essay_attachments: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  essay_drafts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  essay_grade_revisions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  essay_submissions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  flashcard_reviews: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  learning_events: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  lecture_note_versions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  lecture_notes: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  personal_notes: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  placement_attempts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  placement_results: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  pomodoro_sessions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  pomodoro_settings: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  processing_jobs: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  quiz_attempts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  quiz_drafts: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  quiz_review_items: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  roadmap_goals: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  roadmap_items: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  roadmap_paths: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  search_history: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  study_bookmarks: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  study_heartbeats: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  study_sessions: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  user_badges: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  user_gamification: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  user_quest_claims: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+  xp_ledger: { category: "SINH TỰ ĐỘNG", min_rows: 0 }
+
+  # === MÔ PHỎNG (Simulated analytics/evaluation data - NEVER treat as real in prod) ===
+  ai_usage_logs: { category: "MÔ PHỎNG", min_rows: 0, group: "Dữ liệu mô phỏng" }
+  rag_evaluations: { category: "MÔ PHỎNG", min_rows: 0, group: "Dữ liệu mô phỏng" }
+  sus_surveys: { category: "MÔ PHỎNG", min_rows: 0, group: "Dữ liệu mô phỏng" }

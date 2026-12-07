@@ -1,0 +1,133 @@
+slug: kid-branch-35-vending-machine
+title: Máy bán nước ngọt tự động
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- toán-học
+- đời-sống
+module_code: FND-09
+week_number: 2
+statement_md: 'Trong sân trường có máy bán nước tự động rất hiện đại. Một lon sữa
+  chua trái cây có giá p đồng. Bạn An bỏ vào máy số tiền là m đồng. Máy sẽ kiểm tra:
+  nếu m < p thì máy báo ''Thieu X dong'' (với X = p - m); nếu m == p thì máy báo ''Vua
+  du''; nếu m > p thì máy báo ''Thoi lai X dong'' (với X = m - p). Cho biết p và m,
+  hãy in ra thông báo của máy bán hàng.'
+input_format: Một dòng chứa hai số nguyên dương p và m cách nhau bởi dấu cách.
+output_format: In ra câu thông báo tương ứng của máy.
+constraints_md: '- 1000 <= p, m <= 100000.'
+hints:
+- 'So sánh m và p: m < p, m == p, m > p.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> str:\n    p, m = a, b\n    if m < p:\n\
+  \        return str(f'Thieu {p - m} dong')\n    elif m == p:\n        return str('Vua\
+  \ du')\n    else:\n        return str(f'Thoi lai {m - p} dong')\n"
+reference_b: "def solve(a: int, b: int) -> str:\n    p, m = a, b\n    d = m - p\n\
+  \    if d < 0:\n        return str('Thieu ' + str(-d) + ' dong')\n    elif d ==\
+  \ 0:\n        return str('Vua du')\n    else:\n        return str('Thoi lai ' +\
+  \ str(d) + ' dong')\n"
+test_cases:
+- input: '15000 10000
+
+    '
+  is_sample: true
+  explanation: Bỏ vào 10000 mà giá 15000 nên 'Thieu 5000 dong'.
+  args_json:
+  - 15000
+  - 10000
+  expected_json: Thieu 5000 dong
+- input: '15000 15000
+
+    '
+  is_sample: true
+  explanation: Số tiền bằng đúng giá lon sữa nên 'Vua du'.
+  args_json:
+  - 15000
+  - 15000
+  expected_json: Vua du
+- input: '12000 20000
+
+    '
+  is_sample: true
+  explanation: Bỏ vào 20000 thừa 8000 nên 'Thoi lai 8000 dong'.
+  args_json:
+  - 12000
+  - 20000
+  expected_json: Thoi lai 8000 dong
+- input: '1000 1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  - 1000
+  expected_json: Vua du
+- input: '50000 10000
+
+    '
+  is_hidden: true
+  args_json:
+  - 50000
+  - 10000
+  expected_json: Thieu 40000 dong
+- input: '20000 50000
+
+    '
+  is_hidden: true
+  args_json:
+  - 20000
+  - 50000
+  expected_json: Thoi lai 30000 dong
+- input: '10000 100000
+
+    '
+  is_hidden: true
+  args_json:
+  - 10000
+  - 100000
+  expected_json: Thoi lai 90000 dong
+- input: '99999 100000
+
+    '
+  is_hidden: true
+  args_json:
+  - 99999
+  - 100000
+  expected_json: Thoi lai 1 dong
+- input: '100000 1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 100000
+  - 1000
+  expected_json: Thieu 99000 dong
+- input: '25000 30000
+
+    '
+  is_hidden: true
+  args_json:
+  - 25000
+  - 30000
+  expected_json: Thoi lai 5000 dong
+- input: '30000 25000
+
+    '
+  is_hidden: true
+  args_json:
+  - 30000
+  - 25000
+  expected_json: Thieu 5000 dong
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: str
+style: function

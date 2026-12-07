@@ -1,0 +1,11 @@
+CUR-11b Gate Summary (2026-12-02)
+- pytest tests/ -q: exited 0 (72*6 + 69 = 501 items: 498 passed, 3 skipped; baseline >= 496)
+- alembic migration cycle (test_z_migration_cycle.py): 1 passed in 8.96s
+- ruff check app tests: 137 pre-existing errors (0 new in cur-11b files)
+- mypy --strict app: 17 pre-existing errors in 6 files (0 new in cur-11b files)
+- scripts/self_audit.py: 8/9 checks PASS (only [3] Seed User Count: 19 in DB vs 47 baseline)
+- frontend tsc --noEmit: exited 0
+- frontend vitest run: 109 files, 1112 passed (baseline 1112)
+- frontend npm run lint: exited 0 (1 pre-existing exhaustive-deps warning)
+- frontend npm run build: exited 0 (127/127 static pages)
+- docker compose ps: all 6 services Up (healthy)

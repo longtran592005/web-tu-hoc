@@ -1,0 +1,199 @@
+slug: kid-arr-16-difference-max-min
+title: Độ chênh lệch điểm số thi đấu
+difficulty: easy
+topic_tags:
+- mảng
+- toán-học
+- chênh-lệch
+module_code: FND-09
+week_number: 5
+statement_md: Trong một cuộc thi kiến thức Rung Chuông Vàng, ban giám khảo muốn đánh
+  giá mức độ đồng đều của các thí sinh bằng cách tính độ chênh lệch giữa điểm số cao
+  nhất và điểm số thấp nhất của n thí sinh (tức là max(a) - min(a)). Cho danh sách
+  điểm của n bạn, hãy tính độ chênh lệch này.
+input_format: 'Dòng 1 chứa số nguyên dương n.
+
+  Dòng 2 chứa n số nguyên cách nhau bởi dấu cách.'
+output_format: In ra một số nguyên là kết quả của max(a) - min(a).
+constraints_md: '- 1 <= n <= 1000.
+
+  - -10000 <= ai <= 10000.'
+hints:
+- Tính max(a) - min(a).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> int:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    return\
+  \ max(a) - min(a)"
+reference_b: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    return\
+  \ int(max(a) - min(a))\n"
+test_cases:
+- input: '5
+
+    10 2 8 4 6
+
+    '
+  is_sample: true
+  explanation: 'Max là 10, min là 2. Chênh lệch: 10 - 2 = 8.'
+  args_json:
+  - 5
+  - - 10
+    - 2
+    - 8
+    - 4
+    - 6
+  expected_json: 8
+- input: '3
+
+    5 5 5
+
+    '
+  is_sample: true
+  explanation: Tất cả điểm bằng nhau nên chênh lệch = 0.
+  args_json:
+  - 3
+  - - 5
+    - 5
+    - 5
+  expected_json: 0
+- input: '4
+
+    -10 0 10 20
+
+    '
+  is_sample: true
+  explanation: 'Max là 20, min là -10. Chênh lệch: 20 - (-10) = 30.'
+  args_json:
+  - 4
+  - - -10
+    - 0
+    - 10
+    - 20
+  expected_json: 30
+- input: '1
+
+    42
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - - 42
+  expected_json: 0
+- input: '2
+
+    1 100
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - - 1
+    - 100
+  expected_json: 99
+- input: '6
+
+    15 85 45 95 25 35
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - 15
+    - 85
+    - 45
+    - 95
+    - 25
+    - 35
+  expected_json: 80
+- input: '7
+
+    -5 -20 -1 -15 -8 -30 -12
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - - -5
+    - -20
+    - -1
+    - -15
+    - -8
+    - -30
+    - -12
+  expected_json: 29
+- input: '8
+
+    1000 2000 3000 4000 5000 6000 7000 8000
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - - 1000
+    - 2000
+    - 3000
+    - 4000
+    - 5000
+    - 6000
+    - 7000
+    - 8000
+  expected_json: 7000
+- input: '5
+
+    0 100 0 100 50
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - 0
+    - 100
+    - 0
+    - 100
+    - 50
+  expected_json: 100
+- input: '10
+
+    1 2 3 4 5 6 7 8 9 10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+  expected_json: 9
+- input: '3
+
+    999 1000 1001
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - - 999
+    - 1000
+    - 1001
+  expected_json: 2
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function

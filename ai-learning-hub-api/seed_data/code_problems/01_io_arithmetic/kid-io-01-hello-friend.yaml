@@ -1,0 +1,112 @@
+slug: kid-io-01-hello-friend
+title: Lời chào người bạn mới
+difficulty: easy
+topic_tags:
+- nhập-xuất
+- chuỗi
+- nhập-môn
+module_code: FND-09
+week_number: 1
+description: Hôm nay là ngày đầu tiên bé Nam đến trường tiểu học mới. Nam muốn làm
+  quen với các bạn cùng bàn bằng một lời chào thật thân thiện. Cho biết tên của người
+  bạn, em hãy giúp Nam in ra câu chào gửi đến bạn ấy.
+input_format: Một dòng duy nhất chứa một từ là tên của bạn (chỉ gồm các chữ cái viết
+  hoa và thường).
+output_format: 'In ra câu chào có định dạng: `Xin chao, <Ten>!`'
+constraints: '- Độ dài tên từ 1 đến 20 ký tự.
+
+  - Tên không chứa dấu cách.'
+hints:
+- Sử dụng lệnh input() để đọc tên bạn, sau đó dùng print(f'Xin chao, {name}!')
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    name = s\n    return str(f'Xin chao,\
+  \ {name}!')\n"
+reference_b: "def solve(s: str) -> str:\n    return str('Xin chao, ' + s + '!')\n"
+test_cases:
+- input: 'An
+
+    '
+  is_sample: true
+  explanation: Tên bạn là An, câu chào là 'Xin chao, An!'
+  args_json:
+  - An
+  expected_json: Xin chao, An!
+- input: 'Binh
+
+    '
+  is_sample: true
+  explanation: Tên bạn là Binh, câu chào là 'Xin chao, Binh!'
+  args_json:
+  - Binh
+  expected_json: Xin chao, Binh!
+- input: 'Chi
+
+    '
+  is_sample: true
+  explanation: Tên bạn là Chi, câu chào là 'Xin chao, Chi!'
+  args_json:
+  - Chi
+  expected_json: Xin chao, Chi!
+- input: 'A
+
+    '
+  is_hidden: true
+  args_json:
+  - A
+  expected_json: Xin chao, A!
+- input: 'Nguyen
+
+    '
+  is_hidden: true
+  args_json:
+  - Nguyen
+  expected_json: Xin chao, Nguyen!
+- input: 'Mai
+
+    '
+  is_hidden: true
+  args_json:
+  - Mai
+  expected_json: Xin chao, Mai!
+- input: 'Long
+
+    '
+  is_hidden: true
+  args_json:
+  - Long
+  expected_json: Xin chao, Long!
+- input: 'Phuong
+
+    '
+  is_hidden: true
+  args_json:
+  - Phuong
+  expected_json: Xin chao, Phuong!
+- input: 'Dung
+
+    '
+  is_hidden: true
+  args_json:
+  - Dung
+  expected_json: Xin chao, Dung!
+- input: 'Huyen
+
+    '
+  is_hidden: true
+  args_json:
+  - Huyen
+  expected_json: Xin chao, Huyen!
+- input: 'Quang
+
+    '
+  is_hidden: true
+  args_json:
+  - Quang
+  expected_json: Xin chao, Quang!
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

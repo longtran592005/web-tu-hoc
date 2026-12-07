@@ -1,0 +1,244 @@
+[
+  {
+    "slug": "kid-io-02-candy-sum",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      }
+    ],
+    "returnType": "int",
+    "solution": "def solve(a: int, b: int) -> int:\n    return a + b",
+    "sampleArgs": [
+      3,
+      5
+    ],
+    "sampleInput": "3 5"
+  },
+  {
+    "slug": "kid-io-10-average-score",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "a",
+        "type": "float"
+      },
+      {
+        "name": "b",
+        "type": "float"
+      },
+      {
+        "name": "c",
+        "type": "float"
+      }
+    ],
+    "returnType": "float",
+    "solution": "def solve(a: float, b: float, c: float) -> float:\n    avg = (a + b + c) / 3.0\n    return f'{avg:.2f}'",
+    "sampleArgs": [
+      8.0,
+      9.0,
+      10.0
+    ],
+    "sampleInput": "8 9 10"
+  },
+  {
+    "slug": "kid-branch-01-even-or-odd",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(n: int) -> str:\n    return 'CHAN' if n % 2 == 0 else 'LE'",
+    "sampleArgs": [
+      4
+    ],
+    "sampleInput": "4"
+  },
+  {
+    "slug": "kid-branch-15-quadrant",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "a",
+        "type": "int"
+      },
+      {
+        "name": "b",
+        "type": "int"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(a: int, b: int) -> str:\n    _out_buf = []\n    def _alh_print(*args, sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) + end)\n    x, y = a, b\n    if x > 0 and y > 0: _alh_print('I')\n    elif x < 0 and y > 0: _alh_print('II')\n    elif x < 0 and y < 0: _alh_print('III')\n    else: _alh_print('IV')\n    _res = ''.join(_out_buf).rstrip('\\n')\n    return _res.splitlines()[0] if _res else ''\n",
+    "sampleArgs": [
+      3,
+      5
+    ],
+    "sampleInput": "3 5"
+  },
+  {
+    "slug": "kid-loop-22-print-stars-line",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(n: int) -> str:\n    return '*' * n",
+    "sampleArgs": [
+      5
+    ],
+    "sampleInput": "5"
+  },
+  {
+    "slug": "kid-loop-23-square-stars",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returnType": "list[str]",
+    "solution": "def solve(n: int) -> list[str]:\n    _out_buf = []\n    def _alh_print(*args, sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) + end)\n    for _ in range(n):\n        _alh_print('*' * n)\n    _res = ''.join(_out_buf).rstrip('\\n')\n    return _res.split('\\n') if _res else []\n",
+    "sampleArgs": [
+      3
+    ],
+    "sampleInput": "3"
+  },
+  {
+    "slug": "kid-loop-34-decimal-to-binary",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(n: int) -> str:\n    return bin(n)[2:]\n",
+    "sampleArgs": [
+      5
+    ],
+    "sampleInput": "5"
+  },
+  {
+    "slug": "kid-str-05-reverse-word",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "s",
+        "type": "str"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(s: str) -> str:\n    return s[::-1]",
+    "sampleArgs": [
+      "cat"
+    ],
+    "sampleInput": "cat"
+  },
+  {
+    "slug": "kid-str-10-replace-char",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "s1",
+        "type": "str"
+      },
+      {
+        "name": "s2",
+        "type": "str"
+      }
+    ],
+    "returnType": "str",
+    "solution": "def solve(s1: str, s2: str) -> str:\n    c1, c2 = s2.split()\n    return s1.replace(c1, c2)\n",
+    "sampleArgs": [
+      "banana",
+      "a o"
+    ],
+    "sampleInput": "banana\na o"
+  },
+  {
+    "slug": "kid-arr-02-max-element",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "nums",
+        "type": "list[int]"
+      }
+    ],
+    "returnType": "int",
+    "solution": "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    return max(a)",
+    "sampleArgs": [
+      5,
+      [
+        8,
+        9,
+        6,
+        10,
+        7
+      ]
+    ],
+    "sampleInput": "5\n8 9 6 10 7"
+  },
+  {
+    "slug": "kid-arr-04-average-elements",
+    "style": "function",
+    "functionName": "solve",
+    "params": [
+      {
+        "name": "n",
+        "type": "int"
+      },
+      {
+        "name": "nums",
+        "type": "list[int]"
+      }
+    ],
+    "returnType": "float",
+    "solution": "def solve(n: int, nums: list[int]) -> float:\n    return round(sum(nums) / n, 1)\n",
+    "sampleArgs": [
+      3,
+      [
+        8,
+        9,
+        10
+      ]
+    ],
+    "sampleInput": "3\n8 9 10"
+  },
+  {
+    "slug": "py-two-sum",
+    "style": "legacy_stdin",
+    "functionName": "solve",
+    "params": [],
+    "returnType": "int",
+    "solution": "def solve(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            return [seen[diff], i]\n        seen[num] = i\n    return []",
+    "sampleArgs": null,
+    "sampleInput": "2 7 11 15\n9"
+  }
+]

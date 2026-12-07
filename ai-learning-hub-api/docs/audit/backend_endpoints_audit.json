@@ -1,0 +1,6419 @@
+{
+  "summary": {
+    "total_contract": 354,
+    "total_real": 340,
+    "total_stub_501": 3,
+    "total_incomplete_or_hardcoded": 11,
+    "total_missing_test": 162,
+    "module_stats": {
+      "admin": {
+        "total": 31,
+        "real": 30,
+        "stub": 1,
+        "real_incomplete": 0,
+        "missing_test": 13
+      },
+      "ai": {
+        "total": 29,
+        "real": 27,
+        "stub": 2,
+        "real_incomplete": 0,
+        "missing_test": 10
+      },
+      "auth": {
+        "total": 12,
+        "real": 12,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 1
+      },
+      "calendar": {
+        "total": 6,
+        "real": 6,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 2
+      },
+      "career": {
+        "total": 10,
+        "real": 10,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 2
+      },
+      "code": {
+        "total": 22,
+        "real": 19,
+        "stub": 0,
+        "real_incomplete": 3,
+        "missing_test": 13
+      },
+      "contributions": {
+        "total": 6,
+        "real": 6,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 4
+      },
+      "courses": {
+        "total": 9,
+        "real": 9,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 3
+      },
+      "dashboard": {
+        "total": 2,
+        "real": 2,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 0
+      },
+      "documents": {
+        "total": 37,
+        "real": 37,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 26
+      },
+      "essays": {
+        "total": 18,
+        "real": 18,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 14
+      },
+      "flashcards": {
+        "total": 25,
+        "real": 25,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 13
+      },
+      "forum": {
+        "total": 12,
+        "real": 12,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 6
+      },
+      "gamification": {
+        "total": 10,
+        "real": 9,
+        "stub": 0,
+        "real_incomplete": 1,
+        "missing_test": 1
+      },
+      "groups": {
+        "total": 7,
+        "real": 7,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 4
+      },
+      "knowledge": {
+        "total": 5,
+        "real": 4,
+        "stub": 0,
+        "real_incomplete": 1,
+        "missing_test": 2
+      },
+      "learning-events": {
+        "total": 3,
+        "real": 3,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 0
+      },
+      "misc": {
+        "total": 6,
+        "real": 5,
+        "stub": 0,
+        "real_incomplete": 1,
+        "missing_test": 5
+      },
+      "notes": {
+        "total": 4,
+        "real": 4,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 2
+      },
+      "notifications": {
+        "total": 7,
+        "real": 7,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 2
+      },
+      "placement": {
+        "total": 8,
+        "real": 8,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 6
+      },
+      "pomodoro": {
+        "total": 7,
+        "real": 4,
+        "stub": 0,
+        "real_incomplete": 3,
+        "missing_test": 0
+      },
+      "quiz": {
+        "total": 23,
+        "real": 23,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 12
+      },
+      "roadmap": {
+        "total": 14,
+        "real": 14,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 9
+      },
+      "search": {
+        "total": 3,
+        "real": 3,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 0
+      },
+      "study": {
+        "total": 19,
+        "real": 17,
+        "stub": 0,
+        "real_incomplete": 2,
+        "missing_test": 6
+      },
+      "survey": {
+        "total": 3,
+        "real": 3,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 0
+      },
+      "teacher-analytics": {
+        "total": 8,
+        "real": 8,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 1
+      },
+      "users": {
+        "total": 8,
+        "real": 8,
+        "stub": 0,
+        "real_incomplete": 0,
+        "missing_test": 5
+      }
+    }
+  },
+  "frontend_not_in_contract": [
+    {
+      "method": "POST",
+      "path": "/api/v1/judge/run",
+      "callers": [
+        "src/services/judge/http-judge.ts"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/judge/submit",
+      "callers": [
+        "src/services/judge/http-judge.ts"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/users/usr_1/lock",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/admin/users/usr_1/role",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/profile",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/users/usr_1",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/courses",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/offline",
+      "callers": [
+        "src/services/__tests__/http-client.test.ts"
+      ]
+    }
+  ],
+  "contract_not_called_by_frontend_count": 38,
+  "endpoints": [
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/ai/config",
+      "norm_path": "/api/v1/admin/ai/config",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"enabled\": true, \"defaultQuotaByRole\": {\"student\": 30"
+    },
+    {
+      "service": "admin",
+      "method": "PUT",
+      "path": "/admin/ai/config",
+      "norm_path": "/api/v1/admin/ai/config",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"enabled\": true, \"defaultQuotaByRole\": {\"student\": 30"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/ai/config/impact",
+      "norm_path": "/api/v1/admin/ai/config/impact",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_b1_contract_sweep.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"sample_size\":1,\"current_monthly_cost_usd\":0.000365,\"pro"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/ai/config/restore-defaults",
+      "norm_path": "/api/v1/admin/ai/config/restore-defaults",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"enabled\": true, \"defaultQuotaByRole\": {\"student\": 30"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/ai/cost-analytics",
+      "norm_path": "/api/v1/admin/ai/cost-analytics",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_catch_all.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"days\":30,\"totalRequests\":1,\"savings\":{\"request_count\":1"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/ai/usage-logs",
+      "norm_path": "/api/v1/admin/ai/usage-logs",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"4a940b07-5a4b-4cc8-b6be-7136e5ac2756\",\"u"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/ai/users/:id/reveal",
+      "norm_path": "/api/v1/admin/ai/users/{}/reveal",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_UUID\",\"message\":\"Mã người dùng không h"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/audit",
+      "norm_path": "/api/v1/admin/audit",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_admin_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"c3aa63b8-0459-427a-80d4-aabbdc80f549\", \"actor"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/audit/export.csv",
+      "norm_path": "/api/v1/admin/audit/export.csv",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "id,createdAt,actor,actorRole,action,targetType,targetId,description,level,ip,use"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/courses",
+      "norm_path": "/api/v1/admin/courses",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"crs_c\", \"code\": \"INT2201\", \"name\": \"Lập trình"
+    },
+    {
+      "service": "admin",
+      "method": "DELETE",
+      "path": "/admin/courses/:id",
+      "norm_path": "/api/v1/admin/courses/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy môn học.\""
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/courses/:id/concepts",
+      "norm_path": "/api/v1/admin/courses/{}/concepts",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy môn học.\""
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/evaluation/run",
+      "norm_path": "/api/v1/admin/evaluation/run",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_admin_flow.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_b1_contract_sweep.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"runId\":\"4bfb524d-0ec4-4600-8731-6a48f0a473ee\",\"metrics\""
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/evaluation/runs",
+      "norm_path": "/api/v1/admin/evaluation/runs",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_b1_contract_sweep.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"4bfb524d-0ec4-4600-8731-6a48f0a473ee\",\"runName\":\""
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/evaluation/runs/:id/export",
+      "norm_path": "/api/v1/admin/evaluation/runs/{}/export",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_UUID\",\"message\":\"Mã đợt đánh giá không"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/evaluation/sus",
+      "norm_path": "/api/v1/admin/evaluation/sus",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"hasRealData\":false,\"message\":\"chưa có dữ liệu thật\",\"su"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/jobs",
+      "norm_path": "/api/v1/admin/jobs",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/jobs/:id/cancel",
+      "norm_path": "/api/v1/admin/jobs/{}/cancel",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã job không đúng định"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/jobs/:id/retry",
+      "norm_path": "/api/v1/admin/jobs/{}/retry",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã job không đúng định"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/jobs/:id/trigger",
+      "norm_path": "/api/v1/admin/jobs/{}/trigger",
+      "status": "STUB 501",
+      "live_http_code": 501,
+      "tags": [
+        "stub"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"STUB_ENDPOINT\",\"message\":\"Chức năng chưa triển"
+    },
+    {
+      "service": "admin",
+      "method": "DELETE",
+      "path": "/admin/jobs/:job_id",
+      "norm_path": "/api/v1/admin/jobs/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã job không đúng định"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/logs/export.csv",
+      "norm_path": "/api/v1/admin/logs/export.csv",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "﻿id,createdAt,source,actorOrTarget,action,level,ip,userAgent,detail\r\nc3aa63b8-04"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/search/students",
+      "norm_path": "/api/v1/admin/search/students",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_users_and_rbac.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/users",
+      "norm_path": "/api/v1/admin/users",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_admin_flow.py",
+        "tests/integration/test_admin_flow.py",
+        "tests/integration/test_admin_flow.py",
+        "tests/integration/test_users_and_rbac.py",
+        "tests/integration/test_users_and_rbac.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"f3ec616f-a330-4f4b-b8f4-c37ea9fc16b1\", \"code\""
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/users/:id/assign",
+      "norm_path": "/api/v1/admin/users/{}/assign",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy người dùn"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/users/:id/reset-password",
+      "norm_path": "/api/v1/admin/users/{}/reset-password",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy người dùn"
+    },
+    {
+      "service": "admin",
+      "method": "PATCH",
+      "path": "/admin/users/:id/role",
+      "norm_path": "/api/v1/admin/users/{}/role",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/users/:id/toggle-status",
+      "norm_path": "/api/v1/admin/users/{}/toggle-status",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy người dùn"
+    },
+    {
+      "service": "admin",
+      "method": "GET",
+      "path": "/admin/users/:user_id",
+      "norm_path": "/api/v1/admin/users/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy người dùn"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/admin/users/import-csv",
+      "norm_path": "/api/v1/admin/users/import-csv",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "admin"
+      ],
+      "test_files": [
+        "tests/integration/test_admin_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "admin",
+      "method": "POST",
+      "path": "/sus",
+      "norm_path": "/api/v1/sus",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "surveys"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/admin.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/cache",
+      "norm_path": "/api/v1/ai/cache",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"b9566e78-a105-49d9-83a1-df5bb2383f81\",\"courseId\":"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/config",
+      "norm_path": "/api/v1/ai/config",
+      "status": "STUB 501",
+      "live_http_code": 501,
+      "tags": [
+        "stub"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"STUB_ENDPOINT\",\"message\":\"Chức năng chưa triển"
+    },
+    {
+      "service": "ai",
+      "method": "PATCH",
+      "path": "/ai/config",
+      "norm_path": "/api/v1/ai/config",
+      "status": "STUB 501",
+      "live_http_code": 501,
+      "tags": [
+        "stub"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"STUB_ENDPOINT\",\"message\":\"Chức năng chưa triển"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/conversations",
+      "norm_path": "/api/v1/ai/conversations",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"conv_88efbfc467ef\",\"title\":\"Giải phóng bộ nhớ khi"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/conversations",
+      "norm_path": "/api/v1/ai/conversations",
+      "status": "THẬT",
+      "live_http_code": 201,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_data1_1_seed_and_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"id\":\"conv_2f76c4549074\",\"title\":\"Hội thoại mới\",\"course"
+    },
+    {
+      "service": "ai",
+      "method": "DELETE",
+      "path": "/ai/conversations/:id",
+      "norm_path": "/api/v1/ai/conversations/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy cuộc hội "
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/conversations/:id",
+      "norm_path": "/api/v1/ai/conversations/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy cuộc hội "
+    },
+    {
+      "service": "ai",
+      "method": "PATCH",
+      "path": "/ai/conversations/:id",
+      "norm_path": "/api/v1/ai/conversations/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts",
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy cuộc hội "
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/conversations/:id/pin",
+      "norm_path": "/api/v1/ai/conversations/{}/pin",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy cuộc hội "
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/document-content",
+      "norm_path": "/api/v1/ai/document-content",
+      "status": "THẬT",
+      "live_http_code": 400,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Thiếu documentId\",\"stat"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/escalations",
+      "norm_path": "/api/v1/ai/escalations",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_data1_1_seed_and_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"id\":\"tkt_486b72986862\",\"studentId\":\"b6fe8227-1552-41e8-"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/faq",
+      "norm_path": "/api/v1/ai/faq",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"msg_faq_a_17\",\"question\":\"Vì sao TCP dùng cửa sổ "
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/forum-threads",
+      "norm_path": "/api/v1/ai/forum-threads",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"fq_c_01\",\"title\":\"Lỗi Segmentation fault khi sử d"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/messages",
+      "norm_path": "/api/v1/ai/messages",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_data1_1_seed_and_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts",
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/messages/:id/feedback",
+      "norm_path": "/api/v1/ai/messages/{}/feedback",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"messageId\":\"test_id\",\"rating\":\"like\"}}"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/messages/:id/report",
+      "norm_path": "/api/v1/ai/messages/{}/report",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"messageId\":\"test_id\",\"reported\":true}}"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/messages/:message_id/faq",
+      "norm_path": "/api/v1/ai/messages/{}/faq",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tin nhắn\""
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/quick-suggestions",
+      "norm_path": "/api/v1/ai/quick-suggestions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/quota",
+      "norm_path": "/api/v1/ai/quota",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"dailyLimit\":20,\"usedToday\":5,\"remaining\":15,\"hasQuota\":"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/quota/state",
+      "norm_path": "/api/v1/ai/quota/state",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"dailyLimit\":20,\"used\":5,\"remaining\":15,\"resetTime\":\"00:"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/saving-tip",
+      "norm_path": "/api/v1/ai/saving-tip",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"savedTokensThisWeek\":15000,\"savedUsdThisWeek\":0.05,\"cac"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/similar-questions",
+      "norm_path": "/api/v1/ai/similar-questions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/suggestions",
+      "norm_path": "/api/v1/ai/suggestions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"sug_1\",\"text\":\"Khái niệm danh sách liên kết đơn t"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/teacher-inbox",
+      "norm_path": "/api/v1/ai/teacher-inbox",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"tkt_486b72986862\",\"studentId\":\"b6fe8227-1552-41e8"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/teacher-inbox/:id/answer",
+      "norm_path": "/api/v1/ai/teacher-inbox/{}/answer",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "ai",
+      "method": "POST",
+      "path": "/ai/teacher-inbox/:id/assign",
+      "norm_path": "/api/v1/ai/teacher-inbox/{}/assign",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi\","
+    },
+    {
+      "service": "ai",
+      "method": "PATCH",
+      "path": "/ai/teacher-inbox/:id/status",
+      "norm_path": "/api/v1/ai/teacher-inbox/{}/status",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi\","
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/usage-logs",
+      "norm_path": "/api/v1/ai/usage-logs",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/ai.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ quản trị viên có qu"
+    },
+    {
+      "service": "ai",
+      "method": "GET",
+      "path": "/ai/usage/my",
+      "norm_path": "/api/v1/ai/usage/my",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "ai"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"dailyLimit\":20,\"usedToday\":5,\"remaining\":15,\"savedToday"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/change-password",
+      "norm_path": "/api/v1/auth/change-password",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/dev/unlock-all",
+      "norm_path": "/api/v1/auth/dev/unlock-all",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"message\":\"Đã mở khóa tất cả tài khoản demo.\"}"
+    },
+    {
+      "service": "auth",
+      "method": "GET",
+      "path": "/auth/devices",
+      "norm_path": "/api/v1/auth/devices",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"bed77cf7-bfc3-4afe-badf-5548335c3dbe\", \"devic"
+    },
+    {
+      "service": "auth",
+      "method": "DELETE",
+      "path": "/auth/devices/:id",
+      "norm_path": "/api/v1/auth/devices/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"ID phiên không hợp lệ."
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "norm_path": "/api/v1/auth/forgot-password",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/login",
+      "norm_path": "/api/v1/auth/login",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/helpers.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/integration/test_fix2_auth_cors_regression.py",
+        "tests/unit/test_health.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/logout",
+      "norm_path": "/api/v1/auth/logout",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"message\": \"Đăng xuất thành công.\"}}"
+    },
+    {
+      "service": "auth",
+      "method": "GET",
+      "path": "/auth/me",
+      "norm_path": "/api/v1/auth/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_fix2_auth_cors_regression.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"id\": \"b6fe8227-1552-41e8-952b-237322644c1c\", \"code\":"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "norm_path": "/api/v1/auth/refresh",
+      "status": "THẬT",
+      "live_http_code": 401,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"UNAUTHORIZED\",\"message\":\"Không có refresh toke"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/register",
+      "norm_path": "/api/v1/auth/register",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_auth_flow.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "auth",
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "norm_path": "/api/v1/auth/reset-password",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "auth"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "auth",
+      "method": "PATCH",
+      "path": "/users/me",
+      "norm_path": "/api/v1/users/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "users"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/auth.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"id\": \"b6fe8227-1552-41e8-952b-237322644c1c\", \"code\":"
+    },
+    {
+      "service": "calendar",
+      "method": "GET",
+      "path": "/calendar/deadlines",
+      "norm_path": "/api/v1/calendar/deadlines",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/calendar.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"today\": [], \"tomorrow\": [], \"thisWeek\": [{\"id\": \"evt"
+    },
+    {
+      "service": "calendar",
+      "method": "GET",
+      "path": "/calendar/events",
+      "norm_path": "/api/v1/calendar/events",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/calendar.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"evt-seed-001\", \"title\": \"Nộp bài tập lớn Cấu "
+    },
+    {
+      "service": "calendar",
+      "method": "POST",
+      "path": "/calendar/events",
+      "norm_path": "/api/v1/calendar/events",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/calendar.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "calendar",
+      "method": "DELETE",
+      "path": "/calendar/events/:id",
+      "norm_path": "/api/v1/calendar/events/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/calendar.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sự kiện không tồn tại.\","
+    },
+    {
+      "service": "calendar",
+      "method": "PATCH",
+      "path": "/calendar/events/:id",
+      "norm_path": "/api/v1/calendar/events/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/calendar.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Sự kiện không tồn tại.\","
+    },
+    {
+      "service": "calendar",
+      "method": "GET",
+      "path": "/calendar/export.ics",
+      "norm_path": "/api/v1/calendar/export.ics",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "calendar"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//AI Learning Hub//Calendar 1.0//VI\r\nCALSC"
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/advisor-summary",
+      "norm_path": "/api/v1/career/advisor-summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": \"Tóm tắt định hướng nghề nghiệp của người học:\\n- Chưa"
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/matches",
+      "norm_path": "/api/v1/career/matches",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"matches\": [], \"confidence\": \"low\", \"surveyCompletedA"
+    },
+    {
+      "service": "career",
+      "method": "DELETE",
+      "path": "/career/survey",
+      "norm_path": "/api/v1/career/survey",
+      "status": "THẬT",
+      "live_http_code": 204,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": ""
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/survey",
+      "norm_path": "/api/v1/career/survey",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": null}"
+    },
+    {
+      "service": "career",
+      "method": "PUT",
+      "path": "/career/survey",
+      "norm_path": "/api/v1/career/survey",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/survey/questions",
+      "norm_path": "/api/v1/career/survey/questions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"cq_01\", \"question\": \"Bạn thích dành thời gian"
+    },
+    {
+      "service": "career",
+      "method": "POST",
+      "path": "/career/survey/submit",
+      "norm_path": "/api/v1/career/survey/submit",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/tracks",
+      "norm_path": "/api/v1/career/tracks",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "career"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"frontend\", \"name\": \"Lập trình giao diện Web ("
+    },
+    {
+      "service": "career",
+      "method": "GET",
+      "path": "/career/tracks/:id",
+      "norm_path": "/api/v1/career/tracks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "career"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy hướng ngh"
+    },
+    {
+      "service": "career",
+      "method": "POST",
+      "path": "/career/tracks/:id/roadmap",
+      "norm_path": "/api/v1/career/tracks/{}/roadmap",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "career"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/career.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "POST",
+      "path": "/code/explain-error",
+      "norm_path": "/api/v1/code/explain-error",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/playground/draft",
+      "norm_path": "/api/v1/code/playground/draft",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"language\": \"python\", \"code\": \"# Sân chơi tự do\\nprin"
+    },
+    {
+      "service": "code",
+      "method": "PUT",
+      "path": "/code/playground/draft",
+      "norm_path": "/api/v1/code/playground/draft",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems",
+      "norm_path": "/api/v1/code/problems",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"7841278e-da6d-45e4-b0a5-53cdd673da1c\", \"slug\""
+    },
+    {
+      "service": "code",
+      "method": "POST",
+      "path": "/code/problems",
+      "norm_path": "/api/v1/code/problems",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "DELETE",
+      "path": "/code/problems/:id",
+      "norm_path": "/api/v1/code/problems/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ giảng viên hoặc quả"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/:id",
+      "norm_path": "/api/v1/code/problems/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "PATCH",
+      "path": "/code/problems/:id",
+      "norm_path": "/api/v1/code/problems/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ giảng viên hoặc quả"
+    },
+    {
+      "service": "code",
+      "method": "DELETE",
+      "path": "/code/problems/:id/draft",
+      "norm_path": "/api/v1/code/problems/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/:id/draft",
+      "norm_path": "/api/v1/code/problems/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "PUT",
+      "path": "/code/problems/:id/draft",
+      "norm_path": "/api/v1/code/problems/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "POST",
+      "path": "/code/problems/:id/hints",
+      "norm_path": "/api/v1/code/problems/{}/hints",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/:id/solution",
+      "norm_path": "/api/v1/code/problems/{}/solution",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/:id/submissions",
+      "norm_path": "/api/v1/code/problems/{}/submissions",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/:id/teacher",
+      "norm_path": "/api/v1/code/problems/{}/teacher",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/problems/slug/:id",
+      "norm_path": "/api/v1/code/problems/slug/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập code 'test_id' k"
+    },
+    {
+      "service": "code",
+      "method": "POST",
+      "path": "/code/run",
+      "norm_path": "/api/v1/code/run",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/submissions",
+      "norm_path": "/api/v1/code/submissions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"e60b86c9-be3d-48bd-b338-6a448cbfb586\", \"probl"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/submissions/:id",
+      "norm_path": "/api/v1/code/submissions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "code"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài nộp không tồn tại.\","
+    },
+    {
+      "service": "code",
+      "method": "POST",
+      "path": "/code/submit",
+      "norm_path": "/api/v1/code/submit",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/suggested-problem",
+      "norm_path": "/api/v1/code/suggested-problem",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"id\": \"7841278e-da6d-45e4-b0a5-53cdd673da1c\", \"slug\":"
+    },
+    {
+      "service": "code",
+      "method": "GET",
+      "path": "/code/summary",
+      "norm_path": "/api/v1/code/summary",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "code"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/code.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"totalSubmissions\": 1, \"solvedProblemsCount\": 0, \"acc"
+    },
+    {
+      "service": "contributions",
+      "method": "GET",
+      "path": "/contributions",
+      "norm_path": "/api/v1/contributions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"contrib-seed-09\", \"title\": \"Bài tập tự luận k"
+    },
+    {
+      "service": "contributions",
+      "method": "POST",
+      "path": "/contributions",
+      "norm_path": "/api/v1/contributions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "contributions",
+      "method": "POST",
+      "path": "/contributions/:id/approve",
+      "norm_path": "/api/v1/contributions/{}/approve",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ giảng viên hoặc quả"
+    },
+    {
+      "service": "contributions",
+      "method": "POST",
+      "path": "/contributions/:id/rate",
+      "norm_path": "/api/v1/contributions/{}/rate",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "contributions",
+      "method": "POST",
+      "path": "/contributions/:id/reject",
+      "norm_path": "/api/v1/contributions/{}/reject",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ giảng viên hoặc quả"
+    },
+    {
+      "service": "contributions",
+      "method": "POST",
+      "path": "/contributions/:id/revision",
+      "norm_path": "/api/v1/contributions/{}/revision",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "contributions"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/contributions.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ giảng viên hoặc quả"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses",
+      "norm_path": "/api/v1/courses",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"crs_c\", \"code\": \"INT2201\", \"name\": \"Lập trình"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses/:id",
+      "norm_path": "/api/v1/courses/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy môn học.\""
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses/:id/chapters",
+      "norm_path": "/api/v1/courses/{}/chapters",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses/:id/progress",
+      "norm_path": "/api/v1/courses/{}/progress",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy môn học.\""
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses/enrolled/me",
+      "norm_path": "/api/v1/courses/enrolled/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"6d6a0cd5-ce73-40c4-a18d-8858626b24e4\", \"cours"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/courses/progress/me",
+      "norm_path": "/api/v1/courses/progress/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"courseId\": \"crs_c\", \"courseName\": \"Lập trình C\", \"s"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/majors",
+      "norm_path": "/api/v1/majors",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"maj_cct\", \"code\": \"CCT\", \"name\": \"Chính trị h"
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/semesters",
+      "norm_path": "/api/v1/semesters",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"a8ce8ba8-7742-41d6-92f1-af4725e31ef4\", \"code\""
+    },
+    {
+      "service": "courses",
+      "method": "GET",
+      "path": "/semesters/current",
+      "norm_path": "/api/v1/semesters/current",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "courses"
+      ],
+      "test_files": [
+        "tests/integration/test_courses_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/courses.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"id\": \"a8ce8ba8-7742-41d6-92f1-af4725e31ef4\", \"code\":"
+    },
+    {
+      "service": "dashboard",
+      "method": "GET",
+      "path": "/dashboard/study-comparison",
+      "norm_path": "/api/v1/dashboard/study-comparison",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "dashboard"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/dashboard.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"thisWeekMinutes\":180,\"lastWeekMinutes\":150,\"changePerce"
+    },
+    {
+      "service": "dashboard",
+      "method": "GET",
+      "path": "/dashboard/summary",
+      "norm_path": "/api/v1/dashboard/summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "dashboard"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/dashboard.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"greeting\":{\"userId\":\"b6fe8227-1552-41e8-952b-237322644c"
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents",
+      "norm_path": "/api/v1/documents",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"items\": [{\"id\": \"doc_com_net_lab\", \"title\": \"Hướng d"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:document_id/ai-summary",
+      "norm_path": "/api/v1/documents/{}/ai-summary",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy học liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:document_id/file",
+      "norm_path": "/api/v1/documents/{}/file",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:document_id/retry",
+      "norm_path": "/api/v1/documents/{}/retry",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:document_id/versions",
+      "norm_path": "/api/v1/documents/{}/versions",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "documents",
+      "method": "DELETE",
+      "path": "/documents/:id",
+      "norm_path": "/api/v1/documents/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id",
+      "norm_path": "/api/v1/documents/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/ai-summary",
+      "norm_path": "/api/v1/documents/{}/ai-summary",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy học liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/favorite",
+      "norm_path": "/api/v1/documents/{}/favorite",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/lecture-notes",
+      "norm_path": "/api/v1/documents/{}/lecture-notes",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Tài liệu này chưa có bài"
+    },
+    {
+      "service": "documents",
+      "method": "PUT",
+      "path": "/documents/:id/lecture-notes",
+      "norm_path": "/api/v1/documents/{}/lecture-notes",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Sinh viên không "
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/lecture-notes/publish",
+      "norm_path": "/api/v1/documents/{}/lecture-notes/publish",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Sinh viên không "
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/lecture-notes/versions",
+      "norm_path": "/api/v1/documents/{}/lecture-notes/versions",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bài giảng"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/lecture-notes/versions/:id/restore",
+      "norm_path": "/api/v1/documents/{}/lecture-notes/versions/{}/restore",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Sinh viên không "
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/notes",
+      "norm_path": "/api/v1/documents/{}/notes",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/notes",
+      "norm_path": "/api/v1/documents/{}/notes",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/outline",
+      "norm_path": "/api/v1/documents/{}/outline",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/player",
+      "norm_path": "/api/v1/documents/{}/player",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/processing",
+      "norm_path": "/api/v1/documents/{}/processing",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/retry-processing",
+      "norm_path": "/api/v1/documents/{}/retry-processing",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/:id/search",
+      "norm_path": "/api/v1/documents/{}/search",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/toggle-visibility",
+      "norm_path": "/api/v1/documents/{}/toggle-visibility",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/:id/video-notes",
+      "norm_path": "/api/v1/documents/{}/video-notes",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu."
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/link",
+      "norm_path": "/api/v1/documents/link",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "documents",
+      "method": "DELETE",
+      "path": "/documents/notes/:id",
+      "norm_path": "/api/v1/documents/notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"note_id không hợp lệ.\","
+    },
+    {
+      "service": "documents",
+      "method": "PATCH",
+      "path": "/documents/notes/:id",
+      "norm_path": "/api/v1/documents/notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"note_id không hợp lệ.\","
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/official-metadata",
+      "norm_path": "/api/v1/documents/official-metadata",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_DOCUMENT_ID\",\"message\":\"documentId là "
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/preview/link",
+      "norm_path": "/api/v1/documents/preview/link",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slice_a.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"URL_REQUIRED\",\"message\":\"url là bắt buộc.\",\"st"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/preview/youtube",
+      "norm_path": "/api/v1/documents/preview/youtube",
+      "status": "THẬT",
+      "live_http_code": 400,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_bfast_slice_a.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_YOUTUBE_URL\",\"message\":\"URL YouTube kh"
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/tags",
+      "norm_path": "/api/v1/documents/tags",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"Chuẩn hoá\", \"name\": \"Chuẩn hoá\", \"slug\": \"chu"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/upload",
+      "norm_path": "/api/v1/documents/upload",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py",
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/versions",
+      "norm_path": "/api/v1/documents/versions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "documents",
+      "method": "POST",
+      "path": "/documents/versions",
+      "norm_path": "/api/v1/documents/versions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_DOCUMENT_ID\",\"message\":\"documentId là "
+    },
+    {
+      "service": "documents",
+      "method": "DELETE",
+      "path": "/documents/video-notes/:id",
+      "norm_path": "/api/v1/documents/video-notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"note_id không hợp lệ.\","
+    },
+    {
+      "service": "documents",
+      "method": "PATCH",
+      "path": "/documents/video-notes/:id",
+      "norm_path": "/api/v1/documents/video-notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"note_id không hợp lệ.\","
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/videos",
+      "norm_path": "/api/v1/documents/videos",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_b2a_documents.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"doc_my_video_mp4\", \"title\": \"Video bài giảng "
+    },
+    {
+      "service": "documents",
+      "method": "GET",
+      "path": "/documents/without-lecture-notes",
+      "norm_path": "/api/v1/documents/without-lecture-notes",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "documents"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_bfast_slice_a.py"
+      ],
+      "frontend_callers": [
+        "src/services/documents.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Chỉ giảng viên h"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays",
+      "norm_path": "/api/v1/essays",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_b_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"063a8cdc-efc7-4395-90e7-b0b3a8f1c117\", \"title"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/:id",
+      "norm_path": "/api/v1/essays/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/:id/attachments",
+      "norm_path": "/api/v1/essays/{}/attachments",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "DELETE",
+      "path": "/essays/:id/draft",
+      "norm_path": "/api/v1/essays/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/:id/draft",
+      "norm_path": "/api/v1/essays/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "PUT",
+      "path": "/essays/:id/draft",
+      "norm_path": "/api/v1/essays/{}/draft",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/:id/my-submission",
+      "norm_path": "/api/v1/essays/{}/my-submission",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/:id/precheck",
+      "norm_path": "/api/v1/essays/{}/precheck",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/:id/submissions",
+      "norm_path": "/api/v1/essays/{}/submissions",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài tập không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/:id/submit",
+      "norm_path": "/api/v1/essays/{}/submit",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/assignments",
+      "norm_path": "/api/v1/essays/assignments",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_phase_b_endpoints.py",
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "PUT",
+      "path": "/essays/assignments/:id/rubric",
+      "norm_path": "/api/v1/essays/assignments/{}/rubric",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/attachments/lookup",
+      "norm_path": "/api/v1/essays/attachments/lookup",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/review-queue",
+      "norm_path": "/api/v1/essays/review-queue",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Sinh viên không được tr"
+    },
+    {
+      "service": "essays",
+      "method": "GET",
+      "path": "/essays/submissions/:id",
+      "norm_path": "/api/v1/essays/submissions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Bài nộp không tồn tại.\","
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/submissions/:id/ai-feedback",
+      "norm_path": "/api/v1/essays/submissions/{}/ai-feedback",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Cần xác nhận chi phí AI"
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/submissions/:id/grade",
+      "norm_path": "/api/v1/essays/submissions/{}/grade",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "essays",
+      "method": "POST",
+      "path": "/essays/submissions/:id/reopen",
+      "norm_path": "/api/v1/essays/submissions/{}/reopen",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "essays"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/essays.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/ai-batches",
+      "norm_path": "/api/v1/flashcards/ai-batches",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[]}"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/ai-batches/accept",
+      "norm_path": "/api/v1/flashcards/ai-batches/accept",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"accepted\":0,\"skipped\":0}}"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/ai-batches/generate",
+      "norm_path": "/api/v1/flashcards/ai-batches/generate",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"billed\":true,\"origin\":\"document-small-model\",\"cached\":f"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/cards",
+      "norm_path": "/api/v1/flashcards/cards",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"c_ptr_2\",\"deckId\":\"deck_c_pointers\",\"front\":\"Toán"
+    },
+    {
+      "service": "flashcards",
+      "method": "DELETE",
+      "path": "/flashcards/cards/:id",
+      "norm_path": "/api/v1/flashcards/cards/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy thẻ\",\"sta"
+    },
+    {
+      "service": "flashcards",
+      "method": "PATCH",
+      "path": "/flashcards/cards/:id",
+      "norm_path": "/api/v1/flashcards/cards/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy thẻ\",\"sta"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/decks",
+      "norm_path": "/api/v1/flashcards/decks",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"deck_demo_db_textbook_c0_2300273\",\"name\":\"Ôn nhan"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/decks",
+      "norm_path": "/api/v1/flashcards/decks",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_phase_c_coverage.py",
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "DELETE",
+      "path": "/flashcards/decks/:id",
+      "norm_path": "/api/v1/flashcards/decks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/decks/:id",
+      "norm_path": "/api/v1/flashcards/decks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "PATCH",
+      "path": "/flashcards/decks/:id",
+      "norm_path": "/api/v1/flashcards/decks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/decks/:id/cards",
+      "norm_path": "/api/v1/flashcards/decks/{}/cards",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/decks/:id/cards",
+      "norm_path": "/api/v1/flashcards/decks/{}/cards",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/decks/:id/export",
+      "norm_path": "/api/v1/flashcards/decks/{}/export",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/decks/:id/import",
+      "norm_path": "/api/v1/flashcards/decks/{}/import",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/decks/:id/stats",
+      "norm_path": "/api/v1/flashcards/decks/{}/stats",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bộ thẻ\",\""
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/due-summary",
+      "norm_path": "/api/v1/flashcards/due-summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"dueToday\":74,\"dueThisWeek\":82,\"overdue\":71,\"newAvailabl"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/overview",
+      "norm_path": "/api/v1/flashcards/overview",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"decks\":[{\"id\":\"deck_demo_db_textbook_c0_2300273\",\"name\""
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/preferences",
+      "norm_path": "/api/v1/flashcards/preferences",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"newCardsPerDay\":20,\"maxCardsPerSession\":60,\"showHintBef"
+    },
+    {
+      "service": "flashcards",
+      "method": "PATCH",
+      "path": "/flashcards/preferences",
+      "norm_path": "/api/v1/flashcards/preferences",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"newCardsPerDay\":20,\"maxCardsPerSession\":60,\"showHintBef"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/reviews",
+      "norm_path": "/api/v1/flashcards/reviews",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/sessions",
+      "norm_path": "/api/v1/flashcards/sessions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "GET",
+      "path": "/flashcards/sessions/:id",
+      "norm_path": "/api/v1/flashcards/sessions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy phiên ôn\""
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/sessions/:id/finish",
+      "norm_path": "/api/v1/flashcards/sessions/{}/finish",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "flashcards",
+      "method": "POST",
+      "path": "/flashcards/sessions/:id/undo",
+      "norm_path": "/api/v1/flashcards/sessions/{}/undo",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "flashcards"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/flashcards.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy phiên ôn\""
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/answers",
+      "norm_path": "/api/v1/forum/answers",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "forum",
+      "method": "GET",
+      "path": "/forum/questions",
+      "norm_path": "/api/v1/forum/questions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"fq_c_01\",\"title\":\"Lỗi Segmentation fault"
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/questions",
+      "norm_path": "/api/v1/forum/questions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_data1_1_seed_and_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py"
+      ],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "forum",
+      "method": "GET",
+      "path": "/forum/questions/:id",
+      "norm_path": "/api/v1/forum/questions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi\","
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/questions/:id/accept/:id",
+      "norm_path": "/api/v1/forum/questions/{}/accept/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi\","
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/questions/:id/ai-answer",
+      "norm_path": "/api/v1/forum/questions/{}/ai-answer",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi d"
+    },
+    {
+      "service": "forum",
+      "method": "DELETE",
+      "path": "/forum/questions/:question_id",
+      "norm_path": "/api/v1/forum/questions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy câu hỏi\","
+    },
+    {
+      "service": "forum",
+      "method": "PUT",
+      "path": "/forum/questions/:question_id",
+      "norm_path": "/api/v1/forum/questions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/questions/:question_id/answers",
+      "norm_path": "/api/v1/forum/questions/{}/answers",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "forum",
+      "method": "GET",
+      "path": "/forum/tags",
+      "norm_path": "/api/v1/forum/tags",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"tag_c\",\"name\":\"C\",\"count\":15},{\"id\":\"tag_dsa\",\"na"
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/vote",
+      "norm_path": "/api/v1/forum/vote",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "forum",
+      "method": "POST",
+      "path": "/forum/votes",
+      "norm_path": "/api/v1/forum/votes",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "forum"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/forum.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/badges/me",
+      "norm_path": "/api/v1/gamification/badges/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"badges\": [{\"badge\": {\"id\": \"bdg_1\", \"code\": \"first-s"
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/heatmap/me",
+      "norm_path": "/api/v1/gamification/heatmap/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"cells\": [{\"date\": \"2026-05-26\", \"minutes\": 0, \"level"
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/leaderboard",
+      "norm_path": "/api/v1/gamification/leaderboard",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"rank\":1,\"userId\":\"f3ec616f-a330-4f4b-b8f4-c37ea9fc16b1"
+    },
+    {
+      "service": "gamification",
+      "method": "PUT",
+      "path": "/gamification/leaderboard/anonymous",
+      "norm_path": "/api/v1/gamification/leaderboard/anonymous",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/levels",
+      "norm_path": "/api/v1/gamification/levels",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"level\": 1, \"minXp\": 0, \"maxXp\": 100, \"name\": \"Tập s"
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/progress/me",
+      "norm_path": "/api/v1/gamification/progress/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"userId\": \"b6fe8227-1552-41e8-952b-237322644c1c\", \"xp"
+    },
+    {
+      "service": "gamification",
+      "method": "POST",
+      "path": "/gamification/quests/:id/claim",
+      "norm_path": "/api/v1/gamification/quests/{}/claim",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy nhiệm vụ."
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/quests/me",
+      "norm_path": "/api/v1/gamification/quests/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"daily\": [{\"id\": \"q_d1\", \"period\": \"daily\", \"title\": "
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/rewards/me",
+      "norm_path": "/api/v1/gamification/rewards/me",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_code_privacy_and_gating.py",
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"totalXp\": 1810, \"level\": 10, \"availableQuota\": 26, \""
+    },
+    {
+      "service": "gamification",
+      "method": "GET",
+      "path": "/gamification/streak/me",
+      "norm_path": "/api/v1/gamification/streak/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "gamification"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/gamification.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"currentStreak\": 13, \"longestStreak\": 14, \"todayCompl"
+    },
+    {
+      "service": "groups",
+      "method": "GET",
+      "path": "/groups",
+      "norm_path": "/api/v1/groups",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"items\": [{\"id\": \"grp-dsa-01\", \"name\": \"Chiến thần Cấ"
+    },
+    {
+      "service": "groups",
+      "method": "POST",
+      "path": "/groups",
+      "norm_path": "/api/v1/groups",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/groups.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "groups",
+      "method": "GET",
+      "path": "/groups/:id",
+      "norm_path": "/api/v1/groups/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/groups.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Nhóm học tập không tồn t"
+    },
+    {
+      "service": "groups",
+      "method": "POST",
+      "path": "/groups/:id/join",
+      "norm_path": "/api/v1/groups/{}/join",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/groups.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Nhóm học tập không tồn t"
+    },
+    {
+      "service": "groups",
+      "method": "POST",
+      "path": "/groups/:id/leave",
+      "norm_path": "/api/v1/groups/{}/leave",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/groups.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Nhóm học tập không tồn t"
+    },
+    {
+      "service": "groups",
+      "method": "POST",
+      "path": "/groups/:id/messages",
+      "norm_path": "/api/v1/groups/{}/messages",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/groups.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "groups",
+      "method": "GET",
+      "path": "/groups/buddy-match",
+      "norm_path": "/api/v1/groups/buddy-match",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "groups"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "knowledge",
+      "method": "GET",
+      "path": "/knowledge-graph",
+      "norm_path": "/api/v1/knowledge-graph",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "knowledge-graph"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/knowledge.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"nodes\": [{\"id\": \"cpt_dsa_complexity\", \"position\": {\""
+    },
+    {
+      "service": "knowledge",
+      "method": "GET",
+      "path": "/knowledge-graph/concepts",
+      "norm_path": "/api/v1/knowledge-graph/concepts",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "knowledge-graph"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/knowledge.service.ts",
+        "src/services/knowledge.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"cpt_ai_agents\", \"name\": \"Tác tử và môi trường"
+    },
+    {
+      "service": "knowledge",
+      "method": "POST",
+      "path": "/knowledge-graph/document-concepts",
+      "norm_path": "/api/v1/knowledge-graph/document-concepts",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "knowledge-graph"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/knowledge.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "knowledge",
+      "method": "GET",
+      "path": "/knowledge-graph/gaps",
+      "norm_path": "/api/v1/knowledge-graph/gaps",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "knowledge-graph"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/knowledge.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"totalNodes\": 76, \"strongCount\": 0, \"learningCount\": "
+    },
+    {
+      "service": "knowledge",
+      "method": "GET",
+      "path": "/knowledge-graph/nodes/:id",
+      "norm_path": "/api/v1/knowledge-graph/nodes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "knowledge-graph"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/knowledge.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy khái niệm"
+    },
+    {
+      "service": "learning-events",
+      "method": "DELETE",
+      "path": "/learning-events",
+      "norm_path": "/api/v1/learning-events",
+      "status": "THẬT",
+      "live_http_code": 204,
+      "tags": [
+        "learning-events"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/learning-events.service.ts"
+      ],
+      "live_snippet": ""
+    },
+    {
+      "service": "learning-events",
+      "method": "GET",
+      "path": "/learning-events",
+      "norm_path": "/api/v1/learning-events",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "learning-events"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/learning-events.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "learning-events",
+      "method": "POST",
+      "path": "/learning-events",
+      "norm_path": "/api/v1/learning-events",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "learning-events"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py",
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/learning-events.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "misc",
+      "method": "DELETE",
+      "path": "/:full_path",
+      "norm_path": "/api/v1/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Đường dẫn không tồn tại "
+    },
+    {
+      "service": "misc",
+      "method": "GET",
+      "path": "/:full_path",
+      "norm_path": "/api/v1/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Đường dẫn không tồn tại "
+    },
+    {
+      "service": "misc",
+      "method": "PATCH",
+      "path": "/:full_path",
+      "norm_path": "/api/v1/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Đường dẫn không tồn tại "
+    },
+    {
+      "service": "misc",
+      "method": "POST",
+      "path": "/:full_path",
+      "norm_path": "/api/v1/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Đường dẫn không tồn tại "
+    },
+    {
+      "service": "misc",
+      "method": "PUT",
+      "path": "/:full_path",
+      "norm_path": "/api/v1/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Đường dẫn không tồn tại "
+    },
+    {
+      "service": "misc",
+      "method": "GET",
+      "path": "/dev/force-500",
+      "norm_path": "/api/v1/dev/force-500",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 500,
+      "tags": [],
+      "test_files": [
+        "tests/integration/test_fake_id_500_guard.py",
+        "tests/integration/test_fix2_auth_cors_regression.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"SERVER_ERROR\",\"message\":\"Máy chủ gặp sự cố, th"
+    },
+    {
+      "service": "notes",
+      "method": "GET",
+      "path": "/notes",
+      "norm_path": "/api/v1/notes",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notes"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"items\": [{\"id\": \"c3dd8fec-4f1e-4607-be89-bd3a1af79cc"
+    },
+    {
+      "service": "notes",
+      "method": "POST",
+      "path": "/notes",
+      "norm_path": "/api/v1/notes",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "notes"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/notes.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "notes",
+      "method": "DELETE",
+      "path": "/notes/:id",
+      "norm_path": "/api/v1/notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "notes"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/notes.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Ghi chú không tồn tại.\","
+    },
+    {
+      "service": "notes",
+      "method": "PATCH",
+      "path": "/notes/:id",
+      "norm_path": "/api/v1/notes/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "notes"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/notes.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Ghi chú không tồn tại.\","
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "path": "/notifications",
+      "norm_path": "/api/v1/notifications",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_b1_flow.py",
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_notifications_flow.py",
+        "tests/integration/test_notifications_flow.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"items\": [{\"id\": \"noti_demo_2300273_4\", \"userId\": \"b6"
+    },
+    {
+      "service": "notifications",
+      "method": "DELETE",
+      "path": "/notifications/:id",
+      "norm_path": "/api/v1/notifications/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy thông báo"
+    },
+    {
+      "service": "notifications",
+      "method": "PATCH",
+      "path": "/notifications/:id/read",
+      "norm_path": "/api/v1/notifications/{}/read",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy thông báo"
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "path": "/notifications/preferences",
+      "norm_path": "/api/v1/notifications/preferences",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [
+        "tests/integration/test_notifications_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"userId\": \"b6fe8227-1552-41e8-952b-237322644c1c\", \"ch"
+    },
+    {
+      "service": "notifications",
+      "method": "PATCH",
+      "path": "/notifications/preferences",
+      "norm_path": "/api/v1/notifications/preferences",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [
+        "tests/integration/test_notifications_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"userId\": \"b6fe8227-1552-41e8-952b-237322644c1c\", \"ch"
+    },
+    {
+      "service": "notifications",
+      "method": "POST",
+      "path": "/notifications/read-all",
+      "norm_path": "/api/v1/notifications/read-all",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [
+        "tests/integration/test_notifications_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"updated\": 15}}"
+    },
+    {
+      "service": "notifications",
+      "method": "GET",
+      "path": "/notifications/summary",
+      "norm_path": "/api/v1/notifications/summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "notifications"
+      ],
+      "test_files": [
+        "tests/integration/test_notifications_flow.py",
+        "tests/integration/test_notifications_flow.py"
+      ],
+      "frontend_callers": [
+        "src/services/notifications.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"unread\": 0, \"byType\": [{\"type\": \"contribution-review"
+    },
+    {
+      "service": "placement",
+      "method": "POST",
+      "path": "/placement/attempts/:id/next",
+      "norm_path": "/api/v1/placement/attempts/{}/next",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy phiên làm"
+    },
+    {
+      "service": "placement",
+      "method": "PUT",
+      "path": "/placement/attempts/:id/progress",
+      "norm_path": "/api/v1/placement/attempts/{}/progress",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "placement",
+      "method": "POST",
+      "path": "/placement/attempts/:id/submit",
+      "norm_path": "/api/v1/placement/attempts/{}/submit",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "placement",
+      "method": "GET",
+      "path": "/placement/results",
+      "norm_path": "/api/v1/placement/results",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "placement",
+      "method": "GET",
+      "path": "/placement/tests",
+      "norm_path": "/api/v1/placement/tests",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "placement",
+      "method": "GET",
+      "path": "/placement/tests/:id",
+      "norm_path": "/api/v1/placement/tests/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bài kiểm "
+    },
+    {
+      "service": "placement",
+      "method": "GET",
+      "path": "/placement/tests/:id/result",
+      "norm_path": "/api/v1/placement/tests/{}/result",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": null}"
+    },
+    {
+      "service": "placement",
+      "method": "POST",
+      "path": "/placement/tests/:id/start",
+      "norm_path": "/api/v1/placement/tests/{}/start",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "placement"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/placement.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy bài kiểm "
+    },
+    {
+      "service": "pomodoro",
+      "method": "GET",
+      "path": "/pomodoro/sessions",
+      "norm_path": "/api/v1/pomodoro/sessions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/pomodoro.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "pomodoro",
+      "method": "POST",
+      "path": "/pomodoro/sessions",
+      "norm_path": "/api/v1/pomodoro/sessions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/pomodoro.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "pomodoro",
+      "method": "GET",
+      "path": "/pomodoro/settings",
+      "norm_path": "/api/v1/pomodoro/settings",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/pomodoro.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"focusMinutes\": 25, \"breakMinutes\": 5, \"longBreakMinu"
+    },
+    {
+      "service": "pomodoro",
+      "method": "PATCH",
+      "path": "/pomodoro/settings",
+      "norm_path": "/api/v1/pomodoro/settings",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/pomodoro.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"focusMinutes\": 25, \"breakMinutes\": 5, \"longBreakMinu"
+    },
+    {
+      "service": "pomodoro",
+      "method": "PUT",
+      "path": "/pomodoro/settings",
+      "norm_path": "/api/v1/pomodoro/settings",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"focusMinutes\": 25, \"breakMinutes\": 5, \"longBreakMinu"
+    },
+    {
+      "service": "pomodoro",
+      "method": "GET",
+      "path": "/pomodoro/stats",
+      "norm_path": "/api/v1/pomodoro/stats",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"todaySessions\": 0, \"todayFocusMinutes\": 0, \"weekSess"
+    },
+    {
+      "service": "pomodoro",
+      "method": "GET",
+      "path": "/pomodoro/summary",
+      "norm_path": "/api/v1/pomodoro/summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "pomodoro"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\": true, \"data\": {\"todaySessions\": 0, \"todayFocusMinutes\": 0, \"weekSess"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/attempts/:id/abandon",
+      "norm_path": "/api/v1/quiz/attempts/{}/abandon",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":null}"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/attempts/:id/result",
+      "norm_path": "/api/v1/quiz/attempts/{}/result",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy kết quả l"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/attempts/:id/submit",
+      "norm_path": "/api/v1/quiz/attempts/{}/submit",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/attempts/:id/to-flashcards",
+      "norm_path": "/api/v1/quiz/attempts/{}/to-flashcards",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/banks",
+      "norm_path": "/api/v1/quiz/banks",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"bank_crs_c\",\"courseId\":\"crs_c\",\"courseName\":\"Lập "
+    },
+    {
+      "service": "quiz",
+      "method": "DELETE",
+      "path": "/quiz/banks/:id",
+      "norm_path": "/api/v1/quiz/banks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Không có quyền xoá ngân"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/banks/:id",
+      "norm_path": "/api/v1/quiz/banks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy ngân hàng"
+    },
+    {
+      "service": "quiz",
+      "method": "DELETE",
+      "path": "/quiz/drafts/:id",
+      "norm_path": "/api/v1/quiz/drafts/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":null}"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/drafts/:id",
+      "norm_path": "/api/v1/quiz/drafts/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":null}"
+    },
+    {
+      "service": "quiz",
+      "method": "PUT",
+      "path": "/quiz/drafts/:id",
+      "norm_path": "/api/v1/quiz/drafts/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/exams",
+      "norm_path": "/api/v1/quiz/exams",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"exam_bank_crs_c\",\"title\":\"Đề thi trắc nghiệm Lập "
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/exams/:id",
+      "norm_path": "/api/v1/quiz/exams/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy đề thi\",\""
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/history",
+      "norm_path": "/api/v1/quiz/history",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"qa_58c2e2923d0a\",\"attemptId\":\"qa_58c2e2923d0a\",\"t"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/practice",
+      "norm_path": "/api/v1/quiz/practice",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/quality-stats",
+      "norm_path": "/api/v1/quiz/quality-stats",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"items\":[],\"simulatedNote\":\"Dữ liệu độ khó câu hỏi được "
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/questions",
+      "norm_path": "/api/v1/quiz/questions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/questions/:id/review",
+      "norm_path": "/api/v1/quiz/questions/{}/review",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Không có quyền duyệt câ"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/questions/ai-generated",
+      "norm_path": "/api/v1/quiz/questions/ai-generated",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Không có quyền truy cập"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/review-list",
+      "norm_path": "/api/v1/quiz/review-list",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"q_net_01\",\"quizId\":\"bank_crs_net\",\"courseId\":\"crs"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/review-list",
+      "norm_path": "/api/v1/quiz/review-list",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/review-list/remove",
+      "norm_path": "/api/v1/quiz/review-list/remove",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "POST",
+      "path": "/quiz/sessions",
+      "norm_path": "/api/v1/quiz/sessions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slices_b_c_d.py"
+      ],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "quiz",
+      "method": "GET",
+      "path": "/quiz/sessions/:id",
+      "norm_path": "/api/v1/quiz/sessions/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "quiz"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/quiz.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy phiên làm"
+    },
+    {
+      "service": "roadmap",
+      "method": "GET",
+      "path": "/roadmap/goals",
+      "norm_path": "/api/v1/roadmap/goals",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"goal\": \"pass-course\", \"label\": \"Qua môn\", \"descript"
+    },
+    {
+      "service": "roadmap",
+      "method": "GET",
+      "path": "/roadmap/paths",
+      "norm_path": "/api/v1/roadmap/paths",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths",
+      "norm_path": "/api/v1/roadmap/paths",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "DELETE",
+      "path": "/roadmap/paths/:id",
+      "norm_path": "/api/v1/roadmap/paths/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 204,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": ""
+    },
+    {
+      "service": "roadmap",
+      "method": "GET",
+      "path": "/roadmap/paths/:id",
+      "norm_path": "/api/v1/roadmap/paths/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy lộ trình."
+    },
+    {
+      "service": "roadmap",
+      "method": "PATCH",
+      "path": "/roadmap/paths/:id",
+      "norm_path": "/api/v1/roadmap/paths/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths/:id/apply",
+      "norm_path": "/api/v1/roadmap/paths/{}/apply",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "PATCH",
+      "path": "/roadmap/paths/:id/items/:id",
+      "norm_path": "/api/v1/roadmap/paths/{}/items/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths/:id/regenerate",
+      "norm_path": "/api/v1/roadmap/paths/{}/regenerate",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"NOT_FOUND\",\"message\":\"Không tìm thấy lộ trình."
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths/:id/reorder",
+      "norm_path": "/api/v1/roadmap/paths/{}/reorder",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths/:id/tune",
+      "norm_path": "/api/v1/roadmap/paths/{}/tune",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "GET",
+      "path": "/roadmap/paths/active",
+      "norm_path": "/api/v1/roadmap/paths/active",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": null}"
+    },
+    {
+      "service": "roadmap",
+      "method": "POST",
+      "path": "/roadmap/paths/from-placement",
+      "norm_path": "/api/v1/roadmap/paths/from-placement",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [
+        "tests/integration/test_adapt_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "roadmap",
+      "method": "GET",
+      "path": "/roadmap/progress",
+      "norm_path": "/api/v1/roadmap/progress",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 200,
+      "tags": [
+        "roadmap"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/roadmap.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": null}"
+    },
+    {
+      "service": "search",
+      "method": "GET",
+      "path": "/search",
+      "norm_path": "/api/v1/search",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "search"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/search.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"query\": \"\", \"results\": [], \"total\": 0}}"
+    },
+    {
+      "service": "search",
+      "method": "DELETE",
+      "path": "/search/history",
+      "norm_path": "/api/v1/search/history",
+      "status": "THẬT",
+      "live_http_code": 204,
+      "tags": [
+        "search"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/search.service.ts"
+      ],
+      "live_snippet": ""
+    },
+    {
+      "service": "search",
+      "method": "GET",
+      "path": "/search/history",
+      "norm_path": "/api/v1/search/history",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "search"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/search.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": []}"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/bookmarks",
+      "norm_path": "/api/v1/study/bookmarks",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"940b305f-56d2-466f-8e50-4b42914d225c\",\"resourceId"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/bookmarks",
+      "norm_path": "/api/v1/study/bookmarks",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"RESOURCE_REQUIRED\",\"message\":\"resourceId hoặc "
+    },
+    {
+      "service": "study",
+      "method": "DELETE",
+      "path": "/study/bookmarks/:id",
+      "norm_path": "/api/v1/study/bookmarks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"bookmarkId không hợp lệ"
+    },
+    {
+      "service": "study",
+      "method": "PATCH",
+      "path": "/study/bookmarks/:id",
+      "norm_path": "/api/v1/study/bookmarks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"bookmarkId không hợp lệ"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/complete/:id",
+      "norm_path": "/api/v1/study/complete/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"SESSION_NOT_FOUND\",\"message\":\"Chưa có phiên họ"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/heartbeat",
+      "norm_path": "/api/v1/study/heartbeat",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_bfast_slice_a.py",
+        "tests/integration/test_bfast_slice_a.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"sessionId không hợp lệ."
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/heartbeat/batch",
+      "norm_path": "/api/v1/study/heartbeat/batch",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_BATCH\",\"message\":\"heartbeats phải là d"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/pomodoro/settings",
+      "norm_path": "/api/v1/study/pomodoro/settings",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"focusDurationMinutes\":25,\"shortBreakDurationMinutes\":5,"
+    },
+    {
+      "service": "study",
+      "method": "PATCH",
+      "path": "/study/pomodoro/settings",
+      "norm_path": "/api/v1/study/pomodoro/settings",
+      "status": "THẬT (GÕ CỨNG/CHƯA ĐỦ)",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"focusDurationMinutes\":25,\"shortBreakDurationMinutes\":5,"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/pomodoro/summary",
+      "norm_path": "/api/v1/study/pomodoro/summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"totalSeconds\":20652,\"completedPomodoros\":13}}"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/progress/:id",
+      "norm_path": "/api/v1/study/progress/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"SESSION_NOT_FOUND\",\"message\":\"Chưa có phiên họ"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/reading/:id",
+      "norm_path": "/api/v1/study/reading/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 404,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"SESSION_NOT_FOUND\",\"message\":\"Chưa có phiên họ"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/resume-points",
+      "norm_path": "/api/v1/study/resume-points",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":[{\"id\":\"beacc7bc-3e5b-4bf4-8a1a-c139f6097a56\",\"resourceId"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/sessions",
+      "norm_path": "/api/v1/study/sessions",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"beacc7bc-3e5b-4bf4-8a1a-c139f6097a56\",\"r"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/sessions",
+      "norm_path": "/api/v1/study/sessions",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_b2b_study.py",
+        "tests/integration/test_bfast_slice_a.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"RESOURCE_REQUIRED\",\"message\":\"resourceId là bắ"
+    },
+    {
+      "service": "study",
+      "method": "POST",
+      "path": "/study/sessions/:id/end",
+      "norm_path": "/api/v1/study/sessions/{}/end",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 422,
+      "tags": [
+        "study"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"INVALID_ID\",\"message\":\"sessionId không hợp lệ."
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/sessions/export.csv",
+      "norm_path": "/api/v1/study/sessions/export.csv",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_verify2_b_full_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "sessionId,resourceId,courseId,activeSeconds,coveredSeconds\r\n653fcf52-a477-56e5-a"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/stats",
+      "norm_path": "/api/v1/study/stats",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_phase_c_coverage.py"
+      ],
+      "frontend_callers": [
+        "src/services/study.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"range\":\"week\",\"totalSeconds\":4668,\"totalMinutes\":77,\"by"
+    },
+    {
+      "service": "study",
+      "method": "GET",
+      "path": "/study/summary",
+      "norm_path": "/api/v1/study/summary",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "study"
+      ],
+      "test_files": [
+        "tests/integration/test_data1_ai_persistence.py",
+        "tests/integration/test_data1_ai_persistence.py"
+      ],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":true,\"data\":{\"dueFlashcards\":74,\"unfinishedQuizAttempts\":0,\"deadlineR"
+    },
+    {
+      "service": "survey",
+      "method": "POST",
+      "path": "/surveys/sus",
+      "norm_path": "/api/v1/surveys/sus",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "surveys"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py",
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/survey.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "survey",
+      "method": "GET",
+      "path": "/surveys/sus/me",
+      "norm_path": "/api/v1/surveys/sus/me",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "surveys"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/survey.service.ts"
+      ],
+      "live_snippet": "{\"success\":true,\"data\":{\"submitted\":false}}"
+    },
+    {
+      "service": "survey",
+      "method": "GET",
+      "path": "/surveys/sus/summary",
+      "norm_path": "/api/v1/surveys/sus/summary",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "surveys"
+      ],
+      "test_files": [
+        "tests/integration/test_ai_endpoints.py"
+      ],
+      "frontend_callers": [
+        "src/services/survey.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Chỉ quản trị viên hoặc "
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/assigned-classes",
+      "norm_path": "/api/v1/analytics/assigned-classes",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [\"DH13-CNTT\", \"DH12-CNTT\"]}"
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/class",
+      "norm_path": "/api/v1/analytics/class",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": {\"total_students\": 9, \"active_students_7d\": 6, \"active"
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/class/activity",
+      "norm_path": "/api/v1/analytics/class/activity",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"date\": \"2026-11-09\", \"activeStudents\": 1, \"minutes\""
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/evaluation",
+      "norm_path": "/api/v1/analytics/evaluation",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"userId\": \"940855d4-9ac8-4f97-a343-468a496f0d75\", \"f"
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/student-risks",
+      "norm_path": "/api/v1/analytics/student-risks",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py",
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"userId\": \"940855d4-9ac8-4f97-a343-468a496f0d75\", \"f"
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/student-risks/:id",
+      "norm_path": "/api/v1/analytics/student-risks/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"HTTP_ERROR\",\"message\":\"Mã sinh viên không hợp "
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/analytics/student-risks/export-csv",
+      "norm_path": "/api/v1/analytics/student-risks/export-csv",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "analytics"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "﻿Mã sinh viên,Họ và tên,Lớp,Mức rủi ro,Tổng trọng số,Lý do cảnh báo,Đủ dữ liệu,N"
+    },
+    {
+      "service": "teacher-analytics",
+      "method": "GET",
+      "path": "/teachers/colleagues",
+      "norm_path": "/api/v1/teachers/colleagues",
+      "status": "THẬT",
+      "live_http_code": 200,
+      "tags": [
+        "teachers"
+      ],
+      "test_files": [
+        "tests/integration/test_teacher_analytics.py"
+      ],
+      "frontend_callers": [
+        "src/services/teacher-analytics.service.ts"
+      ],
+      "live_snippet": "{\"success\": true, \"data\": [{\"id\": \"45353a4e-7177-4caf-b27b-c325784bd6ef\", \"fullN"
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "path": "/teachers/:id/profile",
+      "norm_path": "/api/v1/teachers/{}/profile",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "users"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã người dùng không hợ"
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "path": "/users",
+      "norm_path": "/api/v1/users",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "users"
+      ],
+      "test_files": [],
+      "frontend_callers": [],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Tài khoản không "
+    },
+    {
+      "service": "users",
+      "method": "POST",
+      "path": "/users",
+      "norm_path": "/api/v1/users",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "users"
+      ],
+      "test_files": [
+        "tests/integration/test_users_and_rbac.py",
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "users",
+      "method": "DELETE",
+      "path": "/users/:id",
+      "norm_path": "/api/v1/users/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 403,
+      "tags": [
+        "users"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"FORBIDDEN\",\"message\":\"Chỉ admin được xóa tài k"
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "path": "/users/:id",
+      "norm_path": "/api/v1/users/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "users"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã người dùng không hợ"
+    },
+    {
+      "service": "users",
+      "method": "PATCH",
+      "path": "/users/:id",
+      "norm_path": "/api/v1/users/{}",
+      "status": "THẬT (THIẾU TEST)",
+      "live_http_code": 400,
+      "tags": [
+        "users"
+      ],
+      "test_files": [],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"BAD_REQUEST\",\"message\":\"Mã người dùng không hợ"
+    },
+    {
+      "service": "users",
+      "method": "POST",
+      "path": "/users/bulk-status",
+      "norm_path": "/api/v1/users/bulk-status",
+      "status": "THẬT",
+      "live_http_code": 422,
+      "tags": [
+        "users"
+      ],
+      "test_files": [
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"Dữ liệu gửi lên k"
+    },
+    {
+      "service": "users",
+      "method": "GET",
+      "path": "/users/export.csv",
+      "norm_path": "/api/v1/users/export.csv",
+      "status": "THẬT",
+      "live_http_code": 403,
+      "tags": [
+        "users"
+      ],
+      "test_files": [
+        "tests/integration/test_users_and_rbac.py"
+      ],
+      "frontend_callers": [
+        "src/services/users.service.ts"
+      ],
+      "live_snippet": "{\"success\":false,\"error\":{\"code\":\"PERMISSION_DENIED\",\"message\":\"Tài khoản không "
+    }
+  ]
+}

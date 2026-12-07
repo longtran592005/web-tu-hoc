@@ -1,0 +1,134 @@
+[
+  {
+    "route": "dashboard",
+    "before-8c": {
+      "performance": 0.43,
+      "lcp": 10056.578999999998,
+      "tbt": 6377.499999999999,
+      "cls": 0.0006696366468707962,
+      "bootup": 7439.395999999944,
+      "mainthread": 13075.363999999943,
+      "totalBytes": 719629,
+      "jsTransferBytes": 623120,
+      "jsResourceBytes": 2410417,
+      "unusedJsBytes": 34576,
+      "unusedJsDisplay": "Est savings of 34 KiB",
+      "requests": 64,
+      "jsRequests": 52
+    },
+    "after-8c": {
+      "performance": 0.45,
+      "lcp": 8977.7684,
+      "tbt": 3426.528950000001,
+      "cls": 0.0006696366468707962,
+      "bootup": 5220.983999999967,
+      "mainthread": 9715.067999999897,
+      "totalBytes": 652150,
+      "jsTransferBytes": 592494,
+      "jsResourceBytes": 2319483,
+      "unusedJsBytes": 34660,
+      "unusedJsDisplay": "Est savings of 34 KiB",
+      "requests": 61,
+      "jsRequests": 49
+    }
+  },
+  {
+    "route": "video",
+    "before-8c": {
+      "performance": 0.31,
+      "lcp": 10278.398850000001,
+      "tbt": 45678.167975000004,
+      "cls": 0.1687295376110908,
+      "bootup": 19464.047999999915,
+      "mainthread": 60788.048000000046,
+      "totalBytes": 1963725,
+      "jsTransferBytes": 1576263,
+      "jsResourceBytes": 5916672,
+      "unusedJsBytes": 37437,
+      "unusedJsDisplay": "Est savings of 37 KiB",
+      "requests": 92,
+      "jsRequests": 64
+    },
+    "after-8c": {
+      "performance": 0.44,
+      "lcp": 9038.858700000003,
+      "tbt": 3949.0583000000006,
+      "cls": 0.06353460265763779,
+      "bootup": 4279.6879999999655,
+      "mainthread": 8567.615999999927,
+      "totalBytes": 828816,
+      "jsTransferBytes": 652849,
+      "jsResourceBytes": 2721593,
+      "unusedJsBytes": 36965,
+      "unusedJsDisplay": "Est savings of 36 KiB",
+      "requests": 71,
+      "jsRequests": 55
+    }
+  },
+  {
+    "route": "code",
+    "before-8c": {
+      "performance": 0.42,
+      "lcp": 10026.153600000001,
+      "tbt": 11337.3942,
+      "cls": 0.0006696366468707962,
+      "bootup": 12449.055999999922,
+      "mainthread": 19619.432000000048,
+      "totalBytes": 732160,
+      "jsTransferBytes": 638999,
+      "jsResourceBytes": 7264263,
+      "unusedJsBytes": 37444,
+      "unusedJsDisplay": "Est savings of 37 KiB",
+      "requests": 79,
+      "jsRequests": 64
+    },
+    "after-8c": {
+      "performance": 0.45,
+      "lcp": 7917.80895,
+      "tbt": 3189,
+      "cls": 0.0006696366468707962,
+      "bootup": 3800.1319999999787,
+      "mainthread": 7585.391999999898,
+      "totalBytes": 672677,
+      "jsTransferBytes": 616557,
+      "jsResourceBytes": 2610215,
+      "unusedJsBytes": 37528,
+      "unusedJsDisplay": "Est savings of 37 KiB",
+      "requests": 63,
+      "jsRequests": 52
+    }
+  },
+  {
+    "route": "advisor",
+    "before-8c": {
+      "performance": 0.44,
+      "lcp": 9284.676649999998,
+      "tbt": 5613.137725,
+      "cls": 0.0006696366468707962,
+      "bootup": 6837.719999999961,
+      "mainthread": 11079.85200000001,
+      "totalBytes": 722229,
+      "jsTransferBytes": 629147,
+      "jsResourceBytes": 2650312,
+      "unusedJsBytes": 37231,
+      "unusedJsDisplay": "Est savings of 36 KiB",
+      "requests": 64,
+      "jsRequests": 53
+    },
+    "after-8c": {
+      "performance": 0.44,
+      "lcp": 7949.669750000002,
+      "tbt": 4059.855349999999,
+      "cls": 0.0006696366468707962,
+      "bootup": 4326.815999999982,
+      "mainthread": 8738.895999999828,
+      "totalBytes": 674481,
+      "jsTransferBytes": 621187,
+      "jsResourceBytes": 2626656,
+      "unusedJsBytes": 37316,
+      "unusedJsDisplay": "Est savings of 36 KiB",
+      "requests": 64,
+      "jsRequests": 53
+    }
+  }
+]

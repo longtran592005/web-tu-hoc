@@ -1,0 +1,548 @@
+[
+  {
+    "source": "cpt_dsa_complexity",
+    "target": "cpt_dsa_list",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_list",
+    "target": "cpt_dsa_stack_queue",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_list",
+    "target": "cpt_dsa_tree",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_tree",
+    "target": "cpt_dsa_bst",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_tree",
+    "target": "cpt_dsa_bst",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_dsa_complexity",
+    "target": "cpt_dsa_hash",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_list",
+    "target": "cpt_dsa_hash",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_complexity",
+    "target": "cpt_dsa_sort_search",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_tree",
+    "target": "cpt_dsa_graph",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_stack_queue",
+    "target": "cpt_dsa_graph",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_graph",
+    "target": "cpt_dsa_shortest_path",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_graph",
+    "target": "cpt_dsa_shortest_path",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_dsa_complexity",
+    "target": "cpt_dsa_dp",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_model",
+    "target": "cpt_db_algebra",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_algebra",
+    "target": "cpt_db_sql_basic",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_sql_basic",
+    "target": "cpt_db_join",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_sql_basic",
+    "target": "cpt_db_join",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_db_join",
+    "target": "cpt_db_sql_advanced",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_model",
+    "target": "cpt_db_normalization",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_sql_basic",
+    "target": "cpt_db_transaction",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_transaction",
+    "target": "cpt_os_sync",
+    "kind": "related",
+    "label": "liên quan"
+  },
+  {
+    "source": "cpt_db_sql_advanced",
+    "target": "cpt_db_index",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_bst",
+    "target": "cpt_db_index",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_osi",
+    "target": "cpt_net_application",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_application",
+    "target": "cpt_net_transport",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_osi",
+    "target": "cpt_net_ip",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_ip",
+    "target": "cpt_net_routing",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_ip",
+    "target": "cpt_net_routing",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_net_osi",
+    "target": "cpt_net_link",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_link",
+    "target": "cpt_net_wireless",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_transport",
+    "target": "cpt_net_security",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_net_security",
+    "target": "cpt_web_auth",
+    "kind": "related",
+    "label": "liên quan"
+  },
+  {
+    "source": "cpt_os_process",
+    "target": "cpt_os_thread",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_process",
+    "target": "cpt_os_thread",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_os_process",
+    "target": "cpt_os_scheduling",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_thread",
+    "target": "cpt_os_sync",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_sync",
+    "target": "cpt_os_deadlock",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_process",
+    "target": "cpt_os_memory",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_memory",
+    "target": "cpt_os_virtual_memory",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_memory",
+    "target": "cpt_os_virtual_memory",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_os_memory",
+    "target": "cpt_os_filesystem",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_syntax",
+    "target": "cpt_c_function",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_syntax",
+    "target": "cpt_c_array_string",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_array_string",
+    "target": "cpt_c_pointer",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_pointer",
+    "target": "cpt_c_struct",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_pointer",
+    "target": "cpt_c_malloc",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_struct",
+    "target": "cpt_c_file",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_c_malloc",
+    "target": "cpt_c_debug",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_class",
+    "target": "cpt_java_inheritance",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_inheritance",
+    "target": "cpt_java_polymorphism",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_inheritance",
+    "target": "cpt_java_polymorphism",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_java_polymorphism",
+    "target": "cpt_java_interface",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_interface",
+    "target": "cpt_java_collection",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_dsa_hash",
+    "target": "cpt_java_collection",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_inheritance",
+    "target": "cpt_java_exception",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_exception",
+    "target": "cpt_java_io",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_exception",
+    "target": "cpt_java_thread",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_os_thread",
+    "target": "cpt_java_thread",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_java_collection",
+    "target": "cpt_java_jdbc",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_db_sql_basic",
+    "target": "cpt_java_jdbc",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_html",
+    "target": "cpt_web_css",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_html",
+    "target": "cpt_web_js",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_js",
+    "target": "cpt_web_dom",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_js",
+    "target": "cpt_web_dom",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_web_js",
+    "target": "cpt_web_react",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_react",
+    "target": "cpt_web_hooks",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_react",
+    "target": "cpt_web_hooks",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_web_js",
+    "target": "cpt_web_rest_api",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_rest_api",
+    "target": "cpt_net_application",
+    "kind": "related",
+    "label": "liên quan"
+  },
+  {
+    "source": "cpt_web_rest_api",
+    "target": "cpt_web_auth",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_react",
+    "target": "cpt_web_deploy",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_syntax",
+    "target": "cpt_py_collections",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_syntax",
+    "target": "cpt_py_collections",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_py_syntax",
+    "target": "cpt_py_module",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_module",
+    "target": "cpt_py_oop",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_oop",
+    "target": "cpt_java_class",
+    "kind": "related",
+    "label": "liên quan"
+  },
+  {
+    "source": "cpt_py_collections",
+    "target": "cpt_py_numpy",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_numpy",
+    "target": "cpt_py_pandas",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_pandas",
+    "target": "cpt_py_visualization",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_module",
+    "target": "cpt_py_scripting",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_web_rest_api",
+    "target": "cpt_py_scripting",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_agents",
+    "target": "cpt_ai_search",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_search",
+    "target": "cpt_dsa_graph",
+    "kind": "related",
+    "label": "liên quan"
+  },
+  {
+    "source": "cpt_ai_agents",
+    "target": "cpt_ai_logic",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_search",
+    "target": "cpt_ai_ml",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_py_pandas",
+    "target": "cpt_ai_ml",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_ml",
+    "target": "cpt_ai_eval",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_ml",
+    "target": "cpt_ai_eval",
+    "kind": "contains",
+    "label": "bao gồm"
+  },
+  {
+    "source": "cpt_ai_ml",
+    "target": "cpt_ai_neural",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_neural",
+    "target": "cpt_ai_nlp",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  },
+  {
+    "source": "cpt_ai_nlp",
+    "target": "cpt_ai_llm",
+    "kind": "prerequisite",
+    "label": "tiên quyết của"
+  }
+]

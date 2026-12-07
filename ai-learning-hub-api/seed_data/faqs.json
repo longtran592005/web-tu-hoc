@@ -1,0 +1,104 @@
+[
+  {
+    "question": "Vì sao chèn vào giữa danh sách liên kết là O(n) mà không phải O(1)?",
+    "answer": "Vì phải duyệt từ head để tìm vị trí chèn, chi phí O(n). Chỉ khi đã có con trỏ tới node trước vị trí chèn thì thao tác nối mới là O(1).",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Dijkstra có dùng được với đồ thị có trọng số âm không?",
+    "answer": "Không. Với trọng số âm, thuật toán Dijkstra có thể cho kết quả sai. Hãy dùng Bellman-Ford (O(VE)) hoặc Johnson cho đồ thị thưa.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Sự khác nhau giữa 2NF và 3NF?",
+    "answer": "2NF loại bỏ phụ thuộc bộ phận vào khoá chính; 3NF loại bỏ thêm phụ thuộc bắc cầu giữa thuộc tính không khoá và khoá chính. Mọi quan hệ 3NF đều đạt 2NF.",
+    "tags": [],
+    "source": "ai-promoted"
+  },
+  {
+    "question": "Vì sao effect trong useEffect chạy hai lần?",
+    "answer": "Do React StrictMode ở môi trường phát triển cố ý mount và unmount để phát hiện effect thiếu hàm dọn dẹp. Đây không phải lỗi và không xảy ra trên production.",
+    "tags": [],
+    "source": "community-promoted"
+  },
+  {
+    "question": "Vì sao WHERE YEAR(ngay_tao) = 2026 không dùng được index?",
+    "answer": "Vì đã bọc hàm lên cột nên biểu thức mất tính sargable. Hãy viết thành khoảng so sánh ngay_tao >= và < để hệ quản trị dùng được index.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Bốn điều kiện cần để xảy ra bế tắc trong hệ điều hành?",
+    "answer": "Loại trừ tương hỗ, giữ và chờ, không tước đoạt được và chờ vòng. Phá vỡ một trong bốn điều kiện là cách phòng tránh bế tắc.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Vì sao a[i] trong C tương đương với *(a + i)?",
+    "answer": "Vì tên mảng suy biến thành con trỏ tới phần tử đầu tiên, còn số học con trỏ tự nhân với kích thước kiểu dữ liệu nên a[i] chính là *(a + i).",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Kiểm tra kết quả malloc có bắt buộc không?",
+    "answer": "Có. malloc trả về NULL khi cấp phát thất bại; dùng con trỏ NULL sẽ gây lỗi phân đoạn nên phải kiểm tra và xử lý lỗi trước khi dùng.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Override và overload trong Java khác nhau thế nào?",
+    "answer": "Override ghi đè phương thức của lớp cha và được quyết định tại thời điểm chạy; overload là nhiều phương thức cùng tên khác danh sách tham số và quyết định lúc biên dịch.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Khi nào nên dùng HashMap thay vì TreeMap?",
+    "answer": "Dùng HashMap khi cần truy cập trung bình O(1) và không cần thứ tự khoá; dùng TreeMap khi cần duyệt khoá theo thứ tự (chi phí O(log n)).",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Vì sao không nên lạm dụng useMemo và useCallback?",
+    "answer": "Vì chúng thêm chi phí so sánh phụ thuộc và làm code khó đọc. Chỉ dùng khi đã đo được vấn đề hiệu năng thực sự.",
+    "tags": [],
+    "source": "community-promoted"
+  },
+  {
+    "question": "Race condition khi gọi API trong useEffect xử lý thế nào?",
+    "answer": "Dùng AbortController trong hàm cleanup để huỷ request cũ khi tham số đổi hoặc component unmount, tránh phản hồi cũ ghi đè kết quả mới.",
+    "tags": [],
+    "source": "ai-promoted"
+  },
+  {
+    "question": "A* tìm được đường đi tối ưu khi nào?",
+    "answer": "Khi heuristic là chấp nhận được, tức không bao giờ đánh giá cao hơn chi phí thật từ một nút tới đích. Nếu heuristic nhất quán thì càng ít phải mở lại nút.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Overfitting là gì và phát hiện thế nào?",
+    "answer": "Overfitting là mô hình khớp quá mức tập huấn luyện nên kém trên dữ liệu mới. Phát hiện bằng cách chia tập huấn luyện/kiểm định/kiểm tra và theo dõi khoảng cách giữa lỗi huấn luyện và lỗi kiểm định.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Vector hoá trong pandas nhanh hơn vòng lặp vì sao?",
+    "answer": "Vì thao tác vector được thực thi ở tầng C của NumPy thay vì vòng lặp Python, giảm chi phí diễn giải từng phần tử và tận dụng được tối ưu bộ nhớ.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Vì sao TCP dùng cửa sổ trượt?",
+    "answer": "Cửa sổ trượt cho phép gửi nhiều gói trước khi nhận ACK, tận dụng băng thông và kèm điều khiển tắc nghẽn để tránh làm quá tải mạng.",
+    "tags": [],
+    "source": "teacher"
+  },
+  {
+    "question": "Covering query (truy vấn bao phủ) là gì?",
+    "answer": "Là truy vấn chỉ cần đọc các cột có trong chỉ mục nên hệ quản trị bỏ qua bước đọc bảng gốc, giúp giảm đáng kể chi phí I/O.",
+    "tags": [],
+    "source": "teacher"
+  }
+]

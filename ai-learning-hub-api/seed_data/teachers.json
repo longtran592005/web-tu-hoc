@@ -1,0 +1,38 @@
+[
+  {
+    "role": "teacher",
+    "code": "GV0219",
+    "fullName": "TS. Nguyễn Thị Hồng Nhung",
+    "email": "giangvien@alh.edu.vn",
+    "phone": "0987 112 233",
+    "departmentName": "Bộ môn Khoa học Máy tính",
+    "assignedClasses": ["DH12-CNTT", "DH13-CNTT"]
+  },
+  {
+    "role": "teacher",
+    "code": "GV0345",
+    "fullName": "ThS. Đặng Văn Kiên",
+    "email": "kien.dv@alh.edu.vn",
+    "phone": null,
+    "departmentName": "Bộ môn Kỹ thuật Máy tính",
+    "assignedClasses": ["DH14-CNTT"]
+  },
+  {
+    "role": "teacher",
+    "code": "GV0410",
+    "fullName": "TS. Phan Thị Bích Ngọc",
+    "email": "ngoc.ptb@alh.edu.vn",
+    "phone": null,
+    "departmentName": "Bộ môn Mạng & Truyền thông",
+    "assignedClasses": ["DH15-CNTT"]
+  },
+  {
+    "role": "teacher",
+    "code": "GV0522",
+    "fullName": "ThS. Trương Minh Đức",
+    "email": "duc.tm@alh.edu.vn",
+    "phone": null,
+    "departmentName": "Bộ môn Trí tuệ nhân tạo",
+    "assignedClasses": ["DH12-CNTT"]
+  }
+]

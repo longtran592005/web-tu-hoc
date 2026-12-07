@@ -1,0 +1,117 @@
+slug: kid-loop-35-square-number-check
+title: Xếp hình vuông hoàn hảo
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- chính-phương
+module_code: FND-09
+week_number: 3
+statement_md: Bé Hà có n miếng ghép hình vuông nhỏ có cùng kích thước. Bé muốn biết
+  liệu có thể xếp toàn bộ n miếng ghép này thành một hình vuông lớn đặc (kích thước
+  k x k) hay không. Trong toán học, một số nguyên n >= 0 được gọi là 'Số chính phương'
+  nếu tồn tại số nguyên k sao cho k * k = n. Cho biết n, hãy in ra 'YES' nếu n là
+  số chính phương, ngược lại in 'NO'.
+input_format: Một số nguyên không âm n.
+output_format: In ra `YES` nếu n là số chính phương, ngược lại in `NO`.
+constraints_md: '- 0 <= n <= 10^9.'
+hints:
+- Tính k = int(n**0.5), kiểm tra xem k * k == n.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    r = int(n**0.5)\n    return 'YES' if\
+  \ r * r == n else 'NO'"
+reference_b: "def solve(n: int) -> str:\n    import math\n    r = math.isqrt(n)\n\
+  \    return 'YES' if r * r == n else 'NO'"
+test_cases:
+- input: '16
+
+    '
+  is_sample: true
+  explanation: 4 * 4 = 16 nên 16 là số chính phương -> YES.
+  args_json:
+  - 16
+  expected_json: 'YES'
+- input: '10
+
+    '
+  is_sample: true
+  explanation: Không có số nguyên k nào thỏa k^2 = 10 -> NO.
+  args_json:
+  - 10
+  expected_json: 'NO'
+- input: '0
+
+    '
+  is_sample: true
+  explanation: 0 * 0 = 0 là số chính phương -> YES.
+  args_json:
+  - 0
+  expected_json: 'YES'
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 'YES'
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 'NO'
+- input: '4
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  expected_json: 'YES'
+- input: '25
+
+    '
+  is_hidden: true
+  args_json:
+  - 25
+  expected_json: 'YES'
+- input: '99
+
+    '
+  is_hidden: true
+  args_json:
+  - 99
+  expected_json: 'NO'
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 'YES'
+- input: '1000000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000000
+  expected_json: 'YES'
+- input: '999999999
+
+    '
+  is_hidden: true
+  args_json:
+  - 999999999
+  expected_json: 'NO'
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

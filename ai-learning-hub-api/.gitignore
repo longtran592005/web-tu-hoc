@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv*/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+reports/
+
+# Secrets/env
+.env
+.env.*
+!.env.example
+
+# Docker/data
+postgres_data/
+redis_data/
+data/
+data/storage/
+data/test_*/
+*.pdf
+# Ngoại lệ: 6 PDF giáo trình demo DATA-1 (seed_data/assets + frontend public/sample)
+!seed_data/assets/*.pdf
+backup-*.sql
+*.sql
+backup-before-reset.sql
+
+# Logs
+*.log

@@ -1,0 +1,49 @@
+module_code: WEB-03
+module_title: React + TypeScript
+updated_at: '2026-11-27T04:03:07.299775+00:00'
+weeks_map:
+  1:
+  - unit_id: 29b0446d-18f2-430f-83e8-cb97eaa09d99
+    video_id: ojAsbCjGzeo
+    title: '#16  React Component -  Làm Quen với Cách Viết Component'
+    duration_seconds: 1079
+    rationale: Video '#16  React Component -  Làm Quen với Cách Viết Component' giải
+      thích cụ thể về nội dung khái niệm react, jsx và component, đáp ứng đầy đủ các
+      yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: a5933a9e-6944-41cb-8a81-3b240d72bb2b
+    video_id: SQBnOdTzAC0
+    title: '#35.  useState Hook  - Kiểm Soát State với Function Component'
+    duration_seconds: 668
+    rationale: Video '#35.  useState Hook  - Kiểm Soát State với Function Component'
+      giải thích cụ thể về nội dung trạng thái state và hook usestate, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: a7e9883f-633b-4c47-b852-a6296ac43395
+    video_id: EoWc6yWgSjM
+    title: '#33.  React Lifecycle  - Vòng Đời Ứng Dụng React'
+    duration_seconds: 1497
+    rationale: Video '#33.  React Lifecycle  - Vòng Đời Ứng Dụng React' giải thích
+      cụ thể về nội dung tác động phụ với hook useeffect, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 35f1faed-2041-4822-a578-fd16ca72f9a5
+    video_id: IkMND33x0qQ
+    title: 'Full React Tutorial #27 - Controlled Inputs (forms)'
+    duration_seconds: 567
+    rationale: 'Video ''Full React Tutorial #27 - Controlled Inputs (forms)'' giải
+      thích cụ thể về nội dung xử lý biểu mẫu form và kiểm thực dữ liệu, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 4.'
+    role: primary
+  5:
+  - unit_id: 71d5ff55-f308-4b1b-b9e1-ed3e337c21a2
+    video_id: oWjR0OQQyls
+    title: 'Chapter 5: Điều Hướng Trang với React Router v6'
+    duration_seconds: 9896
+    rationale: 'Video ''Chapter 5: Điều Hướng Trang với React Router v6'' giải thích
+      cụ thể về nội dung điều hướng trang đơn với react router, đáp ứng đầy đủ các
+      yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 5.'
+    role: primary

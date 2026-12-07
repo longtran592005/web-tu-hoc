@@ -1,0 +1,37 @@
+module_code: AIML-02
+module_title: NumPy/Pandas/Matplotlib
+updated_at: '2026-11-27T04:03:07.390825+00:00'
+weeks_map:
+  1:
+  - unit_id: 3397003f-3bb1-474a-9803-4ed9fffd819f
+    video_id: NlZXAytUeeE
+    title: 'Data Analysis with Python: Part 3 of 6 Numerical Computing with Numpy
+      (Live Course)'
+    duration_seconds: 7514
+    rationale: 'Video ''Data Analysis with Python: Part 3 of 6 Numerical Computing
+      with Numpy (Live Course)'' giải thích cụ thể về nội dung tính toán mảng số học
+      với numpy, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành
+      của tuần 1.'
+    role: primary
+  2:
+  - unit_id: 6a654121-d6c5-4e57-b858-81027435b371
+    video_id: zmdjNSmRXF4
+    title: 'Python Pandas Tutorial (Part 2): DataFrame and Series Basics - Selecting
+      Rows and Columns'
+    duration_seconds: 2015
+    rationale: 'Video ''Python Pandas Tutorial (Part 2): DataFrame and Series Basics
+      - Selecting Rows and Columns'' giải thích cụ thể về nội dung cấu trúc bảng dataframe
+      và xử lý dữ liệu với pandas, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 6ef7e6e4-3af7-4018-a19c-7b489047202f
+    video_id: KdmPHEnPJPs
+    title: 'Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes and
+      Handling Missing Values'
+    duration_seconds: 1914
+    rationale: 'Video ''Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes
+      and Handling Missing Values'' giải thích cụ thể về nội dung làm sạch và xử lý
+      dữ liệu khuyết thiếu, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 3.'
+    role: primary

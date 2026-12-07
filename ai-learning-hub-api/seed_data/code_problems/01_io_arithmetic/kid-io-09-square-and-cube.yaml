@@ -1,0 +1,109 @@
+slug: kid-io-09-square-and-cube
+title: Bình phương và lập phương
+difficulty: easy
+topic_tags:
+- số-học
+- lũy-thừa
+module_code: FND-09
+week_number: 1
+description: Trong tiết toán vui, cô giáo viết lên bảng số nguyên n và đố các bạn
+  tính nhanh bình phương (n^2) và lập phương (n^3) của số đó. Hãy viết chương trình
+  in ra kết quả cho số n.
+input_format: Một số nguyên n.
+output_format: 'Hai số nguyên cách nhau một khoảng trắng: bình phương và lập phương
+  của n.'
+constraints: '- -1000 <= n <= 1000'
+hints:
+- Bình phương là n * n, lập phương là n * n * n.
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    return f'{n ** 2} {n ** 3}'"
+reference_b: "def solve(n: int) -> str:\n    return str(n * n) + ' ' + str(n * n *\
+  \ n)"
+test_cases:
+- input: '3
+
+    '
+  is_sample: true
+  explanation: 3^2 = 9, 3^3 = 27.
+  args_json:
+  - 3
+  expected_json: 9 27
+- input: '5
+
+    '
+  is_sample: true
+  explanation: 5^2 = 25, 5^3 = 125.
+  args_json:
+  - 5
+  expected_json: 25 125
+- input: '0
+
+    '
+  is_sample: true
+  explanation: 0^2 = 0, 0^3 = 0.
+  args_json:
+  - 0
+  expected_json: 0 0
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 1 1
+- input: '-2
+
+    '
+  is_hidden: true
+  args_json:
+  - -2
+  expected_json: 4 -8
+- input: '-5
+
+    '
+  is_hidden: true
+  args_json:
+  - -5
+  expected_json: 25 -125
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 100 1000
+- input: '-10
+
+    '
+  is_hidden: true
+  args_json:
+  - -10
+  expected_json: 100 -1000
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 10000 1000000
+- input: '-100
+
+    '
+  is_hidden: true
+  args_json:
+  - -100
+  expected_json: 10000 -1000000
+- input: '1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  expected_json: 1000000 1000000000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

@@ -1,0 +1,841 @@
+[
+  {
+    "path": "/vi/login",
+    "name": "Đăng nhập",
+    "role": "public",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/public_vi_login.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/register",
+    "name": "Đăng ký",
+    "role": "public",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/public_vi_register.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/forgot-password",
+    "name": "Quên mật khẩu",
+    "role": "public",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/public_vi_forgot_password.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/about",
+    "name": "Giới thiệu",
+    "role": "public",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/public_vi_about.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/dashboard",
+    "name": "Dashboard Sinh viên",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_dashboard.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/library",
+    "name": "Thư viện học liệu",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_library.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/documents/doc_c_video_01",
+    "name": "Chi tiết tài liệu",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_documents_doc_c_video_01.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/video/doc_c_video_01",
+    "name": "Xem video học tập",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_video_doc_c_video_01.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/bookmarks",
+    "name": "Đã lưu / Đánh dấu",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_bookmarks.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/notes",
+    "name": "Ghi chú bài giảng",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/notes?courseId=all&targetType=all&sortBy=recent"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_notes.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/quiz",
+    "name": "Luyện tập trắc nghiệm",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_quiz.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/flashcards",
+    "name": "Thẻ ghi nhớ (Flashcards)",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_flashcards.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/flashcards/deck_c_pointers",
+    "name": "Chi tiết bộ thẻ",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_flashcards_deck_c_pointers.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/flashcards/review",
+    "name": "Ôn tập thẻ SM-2",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_flashcards_review.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/code",
+    "name": "Luyện lập trình",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_code.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/code/playground",
+    "name": "Sân chơi lập trình (Playground)",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_code_playground.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/essays",
+    "name": "Bài tự luận & Báo cáo",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/essays?sortBy=due"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_essays.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/essays/review",
+    "name": "Hàng đợi duyệt tự luận",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_essays_review.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/stats",
+    "name": "Thống kê học tập cá nhân",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_stats.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/achievements",
+    "name": "Huy hiệu & Thành tích",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_achievements.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/advisor",
+    "name": "Trợ lý AI Cố vấn",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_advisor.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/forum",
+    "name": "Diễn đàn hỏi đáp",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_forum.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/groups",
+    "name": "Nhóm học tập",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/groups?onlyMine=false&level=all"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_groups.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/placement",
+    "name": "Kiểm tra đầu vào (Placement)",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/placement/tests",
+      "/api/v1/placement/results"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_placement.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/roadmap",
+    "name": "Lộ trình học cá nhân hóa",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/roadmap/goals",
+      "/api/v1/roadmap/paths"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_roadmap.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/knowledge-graph",
+    "name": "Sơ đồ tri thức (Knowledge Graph)",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/knowledge-graph?courseId=all&mastery=all"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_knowledge_graph.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/career",
+    "name": "Cố vấn định hướng nghề nghiệp",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/career/survey",
+      "/api/v1/career/survey/questions",
+      "/api/v1/career/matches"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_career.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/contributions",
+    "name": "Đóng góp tài liệu",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/contributions?status=all"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_contributions.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/notifications",
+    "name": "Thông báo",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_notifications.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/settings",
+    "name": "Cài đặt tài khoản",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_settings.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/profile",
+    "name": "Hồ sơ cá nhân",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_profile.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/search",
+    "name": "Tìm kiếm toàn cục",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/search/history"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_search.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/school",
+    "name": "Thông tin trường/khoa",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_school.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/sus",
+    "name": "Khảo sát khả năng sử dụng (SUS)",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_sus.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/tools/pomodoro",
+    "name": "Công cụ Pomodoro Focus",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/pomodoro/sessions"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_tools_pomodoro.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/calendar",
+    "name": "Lịch học & Deadline",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/calendar/events",
+      "/api/v1/calendar/deadlines"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_calendar.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/documents/doc_c_textbook",
+    "name": "Chi tiết tài liệu PDF",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_documents_doc_c_textbook.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/documents/doc_dsa_youtube_linkedlist",
+    "name": "Chi tiết tài liệu YouTube",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_documents_doc_dsa_youtube_linkedlist.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/documents/doc_dsa_slide_graph",
+    "name": "Chi tiết tài liệu slide",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_documents_doc_dsa_slide_graph.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/documents/doc_my_pdf_java_oop",
+    "name": "Chi tiết tài liệu cá nhân",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_documents_doc_my_pdf_java_oop.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/forum/fq_c_01",
+    "name": "Chi tiết câu hỏi diễn đàn",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_forum_fq_c_01.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/groups/grp_dsa_dh12",
+    "name": "Chi tiết nhóm học tập",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/groups/grp_dsa_dh12?markRead=true"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_groups_grp_dsa_dh12.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/quiz/session/qa_cc4abfe9dee8",
+    "name": "Đang làm quiz",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_quiz_session_qa_cc4abfe9dee8.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/quiz/result/qa_cc4abfe9dee8",
+    "name": "Kết quả quiz",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_quiz_result_qa_cc4abfe9dee8.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/placement/plc_c_01",
+    "name": "Chi tiết bài kiểm tra đầu vào",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/placement/tests/plc_c_01"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_placement_plc_c_01.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/essays/asm_c_01",
+    "name": "Chi tiết bài tự luận",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/essays/asm_c_01",
+      "/api/v1/essays/asm_c_01/submissions"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_essays_asm_c_01.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/code/cp_c_01",
+    "name": "Chi tiết bài lập trình",
+    "role": "student",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/code/problems/cp_c_01",
+      "/api/v1/code/problems/cp_c_01/submissions"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_code_cp_c_01.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/flashcards/deck_dsa_core",
+    "name": "Chi tiết bộ thẻ (seed)",
+    "role": "student",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/student_vi_flashcards_deck_dsa_core.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/teacher",
+    "name": "Tổng quan Giảng viên",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/analytics/assigned-classes",
+      "/api/v1/analytics/class",
+      "/api/v1/analytics/class/activity"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/dashboard",
+    "name": "Dashboard Giảng viên",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/analytics/assigned-classes",
+      "/api/v1/analytics/class",
+      "/api/v1/analytics/class/activity"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_dashboard.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/library",
+    "name": "Quản lý học liệu (GV)",
+    "role": "teacher",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_library.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/teacher/documents",
+    "name": "Tài liệu môn học (GV)",
+    "role": "teacher",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_documents.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/teacher/questions",
+    "name": "Ngân hàng câu hỏi (GV)",
+    "role": "teacher",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_questions.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/teacher/problems",
+    "name": "Quản lý bài code (GV)",
+    "role": "teacher",
+    "category": "(2) Hoạt động nhưng TRỐNG (empty state)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_problems.jpg",
+    "notes": "Màn hình rỗng / empty state"
+  },
+  {
+    "path": "/vi/teacher/code",
+    "name": "Chấm code (GV)",
+    "role": "teacher",
+    "category": "(2) Hoạt động nhưng TRỐNG (empty state)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_code.jpg",
+    "notes": "Màn hình rỗng / empty state"
+  },
+  {
+    "path": "/vi/teacher/essays",
+    "name": "Chấm bài tự luận (GV)",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/essays/review-queue",
+      "/api/v1/essays"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_essays.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/at-risk",
+    "name": "Cảnh báo sớm sinh viên yếu",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/analytics/assigned-classes",
+      "/api/v1/analytics/student-risks"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_at_risk.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/inbox",
+    "name": "Hộp thư câu hỏi chờ giải đáp",
+    "role": "teacher",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_inbox.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/teacher/moderation",
+    "name": "Kiểm duyệt diễn đàn & đóng góp",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/contributions?status=pending"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_moderation.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/contributions",
+    "name": "Duyệt học liệu đóng góp",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/contributions?status=pending"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_contributions.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/teacher/students",
+    "name": "Danh sách sinh viên lớp",
+    "role": "teacher",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [
+      "/api/v1/analytics/assigned-classes",
+      "/api/v1/analytics/student-risks"
+    ],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/teacher_vi_teacher_students.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/admin",
+    "name": "Tổng quan Quản trị",
+    "role": "admin",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/admin/users",
+    "name": "Quản lý người dùng",
+    "role": "admin",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_users.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/admin/courses",
+    "name": "Quản lý học phần",
+    "role": "admin",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_courses.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/admin/ai",
+    "name": "Tổng quan AI",
+    "role": "admin",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_ai.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/admin/ai/config",
+    "name": "Cấu hình tham số AI & RAG",
+    "role": "admin",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_ai_config.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/admin/ai/cost-analytics",
+    "name": "Phân tích chi phí AI",
+    "role": "admin",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_ai_cost_analytics.jpg",
+    "notes": "Có nhãn đang phát triển"
+  },
+  {
+    "path": "/vi/admin/jobs",
+    "name": "Hàng đợi xử lý tác vụ",
+    "role": "admin",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_jobs.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/admin/audit",
+    "name": "Nhật ký kiểm toán",
+    "role": "admin",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_audit.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/admin/logs",
+    "name": "Nhật ký hệ thống",
+    "role": "admin",
+    "category": "(1) Hoạt động đầy đủ có dữ liệu",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_logs.jpg",
+    "notes": "Hiển thị dữ liệu bình thường"
+  },
+  {
+    "path": "/vi/admin/evaluation",
+    "name": "Đánh giá thực nghiệm RAG",
+    "role": "admin",
+    "category": "(3) Một phần (khối đang phát triển / 501)",
+    "http501Endpoints": [],
+    "httpErrors": [],
+    "consoleErrorsCount": 0,
+    "screenshot": "docs/audit/screenshots/admin_vi_admin_evaluation.jpg",
+    "notes": "Có nhãn đang phát triển"
+  }
+]

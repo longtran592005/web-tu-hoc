@@ -1,0 +1,3 @@
+=== CUR-11a2: kid-loop-34 & kid-arr-04 RE-JUDGE ===
+kid-arr-04-average-elements: status=published, passed=11/11, return_type=float
+kid-loop-34-decimal-to-binary: status=published, passed=11/11, return_type=str

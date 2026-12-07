@@ -1,0 +1,136 @@
+slug: kid-branch-34-scholarship-level
+title: Học bổng Chăm ngoan học tốt
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- điều-kiện
+- học-tập
+module_code: FND-09
+week_number: 2
+statement_md: 'Để động viên học sinh cuối kỳ, trường trao học bổng theo hai tiêu chí:
+  Điểm học tập trung bình gpa (từ 0.0 đến 10.0, nhập dưới dạng số nhân 10 để thành
+  số nguyên từ 0 đến 100, ví dụ 8.5 nhập là 85) và Điểm rèn luyện drl (từ 0 đến 100).
+  Tiêu chuẩn: nếu gpa >= 90 và drl >= 90 thì đạt học bổng ''Xuat sac''; nếu không
+  nhưng gpa >= 80 và drl >= 80 thì đạt ''Gioi''; nếu không nhưng gpa >= 70 và drl
+  >= 70 thì đạt ''Kha''; các trường hợp còn lại in ''Khong dat''. Hãy in ra mức học
+  bổng của học sinh.'
+input_format: Một dòng chứa hai số nguyên gpa và drl cách nhau bởi dấu cách.
+output_format: 'In ra một trong các chuỗi: `Xuat sac`, `Gioi`, `Kha` hoặc `Khong dat`.'
+constraints_md: '- 0 <= gpa, drl <= 100.'
+hints:
+- 'Kiểm tra tuần tự từ mức cao nhất: Xuat sac -> Gioi -> Kha -> Khong dat.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> str:\n    gpa, drl = a, b\n    if gpa >=\
+  \ 90 and drl >= 90:\n        return str('Xuat sac')\n    elif gpa >= 80 and drl\
+  \ >= 80:\n        return str('Gioi')\n    elif gpa >= 70 and drl >= 70:\n      \
+  \  return str('Kha')\n    else:\n        return str('Khong dat')\n"
+reference_b: "def solve(a: int, b: int) -> str:\n    gpa = a\n    drl = b\n    res\
+  \ = 'Khong dat'\n    for g_lim, d_lim, title in [(90, 90, 'Xuat sac'), (80, 80,\
+  \ 'Gioi'), (70, 70, 'Kha')]:\n        if gpa >= g_lim and drl >= d_lim:\n      \
+  \      res = title\n            break\n    return res"
+test_cases:
+- input: '95 92
+
+    '
+  is_sample: true
+  explanation: gpa 95 >= 90 và drl 92 >= 90 nên đạt học bổng 'Xuat sac'.
+  args_json:
+  - 95
+  - 92
+  expected_json: Xuat sac
+- input: '82 85
+
+    '
+  is_sample: true
+  explanation: gpa 82 >= 80 và drl 85 >= 80 nên đạt học bổng 'Gioi'.
+  args_json:
+  - 82
+  - 85
+  expected_json: Gioi
+- input: '85 65
+
+    '
+  is_sample: true
+  explanation: Dù gpa 85 cao nhưng drl 65 < 70 nên 'Khong dat'.
+  args_json:
+  - 85
+  - 65
+  expected_json: Khong dat
+- input: '100 100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  - 100
+  expected_json: Xuat sac
+- input: '90 89
+
+    '
+  is_hidden: true
+  args_json:
+  - 90
+  - 89
+  expected_json: Gioi
+- input: '75 75
+
+    '
+  is_hidden: true
+  args_json:
+  - 75
+  - 75
+  expected_json: Kha
+- input: '70 70
+
+    '
+  is_hidden: true
+  args_json:
+  - 70
+  - 70
+  expected_json: Kha
+- input: '69 90
+
+    '
+  is_hidden: true
+  args_json:
+  - 69
+  - 90
+  expected_json: Khong dat
+- input: '0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  - 0
+  expected_json: Khong dat
+- input: '80 80
+
+    '
+  is_hidden: true
+  args_json:
+  - 80
+  - 80
+  expected_json: Gioi
+- input: '90 90
+
+    '
+  is_hidden: true
+  args_json:
+  - 90
+  - 90
+  expected_json: Xuat sac
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: str
+style: function

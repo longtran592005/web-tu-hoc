@@ -1,0 +1,132 @@
+slug: kid-str-06-count-vowels
+title: Bắt bướm năm nguyên âm
+difficulty: easy
+topic_tags:
+- chuỗi
+- đếm
+- nguyên-âm
+module_code: FND-09
+week_number: 4
+statement_md: 'Trong giờ học tiếng Anh, cô giáo dạy rằng có 5 nguyên âm cơ bản thường
+  được ghi nhớ bằng cụm từ ''uể oải'' trong bảng chữ cái: a, e, i, o, u (cả chữ hoa
+  A, E, I, O, U). Cô giáo đưa ra một từ s và đố các bạn đếm xem trong từ đó có bao
+  nhiêu nguyên âm. Hãy viết chương trình giúp các bạn đếm số lượng nguyên âm trong
+  từ s.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` chỉ gồm các ký tự ASCII tiếng Anh (không chứa chữ cái có dấu tiếng Việt
+  như `ă, â, ê, ô, ơ, ư`). Nguyên âm gồm đúng 5 chữ cái `a, e, i, o, u` (cả chữ hoa
+  và chữ thường).
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "bcdfg"` -> Output: `0` (không có nguyên âm nào).'
+input_format: Một dòng chứa từ s (không có khoảng trắng, gồm chữ cái hoa và thường).
+output_format: In ra một số nguyên là số lượng nguyên âm có trong từ s.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Kiểm tra c.lower() in 'aeiou' và tăng biến đếm.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> int:\n    return sum(1 for c in s if c.lower()\
+  \ in 'aeiou')"
+reference_b: "def solve(s: str) -> int:\n    cnt = 0\n    for c in s.lower():\n  \
+  \      if c in {'a', 'e', 'i', 'o', 'u'}:\n            cnt += 1\n    return cnt"
+test_cases:
+- input: 'Apple
+
+    '
+  is_sample: true
+  explanation: 'Trong ''Apple'' có 2 nguyên âm: ''A'' và ''e''.'
+  args_json:
+  - Apple
+  expected_json: 2
+- input: 'fly
+
+    '
+  is_sample: true
+  explanation: Trong 'fly' không có nguyên âm nào, kết quả là 0.
+  args_json:
+  - fly
+  expected_json: 0
+- input: 'Education
+
+    '
+  is_sample: true
+  explanation: '''Education'' có 5 nguyên âm: E, u, a, i, o.'
+  args_json:
+  - Education
+  expected_json: 5
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: 1
+- input: 'b
+
+    '
+  is_hidden: true
+  args_json:
+  - b
+  expected_json: 0
+- input: 'AEIOU
+
+    '
+  is_hidden: true
+  args_json:
+  - AEIOU
+  expected_json: 5
+- input: 'rhythm
+
+    '
+  is_hidden: true
+  args_json:
+  - rhythm
+  expected_json: 0
+- input: 'beautiful
+
+    '
+  is_hidden: true
+  args_json:
+  - beautiful
+  expected_json: 5
+- input: 'HELLO_WORLD
+
+    '
+  is_hidden: true
+  args_json:
+  - HELLO_WORLD
+  expected_json: 3
+- input: 'PythonProgramming
+
+    '
+  is_hidden: true
+  args_json:
+  - PythonProgramming
+  expected_json: 4
+- input: 'sky
+
+    '
+  is_hidden: true
+  args_json:
+  - sky
+  expected_json: 0
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: int
+style: function
+reference_c: "def solve(s: str) -> int:\n    # Counter frequency lookup\n    from\
+  \ collections import Counter\n    freq = Counter(s.lower())\n    return sum(freq[v]\
+  \ for v in 'aeiou')\n"

@@ -1,0 +1,24 @@
+=== CUR-11a LIVE API E2E VERIFICATION ===
+Time: 2026-12-01 19:24:06
+API: http://localhost:8080/api/v1
+Temp student 2600991 logged in: 200 OK
+  [OK] kid-arr-12-is-sorted-ascending       | run=passed | submit=accepted
+  [OK] kid-arr-02-max-element               | run=passed | submit=accepted
+  [OK] kid-arr-01-sum-elements              | run=passed | submit=accepted
+  [OK] kid-branch-31-fast-food-combo        | run=passed | submit=accepted
+  [OK] kid-branch-11-movie-ticket-price     | run=passed | submit=accepted
+  [OK] kid-branch-10-grade-classification   | run=passed | submit=accepted
+  [OK] kid-io-09-square-and-cube            | run=passed | submit=accepted
+  [OK] kid-io-06-change-money               | run=passed | submit=accepted
+  [OK] kid-io-25-bus-passengers             | run=passed | submit=accepted
+  [OK] kid-loop-05-sum-odd-numbers          | run=passed | submit=accepted
+  [OK] kid-loop-26-alternating-sum          | run=passed | submit=accepted
+  [OK] kid-loop-28-collatz-steps            | run=passed | submit=accepted
+  [OK] Negative WA             -> wrong_answer
+  [OK] Negative CE             -> compile_error
+  [OK] Negative RE             -> runtime_error
+  [OK] Negative INPUT_BLOCKED  -> runtime_error
+  [OK] Negative TLE            -> time_limit
+
+SUMMARY: 12/12 problems PASSED (run + submit), 5/5 error modes PASSED.
+Cleaned up temp student 2600991.

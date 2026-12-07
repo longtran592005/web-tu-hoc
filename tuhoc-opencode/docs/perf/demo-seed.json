@@ -1,0 +1,185 @@
+{
+  "generatedFrom": "fixed-seed",
+  "students": [
+    {
+      "id": "usr_student_01",
+      "code": "2300273",
+      "fullName": "Trần Văn Long",
+      "cohort": "DH12",
+      "className": "DH12-CNTT"
+    },
+    {
+      "id": "usr_student_02",
+      "code": "2400158",
+      "fullName": "Phạm Thu Hà",
+      "cohort": "DH13",
+      "className": "DH13-CNTT"
+    },
+    {
+      "id": "usr_student_03",
+      "code": "2500342",
+      "fullName": "Nguyễn Đức Huy",
+      "cohort": "DH14",
+      "className": "DH14-CNTT"
+    },
+    {
+      "id": "usr_student_04",
+      "code": "2300417",
+      "fullName": "Vũ Thị Mai",
+      "cohort": "DH12",
+      "className": "DH12-CNTT"
+    },
+    {
+      "id": "usr_student_05",
+      "code": "2600091",
+      "fullName": "Đỗ Minh Quân",
+      "cohort": "DH15",
+      "className": "DH15-CNTT"
+    },
+    {
+      "id": "usr_student_06",
+      "code": "2400523",
+      "fullName": "Hoàng Thùy Linh",
+      "cohort": "DH13",
+      "className": "DH13-CNTT"
+    },
+    {
+      "id": "usr_student_07",
+      "code": "2300684",
+      "fullName": "Bùi Anh Tuấn",
+      "cohort": "DH12",
+      "className": "DH12-CNTT"
+    },
+    {
+      "id": "usr_student_08",
+      "code": "2500219",
+      "fullName": "Ngô Thị Yến",
+      "cohort": "DH14",
+      "className": "DH14-CNTT"
+    },
+    {
+      "id": "usr_student_09",
+      "code": "2400776",
+      "fullName": "Trịnh Quốc Cường",
+      "cohort": "DH13",
+      "className": "DH13-CNTT"
+    },
+    {
+      "id": "usr_student_10",
+      "code": "2600338",
+      "fullName": "Lâm Ngọc Trân",
+      "cohort": "DH15",
+      "className": "DH15-CNTT"
+    },
+    {
+      "id": "usr_student_11",
+      "code": "2400611",
+      "fullName": "Phan Nhật Tân",
+      "cohort": "DH13",
+      "className": "DH13-CNTT"
+    },
+    {
+      "id": "usr_student_12",
+      "code": "2500288",
+      "fullName": "Đặng Khánh Vy",
+      "cohort": "DH14",
+      "className": "DH14-CNTT"
+    },
+    {
+      "id": "usr_student_13",
+      "code": "2600310",
+      "fullName": "Lý Gia Bảo",
+      "cohort": "DH15",
+      "className": "DH15-CNTT"
+    }
+  ],
+  "cohorts": [
+    "DH12",
+    "DH13",
+    "DH14",
+    "DH15"
+  ],
+  "ai": {
+    "seed": 20271014,
+    "marker": "MÔ PHỎNG — SEED CỐ ĐỊNH",
+    "rangeDays": 60,
+    "totalLogs": 2302,
+    "perStudent": [
+      {
+        "userId": "usr_student_01",
+        "days": 60,
+        "logs": 143
+      },
+      {
+        "userId": "usr_student_02",
+        "days": 60,
+        "logs": 174
+      },
+      {
+        "userId": "usr_student_03",
+        "days": 60,
+        "logs": 218
+      },
+      {
+        "userId": "usr_student_04",
+        "days": 60,
+        "logs": 220
+      },
+      {
+        "userId": "usr_student_05",
+        "days": 60,
+        "logs": 230
+      },
+      {
+        "userId": "usr_student_06",
+        "days": 60,
+        "logs": 251
+      },
+      {
+        "userId": "usr_student_07",
+        "days": 60,
+        "logs": 60
+      },
+      {
+        "userId": "usr_student_08",
+        "days": 60,
+        "logs": 148
+      },
+      {
+        "userId": "usr_student_09",
+        "days": 60,
+        "logs": 162
+      },
+      {
+        "userId": "usr_student_10",
+        "days": 60,
+        "logs": 139
+      },
+      {
+        "userId": "usr_student_11",
+        "days": 60,
+        "logs": 180
+      },
+      {
+        "userId": "usr_student_12",
+        "days": 60,
+        "logs": 180
+      },
+      {
+        "userId": "usr_student_13",
+        "days": 60,
+        "logs": 197
+      }
+    ]
+  },
+  "forum": {
+    "questions": 30,
+    "answers": 16,
+    "groups": 6
+  },
+  "submissions": {
+    "total": 12,
+    "simulated": 12,
+    "students": 12
+  }
+}

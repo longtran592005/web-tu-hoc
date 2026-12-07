@@ -1,0 +1,152 @@
+[
+  {
+    "category": "todo",
+    "title": "137 endpoint stub 501 sinh tự động — phần lớn tính năng chờ B4 chưa triển khai",
+    "evidence": "[ĐỌC MÃ] app/api/v1/stubs_contract.py (554 dòng khớp pattern stub/501/\"chưa triển khai\"; 137 khai báo @router; dòng 1: \"AUTO-GENERATED — KHÔNG sửa tay\", dòng 3-4: \"Mount 501 cho mọi endpoint hợp đồng CHƯA triển khai ở B1... gọi thật đều nhận 501 enveloped (STUB_ENDPOINT)\"). [ĐÃ CHẠY] so sánh docs/API_CONTRACT.md với openapi.json (GET http://localhost:8080/openapi.json): 348 endpoint OpenAPI, trong đó 141 gắn tag \"stub\"; chỉ 207 endpoint non-stub thực sự xử lý. Scripts sinh lại: scripts/gen_stubs.py (16 dòng khớp), scripts/contract_report.py (15).",
+    "severity": "cao"
+  },
+  {
+    "category": "todo",
+    "title": "Admin AI cost-analytics / RAG eval là stub \"chờ B4\" viết tay trong admin.py",
+    "evidence": "[ĐỌC MÃ] app/api/v1/admin.py:530 \"@router.post(\"/ai/config/impact\", tags=[\"stub\"])\" — dòng 537 \"501 chờ B4 như các endpoint stub khác\", 543 \"STUB_ENDPOINT\"; dòng 549 comment \"RAG EVAL (STUB — chờ B4)\", dòng 554 \"@router.post(\"/evaluation/run\", tags=[\"stub\"])\". Cùng nhóm: app/api/v1/flashcards.py:915 \"# Preferences & AI Stubs\".",
+    "severity": "trung bình"
+  },
+  {
+    "category": "todo",
+    "title": "Frontend giữ 78 file mock service (~1.45 MB) song song với service gọi backend thật",
+    "evidence": "[ĐỌC MÃ]/[ĐÃ CHẠY] Get-ChildItem src/services/mock -Recurse: 78 file .ts, tổng ~1.45 MB (ví dụ src/services/mock/data/career.ts:251, src/services/mock/data/community.ts:431); src/services/__tests__/service-contract.test.ts:10-11 ghi rõ \"Xuất cài đặt mock (mockXxxService)\" và \"httpXxxService gọi backend thật\" — 2 lớp service tồn tại song song, rủi ro lệch hợp đồng khi mock còn được dùng.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "todo",
+    "title": "Backend: TODO/FIXME/comment nợ rải rác ít (ngoài cụm stub 501)",
+    "evidence": "[ĐỌC MÃ] git grep pattern TODO|FIXME|XXX|HACK|stub|placeholder|501 trên ai-learning-hub-api: 753 dòng khớp, trong đó 554 thuộc app/api/v1/stubs_contract.py (sinh tự động, xem item riêng); phần còn lại nổi bật: app/core/cache.py:36 (\"redis-py asyncio chưa đầy đủ stub\" — type: ignore), app/models/models.py (1 dòng), tests/integration/test_catch_all.py (25), tests/integration/test_b1_contract_sweep.py (17), docs/B2A_DOCUMENTS_ENDPOINTS.md (22). Tổng < 40 dòng mã thật.",
+    "severity": "thấp"
+  },
+  {
+    "category": "todo",
+    "title": "Frontend: 0 TODO/FIXME thật trong src/e2e/scripts (các dòng khớp đều là placeholder UI hoặc từ ngữ lọc nội dung)",
+    "evidence": "[ĐỌC MÃ] git grep -i \"TODO|FIXME|XXX|HACK\" -- src e2e scripts: 0 kết quả cho TODO|FIXME thuần; các dòng khớp -i là placeholder attr hợp lệ (src/components/features/auth/forgot-password-form.tsx:86), icon \"list-todo\" (src/lib/constants.ts:759) và từ cấm \"hack diem\" trong bộ lọc (src/lib/constants.ts:834, src/lib/__tests__/moderation.test.ts:18).",
+    "severity": "thấp"
+  },
+  {
+    "category": "security",
+    "title": "Quên mật khẩu KHÔNG gửi mail thật — reset token chỉ ghi log, user phải tự nhập token ALH-XXXXXX",
+    "evidence": "[ĐỌC MÃ] app/api/v1/auth.py:510-560 (POST /auth/forgot-password): tạo token \"ALH-...\" lưu DB password_reset_tokens (auth.py:530-546), cuối hàm logger.info(\"Reset token cho %s đã tạo (email-gateway là scope B2+); token không trả qua HTTP.\", ...) — không có SMTP nào (git grep -i smtp -- app: 0 kết quả). Frontend src/components/features/auth/forgot-password-form.tsx:86: ô nhập token \"ALH-XXXXXX\" do người dùng tự gõ. Flow reset có ở auth.py:565 (POST /reset-password) với token TTL settings.reset_token_expire_minutes.",
+    "severity": "cao"
+  },
+  {
+    "category": "security",
+    "title": "npm audit: 25 lỗ hổng trong dependency frontend (3 critical, 6 high, 12 moderate, 4 low)",
+    "evidence": "[ĐÃ CHẠY] \"npm audit --json\" trong tuhoc-opencode: metadata.vulnerabilities = {total: 25, critical: 3, high: 6, moderate: 12, low: 4} (không in chi tiết tên gói tại đây).",
+    "severity": "cao"
+  },
+  {
+    "category": "security",
+    "title": "pip-audit backend: sạch — không có lỗ hổng đã biết trong .venv",
+    "evidence": "[ĐÃ CHẠY] \".\\.venv\\Scripts\\python.exe -m pip_audit\" (pip-audit cài sẵn trong venv, mạng hoạt động): \"No known vulnerabilities found\".",
+    "severity": "thấp"
+  },
+  {
+    "category": "security",
+    "title": "Upload tệp: có kiểm magic bytes/mime, giới hạn kích thước, SHA-256 — không quét virus",
+    "evidence": "[ĐỌC MÃ] app/services/upload_security.py:60 detect_mime_and_validate (kiểm signature bytes, ví dụ dòng 13 \"\\xca\\xfe\\xba\\be Mach-O / Java class\"), dòng 63-64 chặn khi file_size > settings.max_upload_size_bytes; app/api/v1/documents.py:154 gọi detect_mime_and_validate trước khi lưu; storage.save lưu theo STORAGE_DIR (app/core/config.py:72-74). Không có ClamAV/virus-scan nào trong app (grep virus|clamav: 0 trừ định nghĩa signature).",
+    "severity": "trung bình"
+  },
+  {
+    "category": "security",
+    "title": "Rate-limit chỉ bọc login; forgot-password/reset và toàn bộ endpoint AI không có rate limit",
+    "evidence": "[ĐỌC MÃ] app/api/v1/auth.py:147-172 rate_limit_login (limiter Redis INCR+TTL, per-IP + per-code, code RATE_LIMITED 429), chỉ được gọi tại auth.py:306 (login); grep \"limiter\" trong app: chỉ auth.py, app/core/cache.py, app/main.py — không có endpoint AI/documents nào gọi limiter. app/core/cache.py:86 có fallback dev-only (MemoryRateLimiter) — nhớ lưu bộ nhớ khi không có Redis.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "security",
+    "title": "Cookie/session: httpOnly + samesite, session 15 phút, refresh 7 ngày, revoke — CÓ test",
+    "evidence": "[ĐỌC MÃ] app/api/v1/auth.py:98-115 set_cookie httponly=True, samesite=settings.cookie_samesite, max_age = access 15 phút / refresh 7 ngày; token chỉ ở cookie (app/services/serde.py:75). [ĐỌC MÃ] tests/integration/test_auth_flow.py:32,67 (assert cookie alh_session+alh_refresh), :120 \"test_refresh_rotation_and_reuse_revokes_session\" (dùng lại refresh cũ → thu hồi toàn bộ phiên), :153 \"test_logout_revokes_session\" (logout → /auth/me 401), :167 CSRF thiếu header → 403.",
+    "severity": "thấp"
+  },
+  {
+    "category": "security",
+    "title": "Bí mật cấu hình: .env.example chỉ placeholder, .env không được git theo dõi, history 200 commit sạch",
+    "evidence": "[ĐÃ CHẠY]/[ĐỌC MÃ] Backend: git ls-files chỉ chứa .env.example (29 biến, quét regex sk-[A-Za-z0-9]{20}|AIza...|BEGIN PRIVATE KEY|StrongPassword123: 0 khớp → placeholder); .env tồn tại trên đĩa nhưng KHÔNG trong git. Frontend: tương tự, chỉ .env.example (8 biến, 0 khớp); .env.local không track. git log -200 -p quét mẫu bí mật: backend 0 khớp; frontend 2 khớp nhưng cả 2 là data URI ảnh base64 (data:image/webp;base64,...) — false positive, không phải bí mật thật.",
+    "severity": "thấp"
+  },
+  {
+    "category": "perf",
+    "title": "Đo nhanh latency HTTP (3 lần, trung bình): /ready 43 ms, dashboard prod 141 ms, API công khai bị 401",
+    "evidence": "[ĐÃ CHẠY] Invoke-WebRequest: GET http://localhost:8080/ready → 200, trung bình 43.3 ms (106/11/13); GET http://localhost:3000/vi/dashboard (Next production) → 200, trung bình 141.3 ms (141/141/142); GET http://localhost:8080/api/v1/courses → 401 (endpoint yêu cầu đăng nhập) phản hồi ~4.7 ms nên không đo được p95 dữ liệu thật qua cổng public.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "perf",
+    "title": "Lighthouse lưu sẵn: mobile dashboard perf 46/100, desktop 61/100 — mobile còn yếu",
+    "evidence": "[ĐỌC MÃ]/[ĐÃ CHẠY] docs/perf/lighthouse-mobile-dashboard.json → categories.performance.score = 0.46; lighthouse-desktop-dashboard.json → 0.61. Tổng hợp tại tuhoc-opencode/docs/PERFORMANCE.md (dòng 9-11, 72 \"Tổng JS thực tế trước/sau 8c (Lighthouse mobile)\") + 12 file JSON lighthouse-* trong docs/perf.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "tests",
+    "title": "pytest KHÔNG chạy được ngay trên nhánh audit-1: conftest thiếu import async_sessionmaker (regression 2026-11-14)",
+    "evidence": "[ĐÃ CHẠY] \".\\.venv\\Scripts\\python.exe -m pytest --collect-only -q\" → ImportError khi load tests/integration/conftest.py, lỗi tại conftest.py:86 \"core_db.SessionLocal = async_sessionmaker(...)\": NameError: name 'async_sessionmaker' is not defined (file chỉ import create_async_engine ở dòng ~81, không import async_sessionmaker — git log -1 -- tests/integration/conftest.py = 2026-11-14 21:05, commit a2e598d \"fix(perf)...\"). Lần chạy đầu còn gặp ImportError DLL asyncpg bị Application Control policy chặn (môi trường máy audit, chập chờn). .venv-py312 cũng dính cùng NameError.",
+    "severity": "cao"
+  },
+  {
+    "category": "tests",
+    "title": "Backend 147 hàm test (đếm tĩnh vì collect bị lỗi): 110 integration, 33 unit, 4 contract",
+    "evidence": "[ĐÃ CHẠY]/[ĐỌC MÃ] Đếm regex \"def test_|async def test_\" trên tests/**: integration = 110 (test_b1_flow 16, test_b2a_documents 16, test_b2b_study 13, test_bfast_slice_a 10, test_auth_flow 9, test_bfast_slices_b_c_d 9, test_admin_flow 6, test_users_and_rbac 6, test_b1_rbac_matrix 5, test_courses_flow 5, test_catch_all 5, test_notifications_flow 4, test_b1_contract_sweep 3, test_fix2_auth_cors_regression 2, test_z_migration_cycle 1); unit = 33 (test_bfast_security_and_logic 6, test_security 5, test_health 4, test_school 4, test_seed_school_info 4, test_study_time 4, test_sm2 3, còn lại 4 file × 1); tests/test_contract.py = 4. KHÔNG chạy pytest đầy đủ theo yêu cầu.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "tests",
+    "title": "Frontend unit: 102 file test / ~1024 test vitest (đếm tĩnh), chưa chạy vitest full",
+    "evidence": "[ĐÃ CHẠY] Đếm regex \"it(|test(\" trên src/**/*.test.*: 102 file, 1024 khớp (vitest.config.ts + vitest.setup.ts cấu hình sẵn). Thay vì \"npx vitest run --reporter=json\" (nặng), dùng đếm tĩnh theo yêu cầu.",
+    "severity": "thấp"
+  },
+  {
+    "category": "tests",
+    "title": "E2E Playwright: 95 test mock-project chromium; real-backend mỏng (3+5 test) nhưng có journey 11 test",
+    "evidence": "[ĐÃ CHẠY] \"npx playwright test --list --project=chromium\" → 95 tests / 14 files; \"--project=real-backend\" → 3 tests / 1 file (real-backend.spec.ts); \"--project=real-backend-admin\" → 5 tests / 2 files. playwright.config.ts:45-73 định nghĩa 6 project: real-backend-auth, real-backend, real-backend-admin, real-backend-journey, real-backend-page-health, chromium (testDir ./e2e). [ĐỌC MÃ] đếm \"test(\" trong e2e: real-backend.journey.spec.ts 11, milestone6 9, security-csp 8, milestone5 4, real-backend.admin 4, real-backend.page-health 3 (21 lần \"page-health\" liên quan stub/health), smoke 5, tổng 89 test() toàn e2e — journey spec thật nằm ở real-backend.journey.spec.ts (project real-backend-journey).",
+    "severity": "trung bình"
+  },
+  {
+    "category": "docs",
+    "title": "docs/API_CONTRACT.md lệch OpenAPI: 362 endpoint hợp đồng vs 207 non-stub — 182 chưa có code thật, 27 code thật không nằm trong hợp đồng",
+    "evidence": "[ĐÃ CHẠY] Script so sánh (GET http://localhost:8080/openapi.json + parse docs/API_CONTRACT.md, chuẩn hóa :param ↔ {param}): bảng \"0. Bảng endpoint tổng hợp\" 534 dòng = 362 cặp (method,path) duy nhất; OpenAPI 348 endpoint (141 tag stub) = 207 non-stub = 172 path. 182 cặp chỉ trong hợp đồng (ví dụ /admin/courses/:id, /admin/ai/cost-analytics, /career/survey, /notes/:id DELETE) — chính là nhóm stub 501; 27 cặp chỉ trong OpenAPI non-stub (ví dụ /api/v1/documents, /documents/:id/file, /forum/questions, /notifications, /dev/force-500, GET /) — tài liệu chưa cập nhật các endpoint mới.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "docs",
+    "title": "KNOWN_LIMITATIONS.md cả 2 repo cùng cập nhật 2026-11-12 (còn khá mới, 3 ngày trước audit)",
+    "evidence": "[ĐÃ CHẠY] git log -1 --format=%ci -- docs/KNOWN_LIMITATIONS.md: backend = \"2026-11-12 22:23:02 +0700\", frontend = \"2026-11-12 22:23:19 +0700\" (cả hai file tồn tại).",
+    "severity": "thấp"
+  },
+  {
+    "category": "docs",
+    "title": "Không có file Word (.docx) tổng hợp trong cả 2 repo — chỉ template mặc định của python-docx trong .venv",
+    "evidence": "[ĐÃ CHẠY] Get-ChildItem -Recurse -Include *.docx trên WEB-TU-HOC: chỉ .\\.venv\\Lib\\site-packages\\docx\\templates\\default.docx (và bản trong .venv-py312) — phụ thuộc gói python-docx, không phải tài liệu dự án.",
+    "severity": "thấp"
+  },
+  {
+    "category": "deploy",
+    "title": "docker-compose không có HTTPS/TLS — toàn bộ dịch vụ chỉ nghe HTTP/thẻ nội bộ",
+    "evidence": "[ĐỌC MÃ] docker-compose.yml: ports 8080 (api), 5433 (postgres_db), 6380 (redis_cache); grep 443|ssl|TLS|https trong file: 0 kết quả. Frontend chạy `next start` trên cổng 3000 (README.md:81-86) không có reverse proxy TLS nào trong compose.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "deploy",
+    "title": "Sao lưu DB: không có script pg_dump tự động, chỉ backup thủ công trong quá khứ",
+    "evidence": "[ĐỌC MÃ]/[ĐÃ CHẠY] git grep pg_dump|backup: chỉ .gitignore:26-28 (loại backup-*.sql); tại gốc repo tồn tại 3 file backup SQL thủ công (backup-before-reset.sql, backup-before-reset-20261102-201942.sql, ...201954.sql) — chưa track git, không lịch tự động, không script khôi phục.",
+    "severity": "trung bình"
+  },
+  {
+    "category": "deploy",
+    "title": "Giám sát: healthcheck có sẵn cho pg/redis/api (worker tự báo via app.worker.healthcheck)",
+    "evidence": "[ĐỌC MÃ] docker-compose.yml:17,31,75 healthcheck cho postgres_db, redis_cache, api; dòng 106-107 test: [\"CMD\", \"python\", \"-m\", \"app.worker.healthcheck\"] — healthcheck worker riêng. Không có metrics/alerting (Prometheus/Grafana) nào trong repo.",
+    "severity": "thấp"
+  },
+  {
+    "category": "deploy",
+    "title": "Chạy 1 lần: đủ — README 2 repo có quick start, docker compose up + seed script có sẵn",
+    "evidence": "[ĐỌC MÃ] ai-learning-hub-api/README.md:19 \"Tự động `docker compose up -d` backend (alh_api, alh_pg, alh_redis, alh_worker)\", :41-42 lệnh compose, :81 chạy uvicorn cục bộ; scripts/seed.py + seed_sample_bfast.py + seed_sample_documents.py + unlock_demo_accounts.py. tuhoc-opencode/README.md:53 quick start compose, :81-91 `npm run serve:prod` (mặc định) hoặc `npm run dev`.",
+    "severity": "thấp"
+  }
+]

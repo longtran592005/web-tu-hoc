@@ -1,0 +1,130 @@
+slug: kid-str-13-count-words
+title: Đếm số từ trong câu văn
+difficulty: easy
+topic_tags:
+- chuỗi
+- tách-từ
+- đếm
+module_code: FND-09
+week_number: 4
+statement_md: 'Trong giờ tập làm văn, cô giáo yêu cầu bài viết của mỗi bạn phải đủ
+  số lượng từ tối thiểu. Các từ trong câu được phân tách nhau bởi một hoặc nhiều dấu
+  cách. Cho một câu văn s, em hãy viết chương trình đếm xem câu văn đó có bao nhiêu
+  từ.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` dùng ký tự ASCII (không dấu tiếng Việt). Một "từ" là một cụm ký tự liên
+  tiếp không chứa khoảng trắng (tương đương tách bằng `s.split()`), bỏ qua khoảng
+  trắng thừa ở đầu, cuối hoặc giữa các từ.
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "  hello   world  "` -> Output: `2` (bỏ khoảng trắng thừa ở đầu/cuối/giữa,
+  còn 2 từ `hello` và `world`).'
+input_format: Một dòng chứa câu văn s.
+output_format: In ra một số nguyên là số từ trong câu.
+constraints_md: '- 1 <= len(s) <= 200.'
+hints:
+- Sử dụng len(s.split()) trong Python, hàm split() tự động xử lý nhiều khoảng trắng.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> int:\n    return len(s.split())"
+reference_b: "def solve(s: str) -> int:\n    words = [w for w in s.split() if w]\n\
+  \    return len(words)\n"
+test_cases:
+- input: 'Em yeu truong em
+
+    '
+  is_sample: true
+  explanation: 'Câu có 4 từ: ''Em'', ''yeu'', ''truong'', ''em''.'
+  args_json:
+  - Em yeu truong em
+  expected_json: 4
+- input: 'Chuc mung nam moi 2026
+
+    '
+  is_sample: true
+  explanation: Câu có 5 từ.
+  args_json:
+  - Chuc mung nam moi 2026
+  expected_json: 5
+- input: 'Hello
+
+    '
+  is_sample: true
+  explanation: Chỉ có 1 từ 'Hello'.
+  args_json:
+  - Hello
+  expected_json: 1
+- input: 'a b c d e f
+
+    '
+  is_hidden: true
+  args_json:
+  - a b c d e f
+  expected_json: 6
+- input: "  hoc tap   that cham chi  \n"
+  is_hidden: true
+  args_json:
+  - '  hoc tap   that cham chi  '
+  expected_json: 5
+- input: 'Python la ngon ngu lap trinh tuyet voi
+
+    '
+  is_hidden: true
+  args_json:
+  - Python la ngon ngu lap trinh tuyet voi
+  expected_json: 8
+- input: 'Mot hai ba
+
+    '
+  is_hidden: true
+  args_json:
+  - Mot hai ba
+  expected_json: 3
+- input: 'Trang ram sang qua
+
+    '
+  is_hidden: true
+  args_json:
+  - Trang ram sang qua
+  expected_json: 4
+- input: 'Mua xuan den tram hoa khoe sac
+
+    '
+  is_hidden: true
+  args_json:
+  - Mua xuan den tram hoa khoe sac
+  expected_json: 7
+- input: 'One
+
+    '
+  is_hidden: true
+  args_json:
+  - One
+  expected_json: 1
+- input: 'This is a long sentence with many words to test splitting correctly
+
+    '
+  is_hidden: true
+  args_json:
+  - This is a long sentence with many words to test splitting correctly
+  expected_json: 12
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: int
+style: function
+reference_c: "def solve(s: str) -> int:\n    # State-machine transition counting\n\
+  \    in_word = False\n    cnt = 0\n    for ch in s:\n        if ch.isspace():\n\
+  \            in_word = False\n        elif not in_word:\n            in_word = True\n\
+  \            cnt += 1\n    return cnt\n"

@@ -1,0 +1,274 @@
+[
+  {
+    "route": "dashboard",
+    "url": "http://localhost:3000/vi/dashboard",
+    "performance": 0.45,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "fcp": {
+      "display": "1.0 s",
+      "numeric": 990.9421,
+      "score": 1
+    },
+    "lcp": {
+      "display": "9.0 s",
+      "numeric": 8977.7684,
+      "score": 0.01
+    },
+    "cls": {
+      "display": "0.001",
+      "numeric": 0.0006696366468707962,
+      "score": 1
+    },
+    "tbt": {
+      "display": "3,430 ms",
+      "numeric": 3426.528950000001,
+      "score": 0.02
+    },
+    "speedIndex": {
+      "display": "3.3 s",
+      "numeric": 3309.0020989956215,
+      "score": 0.9
+    },
+    "tti": {
+      "display": "9.6 s",
+      "numeric": 9607.353532500001,
+      "score": 0.29
+    },
+    "totalByteWeight": {
+      "display": "Total size was 637 KiB",
+      "numeric": 652150,
+      "score": 1
+    },
+    "unusedJavascript": {
+      "display": "Est savings of 34 KiB",
+      "numeric": 150,
+      "score": 0
+    },
+    "bootupTime": {
+      "display": "5.2 s",
+      "numeric": 5220.983999999967,
+      "score": 0
+    },
+    "mainThread": {
+      "display": "9.7 s",
+      "numeric": 9715.067999999897,
+      "score": 0
+    },
+    "networkRequests": 61,
+    "cacheCleared": {
+      "unregistered": [
+        true
+      ],
+      "deleted": [
+        true
+      ]
+    },
+    "file": "docs\\perf\\lighthouse-mobile-dashboard-after-8c.json"
+  },
+  {
+    "route": "video",
+    "url": "http://localhost:3000/vi/video/doc_dsa_youtube_linkedlist",
+    "performance": 0.44,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "fcp": {
+      "display": "1.0 s",
+      "numeric": 988.8833999999999,
+      "score": 1
+    },
+    "lcp": {
+      "display": "9.0 s",
+      "numeric": 9038.858700000003,
+      "score": 0.01
+    },
+    "cls": {
+      "display": "0.064",
+      "numeric": 0.06353460265763779,
+      "score": 0.97
+    },
+    "tbt": {
+      "display": "3,950 ms",
+      "numeric": 3949.0583000000006,
+      "score": 0.01
+    },
+    "speedIndex": {
+      "display": "2.9 s",
+      "numeric": 2903.1102054080493,
+      "score": 0.95
+    },
+    "tti": {
+      "display": "9.8 s",
+      "numeric": 9777.070705,
+      "score": 0.28
+    },
+    "totalByteWeight": {
+      "display": "Total size was 809 KiB",
+      "numeric": 828816,
+      "score": 1
+    },
+    "unusedJavascript": {
+      "display": "Est savings of 36 KiB",
+      "numeric": 150,
+      "score": 0
+    },
+    "bootupTime": {
+      "display": "4.3 s",
+      "numeric": 4279.6879999999655,
+      "score": 0
+    },
+    "mainThread": {
+      "display": "8.6 s",
+      "numeric": 8567.615999999927,
+      "score": 0
+    },
+    "networkRequests": 71,
+    "cacheCleared": {
+      "unregistered": [
+        true
+      ],
+      "deleted": [
+        true
+      ]
+    },
+    "file": "docs\\perf\\lighthouse-mobile-video-after-8c.json"
+  },
+  {
+    "route": "code",
+    "url": "http://localhost:3000/vi/code/cp_c_01",
+    "performance": 0.45,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "fcp": {
+      "display": "1.2 s",
+      "numeric": 1158.8298499999999,
+      "score": 0.99
+    },
+    "lcp": {
+      "display": "7.9 s",
+      "numeric": 7917.80895,
+      "score": 0.03
+    },
+    "cls": {
+      "display": "0.001",
+      "numeric": 0.0006696366468707962,
+      "score": 1
+    },
+    "tbt": {
+      "display": "3,190 ms",
+      "numeric": 3189,
+      "score": 0.02
+    },
+    "speedIndex": {
+      "display": "3.2 s",
+      "numeric": 3199.638320571673,
+      "score": 0.92
+    },
+    "tti": {
+      "display": "8.9 s",
+      "numeric": 8926.24925,
+      "score": 0.34
+    },
+    "totalByteWeight": {
+      "display": "Total size was 657 KiB",
+      "numeric": 672677,
+      "score": 1
+    },
+    "unusedJavascript": {
+      "display": "Est savings of 37 KiB",
+      "numeric": 0,
+      "score": 0.5
+    },
+    "bootupTime": {
+      "display": "3.8 s",
+      "numeric": 3800.1319999999787,
+      "score": 0
+    },
+    "mainThread": {
+      "display": "7.6 s",
+      "numeric": 7585.391999999898,
+      "score": 0
+    },
+    "networkRequests": 63,
+    "cacheCleared": {
+      "unregistered": [
+        true
+      ],
+      "deleted": [
+        true
+      ]
+    },
+    "file": "docs\\perf\\lighthouse-mobile-code-after-8c.json"
+  },
+  {
+    "route": "advisor",
+    "url": "http://localhost:3000/vi/advisor",
+    "performance": 0.44,
+    "accessibility": 1,
+    "bestPractices": 1,
+    "seo": 1,
+    "fcp": {
+      "display": "1.0 s",
+      "numeric": 1045.64465,
+      "score": 1
+    },
+    "lcp": {
+      "display": "7.9 s",
+      "numeric": 7949.669750000002,
+      "score": 0.03
+    },
+    "cls": {
+      "display": "0.001",
+      "numeric": 0.0006696366468707962,
+      "score": 1
+    },
+    "tbt": {
+      "display": "4,060 ms",
+      "numeric": 4059.855349999999,
+      "score": 0.01
+    },
+    "speedIndex": {
+      "display": "4.1 s",
+      "numeric": 4142.913619776625,
+      "score": 0.78
+    },
+    "tti": {
+      "display": "9.8 s",
+      "numeric": 9761.594915000001,
+      "score": 0.28
+    },
+    "totalByteWeight": {
+      "display": "Total size was 659 KiB",
+      "numeric": 674481,
+      "score": 1
+    },
+    "unusedJavascript": {
+      "display": "Est savings of 36 KiB",
+      "numeric": 410,
+      "score": 0
+    },
+    "bootupTime": {
+      "display": "4.3 s",
+      "numeric": 4326.815999999982,
+      "score": 0
+    },
+    "mainThread": {
+      "display": "8.7 s",
+      "numeric": 8738.895999999828,
+      "score": 0
+    },
+    "networkRequests": 64,
+    "cacheCleared": {
+      "unregistered": [
+        true
+      ],
+      "deleted": [
+        true
+      ]
+    },
+    "file": "docs\\perf\\lighthouse-mobile-advisor-after-8c.json"
+  }
+]

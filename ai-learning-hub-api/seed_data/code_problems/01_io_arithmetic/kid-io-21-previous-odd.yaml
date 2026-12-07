@@ -1,0 +1,132 @@
+slug: kid-io-21-previous-odd
+title: Thỏ Trắng lùi ô số lẻ
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: Chú Thỏ Trắng tham gia trò chơi lùi bước trên thảm số lẻ ở vườn trẻ thơ.
+  Từ vị trí số nguyên n hiện tại, Thỏ cần lùi lại đến ô mang giá trị số lẻ gần nhất
+  ngay phía sau nó. Hãy in ra số lẻ lớn nhất mà nhỏ hơn hẳn số n.
+input_format: Một số nguyên n.
+output_format: Một số nguyên lẻ duy nhất nhỏ hơn n.
+constraints: '- -10^6 <= n <= 10^6'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    return n - 1 if (n - 1) % 2 != 0 else\
+  \ n - 2"
+reference_b: "def solve(n: int) -> int:\n    if n % 2 != 0:\n        return int(n\
+  \ - 2)\n    else:\n        return int(n - 1)\n"
+test_cases:
+- ord: 1
+  input: '7
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''7'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 7
+  expected_json: 5
+- ord: 2
+  input: '8
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''8'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 8
+  expected_json: 7
+- ord: 3
+  input: '1
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''1'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 1
+  expected_json: -1
+- ord: 4
+  input: '0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: -1
+- ord: 5
+  input: '2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 1
+- ord: 6
+  input: '-1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -1
+  expected_json: -3
+- ord: 7
+  input: '-2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -2
+  expected_json: -3
+- ord: 8
+  input: '100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 99
+- ord: 9
+  input: '99
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 99
+  expected_json: 97
+- ord: 10
+  input: '-99
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -99
+  expected_json: -101
+- ord: 11
+  input: '-100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - -100
+  expected_json: -101
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

@@ -1,0 +1,32 @@
+[
+  {
+    "documentId": "doc_dsa_textbook",
+    "asset": "assets/giao-trinh-dsa-mau.pdf",
+    "pages": 9
+  },
+  {
+    "documentId": "doc_db_textbook",
+    "asset": "assets/giao-trinh-db-mau.pdf",
+    "pages": 8
+  },
+  {
+    "documentId": "doc_web_textbook",
+    "asset": "assets/giao-trinh-web-mau.pdf",
+    "pages": 8
+  },
+  {
+    "documentId": "doc_os_textbook",
+    "asset": "assets/giao-trinh-os-mau.pdf",
+    "pages": 7
+  },
+  {
+    "documentId": "doc_net_textbook",
+    "asset": "assets/giao-trinh-net-mau.pdf",
+    "pages": 7
+  },
+  {
+    "documentId": "doc_c_textbook",
+    "asset": "assets/giao-trinh-c-mau.pdf",
+    "pages": 8
+  }
+]

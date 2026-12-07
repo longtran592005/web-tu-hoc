@@ -1,0 +1,26 @@
+=== E2E AUTH ALL 18 SEED ACCOUNTS (2026-11-24 08:02:15) ===
+
+Running 20 tests using 1 worker
+
+  ok  1 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2300273 (student - Trần Văn Long (DH12)) (2.3s)
+  ok  2 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2400158 (student - Phạm Thu Hà (DH13)) (811ms)
+  ok  3 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2500342 (student - Nguyễn Đức Huy (DH14)) (720ms)
+  ok  4 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2300417 (student - Vũ Thị Mai (DH12)) (754ms)
+  ok  5 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2600091 (student - Đỗ Minh Quân (DH15)) (779ms)
+  ok  6 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2400523 (student - Hoàng Thùy Linh (DH13)) (802ms)
+  ok  7 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2300684 (student - Bùi Anh Tuấn (DH12)) (721ms)
+  ok  8 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2500219 (student - Ngô Thị Yến (DH14)) (767ms)
+  ok  9 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2400776 (student - Trịnh Quốc Cường (DH13)) (772ms)
+  ok 10 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2600338 (student - Lâm Ngọc Trân (DH15)) (754ms)
+  ok 11 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2400611 (student - Phan Nhật Tân (DH13)) (794ms)
+  ok 12 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2500288 (student - Đặng Khánh Vy (DH14)) (777ms)
+  ok 13 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: 2600310 (student - Lý Gia Bảo (DH15)) (816ms)
+  ok 14 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: GV0219 (teacher - TS. Nguyễn Thị Hồng Nhung) (829ms)
+  ok 15 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: GV0345 (teacher - ThS. Đặng Văn Kiên) (811ms)
+  ok 16 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: GV0410 (teacher - TS. Phan Thị Bích Ngọc) (717ms)
+  ok 17 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: GV0522 (teacher - ThS. Trương Minh Đức) (795ms)
+  ok 18 [chromium] › e2e\auth-all-accounts.spec.ts:31:9 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập UI thành công: AD0001 (admin - Lê Quốc Bảo (Admin)) (798ms)
+  ok 19 [chromium] › e2e\auth-all-accounts.spec.ts:73:7 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Đăng nhập qua 127.0.0.1 vào đúng trang đích (756ms)
+  ok 20 [chromium] › e2e\auth-all-accounts.spec.ts:86:7 › FIX-1 Mục 00: Đăng nhập giao diện thật cho các tài khoản seed › Mật khẩu sai: hiển thị đúng thông báo lỗi nghiệp vụ, không báo mất mạng (617ms)
+
+  20 passed (18.4s)

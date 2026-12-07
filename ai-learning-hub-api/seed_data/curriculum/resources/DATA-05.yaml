@@ -1,0 +1,59 @@
+module_code: DATA-05
+module_title: 'Data Engineering: ETL, Airflow, Spark cơ bản'
+updated_at: '2026-11-27T04:03:07.704322+00:00'
+weeks_map:
+  1:
+  - unit_id: 6b7cfb32-0205-4096-9c9d-28639f2f471a
+    video_id: K9AnJ9_ZAXE
+    title: Airflow Tutorial for Beginners - Full Course in 2 Hours 2022
+    duration_seconds: 7273
+    rationale: Video 'Airflow Tutorial for Beginners - Full Course in 2 Hours 2022'
+      giải thích cụ thể về nội dung tổng quan kiến trúc xử lý dữ liệu phân tán, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: acbc6882-4122-43bd-bba5-eb6c95a1d16e
+    video_id: wNRjR6Cds5s
+    title: 01 PySpark Tutorial
+    duration_seconds: 0
+    rationale: Video '01 PySpark Tutorial' giải thích cụ thể về nội dung tính toán
+      dữ liệu quy mô lớn với apache spark, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: ee734dc6-7f0f-4a46-9d52-85424e63bce6
+    video_id: CLkzXrjrFKg
+    title: 'Airflow DAG: create dag with bash operator!'
+    duration_seconds: 770
+    rationale: 'Video ''Airflow DAG: create dag with bash operator!'' giải thích cụ
+      thể về nội dung điều phối đường ống dữ liệu với apache airflow, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.'
+    role: primary
+  4:
+  - unit_id: 7a743036-aa06-4147-bce1-a710b085aaeb
+    video_id: uZy2Lwioi3g
+    title: 'Airflow Tutorial: End-to-End Machine Learning Pipeline with Docker Operator'
+    duration_seconds: 821
+    rationale: 'Video ''Airflow Tutorial: End-to-End Machine Learning Pipeline with
+      Docker Operator'' giải thích cụ thể về nội dung tích hợp đường ống dữ liệu toàn
+      diện và giám sát, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 4.'
+    role: primary
+  5:
+  - unit_id: 5b33313c-64e1-47d4-b58c-8a3cf6bff229
+    video_id: z7xyNOF8tak
+    title: 'Airflow introduction and installation: Airflow Tutorial P1'
+    duration_seconds: 507
+    rationale: 'Video ''Airflow introduction and installation: Airflow Tutorial P1''
+      giải thích cụ thể về nội dung truyền dữ liệu sự kiện (streaming) căn bản, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 5.'
+    role: primary
+  6:
+  - unit_id: a21980fd-acf3-462a-95d8-9f1d7459dbe1
+    video_id: J6azvFhndLg
+    title: 'Airflow Docker: run Airflow 2.0 in docker container'
+    duration_seconds: 505
+    rationale: 'Video ''Airflow Docker: run Airflow 2.0 in docker container'' giải
+      thích cụ thể về nội dung bảo mật dữ liệu, governance & lineage, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 6.'
+    role: primary

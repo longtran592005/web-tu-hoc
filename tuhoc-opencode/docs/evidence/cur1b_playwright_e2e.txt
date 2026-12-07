@@ -1,0 +1,13 @@
+Running 7 tests using 1 worker
+
+[WebServer] (node:18736) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+[WebServer] (Use `node --trace-deprecation ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\curriculum.spec.ts:41:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 1: Sinh viên mới đăng nhập được tự động chuyển hướng tới /onboarding (708ms)
+  ok 2 [chromium] › e2e\curriculum.spec.ts:49:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 2: Hoàn thành Wizard 5 bước (chọn WEB, tự đánh giá, đầu vào, kết quả rút ngắn, kích hoạt) (536ms)
+  ok 3 [chromium] › e2e\curriculum.spec.ts:93:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 3: Điều hướng tuần, kiểm tra URL mục học (?from=roadmap), nút quay lại, và hoàn thành mục (449ms)
+  ok 4 [chromium] › e2e\curriculum.spec.ts:113:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 4: Thêm lĩnh vực thứ 2 (AIML) & Học phần dùng chung hiện "Đã học ở lộ trình khác" (3.3s)
+  ok 5 [chromium] › e2e\curriculum.spec.ts:130:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 5: Giới hạn tối đa 2 lộ trình (Chặn lộ trình thứ 3 với thông báo) (574ms)
+  ok 6 [chromium] › e2e\curriculum.spec.ts:143:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 6: F5 tải lại trang, tiến độ và các tab vẫn còn nguyên vẹn (563ms)
+  ok 7 [chromium] › e2e\curriculum.spec.ts:153:7 › E2E CURRICULUM-1: Kho Khóa Học + Onboarding + Kiểm Tra Đầu Vào + Lộ Trình Tuần › Ca 7: Giảng viên và Admin đăng nhập KHÔNG bị chuyển hướng sang /onboarding (739ms)
+
+  7 passed (15.2s)

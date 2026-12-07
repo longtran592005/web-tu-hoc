@@ -1,0 +1,132 @@
+slug: kid-str-07-count-consonants
+title: Đếm phụ âm trong từ
+difficulty: easy
+topic_tags:
+- chuỗi
+- đếm
+- phụ-âm
+module_code: FND-09
+week_number: 4
+statement_md: 'Sau khi học về nguyên âm, cô giáo tiếp tục đố các bạn về phụ âm tiếng
+  Anh. Một chữ cái (a-z, A-Z) không phải là nguyên âm (a, e, i, o, u) thì được gọi
+  là phụ âm. Cho một từ s chỉ gồm các chữ cái tiếng Anh, hãy đếm xem trong từ s có
+  bao nhiêu phụ âm.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` chỉ gồm ký tự ASCII (không dấu tiếng Việt). Phụ âm là các chữ cái tiếng
+  Anh `a-z`, `A-Z` không thuộc `a, e, i, o, u` (không tính khoảng trắng hay chữ số).
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "aeiou"` -> Output: `0` (toàn bộ đều là nguyên âm).'
+input_format: Một dòng chứa từ s (chỉ gồm các chữ cái hoa và thường).
+output_format: In ra một số nguyên là số lượng phụ âm trong từ.
+constraints_md: '- 1 <= len(s) <= 100.
+
+  - s chỉ gồm chữ cái a-z, A-Z.'
+hints:
+- Nếu c.isalpha() và c.lower() not in 'aeiou' thì đó là phụ âm.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> int:\n    return sum(1 for c in s if c.isalpha()\
+  \ and c.lower() not in 'aeiou')"
+reference_b: "def solve(s: str) -> int:\n    cnt = 0\n    for c in s.lower():\n  \
+  \      if c.isalpha() and c not in 'aeiou':\n            cnt += 1\n    return cnt"
+test_cases:
+- input: 'cat
+
+    '
+  is_sample: true
+  explanation: '''cat'' có 2 phụ âm là ''c'' và ''t''.'
+  args_json:
+  - cat
+  expected_json: 2
+- input: 'eye
+
+    '
+  is_sample: true
+  explanation: '''eye'' có 1 phụ âm là ''y''.'
+  args_json:
+  - eye
+  expected_json: 1
+- input: 'rhythm
+
+    '
+  is_sample: true
+  explanation: '''rhythm'' gồm 6 chữ cái đều là phụ âm -> 6.'
+  args_json:
+  - rhythm
+  expected_json: 6
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: 0
+- input: 'z
+
+    '
+  is_hidden: true
+  args_json:
+  - z
+  expected_json: 1
+- input: 'aeiou
+
+    '
+  is_hidden: true
+  args_json:
+  - aeiou
+  expected_json: 0
+- input: 'BCDFGHJKLMNPQRSTVWXYZ
+
+    '
+  is_hidden: true
+  args_json:
+  - BCDFGHJKLMNPQRSTVWXYZ
+  expected_json: 21
+- input: 'programming
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  expected_json: 8
+- input: 'antigravity
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  expected_json: 7
+- input: 'sky
+
+    '
+  is_hidden: true
+  args_json:
+  - sky
+  expected_json: 3
+- input: 'fly
+
+    '
+  is_hidden: true
+  args_json:
+  - fly
+  expected_json: 3
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: int
+style: function
+reference_c: "def solve(s: str) -> int:\n    # ASCII range check with filter\n   \
+  \ vowels = frozenset('aeiouAEIOU')\n    return len(list(filter(lambda c: ('a' <=\
+  \ c <= 'z' or 'A' <= c <= 'Z') and c not in vowels, s)))\n"

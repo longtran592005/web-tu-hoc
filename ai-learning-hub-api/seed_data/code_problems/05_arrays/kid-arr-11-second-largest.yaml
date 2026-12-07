@@ -1,0 +1,203 @@
+slug: kid-arr-11-second-largest
+title: Á quân giải đấu cờ vua
+difficulty: easy
+topic_tags:
+- mảng
+- tìm-kiếm
+- á-quân
+module_code: FND-09
+week_number: 5
+statement_md: Trong giải thi đấu cờ vua, người đạt điểm cao thứ hai sau quán quân
+  sẽ nhận giải Á quân (huy chương Bạc). Biết rằng danh sách điểm thi gồm n người và
+  có ít nhất hai mức điểm khác nhau. Hãy tìm và in ra số điểm của giải Á quân (tức
+  là giá trị lớn thứ hai trong mảng sau khi bỏ đi điểm số cao nhất).
+input_format: 'Dòng 1 chứa số nguyên dương n (n >= 2).
+
+  Dòng 2 chứa n số nguyên cách nhau bởi dấu cách.'
+output_format: In ra một số nguyên là giá trị lớn thứ hai trong mảng.
+constraints_md: '- 2 <= n <= 1000.
+
+  - -10000 <= ai <= 10000.
+
+  - Luôn có ít nhất 2 giá trị khác nhau trong mảng.'
+hints:
+- Loại bỏ trùng bằng set(a), sắp xếp giảm dần và lấy phần tử thứ hai.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> int:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    uniq =\
+  \ sorted(list(set(a)), reverse=True)\n    return uniq[1]"
+reference_b: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    m1 = max(a)\n\
+  \    m2 = max(x for x in a if x != m1)\n    return int(m2)\n"
+test_cases:
+- input: '5
+
+    10 8 10 9 7
+
+    '
+  is_sample: true
+  explanation: Điểm cao nhất là 10, điểm cao thứ hai là 9.
+  args_json:
+  - 5
+  - - 10
+    - 8
+    - 10
+    - 9
+    - 7
+  expected_json: 9
+- input: '3
+
+    5 3 4
+
+    '
+  is_sample: true
+  explanation: 5 lớn nhất, số lớn thứ hai là 4.
+  args_json:
+  - 3
+  - - 5
+    - 3
+    - 4
+  expected_json: 4
+- input: '4
+
+    -10 -5 -2 -20
+
+    '
+  is_sample: true
+  explanation: Lớn nhất là -2, lớn thứ hai là -5.
+  args_json:
+  - 4
+  - - -10
+    - -5
+    - -2
+    - -20
+  expected_json: -5
+- input: '2
+
+    1 2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - - 1
+    - 2
+  expected_json: 1
+- input: '6
+
+    100 90 80 70 60 50
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - 100
+    - 90
+    - 80
+    - 70
+    - 60
+    - 50
+  expected_json: 90
+- input: '5
+
+    8 8 8 7 8
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - 8
+    - 8
+    - 8
+    - 7
+    - 8
+  expected_json: 7
+- input: '4
+
+    0 5 10 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  - - 0
+    - 5
+    - 10
+    - 5
+  expected_json: 5
+- input: '7
+
+    12 45 89 23 89 34 67
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - - 12
+    - 45
+    - 89
+    - 23
+    - 89
+    - 34
+    - 67
+  expected_json: 67
+- input: '5
+
+    -1 -2 -3 -4 -5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - -1
+    - -2
+    - -3
+    - -4
+    - -5
+  expected_json: -2
+- input: '8
+
+    10 20 30 40 50 40 30 20
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - - 10
+    - 20
+    - 30
+    - 40
+    - 50
+    - 40
+    - 30
+    - 20
+  expected_json: 40
+- input: '3
+
+    999 1000 998
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - - 999
+    - 1000
+    - 998
+  expected_json: 999
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function
+reference_c: "def solve(n: int, nums: list[int]) -> int:\n    # Single-pass two-maximum\
+  \ tracker\n    m1 = m2 = float('-inf')\n    for x in nums:\n        if x > m1:\n\
+  \            m2, m1 = m1, x\n        elif m1 > x > m2:\n            m2 = x\n   \
+  \ return int(m2)\n"

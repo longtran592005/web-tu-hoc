@@ -1,0 +1,219 @@
+slug: kid-arr-17-remove-duplicates-sorted
+title: Sàng lọc bộ sưu tập tem
+difficulty: easy
+topic_tags:
+- mảng
+- lọc
+- trùng-lặp
+module_code: FND-09
+week_number: 5
+statement_md: Bé Nam sưu tập n con tem có in năm phát hành được sắp xếp theo thứ tự
+  tăng dần. Vì có nhiều con tem phát hành cùng năm bị trùng lặp, Nam muốn lọc bỏ các
+  con tem trùng nhau để mỗi năm phát hành chỉ giữ lại đúng 1 con tem duy nhất. Cho
+  danh sách n số nguyên đã sắp xếp tăng dần, hãy in ra danh sách sau khi đã loại bỏ
+  các số bị trùng.
+input_format: 'Dòng 1 chứa số nguyên dương n.
+
+  Dòng 2 chứa n số nguyên đã sắp xếp tăng dần.'
+output_format: In ra các số phân biệt theo thứ tự tăng dần, cách nhau bởi dấu cách.
+constraints_md: '- 1 <= n <= 1000.
+
+  - -10000 <= ai <= 10000.
+
+  - a1 <= a2 <= ... <= an.'
+hints:
+- Sử dụng sorted(list(set(a))) hoặc duyệt nếu a[i] != a[i-1].
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> str:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> str:\n    _out_buf = []\n    def\
+  \ _alh_print(*args, sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a)\
+  \ for a in args) + end)\n    a = nums\n    res = []\n    for x in a:\n        if\
+  \ not res or x != res[-1]:\n            res.append(x)\n    _alh_print(*res)\n  \
+  \  _res = ''.join(_out_buf).rstrip('\\n')\n    return _res.splitlines()[0] if _res\
+  \ else ''\n"
+reference_b: "def solve(n: int, nums: list[int]) -> str:\n    a = nums\n    return\
+  \ str(' '.join(str(x) for x in sorted(set(a))))\n"
+test_cases:
+- input: '6
+
+    1 1 2 2 3 3
+
+    '
+  is_sample: true
+  explanation: Loại bỏ trùng thành '1 2 3'.
+  args_json:
+  - 6
+  - - 1
+    - 1
+    - 2
+    - 2
+    - 3
+    - 3
+  expected_json: 1 2 3
+- input: '5
+
+    10 10 10 10 10
+
+    '
+  is_sample: true
+  explanation: Chỉ còn 1 số '10'.
+  args_json:
+  - 5
+  - - 10
+    - 10
+    - 10
+    - 10
+    - 10
+  expected_json: '10'
+- input: '4
+
+    1 2 3 4
+
+    '
+  is_sample: true
+  explanation: Không có số trùng giữ nguyên '1 2 3 4'.
+  args_json:
+  - 4
+  - - 1
+    - 2
+    - 3
+    - 4
+  expected_json: 1 2 3 4
+- input: '1
+
+    5
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - - 5
+  expected_json: '5'
+- input: '7
+
+    2 2 3 4 4 4 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - - 2
+    - 2
+    - 3
+    - 4
+    - 4
+    - 4
+    - 5
+  expected_json: 2 3 4 5
+- input: '8
+
+    -5 -5 -2 0 0 1 1 2
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - - -5
+    - -5
+    - -2
+    - 0
+    - 0
+    - 1
+    - 1
+    - 2
+  expected_json: -5 -2 0 1 2
+- input: '10
+
+    1 1 1 2 2 3 4 5 5 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - - 1
+    - 1
+    - 1
+    - 2
+    - 2
+    - 3
+    - 4
+    - 5
+    - 5
+    - 5
+  expected_json: 1 2 3 4 5
+- input: '3
+
+    100 100 200
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - - 100
+    - 100
+    - 200
+  expected_json: 100 200
+- input: '6
+
+    -10 -10 -9 -8 -8 -7
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - -10
+    - -10
+    - -9
+    - -8
+    - -8
+    - -7
+  expected_json: -10 -9 -8 -7
+- input: '5
+
+    0 1 1 2 3
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - 0
+    - 1
+    - 1
+    - 2
+    - 3
+  expected_json: 0 1 2 3
+- input: '9
+
+    1 2 2 3 3 4 5 5 6
+
+    '
+  is_hidden: true
+  args_json:
+  - 9
+  - - 1
+    - 2
+    - 2
+    - 3
+    - 3
+    - 4
+    - 5
+    - 5
+    - 6
+  expected_json: 1 2 3 4 5 6
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: str
+style: function
+reference_c: "def solve(n: int, nums: list[int]) -> str:\n    # itertools.groupby\
+  \ on sorted input\n    from itertools import groupby\n    return ' '.join(str(k)\
+  \ for k, _ in groupby(nums))\n"

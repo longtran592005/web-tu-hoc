@@ -1,0 +1,55 @@
+=== E2E REAL BACKEND JOURNEY (2026-11-24 08:02:15) ===
+
+Running 21 tests using 1 worker
+
+  ok  1 [real-backend-journey] › e2e\real-backend.journey.spec.ts:76:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 1. SV 2300273 đăng nhập thành công qua form UI (679ms)
+  ok  2 [real-backend-journey] › e2e\real-backend.journey.spec.ts:86:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 2. SV mở /vi/library và thấy tài liệu crs_c (619ms)
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":true,"focused":true,"count":false,"reason":"video-paused","pending":0}
+  ok  3 [real-backend-journey] › e2e\real-backend.journey.spec.ts:98:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 3. SV xem video doc_c_video_01 và tạo điểm ghi nhớ qua UI (2.1s)
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":0}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":1}
+[Watch wait 2s] {"paused":false,"currentTime":2.0651,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":2}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":3}
+[Watch wait 4s] {"paused":false,"currentTime":4.0857,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":4}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":5}
+[Watch wait 6s] {"paused":false,"currentTime":6.1165,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":6}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":7}
+[Watch wait 8s] {"paused":false,"currentTime":8.1402,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":8}
+PAGE: [StudyTick] {"state":"active","playing":true,"trackOnlyWhenFocused":false,"focused":true,"count":true,"pending":9}
+[Watch wait 10s] {"paused":true,"currentTime":10,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":10}
+[Watch wait 12s] {"paused":true,"currentTime":10,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":10}
+[Watch wait 14s] {"paused":true,"currentTime":10,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[Watch wait 16s] {"paused":true,"currentTime":10,"duration":10}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":0}
+PAGE: [StudyTick] {"state":"active","playing":false,"trackOnlyWhenFocused":false,"focused":true,"count":false,"reason":"video-paused","pending":0}
+[Watch wait 18s] {"paused":true,"currentTime":10,"duration":10}
+  ok  4 [real-backend-journey] › e2e\real-backend.journey.spec.ts:137:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 4. Giờ học được ghi nhận tự động qua UI và hiển thị trong /vi/stats (20.2s)
+  ok  5 [real-backend-journey] › e2e\real-backend.journey.spec.ts:230:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 5. SV ôn tập flashcard bộ Con trỏ C qua UI và kiểm tra số liệu (1.4s)
+  ok  6 [real-backend-journey] › e2e\real-backend.journey.spec.ts:292:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 6. SV làm bài quiz thi thử và điểm hiển thị khớp số câu đúng (2.3s)
+  ok  7 [real-backend-journey] › e2e\real-backend.journey.spec.ts:349:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 7. SV hỏi AI advisor câu trong và ngoài tài liệu, kiểm tra trích dẫn (3.1s)
+  ok  8 [real-backend-journey] › e2e\real-backend.journey.spec.ts:429:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 8. SV đặt câu hỏi mới trên diễn đàn qua UI (982ms)
+  ok  9 [real-backend-journey] › e2e\real-backend.journey.spec.ts:458:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 9. GV0219 đăng nhập và lưu câu trả lời AI làm FAQ (1.1s)
+  ok 10 [real-backend-journey] › e2e\real-backend.journey.spec.ts:503:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 10. SV hỏi lại câu FAQ và thấy nhãn FAQ không trừ quota (so sánh số) (1.6s)
+  ok 11 [real-backend-journey] › e2e\real-backend.journey.spec.ts:547:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 11. Admin AD0001 xem /vi/admin/users và thấy Trần Văn Long (992ms)
+  ok 12 [real-backend-journey] › e2e\real-backend.journey.spec.ts:566:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 12. GV0219 xem /teacher thấy số liệu thật, mở /teacher/at-risk xem lý do, mở chi tiết và xuất CSV (1.3s)
+  ok 13 [real-backend-journey] › e2e\real-backend.journey.spec.ts:609:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 13. GV0345 chỉ thấy lớp của mình (DH14-CNTT) (1.2s)
+  ok 14 [real-backend-journey] › e2e\real-backend.journey.spec.ts:643:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 14. Sinh viên truy cập /vi/teacher bị từ chối 403 (385ms)
+  ok 15 [real-backend-journey] › e2e\real-backend.journey.spec.ts:660:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 15. Admin xem /vi/admin/ai thấy chi phí, tiết kiệm, cache hit và kiểm soát ngân sách (536ms)
+  ok 16 [real-backend-journey] › e2e\real-backend.journey.spec.ts:676:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 16. Admin chạy đánh giá RAG và xuất file kết quả CSV (3.1s)
+  ok 17 [real-backend-journey] › e2e\real-backend.journey.spec.ts:692:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 17. SV nộp SUS, Admin xem tổng hợp chỉ dữ liệu thật (75ms)
+  ok 18 [real-backend-journey] › e2e\real-backend.journey.spec.ts:712:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 18. Giảng viên vào /admin/ai nhận 403 Forbidden (437ms)
+  ok 19 [real-backend-journey] › e2e\real-backend.journey.spec.ts:727:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 19. SV 2300273 làm placement, tạo lộ trình và xem sơ đồ kiến thức (2.4s)
+  ok 20 [real-backend-journey] › e2e\real-backend.journey.spec.ts:810:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 20. Cách ly dữ liệu ADAPT: SV khác không xem được kết quả placement, lộ trình, khảo sát của 2300273 (913ms)
+  ok 21 [real-backend-journey] › e2e\real-backend.journey.spec.ts:839:7 › Hành trình chính E2E Backend Thật (B-FAST.3) › 21. E2E AI: hỏi đáp, cache hit không trừ quota, admin đổi cấu hình AI (220ms)
+
+  21 passed (49.1s)

@@ -1,0 +1,114 @@
+slug: kid-str-02-uppercase-greeting
+title: Hô to khẩu hiệu đội sao đỏ
+difficulty: easy
+topic_tags:
+- chuỗi
+- biến-đổi
+- in-hoa
+module_code: FND-09
+week_number: 4
+statement_md: Trong lễ diễu hành chào cờ đầu tuần, các bạn đội sao đỏ hô vang khẩu
+  hiệu quyết tâm. Để khẩu hiệu hiển thị thật rõ ràng trên bảng điện tử của trường,
+  hệ thống cần chuyển toàn bộ các chữ cái trong câu khẩu hiệu thành chữ in hoa. Cho
+  một từ hoặc chuỗi s, hãy chuyển tất cả các chữ cái sang dạng in hoa.
+input_format: Một dòng chứa chuỗi s (không chứa dấu cách).
+output_format: In ra chuỗi s sau khi đã chuyển toàn bộ thành chữ in hoa.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng phương thức s.upper() trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return s.upper()"
+reference_b: "def solve(s: str) -> str:\n    return ''.join(c.upper() for c in s)"
+test_cases:
+- input: 'chao-ban
+
+    '
+  is_sample: true
+  explanation: '''chao-ban'' chuyển thành ''CHAO-BAN''.'
+  args_json:
+  - chao-ban
+  expected_json: CHAO-BAN
+- input: 'hello
+
+    '
+  is_sample: true
+  explanation: '''hello'' chuyển thành ''HELLO''.'
+  args_json:
+  - hello
+  expected_json: HELLO
+- input: 'VietNam
+
+    '
+  is_sample: true
+  explanation: '''VietNam'' chuyển thành ''VIETNAM''.'
+  args_json:
+  - VietNam
+  expected_json: VIETNAM
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: A
+- input: 'z
+
+    '
+  is_hidden: true
+  args_json:
+  - z
+  expected_json: Z
+- input: 'abc123xyz
+
+    '
+  is_hidden: true
+  args_json:
+  - abc123xyz
+  expected_json: ABC123XYZ
+- input: 'KID_CODE
+
+    '
+  is_hidden: true
+  args_json:
+  - KID_CODE
+  expected_json: KID_CODE
+- input: 'tu_hoc_thong_minh
+
+    '
+  is_hidden: true
+  args_json:
+  - tu_hoc_thong_minh
+  expected_json: TU_HOC_THONG_MINH
+- input: 'super_star_2026
+
+    '
+  is_hidden: true
+  args_json:
+  - super_star_2026
+  expected_json: SUPER_STAR_2026
+- input: 'MixedCaseLetters
+
+    '
+  is_hidden: true
+  args_json:
+  - MixedCaseLetters
+  expected_json: MIXEDCASELETTERS
+- input: 'x
+
+    '
+  is_hidden: true
+  args_json:
+  - x
+  expected_json: X
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

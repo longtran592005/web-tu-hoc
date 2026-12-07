@@ -1,0 +1,6 @@
+KẾT QUẢ SỬA DỮ LIỆU YOUTUBE TRONG DATABASE
+Thời gian: 2026-11-26
+- Số bản ghi giả mạo bị xóa: 0
+- Số bản ghi còn lại sau khi xóa: 0
+- Số tài liệu video cập nhật thời lượng thật: 6
+- Số tài liệu chưa xác minh: 0

@@ -1,0 +1,138 @@
+slug: kid-branch-17-time-greeting
+title: Chào buổi sáng, chiều hay tối
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Một ứng dụng đồng hồ thông minh chào người dùng dựa trên giờ hiện tại
+  h (từ 0 đến 23): Buổi sáng (5 <= h <= 11) in `CHAO BUOI SANG`, buổi chiều (12 <=
+  h <= 17) in `CHAO BUOI CHIEU`, buổi tối/đêm (các giờ còn lại) in `CHAO BUOI TOI`.
+  Cho giờ h, hãy in ra lời chào.'
+input_format: Một số nguyên h từ 0 đến 23.
+output_format: In ra câu chào tương ứng.
+constraints: '- 0 <= h <= 23'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    h = n\n    if 5 <= h <= 11: _alh_print('CHAO BUOI SANG')\n    elif 12\
+  \ <= h <= 17: _alh_print('CHAO BUOI CHIEU')\n    else: _alh_print('CHAO BUOI TOI')\n\
+  \    _res = ''.join(_out_buf).rstrip('\\n')\n    return _res.splitlines()[0] if\
+  \ _res else ''\n"
+reference_b: "def solve(n: int) -> str:\n    h = n\n    if h >= 5 and h <= 11:\n \
+  \       return str('CHAO BUOI SANG')\n    elif h >= 12 and h <= 17:\n        return\
+  \ str('CHAO BUOI CHIEU')\n    else:\n        return str('CHAO BUOI TOI')\n"
+test_cases:
+- ord: 1
+  input: '7
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''7'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 7
+  expected_json: CHAO BUOI SANG
+- ord: 2
+  input: '14
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''14'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 14
+  expected_json: CHAO BUOI CHIEU
+- ord: 3
+  input: '21
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''21'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 21
+  expected_json: CHAO BUOI TOI
+- ord: 4
+  input: '5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: CHAO BUOI SANG
+- ord: 5
+  input: '11
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 11
+  expected_json: CHAO BUOI SANG
+- ord: 6
+  input: '12
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: CHAO BUOI CHIEU
+- ord: 7
+  input: '17
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 17
+  expected_json: CHAO BUOI CHIEU
+- ord: 8
+  input: '0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: CHAO BUOI TOI
+- ord: 9
+  input: '4
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4
+  expected_json: CHAO BUOI TOI
+- ord: 10
+  input: '18
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 18
+  expected_json: CHAO BUOI TOI
+- ord: 11
+  input: '23
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 23
+  expected_json: CHAO BUOI TOI
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

@@ -1,0 +1,116 @@
+slug: kid-str-20-initials-name
+title: Chữ cái viết tắt họ tên
+difficulty: easy
+topic_tags:
+- chuỗi
+- viết-tắt
+- chuẩn-hóa
+module_code: FND-09
+week_number: 4
+statement_md: Để thêu tên lên khăn quàng đội viên, bạn Chi chọn cách viết tắt họ tên
+  bằng các chữ cái in hoa đầu tiên của mỗi từ trong tên. Ví dụ tên 'Nguyen Van Nam'
+  viết tắt thành 'NVN'. Cho một chuỗi họ tên s gồm các từ cách nhau bởi dấu cách,
+  hãy in ra chuỗi viết tắt chữ in hoa.
+input_format: Một dòng chứa họ tên s.
+output_format: In ra chuỗi các chữ cái đầu in hoa viết liền nhau.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Tách chuỗi bằng s.split(), lấy ký tự đầu w[0].upper() của mỗi từ và nối lại.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return ''.join(w[0].upper() for w in\
+  \ s.split())"
+reference_b: "def solve(s: str) -> str:\n    words = s.split()\n    res = [word[0].upper()\
+  \ for word in words]\n    return ''.join(res)\n"
+test_cases:
+- input: 'Nguyen Van Nam
+
+    '
+  is_sample: true
+  explanation: 'Các chữ cái đầu: N, V, N -> ''NVN''.'
+  args_json:
+  - Nguyen Van Nam
+  expected_json: NVN
+- input: 'Tran Thi Mai
+
+    '
+  is_sample: true
+  explanation: Viết tắt thành 'TTM'.
+  args_json:
+  - Tran Thi Mai
+  expected_json: TTM
+- input: 'Le An
+
+    '
+  is_sample: true
+  explanation: Viết tắt thành 'LA'.
+  args_json:
+  - Le An
+  expected_json: LA
+- input: 'Hoang Long
+
+    '
+  is_hidden: true
+  args_json:
+  - Hoang Long
+  expected_json: HL
+- input: 'Pham Minh Quang
+
+    '
+  is_hidden: true
+  args_json:
+  - Pham Minh Quang
+  expected_json: PMQ
+- input: 'Vu Thi Bich Ngoc
+
+    '
+  is_hidden: true
+  args_json:
+  - Vu Thi Bich Ngoc
+  expected_json: VTBN
+- input: 'Doan Ket
+
+    '
+  is_hidden: true
+  args_json:
+  - Doan Ket
+  expected_json: DK
+- input: 'Kim Dong
+
+    '
+  is_hidden: true
+  args_json:
+  - Kim Dong
+  expected_json: KD
+- input: 'Vo Thi Sau
+
+    '
+  is_hidden: true
+  args_json:
+  - Vo Thi Sau
+  expected_json: VTS
+- input: 'Ly Tu Trong
+
+    '
+  is_hidden: true
+  args_json:
+  - Ly Tu Trong
+  expected_json: LTT
+- input: 'Nguyen
+
+    '
+  is_hidden: true
+  args_json:
+  - Nguyen
+  expected_json: N
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

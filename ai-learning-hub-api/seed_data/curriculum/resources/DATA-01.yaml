@@ -1,0 +1,41 @@
+module_code: DATA-01
+module_title: Thống kê ứng dụng
+updated_at: '2026-11-27T04:03:07.606239+00:00'
+weeks_map:
+  1:
+  - unit_id: c2b36101-7617-469c-8277-02140803c447
+    video_id: -14BImgVENA
+    title: The mean, the median, and the mode.
+    duration_seconds: 13
+    rationale: Video 'The mean, the median, and the mode.' giải thích cụ thể về nội
+      dung thống kê mô tả và độ phân tán dữ liệu, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: fd7e1b14-ba2c-45ef-a8fe-a9e45684bfd6
+    video_id: rzFX5NWojp0
+    title: The Normal Distribution, Clearly Explained!!!
+    duration_seconds: 313
+    rationale: Video 'The Normal Distribution, Clearly Explained!!!' giải thích cụ
+      thể về nội dung phân phối xác suất chuẩn và biến ngẫu nhiên, đáp ứng đầy đủ
+      các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: ac759e54-784d-4478-9474-bd5a57a152c7
+    video_id: TqOeMYtOc1w
+    title: Confidence Intervals, Clearly Explained!!!
+    duration_seconds: 402
+    rationale: Video 'Confidence Intervals, Clearly Explained!!!' giải thích cụ thể
+      về nội dung ước lượng tham số và khoảng tin cậy, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 790f9c26-3656-4922-9c40-49f3922f7698
+    video_id: NF5_btOaCig
+    title: Using Linear Models for t-tests and ANOVA, Clearly Explained!!!
+    duration_seconds: 698
+    rationale: Video 'Using Linear Models for t-tests and ANOVA, Clearly Explained!!!'
+      giải thích cụ thể về nội dung kiểm định giả thuyết thống kê và kiểm định anova,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      4.
+    role: primary

@@ -1,0 +1,143 @@
+slug: kid-io-11-circle-perimeter
+title: Chu vi vòng quay ngựa gỗ
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: 'Bé Vy đi công viên chơi vòng quay ngựa gỗ có bán kính r mét. Mỗi vòng
+  quay đi hết quãng đường bằng chu vi hình tròn: C = 2 * 3.14 * r. Hãy tính chu vi
+  vòng quay làm tròn 2 chữ số thập phân.
+
+
+  **Quy ước chính xác:**
+
+  - Dùng hằng số `pi = 3.14`, công thức `C = 2 * 3.14 * r`, làm tròn 2 chữ số thập
+  phân bằng `round(..., 2)` và trả về kiểu `float`.
+
+
+  **Ví dụ biên:**
+
+  - Input: `x = 2.5` -> Output: `15.7` (`2 * 3.14 * 2.5 = 15.7`).'
+input_format: Bán kính r (số thực dương).
+output_format: Chu vi vòng quay làm tròn 2 chữ số thập phân.
+constraints: '- 1 <= r <= 1000'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(x: float) -> float:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(x: float) -> float:\n    r = x\n    return round(2 * 3.14\
+  \ * r, 2)\n"
+reference_b: "def solve(x: float) -> float:\n    r = x\n    ans = 6.28 * r\n    return\
+  \ round(ans, 2)\n"
+test_cases:
+- ord: 1
+  input: '5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 5.0
+  expected_json: 31.4
+- ord: 2
+  input: '10
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''10'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 10.0
+  expected_json: 62.8
+- ord: 3
+  input: '2.5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''2.5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2.5
+  expected_json: 15.7
+- ord: 4
+  input: '1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1.0
+  expected_json: 6.28
+- ord: 5
+  input: '100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100.0
+  expected_json: 628.0
+- ord: 6
+  input: '50
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 50.0
+  expected_json: 314.0
+- ord: 7
+  input: '25.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 25.5
+  expected_json: 160.14
+- ord: 8
+  input: '12.2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 12.2
+  expected_json: 76.62
+- ord: 9
+  input: '7.8
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7.8
+  expected_json: 48.98
+- ord: 10
+  input: '999
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 999.0
+  expected_json: 6273.72
+- ord: 11
+  input: '500
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 500.0
+  expected_json: 3140.0
+function_name: solve
+params:
+- name: x
+  type: float
+return_type: float
+style: function

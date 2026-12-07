@@ -1,0 +1,40 @@
+module_code: FND-08
+module_title: Mạng máy tính căn bản
+updated_at: '2026-11-27T04:03:07.087305+00:00'
+weeks_map:
+  1:
+  - unit_id: db1e0a75-4063-46e4-a238-f52b304197ed
+    video_id: VwN91x5i25g
+    title: Introduction to Computer Networks
+    duration_seconds: 584
+    rationale: Video 'Introduction to Computer Networks' giải thích cụ thể về nội
+      dung tổng quan kiến trúc mạng máy tính, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: d8b3d221-39ef-4bc8-b2bc-54bdd09159db
+    video_id: yM-XNq9ADlI
+    title: How the TCP/IP Model Actually Works
+    duration_seconds: 0
+    rationale: Video 'How the TCP/IP Model Actually Works' giải thích cụ thể về nội
+      dung mô hình osi và bộ giao thức tcp/ip, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 083fe6a4-c11d-4fee-a524-01ab7cd79df2
+    video_id: FkiTOMn-XGw
+    title: Basics of MAC Addressing
+    duration_seconds: 439
+    rationale: Video 'Basics of MAC Addressing' giải thích cụ thể về nội dung tầng
+      liên kết dữ liệu và switch, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: caebd10e-66da-495b-a7ed-66ec43810917
+    video_id: Kx6i9gwNS3w
+    title: Basics of IP Addressing
+    duration_seconds: 504
+    rationale: Video 'Basics of IP Addressing' giải thích cụ thể về nội dung định
+      tuyến ip và chia mạng con subnetting, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 4.
+    role: primary

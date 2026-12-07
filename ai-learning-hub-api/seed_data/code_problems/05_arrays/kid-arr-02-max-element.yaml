@@ -1,0 +1,204 @@
+slug: kid-arr-02-max-element
+title: Điểm số thủ khoa cao nhất
+difficulty: easy
+topic_tags:
+- mảng
+- tìm-kiếm
+- lớn-nhất
+module_code: FND-09
+week_number: 5
+statement_md: Trong một giải chạy việt dã thiếu nhi, ban tổ chức ghi nhận số điểm
+  thành tích của n vận động viên. Người có điểm cao nhất sẽ được trao cúp vô địch.
+  Cho danh sách điểm số của n bạn nhỏ, em hãy tìm và in ra điểm số cao nhất.
+input_format: 'Dòng 1 chứa số nguyên dương n.
+
+  Dòng 2 chứa n số nguyên cách nhau bởi dấu cách.'
+output_format: In ra một số nguyên là giá trị lớn nhất trong mảng.
+constraints_md: '- 1 <= n <= 1000.
+
+  - -10000 <= ai <= 10000.'
+hints:
+- Sử dụng max(a) trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> int:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    return\
+  \ max(a)"
+reference_b: "def solve(n: int, nums: list[int]) -> int:\n    _out_buf = []\n    def\
+  \ _alh_print(*args, sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a)\
+  \ for a in args) + end)\n    a = nums\n    m = a[0]\n    for x in a:\n        if\
+  \ x > m: m = x\n    _alh_print(m)\n    _res = ''.join(_out_buf).strip()\n    return\
+  \ int(_res.splitlines()[0]) if _res else 0\n"
+test_cases:
+- input: '5
+
+    8 9 6 10 7
+
+    '
+  is_sample: true
+  explanation: Điểm cao nhất là 10.
+  args_json:
+  - 5
+  - - 8
+    - 9
+    - 6
+    - 10
+    - 7
+  expected_json: 10
+- input: '1
+
+    42
+
+    '
+  is_sample: true
+  explanation: Chỉ có 1 người với 42 điểm.
+  args_json:
+  - 1
+  - - 42
+  expected_json: 42
+- input: '4
+
+    -10 -5 -2 -20
+
+    '
+  is_sample: true
+  explanation: Trong các số âm, lớn nhất là -2.
+  args_json:
+  - 4
+  - - -10
+    - -5
+    - -2
+    - -20
+  expected_json: -2
+- input: '2
+
+    5 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - - 5
+    - 5
+  expected_json: 5
+- input: '6
+
+    1 2 3 4 5 6
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+  expected_json: 6
+- input: '6
+
+    6 5 4 3 2 1
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - 6
+    - 5
+    - 4
+    - 3
+    - 2
+    - 1
+  expected_json: 6
+- input: '10
+
+    100 200 500 300 400 999 123 456 789 555
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - - 100
+    - 200
+    - 500
+    - 300
+    - 400
+    - 999
+    - 123
+    - 456
+    - 789
+    - 555
+  expected_json: 999
+- input: '3
+
+    0 0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - - 0
+    - 0
+    - 0
+  expected_json: 0
+- input: '5
+
+    -100 -200 0 -50 -10
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - -100
+    - -200
+    - 0
+    - -50
+    - -10
+  expected_json: 0
+- input: '7
+
+    12 89 45 89 23 89 11
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - - 12
+    - 89
+    - 45
+    - 89
+    - 23
+    - 89
+    - 11
+  expected_json: 89
+- input: '8
+
+    10000 9999 5000 1000 0 -100 -5000 -10000
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - - 10000
+    - 9999
+    - 5000
+    - 1000
+    - 0
+    - -100
+    - -5000
+    - -10000
+  expected_json: 10000
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function

@@ -1,0 +1,32 @@
+=== C3 SECURITY HARDENING AUDIT (2026-11-23 20:21:50) ===
+Checks: (1) Sandbox network isolation & no ports, (2) 429 CORS & Retry-After headers, (3) Production OpenAPI schema gating of /dev/*.
+
+--- [1] Sandbox Port Isolation & Security Profile (..\docker-compose.yml) ---
+Sandbox ports defined: None
+Sandbox networks: default internal compose network
+User: 1000:1000
+Read-only rootfs: True
+Cap drop: ['ALL']
+Security opt: ['no-new-privileges:true']
+Mem limit: 128m
+PIDs limit: 64
+CPUs limit: 1.0
+RESULT: PASS - Sandbox has zero host ports and has hardened containment (read_only, cap_drop ALL, no-new-privileges, pids_limit).
+
+--- [2] 429 Rate Limit Response & CORS Headers ---
+Response status: 429
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Credentials: true
+Retry-After: 45
+Content envelope: {'success': False, 'error': {'code': 'RATE_LIMITED', 'message': 'Vượt quá tần suất yêu cầu.', 'status': 429, 'details': {'retryAfterSeconds': 45}}}
+RESULT: PASS - 429 response properly delivers CORS headers and Retry-After.
+
+--- [3] OpenAPI Schema Gating of /dev/* Routes ---
+Production environment: production
+Production /dev/* routes in OpenAPI: []
+RESULT: PASS - Production OpenAPI schema contains 0 /dev/* routes.
+Development environment: development
+Development /dev/* routes in OpenAPI: ['/api/v1/dev/force-500', '/api/v1/auth/dev/unlock-all']
+RESULT: PASS - Development schema exposes dev routes as intended.
+
+OVERALL C3 HARDENING AUDIT: PASS

@@ -1,0 +1,48 @@
+module_code: DATA-02
+module_title: Phân tích dữ liệu Pandas & trực quan hóa
+updated_at: '2026-11-27T04:03:07.619440+00:00'
+weeks_map:
+  1:
+  - unit_id: 7a5836fc-6f2f-4f62-a7cc-428d29c1efdf
+    video_id: zmdjNSmRXF4
+    title: 'Python Pandas Tutorial (Part 2): DataFrame and Series Basics - Selecting
+      Rows and Columns'
+    duration_seconds: 2015
+    rationale: 'Video ''Python Pandas Tutorial (Part 2): DataFrame and Series Basics
+      - Selecting Rows and Columns'' giải thích cụ thể về nội dung cấu trúc dữ liệu
+      pandas cho phân tích, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 1.'
+    role: primary
+  2:
+  - unit_id: ba2b5f22-5203-4ba8-858a-53e96ec5bd56
+    video_id: txMdrV1Ut64
+    title: 'Python Pandas Tutorial (Part 8): Grouping and Aggregating - Analyzing
+      and Exploring Your Data'
+    duration_seconds: 2946
+    rationale: 'Video ''Python Pandas Tutorial (Part 8): Grouping and Aggregating
+      - Analyzing and Exploring Your Data'' giải thích cụ thể về nội dung lọc, gom
+      nhóm và biến đổi thuộc tính, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: ef12c2be-935e-474c-b73f-73f693751ecb
+    video_id: ZyhVh-qRZPA
+    title: 'Python Pandas Tutorial (Part 1): Getting Started with Data Analysis -
+      Installation and Loading Data'
+    duration_seconds: 1381
+    rationale: 'Video ''Python Pandas Tutorial (Part 1): Getting Started with Data
+      Analysis - Installation and Loading Data'' giải thích cụ thể về nội dung làm
+      sạch dữ liệu ngoại lai và chuẩn hóa, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 3.'
+    role: primary
+  4:
+  - unit_id: 1cb779d4-a113-4bcb-bc36-4665adb89904
+    video_id: W9XjRYFkkyw
+    title: 'Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset, and Use
+      Indexes'
+    duration_seconds: 1047
+    rationale: 'Video ''Python Pandas Tutorial (Part 3): Indexes - How to Set, Reset,
+      and Use Indexes'' giải thích cụ thể về nội dung hợp nhất và tổng hợp các nguồn
+      dữ liệu, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành
+      của tuần 4.'
+    role: primary

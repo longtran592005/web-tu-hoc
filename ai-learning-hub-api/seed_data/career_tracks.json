@@ -1,0 +1,191 @@
+[
+  {
+    "id": "frontend",
+    "name": "Lập trình giao diện Web (Frontend)",
+    "description": "Xây dựng giao diện người dùng bằng HTML/CSS/JavaScript, React và tối ưu trải nghiệm, hiệu năng trên trình duyệt.",
+    "icon": "layout",
+    "colorHex": "#2563eb",
+    "coreSkills": [
+      "HTML/CSS",
+      "JavaScript",
+      "React",
+      "REST API",
+      "Kiểm thử giao diện"
+    ],
+    "salaryRange": "8 – 18 triệu/tháng (fresher – junior)",
+    "demandLevel": "very-high",
+    "typicalRoles": [
+      "Frontend Developer",
+      "React Developer",
+      "UI Engineer"
+    ]
+  },
+  {
+    "id": "backend",
+    "name": "Lập trình máy chủ (Backend)",
+    "description": "Thiết kế API, xử lý nghiệp vụ, làm việc với cơ sở dữ liệu và tối ưu truy vấn cho hệ thống phía máy chủ.",
+    "icon": "server",
+    "colorHex": "#7c3aed",
+    "coreSkills": [
+      "Cấu trúc dữ liệu",
+      "SQL & CSDL",
+      "REST API",
+      "Xác thực & phân quyền",
+      "Hiệu năng"
+    ],
+    "salaryRange": "9 – 20 triệu/tháng (fresher – junior)",
+    "demandLevel": "very-high",
+    "typicalRoles": [
+      "Backend Developer",
+      "API Engineer",
+      "Java/Node Developer"
+    ]
+  },
+  {
+    "id": "fullstack",
+    "name": "Lập trình viên Fullstack",
+    "description": "Làm được cả giao diện và máy chủ, phù hợp với các dự án nhỏ và đội nhóm tinh gọn ở doanh nghiệp phần mềm.",
+    "icon": "layers",
+    "colorHex": "#0ea5e9",
+    "coreSkills": [
+      "JavaScript/TypeScript",
+      "React",
+      "REST API",
+      "CSDL",
+      "Triển khai"
+    ],
+    "salaryRange": "10 – 22 triệu/tháng (fresher – junior)",
+    "demandLevel": "very-high",
+    "typicalRoles": [
+      "Fullstack Developer",
+      "Web Developer",
+      "Product Engineer"
+    ]
+  },
+  {
+    "id": "mobile",
+    "name": "Lập trình di động (Mobile)",
+    "description": "Phát triển ứng dụng trên Android/iOS, làm việc với API, lưu trữ cục bộ và tối ưu trải nghiệm thiết bị.",
+    "icon": "smartphone",
+    "colorHex": "#16a34a",
+    "coreSkills": [
+      "Java/Kotlin",
+      "OOP",
+      "REST API",
+      "Lưu trữ cục bộ",
+      "Vòng đời ứng dụng"
+    ],
+    "salaryRange": "9 – 20 triệu/tháng (fresher – junior)",
+    "demandLevel": "high",
+    "typicalRoles": [
+      "Mobile Developer",
+      "Android Developer",
+      "Flutter Developer"
+    ]
+  },
+  {
+    "id": "ai-ml",
+    "name": "Trí tuệ nhân tạo & Học máy",
+    "description": "Xây dựng mô hình học máy, xử lý dữ liệu và ngôn ngữ tự nhiên; đánh giá chất lượng mô hình trước khi triển khai.",
+    "icon": "brain",
+    "colorHex": "#db2777",
+    "coreSkills": [
+      "Python",
+      "Học máy",
+      "Xác suất & tối ưu",
+      "Xử lý dữ liệu",
+      "Đánh giá mô hình"
+    ],
+    "salaryRange": "12 – 28 triệu/tháng (fresher – junior)",
+    "demandLevel": "very-high",
+    "typicalRoles": [
+      "AI Engineer",
+      "Machine Learning Engineer",
+      "NLP Engineer"
+    ]
+  },
+  {
+    "id": "data-engineer",
+    "name": "Kỹ sư dữ liệu (Data Engineer)",
+    "description": "Thu thập, làm sạch và tổ chức dữ liệu; xây dựng luồng dữ liệu và kho dữ liệu phục vụ phân tích, báo cáo.",
+    "icon": "database",
+    "colorHex": "#0891b2",
+    "coreSkills": [
+      "SQL nâng cao",
+      "CSDL & chỉ mục",
+      "Python",
+      "Trực quan hoá",
+      "Chất lượng dữ liệu"
+    ],
+    "salaryRange": "11 – 25 triệu/tháng (fresher – junior)",
+    "demandLevel": "high",
+    "typicalRoles": [
+      "Data Engineer",
+      "BI Developer",
+      "Data Analyst"
+    ]
+  },
+  {
+    "id": "devops",
+    "name": "DevOps & Hạ tầng",
+    "description": "Tự động hoá triển khai, quản trị máy chủ, giám sát hệ thống và bảo đảm dịch vụ chạy ổn định.",
+    "icon": "terminal",
+    "colorHex": "#ca8a04",
+    "coreSkills": [
+      "Hệ điều hành Linux",
+      "Mạng máy tính",
+      "Triển khai web",
+      "Kịch bản tự động",
+      "Bảo mật cơ bản"
+    ],
+    "salaryRange": "12 – 26 triệu/tháng (fresher – junior)",
+    "demandLevel": "high",
+    "typicalRoles": [
+      "DevOps Engineer",
+      "System Administrator",
+      "Cloud Engineer"
+    ]
+  },
+  {
+    "id": "testing",
+    "name": "Kiểm thử phần mềm (QA/QC)",
+    "description": "Thiết kế ca kiểm thử, kiểm thử tự động và bảo đảm chất lượng sản phẩm trước khi phát hành.",
+    "icon": "check-circle",
+    "colorHex": "#059669",
+    "coreSkills": [
+      "Kiểm thử tự động",
+      "Phân tích yêu cầu",
+      "SQL",
+      "JavaScript",
+      "Quy trình phát hành"
+    ],
+    "salaryRange": "8 – 18 triệu/tháng (fresher – junior)",
+    "demandLevel": "high",
+    "typicalRoles": [
+      "Manual Tester",
+      "QA Automation Engineer",
+      "QC Engineer"
+    ]
+  },
+  {
+    "id": "security",
+    "name": "An toàn thông tin (Bảo mật)",
+    "description": "Tìm và xử lý lỗ hổng, bảo vệ hệ thống trước các kiểu tấn công phổ biến và xây dựng chính sách bảo mật.",
+    "icon": "shield",
+    "colorHex": "#dc2626",
+    "coreSkills": [
+      "An ninh mạng",
+      "Xác thực & phân quyền",
+      "Mạng máy tính",
+      "Hệ điều hành",
+      "OWASP"
+    ],
+    "salaryRange": "12 – 27 triệu/tháng (fresher – junior)",
+    "demandLevel": "high",
+    "typicalRoles": [
+      "Security Engineer",
+      "Pentester",
+      "SOC Analyst"
+    ]
+  }
+]

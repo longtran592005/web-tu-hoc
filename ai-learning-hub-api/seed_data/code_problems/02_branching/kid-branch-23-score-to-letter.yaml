@@ -1,0 +1,124 @@
+slug: kid-branch-23-score-to-letter
+title: Quy đổi điểm chữ học tập
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- điều-kiện
+- học-tập
+module_code: FND-09
+week_number: 2
+statement_md: 'Ở trường tiểu học, điểm tổng kết môn Tin học thang điểm 100 được chuyển
+  đổi sang điểm chữ để ghi học bạ. Quy tắc như sau: từ 85 đến 100 điểm đạt điểm A;
+  từ 70 đến 84 điểm đạt điểm B; từ 50 đến 69 điểm đạt điểm C; từ 40 đến 49 điểm đạt
+  điểm D; dưới 40 điểm là điểm F. Cho biết số điểm của bạn Nam, hãy in ra điểm chữ
+  tương ứng.'
+input_format: Một dòng chứa một số nguyên điểm s từ 0 đến 100.
+output_format: 'In ra một chữ cái hoa duy nhất biểu diễn điểm chữ: A, B, C, D hoặc
+  F.'
+constraints_md: '- 0 <= s <= 100.'
+hints:
+- 'Kiểm tra từ mức điểm cao nhất xuống thấp: s >= 85 in A, s >= 70 in B,...'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    s = n\n    if s >= 85:\n        return\
+  \ str('A')\n    elif s >= 70:\n        return str('B')\n    elif s >= 50:\n    \
+  \    return str('C')\n    elif s >= 40:\n        return str('D')\n    else:\n  \
+  \      return str('F')\n"
+reference_b: "def solve(n: int) -> str:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    s = n\n    for limit, grade in [(85, 'A'), (70, 'B'), (50, 'C'), (40,\
+  \ 'D'), (0, 'F')]:\n        if s >= limit:\n            _alh_print(grade)\n    \
+  \        break\n    _res = ''.join(_out_buf).rstrip('\\n')\n    return _res.splitlines()[0]\
+  \ if _res else ''\n"
+test_cases:
+- input: '92
+
+    '
+  is_sample: true
+  explanation: 92 điểm >= 85 nên đạt điểm A.
+  args_json:
+  - 92
+  expected_json: A
+- input: '75
+
+    '
+  is_sample: true
+  explanation: 75 điểm nằm trong khoảng 70-84 nên đạt điểm B.
+  args_json:
+  - 75
+  expected_json: B
+- input: '35
+
+    '
+  is_sample: true
+  explanation: 35 điểm < 40 nên đạt điểm F.
+  args_json:
+  - 35
+  expected_json: F
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: A
+- input: '85
+
+    '
+  is_hidden: true
+  args_json:
+  - 85
+  expected_json: A
+- input: '84
+
+    '
+  is_hidden: true
+  args_json:
+  - 84
+  expected_json: B
+- input: '70
+
+    '
+  is_hidden: true
+  args_json:
+  - 70
+  expected_json: B
+- input: '69
+
+    '
+  is_hidden: true
+  args_json:
+  - 69
+  expected_json: C
+- input: '50
+
+    '
+  is_hidden: true
+  args_json:
+  - 50
+  expected_json: C
+- input: '40
+
+    '
+  is_hidden: true
+  args_json:
+  - 40
+  expected_json: D
+- input: '0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: F
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

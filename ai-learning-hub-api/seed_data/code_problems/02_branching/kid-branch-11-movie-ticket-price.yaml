@@ -1,0 +1,132 @@
+slug: kid-branch-11-movie-ticket-price
+title: Vé xem phim thiếu nhi
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Rạp chiếu phim cuối tuần có ưu đãi: trẻ em dưới 12 tuổi mua vé giá 40000
+  đồng, từ 12 tuổi trở lên mua vé người lớn giá 80000 đồng. Cho biết tuổi của bé,
+  hãy in ra giá vé bé cần mua.'
+input_format: Một số nguyên dương age là số tuổi.
+output_format: Một số nguyên duy nhất là giá vé (đồng).
+constraints: '- 1 <= age <= 100'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    age = n\n    return 40000 if age < 12\
+  \ else 80000"
+reference_b: "def solve(n: int) -> int:\n    age = n\n    if age < 12:\n        return\
+  \ int('40000')\n    else:\n        return int('80000')\n"
+test_cases:
+- ord: 1
+  input: '8
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''8'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 8
+  expected_json: 40000
+- ord: 2
+  input: '12
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''12'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 12
+  expected_json: 80000
+- ord: 3
+  input: '15
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''15'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 15
+  expected_json: 80000
+- ord: 4
+  input: '1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 40000
+- ord: 5
+  input: '11
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 11
+  expected_json: 40000
+- ord: 6
+  input: '13
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 13
+  expected_json: 80000
+- ord: 7
+  input: '5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: 40000
+- ord: 8
+  input: '18
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 18
+  expected_json: 80000
+- ord: 9
+  input: '60
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 60
+  expected_json: 80000
+- ord: 10
+  input: '10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 40000
+- ord: 11
+  input: '20
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 20
+  expected_json: 80000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

@@ -1,0 +1,156 @@
+slug: kid-str-10-replace-char
+title: Sửa lỗi chính tả bàn phím kẹt
+difficulty: easy
+topic_tags:
+- chuỗi
+- thay-thế
+- cơ-bản
+module_code: FND-09
+week_number: 4
+statement_md: Bàn phím máy tính của bé An bị kẹt một phím khiến mọi ký tự c1 bị gõ
+  nhầm thành ký tự c2. Giờ đây bé An muốn sửa lại đoạn văn bản s bằng cách thay thế
+  tất cả các ký tự c1 xuất hiện trong chuỗi s bằng ký tự c2 mới. Cho chuỗi s và hai
+  ký tự c1, c2, hãy in ra chuỗi sau khi thay thế.
+input_format: 'Dòng 1 chứa chuỗi s.
+
+  Dòng 2 chứa hai ký tự c1 và c2 cách nhau bởi dấu cách.'
+output_format: In ra chuỗi s sau khi thay thế tất cả ký tự c1 bằng c2.
+constraints_md: '- 1 <= len(s) <= 100.
+
+  - c1 và c2 là ký tự đơn lẻ.'
+hints:
+- Sử dụng s.replace(c1, c2) trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: str) -> str:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: str) -> str:\n    c1, c2 = s2.split()\n    return\
+  \ s1.replace(c1, c2)\n"
+reference_b: "def solve(s1: str, s2: str) -> str:\n    c1, c2 = s2.split()\n    return\
+  \ ''.join(c2 if c == c1 else c for c in s1)\n"
+test_cases:
+- input: 'banana
+
+    a o
+
+    '
+  is_sample: true
+  explanation: 'Thay tất cả chữ ''a'' thành ''o'': ''banana'' -> ''bonono''.'
+  args_json:
+  - banana
+  - a o
+  expected_json: bonono
+- input: 'hello
+
+    l r
+
+    '
+  is_sample: true
+  explanation: 'Thay ''l'' thành ''r'': ''hello'' -> ''herro''.'
+  args_json:
+  - hello
+  - l r
+  expected_json: herro
+- input: 'apple
+
+    z x
+
+    '
+  is_sample: true
+  explanation: Ký tự 'z' không có trong 'apple' nên giữ nguyên 'apple'.
+  args_json:
+  - apple
+  - z x
+  expected_json: apple
+- input: 'cat
+
+    c b
+
+    '
+  is_hidden: true
+  args_json:
+  - cat
+  - c b
+  expected_json: bat
+- input: 'aaaaa
+
+    a x
+
+    '
+  is_hidden: true
+  args_json:
+  - aaaaa
+  - a x
+  expected_json: xxxxx
+- input: 'mississippi
+
+    s z
+
+    '
+  is_hidden: true
+  args_json:
+  - mississippi
+  - s z
+  expected_json: mizzizzippi
+- input: 'programming
+
+    m n
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  - m n
+  expected_json: progranning
+- input: 'test
+
+    t T
+
+    '
+  is_hidden: true
+  args_json:
+  - test
+  - t T
+  expected_json: TesT
+- input: 'xyz
+
+    x a
+
+    '
+  is_hidden: true
+  args_json:
+  - xyz
+  - x a
+  expected_json: ayz
+- input: 'school
+
+    o 0
+
+    '
+  is_hidden: true
+  args_json:
+  - school
+  - o 0
+  expected_json: sch00l
+- input: 'antigravity
+
+    i 1
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  - i 1
+  expected_json: ant1grav1ty
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: str
+return_type: str
+style: function

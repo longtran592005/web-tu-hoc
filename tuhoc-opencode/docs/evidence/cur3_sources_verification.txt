@@ -1,0 +1,7 @@
+--- BÁO CÁO TỔNG HỢP NGUỒN TÀI LIỆU NGOÀI ---
+Tổng số nguồn kiểm tra:      327
+Số URL duy nhất:            2
+Số nguồn ĐÃ XÁC MINH (OK):  327
+Số nguồn CHƯA XÁC MINH:     0
+Số nguồn HỎNG (DEAD):       0
+File kiểm tra đã lưu tại:   D:\1_Tran Van Long\NCKH\WEB-TU-HOC\ai-learning-hub-api\docs\curriculum\SOURCES_TODO.md

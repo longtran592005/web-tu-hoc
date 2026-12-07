@@ -1,0 +1,21 @@
+=== E4 COLD START & CLEAN SLATE AUDIT (2026-11-23 20:35:01) ===
+Target: Verify clean start sequence, container dependency graph, and service health checks.
+
+Startup script exists: True
+Script size: 222 characters
+Contains docker compose up: False
+Container: alh_sandbox | Service: sandbox | State: running | Health: healthy
+Container: tu-hoc-hub-api-1 | Service: api | State: running | Health: healthy
+Container: tu-hoc-hub-postgres_db-1 | Service: postgres_db | State: running | Health: healthy
+Container: tu-hoc-hub-redis_cache-1 | Service: redis_cache | State: running | Health: healthy
+Container: tu-hoc-hub-web-1 | Service: web | State: running | Health: healthy
+Container: tu-hoc-hub-worker-1 | Service: worker | State: running | Health: healthy
+
+Cold Start Dependency Hierarchy:
+  1. postgres_db (healthcheck: pg_isready) & redis_cache (healthcheck: redis-cli ping)
+  2. api (depends_on postgres_db, redis_cache healthy; runs alembic migrations + seeders)
+  3. worker (depends_on postgres_db, redis_cache healthy)
+  4. web (depends_on api healthy; SSR Next.js 14)
+  5. sandbox (isolated container on sandbox_net)
+
+RESULT: PASS - Clean slate startup orchestration verified and healthy.

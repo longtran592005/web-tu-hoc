@@ -1,0 +1,131 @@
+slug: kid-io-26-days-to-weeks
+title: Đổi ngày thành tuần và ngày
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: Kỳ nghỉ hè của bé Thỏ kéo dài D ngày. Thỏ muốn tính xem kỳ nghỉ hè của
+  mình gồm bao nhiêu tuần trọn vẹn và còn dư bao nhiêu ngày lẻ. Biết 1 tuần có 7 ngày.
+input_format: Một số nguyên không âm D là số ngày.
+output_format: 'In ra dạng `W tuan D ngay` (ví dụ: `3 tuan 2 ngay`).'
+constraints: '- 0 <= D <= 1000'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    d = n\n    return f'{d // 7} tuan {d\
+  \ % 7} ngay'"
+reference_b: "def solve(n: int) -> str:\n    d = n\n    w, r = divmod(d, 7)\n    return\
+  \ str(w) + ' tuan ' + str(r) + ' ngay'"
+test_cases:
+- ord: 1
+  input: '23
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''23'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 23
+  expected_json: 3 tuan 2 ngay
+- ord: 2
+  input: '14
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''14'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 14
+  expected_json: 2 tuan 0 ngay
+- ord: 3
+  input: '5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 5
+  expected_json: 0 tuan 5 ngay
+- ord: 4
+  input: '0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: 0 tuan 0 ngay
+- ord: 5
+  input: '1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 0 tuan 1 ngay
+- ord: 6
+  input: '6
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6
+  expected_json: 0 tuan 6 ngay
+- ord: 7
+  input: '7
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7
+  expected_json: 1 tuan 0 ngay
+- ord: 8
+  input: '8
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 8
+  expected_json: 1 tuan 1 ngay
+- ord: 9
+  input: '30
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 30
+  expected_json: 4 tuan 2 ngay
+- ord: 10
+  input: '100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 14 tuan 2 ngay
+- ord: 11
+  input: '365
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 365
+  expected_json: 52 tuan 1 ngay
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

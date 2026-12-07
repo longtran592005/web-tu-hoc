@@ -1,0 +1,45 @@
+module_code: FND-09
+module_title: Python cơ bản
+updated_at: '2026-11-27T04:03:07.098696+00:00'
+weeks_map:
+  1:
+  - unit_id: 10ccf21f-f2a7-4670-9e67-9b07708e45cc
+    video_id: nclE18Yl-kA
+    title: '[Khóa học lập trình Python cơ bản] - Bài 5: Biến(Variable) trong Python'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 5: Biến(Variable)
+      trong Python'' giải thích cụ thể về nội dung cú pháp python, biến và kiểu dữ
+      liệu, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của
+      tuần 1.'
+    role: primary
+  2:
+  - unit_id: 2b86017f-74ab-4efd-a21b-cc045e93d7bb
+    video_id: UzTE665WXb8
+    title: '[Khóa học lập trình Python cơ bản] - Bài 12: List trong Python - Phần
+      1'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 12: List trong Python
+      - Phần 1'' giải thích cụ thể về nội dung cấu trúc dữ liệu danh sách và từ điển,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      2.'
+    role: primary
+  3:
+  - unit_id: 0ebe6626-92a7-4760-9660-8078db0b6f58
+    video_id: a6FnNvt3Fw4
+    title: '[Khóa học lập trình Python cơ bản] - Bài 28: Function trong python - Sơ
+      lược về hàm'
+    duration_seconds: 0
+    rationale: 'Video ''[Khóa học lập trình Python cơ bản] - Bài 28: Function trong
+      python - Sơ lược về hàm'' giải thích cụ thể về nội dung định nghĩa hàm và xử
+      lý tệp tin, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành
+      của tuần 3.'
+    role: primary
+  4:
+  - unit_id: ad48328a-c87f-4799-b256-8384bd9d6748
+    video_id: -7xg8pGcP6w
+    title: CS50P - Lecture 2 - Loops
+    duration_seconds: 4847
+    rationale: Video 'CS50P - Lecture 2 - Loops' giải thích cụ thể về nội dung lập
+      trình hướng đối tượng trong python, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 4.
+    role: primary

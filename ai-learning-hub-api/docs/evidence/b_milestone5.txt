@@ -1,0 +1,142 @@
+=== E2E MILESTONE 5 (2026-11-24 08:02:15) ===
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › e2e\milestone5.spec.ts:99:5 › SQL chấm thật: nộp sai → sửa → đã đạt; test ẩn chỉ hiện *; gợi ý mở theo tầng (31.9s)
+  x  2 [chromium] › e2e\milestone5.spec.ts:182:5 › Chấm mô phỏng: lỗi biên dịch; AI giải thích lỗi tốn 1 lượt, lặp lại lỗi cũ dùng miễn phí (31.8s)
+  x  3 [chromium] › e2e\milestone5.spec.ts:227:5 › Tự luận: tự kiểm tra miễn phí, phản hồi AI tốn lượt, giảng viên chốt điểm và dữ liệu còn sau F5 (6.5m)
+  x  4 [chromium] › e2e\milestone5.spec.ts:319:5 › JavaScript chấm THẬT trong Web Worker: mã đúng được đạt, vòng lặp vô hạn bị dừng (33.3s)
+
+
+  1) [chromium] › e2e\milestone5.spec.ts:99:5 › SQL chấm thật: nộp sai → sửa → đã đạt; test ẩn chỉ hiện *; gợi ý mở theo tầng 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Lọc sinh viên theo lớp', level: 3 })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Lọc sinh viên theo lớp', level: 3 }) with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Lọc sinh viên theo lớp', level: 3 })
+
+
+      107 |
+      108 |   await page.getByRole('textbox', { name: 'Tìm bài luyện code' }).fill('Lọc sinh viên theo lớp');
+    > 109 |   await expect(page.getByRole('heading', { name: 'Lọc sinh viên theo lớp', level: 3 })).toBeVisible({ timeout: 30_000 });
+          |                                                                                         ^
+      110 |   await expect(page.getByText(/^1 bài$/)).toBeVisible({ timeout: 30_000 });
+      111 |
+      112 |   await page.getByRole('button', { name: 'Làm bài' }).first().evaluate((element) => (element as HTMLElement).click());
+        at D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\e2e\milestone5.spec.ts:109:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\milestone5-SQL-chấm-thật-n-6dfe7-chỉ-hiện-gợi-ý-mở-theo-tầng-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\milestone5-SQL-chấm-thật-n-6dfe7-chỉ-hiện-gợi-ý-mở-theo-tầng-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\milestone5-SQL-chấm-thật-n-6dfe7-chỉ-hiện-gợi-ý-mở-theo-tầng-chromium\error-context.md
+
+  2) [chromium] › e2e\milestone5.spec.ts:182:5 › Chấm mô phỏng: lỗi biên dịch; AI giải thích lỗi tốn 1 lượt, lặp lại lỗi cũ dùng miễn phí 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Tính tổng các phần tử của mảng', level: 3 })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Tính tổng các phần tử của mảng', level: 3 }) with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Tính tổng các phần tử của mảng', level: 3 })
+
+
+      186 |
+      187 |   await page.getByRole('textbox', { name: 'Tìm bài luyện code' }).fill('Tính tổng các phần tử của mảng');
+    > 188 |   await expect(page.getByRole('heading', { name: 'Tính tổng các phần tử của mảng', level: 3 })).toBeVisible({
+          |                                                                                                 ^
+      189 |     timeout: 30_000,
+      190 |   });
+      191 |   await page.getByRole('button', { name: 'Làm bài' }).first().click();
+        at D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\e2e\milestone5.spec.ts:188:97
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\milestone5-Chấm-mô-phỏng-l-428e0-ặp-lại-lỗi-cũ-dùng-miễn-phí-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\milestone5-Chấm-mô-phỏng-l-428e0-ặp-lại-lỗi-cũ-dùng-miễn-phí-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\milestone5-Chấm-mô-phỏng-l-428e0-ặp-lại-lỗi-cũ-dùng-miễn-phí-chromium\error-context.md
+
+  3) [chromium] › e2e\milestone5.spec.ts:227:5 › Tự luận: tự kiểm tra miễn phí, phản hồi AI tốn lượt, giảng viên chốt điểm và dữ liệu còn sau F5 
+
+    Test timeout of 360000ms exceeded.
+
+    Error: locator.click: Test timeout of 360000ms exceeded.
+    Call log:
+      - waiting for getByRole('listitem').filter({ hasText: 'OSI' }).first().getByRole('button', { name: 'Bắt đầu viết' })
+
+
+      237 |
+      238 |   const essayCard = page.getByRole('listitem').filter({ hasText: 'OSI' }).first();
+    > 239 |   await essayCard.getByRole('button', { name: 'Bắt đầu viết' }).click();
+          |                                                                 ^
+      240 |   await expect(page).toHaveURL(/\/vi\/essays\/ess_net_01$/, { timeout: 30_000 });
+      241 |
+      242 |   /* --------------- 2) Soạn bài, tự kiểm tra miễn phí --------------- */
+        at D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\e2e\milestone5.spec.ts:239:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\milestone5-Tự-luận-tự-kiểm-4e40c--điểm-và-dữ-liệu-còn-sau-F5-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\milestone5-Tự-luận-tự-kiểm-4e40c--điểm-và-dữ-liệu-còn-sau-F5-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\milestone5-Tự-luận-tự-kiểm-4e40c--điểm-và-dữ-liệu-còn-sau-F5-chromium\error-context.md
+
+  4) [chromium] › e2e\milestone5.spec.ts:319:5 › JavaScript chấm THẬT trong Web Worker: mã đúng được đạt, vòng lặp vô hạn bị dừng 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Tính tổng các số trong mảng (JavaScript)', level: 3 })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Tính tổng các số trong mảng (JavaScript)', level: 3 }) with timeout 30000ms
+      - waiting for getByRole('heading', { name: 'Tính tổng các số trong mảng (JavaScript)', level: 3 })
+
+
+      323 |
+      324 |   await page.getByRole('textbox', { name: 'Tìm bài luyện code' }).fill('Tính tổng các số trong mảng');
+    > 325 |   await expect(page.getByRole('heading', { name: 'Tính tổng các số trong mảng (JavaScript)', level: 3 })).toBeVisible({
+          |                                                                                                           ^
+      326 |     timeout: 30_000,
+      327 |   });
+      328 |   await page.getByRole('button', { name: 'Làm bài' }).first().click();
+        at D:\1_Tran Van Long\NCKH\WEB-TU-HOC\tuhoc-opencode\e2e\milestone5.spec.ts:325:107
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\milestone5-JavaScript-chấm-f27d8-đạt-vòng-lặp-vô-hạn-bị-dừng-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\milestone5-JavaScript-chấm-f27d8-đạt-vòng-lặp-vô-hạn-bị-dừng-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\milestone5-JavaScript-chấm-f27d8-đạt-vòng-lặp-vô-hạn-bị-dừng-chromium\error-context.md
+
+  4 failed
+    [chromium] › e2e\milestone5.spec.ts:99:5 › SQL chấm thật: nộp sai → sửa → đã đạt; test ẩn chỉ hiện *; gợi ý mở theo tầng 
+    [chromium] › e2e\milestone5.spec.ts:182:5 › Chấm mô phỏng: lỗi biên dịch; AI giải thích lỗi tốn 1 lượt, lặp lại lỗi cũ dùng miễn phí 
+    [chromium] › e2e\milestone5.spec.ts:227:5 › Tự luận: tự kiểm tra miễn phí, phản hồi AI tốn lượt, giảng viên chốt điểm và dữ liệu còn sau F5 
+    [chromium] › e2e\milestone5.spec.ts:319:5 › JavaScript chấm THẬT trong Web Worker: mã đúng được đạt, vòng lặp vô hạn bị dừng

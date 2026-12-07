@@ -1,0 +1,1778 @@
+[
+  {
+    "id": "cpt_dsa_complexity",
+    "slug": "dsa-complexity",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Phân tích độ phức tạp",
+    "nameEn": "Complexity analysis",
+    "description": "Ký hiệu O lớn, phân tích trường hợp xấu nhất/trung bình và cách so sánh hai thuật toán.",
+    "chapterId": "ch_dsa_1",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_dsa_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1.5,
+    "tags": [
+      "Độ phức tạp",
+      "Big-O"
+    ]
+  },
+  {
+    "id": "cpt_dsa_list",
+    "slug": "dsa-linked-list",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Danh sách liên kết",
+    "nameEn": "Linked list",
+    "description": "Danh sách liên kết đơn/đôi/vòng, chèn xoá và giải phóng bộ nhớ.",
+    "chapterId": "ch_dsa_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_dsa_textbook",
+      "doc_dsa_youtube_linkedlist"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "Danh sách liên kết",
+      "Con trỏ"
+    ]
+  },
+  {
+    "id": "cpt_dsa_stack_queue",
+    "slug": "dsa-stack-queue",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Ngăn xếp và hàng đợi",
+    "nameEn": "Stack and queue",
+    "description": "Nguyên tắc LIFO/FIFO, cài đặt bằng mảng hoặc danh sách liên kết và ứng dụng.",
+    "chapterId": "ch_dsa_2",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_dsa_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "Ngăn xếp",
+      "Hàng đợi"
+    ]
+  },
+  {
+    "id": "cpt_dsa_tree",
+    "slug": "dsa-tree",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Cây và duyệt cây",
+    "nameEn": "Trees and traversal",
+    "description": "Cây nhị phân, các phép duyệt trước/giữa/sau và theo mức.",
+    "chapterId": "ch_dsa_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_dsa_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "Cây",
+      "Duyệt cây"
+    ]
+  },
+  {
+    "id": "cpt_dsa_bst",
+    "slug": "dsa-bst",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Cây nhị phân tìm kiếm",
+    "nameEn": "Binary search tree",
+    "description": "Tính chất BST, tìm kiếm/chèn/xoá, cây AVL và cây đỏ-đen.",
+    "chapterId": "ch_dsa_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_dsa_textbook",
+      "doc_dsa_slide_graph"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "BST",
+      "AVL"
+    ]
+  },
+  {
+    "id": "cpt_dsa_hash",
+    "slug": "dsa-hash",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Bảng băm",
+    "nameEn": "Hash table",
+    "description": "Hàm băm, xử lý va chạm bằng chuỗi liên kết hoặc thăm dò, độ phức tạp trung bình O(1).",
+    "chapterId": "ch_dsa_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_dsa_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "Bảng băm",
+      "Va chạm"
+    ]
+  },
+  {
+    "id": "cpt_dsa_sort_search",
+    "slug": "dsa-sorting",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Sắp xếp và tìm kiếm",
+    "nameEn": "Sorting and searching",
+    "description": "Sắp xếp nổi bọt, chèn, nhanh, trộn, vun đống; tìm kiếm tuyến tính và nhị phân.",
+    "chapterId": "ch_dsa_6",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_dsa_textbook",
+      "doc_my_yt_sorting"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1,
+    "tags": [
+      "Sắp xếp",
+      "Tìm kiếm nhị phân"
+    ]
+  },
+  {
+    "id": "cpt_dsa_graph",
+    "slug": "dsa-graph",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Đồ thị, BFS và DFS",
+    "nameEn": "Graphs, BFS and DFS",
+    "description": "Biểu diễn đồ thị bằng ma trận kề/danh sách kề, duyệt theo chiều rộng và chiều sâu.",
+    "chapterId": "ch_dsa_5",
+    "difficulty": "hard",
+    "estimatedMinutes": 100,
+    "documentIds": [
+      "doc_dsa_textbook",
+      "doc_dsa_slide_graph",
+      "doc_my_community_graph"
+    ],
+    "deckIds": [
+      "deck_dsa_graph"
+    ],
+    "weight": 1.3,
+    "tags": [
+      "Đồ thị",
+      "BFS",
+      "DFS"
+    ]
+  },
+  {
+    "id": "cpt_dsa_shortest_path",
+    "slug": "dsa-dijkstra",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Đường đi ngắn nhất (Dijkstra)",
+    "nameEn": "Shortest path (Dijkstra)",
+    "description": "Dijkstra với hàng đợi ưu tiên, giới hạn trọng số không âm, so sánh với Bellman-Ford.",
+    "chapterId": "ch_dsa_5",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_dsa_textbook",
+      "doc_dsa_slide_graph"
+    ],
+    "deckIds": [
+      "deck_dsa_graph"
+    ],
+    "weight": 1,
+    "tags": [
+      "Dijkstra",
+      "Đồ thị"
+    ]
+  },
+  {
+    "id": "cpt_dsa_dp",
+    "slug": "dsa-dp",
+    "courseId": "crs_dsa",
+    "courseName": "Cấu trúc dữ liệu và Giải thuật",
+    "courseShortName": "CTDL & GT",
+    "name": "Quy hoạch động",
+    "nameEn": "Dynamic programming",
+    "description": "Nguyên lý tối ưu, bài toán con gối nhau, ghi nhớ (memo) và bảng phương án.",
+    "chapterId": "ch_dsa_7",
+    "difficulty": "hard",
+    "estimatedMinutes": 110,
+    "documentIds": [
+      "doc_dsa_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_graph"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Quy hoạch động",
+      "Đệ quy"
+    ]
+  },
+  {
+    "id": "cpt_db_model",
+    "slug": "db-relational-model",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Mô hình quan hệ",
+    "nameEn": "Relational model",
+    "description": "Quan hệ, thuộc tính, khoá chính, khoá ngoại và ràng buộc toàn vẹn.",
+    "chapterId": "ch_db_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_db_textbook"
+    ],
+    "deckIds": [
+      "deck_db_sql"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Quan hệ",
+      "Khoá"
+    ]
+  },
+  {
+    "id": "cpt_db_algebra",
+    "slug": "db-relational-algebra",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Đại số quan hệ",
+    "nameEn": "Relational algebra",
+    "description": "Phép chọn, chiếu, kết nối, hợp, giao và biểu diễn truy vấn.",
+    "chapterId": "ch_db_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_db_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Đại số quan hệ",
+      "Kết nối"
+    ]
+  },
+  {
+    "id": "cpt_db_sql_basic",
+    "slug": "db-sql-basic",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "SQL cơ bản",
+    "nameEn": "Basic SQL",
+    "description": "SELECT, WHERE, ORDER BY, DDL/DML và ràng buộc dữ liệu.",
+    "chapterId": "ch_db_3",
+    "difficulty": "easy",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_db_textbook",
+      "doc_db_slide_sql"
+    ],
+    "deckIds": [
+      "deck_db_sql"
+    ],
+    "weight": 1,
+    "tags": [
+      "SQL"
+    ]
+  },
+  {
+    "id": "cpt_db_join",
+    "slug": "db-sql-join",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Kết nối bảng (JOIN)",
+    "nameEn": "SQL joins",
+    "description": "INNER/LEFT/RIGHT/FULL JOIN, self join và hiểu NULL khi kết nối.",
+    "chapterId": "ch_db_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_db_textbook",
+      "doc_db_slide_sql",
+      "doc_my_yt_sql"
+    ],
+    "deckIds": [
+      "deck_db_sql"
+    ],
+    "weight": 1,
+    "tags": [
+      "JOIN",
+      "SQL"
+    ]
+  },
+  {
+    "id": "cpt_db_sql_advanced",
+    "slug": "db-sql-advanced",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Truy vấn nâng cao",
+    "nameEn": "Advanced SQL",
+    "description": "Truy vấn lồng, gom nhóm, hàm cửa sổ (window functions) và CTE.",
+    "chapterId": "ch_db_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_db_textbook",
+      "doc_my_yt_sql"
+    ],
+    "deckIds": [
+      "deck_db_index"
+    ],
+    "weight": 1,
+    "tags": [
+      "Truy vấn lồng",
+      "Window function"
+    ]
+  },
+  {
+    "id": "cpt_db_normalization",
+    "slug": "db-normalization",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Chuẩn hoá dữ liệu",
+    "nameEn": "Normalization",
+    "description": "Phụ thuộc hàm, 1NF → BCNF và phân rã không mất thông tin.",
+    "chapterId": "ch_db_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_db_textbook",
+      "doc_my_note_normalization"
+    ],
+    "deckIds": [
+      "deck_db_sql"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Chuẩn hoá",
+      "Phụ thuộc hàm"
+    ]
+  },
+  {
+    "id": "cpt_db_transaction",
+    "slug": "db-transaction",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Giao dịch và ACID",
+    "nameEn": "Transactions and ACID",
+    "description": "Bốn tính chất ACID, mức cô lập, khoá và hiện tượng đọc bẩn/đọc lặp.",
+    "chapterId": "ch_db_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_db_textbook"
+    ],
+    "deckIds": [
+      "deck_db_sql"
+    ],
+    "weight": 1,
+    "tags": [
+      "ACID",
+      "Cô lập"
+    ]
+  },
+  {
+    "id": "cpt_db_index",
+    "slug": "db-index",
+    "courseId": "crs_db",
+    "courseName": "Cơ sở dữ liệu",
+    "courseShortName": "CSDL",
+    "name": "Chỉ mục và tối ưu truy vấn",
+    "nameEn": "Indexing and query tuning",
+    "description": "B-cây, index bao phủ, sargable và đọc kế hoạch thực thi.",
+    "chapterId": "ch_db_6",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_db_textbook",
+      "doc_my_yt_sql"
+    ],
+    "deckIds": [
+      "deck_db_index"
+    ],
+    "weight": 1,
+    "tags": [
+      "Chỉ mục",
+      "B-cây",
+      "Tối ưu"
+    ]
+  },
+  {
+    "id": "cpt_net_osi",
+    "slug": "net-osi",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Mô hình OSI và TCP/IP",
+    "nameEn": "OSI and TCP/IP models",
+    "description": "Bảy tầng OSI, bốn tầng TCP/IP và vai trò của từng tầng.",
+    "chapterId": "ch_net_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_net_textbook"
+    ],
+    "deckIds": [
+      "deck_net_tcp"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "OSI",
+      "TCP/IP"
+    ]
+  },
+  {
+    "id": "cpt_net_application",
+    "slug": "net-application",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Tầng ứng dụng (HTTP, DNS)",
+    "nameEn": "Application layer",
+    "description": "HTTP/HTTPS, DNS, SMTP, FTP và mô hình client - server.",
+    "chapterId": "ch_net_2",
+    "difficulty": "easy",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_net_textbook"
+    ],
+    "deckIds": [
+      "deck_net_tcp"
+    ],
+    "weight": 1,
+    "tags": [
+      "HTTP",
+      "DNS"
+    ]
+  },
+  {
+    "id": "cpt_net_transport",
+    "slug": "net-transport-tcp",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "TCP, UDP và điều khiển tắc nghẽn",
+    "nameEn": "TCP and UDP",
+    "description": "Bắt tay ba bước, cửa sổ trượt, truyền lại và so sánh với UDP.",
+    "chapterId": "ch_net_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_net_textbook"
+    ],
+    "deckIds": [
+      "deck_net_tcp"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "TCP",
+      "UDP"
+    ]
+  },
+  {
+    "id": "cpt_net_ip",
+    "slug": "net-ip-subnet",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Địa chỉ IP và chia mạng con",
+    "nameEn": "IP addressing and subnetting",
+    "description": "IPv4/IPv6, mặt nạ mạng, CIDR và tính số host dùng được.",
+    "chapterId": "ch_net_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_net_textbook",
+      "doc_net_slide_routing"
+    ],
+    "deckIds": [
+      "deck_net_tcp"
+    ],
+    "weight": 1,
+    "tags": [
+      "IPv4",
+      "Subnetting"
+    ]
+  },
+  {
+    "id": "cpt_net_routing",
+    "slug": "net-routing",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Định tuyến",
+    "nameEn": "Routing",
+    "description": "Thuật toán định tuyến, OSPF, BGP, bảng định tuyến và NAT.",
+    "chapterId": "ch_net_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_net_textbook",
+      "doc_net_slide_routing"
+    ],
+    "deckIds": [
+      "deck_net_tcp"
+    ],
+    "weight": 1,
+    "tags": [
+      "Định tuyến",
+      "OSPF"
+    ]
+  },
+  {
+    "id": "cpt_net_link",
+    "slug": "net-link-ethernet",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Tầng liên kết và Ethernet",
+    "nameEn": "Link layer and Ethernet",
+    "description": "Khung Ethernet, ARP, chuyển mạch, VLAN và phát hiện lỗi.",
+    "chapterId": "ch_net_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_net_textbook",
+      "doc_com_net_lab"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Ethernet",
+      "ARP",
+      "VLAN"
+    ]
+  },
+  {
+    "id": "cpt_net_wireless",
+    "slug": "net-wireless",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "Mạng không dây",
+    "nameEn": "Wireless networks",
+    "description": "Wi-Fi 802.11, đa truy cập, roaming và các vấn đề nhiễu.",
+    "chapterId": "ch_net_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_net_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Wi-Fi",
+      "802.11"
+    ]
+  },
+  {
+    "id": "cpt_net_security",
+    "slug": "net-security",
+    "courseId": "crs_net",
+    "courseName": "Mạng máy tính",
+    "courseShortName": "Mạng MT",
+    "name": "An toàn mạng",
+    "nameEn": "Network security",
+    "description": "TLS, tường lửa, phát hiện xâm nhập và các dạng tấn công phổ biến.",
+    "chapterId": "ch_net_6",
+    "difficulty": "hard",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_net_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "TLS",
+      "Tường lửa"
+    ]
+  },
+  {
+    "id": "cpt_os_process",
+    "slug": "os-process",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Tiến trình và lời gọi hệ thống",
+    "nameEn": "Processes and system calls",
+    "description": "Khối điều khiển tiến trình, trạng thái, chuyển ngữ cảnh và fork.",
+    "chapterId": "ch_os_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_os_textbook"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Tiến trình",
+      "fork"
+    ]
+  },
+  {
+    "id": "cpt_os_thread",
+    "slug": "os-thread",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Luồng (thread)",
+    "nameEn": "Threads",
+    "description": "Luồng so với tiến trình, mô hình đa luồng và chia sẻ tài nguyên.",
+    "chapterId": "ch_os_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_os_textbook",
+      "doc_my_ppt_os"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1,
+    "tags": [
+      "Luồng",
+      "Đa luồng"
+    ]
+  },
+  {
+    "id": "cpt_os_scheduling",
+    "slug": "os-scheduling",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Định thời CPU",
+    "nameEn": "CPU scheduling",
+    "description": "FCFS, SJF, Round Robin, độ ưu tiên, thời gian chờ và đói tiến trình.",
+    "chapterId": "ch_os_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_os_textbook",
+      "doc_com_os_summary"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1.3,
+    "tags": [
+      "Định thời",
+      "Round Robin"
+    ]
+  },
+  {
+    "id": "cpt_os_sync",
+    "slug": "os-sync",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Đồng bộ hoá tiến trình",
+    "nameEn": "Process synchronization",
+    "description": "Vùng tranh chấp, semaphore, monitor và bài toán kinh điển.",
+    "chapterId": "ch_os_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_os_textbook"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Semaphore",
+      "Đồng bộ"
+    ]
+  },
+  {
+    "id": "cpt_os_deadlock",
+    "slug": "os-deadlock",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Bế tắc (deadlock)",
+    "nameEn": "Deadlock",
+    "description": "Bốn điều kiện cần, đồ thị cấp phát tài nguyên, phòng tránh và phát hiện.",
+    "chapterId": "ch_os_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_os_textbook"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1,
+    "tags": [
+      "Bế tắc",
+      "Banker"
+    ]
+  },
+  {
+    "id": "cpt_os_memory",
+    "slug": "os-memory",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Quản lý bộ nhớ",
+    "nameEn": "Memory management",
+    "description": "Cấp phát liên tục, phân trang, phân đoạn và thay thế trang.",
+    "chapterId": "ch_os_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_os_textbook",
+      "doc_com_os_summary"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Phân trang",
+      "Bộ nhớ"
+    ]
+  },
+  {
+    "id": "cpt_os_virtual_memory",
+    "slug": "os-virtual-memory",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Bộ nhớ ảo",
+    "nameEn": "Virtual memory",
+    "description": "Page fault, thuật toán thay thế trang (LRU, FIFO) và thrashing.",
+    "chapterId": "ch_os_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_os_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Bộ nhớ ảo",
+      "LRU"
+    ]
+  },
+  {
+    "id": "cpt_os_filesystem",
+    "slug": "os-filesystem",
+    "courseId": "crs_os",
+    "courseName": "Hệ điều hành",
+    "courseShortName": "HĐH",
+    "name": "Hệ thống tập tin và nhập xuất",
+    "nameEn": "File systems and I/O",
+    "description": "inode, FAT, lập lịch đĩa và bộ đệm nhập xuất.",
+    "chapterId": "ch_os_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_os_textbook",
+      "doc_my_ppt_os"
+    ],
+    "deckIds": [
+      "deck_os_process"
+    ],
+    "weight": 1,
+    "tags": [
+      "inode",
+      "Lập lịch đĩa"
+    ]
+  },
+  {
+    "id": "cpt_c_syntax",
+    "slug": "c-syntax",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Cú pháp C cơ bản",
+    "nameEn": "C syntax basics",
+    "description": "Kiểu dữ liệu, toán tử, luồng điều khiển và biên dịch chương trình C.",
+    "chapterId": "ch_c_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.3,
+    "tags": [
+      "C",
+      "Cú pháp"
+    ]
+  },
+  {
+    "id": "cpt_c_function",
+    "slug": "c-function",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Hàm và đệ quy",
+    "nameEn": "Functions and recursion",
+    "description": "Khai báo hàm, phạm vi biến, truyền tham số theo giá trị và đệ quy.",
+    "chapterId": "ch_c_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Hàm",
+      "Đệ quy"
+    ]
+  },
+  {
+    "id": "cpt_c_array_string",
+    "slug": "c-array-string",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Mảng và chuỗi",
+    "nameEn": "Arrays and strings",
+    "description": "Mảng một/hai chiều, chuỗi kết thúc bằng ký tự null và các hàm thư viện.",
+    "chapterId": "ch_c_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Mảng",
+      "Chuỗi"
+    ]
+  },
+  {
+    "id": "cpt_c_pointer",
+    "slug": "c-pointer",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Con trỏ",
+    "nameEn": "Pointers",
+    "description": "Quan hệ mảng - con trỏ, số học con trỏ, con trỏ hàm và lỗi truy cập.",
+    "chapterId": "ch_c_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.5,
+    "tags": [
+      "Con trỏ",
+      "Bộ nhớ"
+    ]
+  },
+  {
+    "id": "cpt_c_struct",
+    "slug": "c-struct",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Struct và union",
+    "nameEn": "Structs and unions",
+    "description": "Kiểu dữ liệu tự định nghĩa, căn lề bộ nhớ, typedef và mảng struct.",
+    "chapterId": "ch_c_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Struct",
+      "typedef"
+    ]
+  },
+  {
+    "id": "cpt_c_malloc",
+    "slug": "c-malloc",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Cấp phát động",
+    "nameEn": "Dynamic allocation",
+    "description": "malloc/calloc/realloc/free, rò rỉ bộ nhớ và con trỏ treo.",
+    "chapterId": "ch_c_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.3,
+    "tags": [
+      "malloc",
+      "Rò rỉ bộ nhớ"
+    ]
+  },
+  {
+    "id": "cpt_c_file",
+    "slug": "c-file-io",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Tệp và tiền xử lý",
+    "nameEn": "File I/O and preprocessor",
+    "description": "Đọc ghi tệp văn bản/nhị phân, macro, biên dịch nhiều tệp.",
+    "chapterId": "ch_c_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Tệp",
+      "Macro"
+    ]
+  },
+  {
+    "id": "cpt_c_debug",
+    "slug": "c-debug",
+    "courseId": "crs_c",
+    "courseName": "Lập trình C",
+    "courseShortName": "Lập trình C",
+    "name": "Gỡ lỗi và kỹ thuật tốt",
+    "nameEn": "Debugging and good practices",
+    "description": "GDB, valgrind, kiểm tra bộ nhớ và phong cách mã C.",
+    "chapterId": "ch_c_6",
+    "difficulty": "medium",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_c_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "GDB",
+      "valgrind"
+    ]
+  },
+  {
+    "id": "cpt_java_class",
+    "slug": "java-class",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Lớp và đối tượng",
+    "nameEn": "Classes and objects",
+    "description": "Thuộc tính, phương thức, constructor, đóng gói và từ khoá static.",
+    "chapterId": "ch_java_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.3,
+    "tags": [
+      "OOP",
+      "Đóng gói"
+    ]
+  },
+  {
+    "id": "cpt_java_inheritance",
+    "slug": "java-inheritance",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Kế thừa",
+    "nameEn": "Inheritance",
+    "description": "Kế thừa, super, lớp trừu tượng và thứ tự khởi tạo đối tượng.",
+    "chapterId": "ch_java_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_java_textbook",
+      "doc_my_pdf_java_oop"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Kế thừa",
+      "abstract"
+    ]
+  },
+  {
+    "id": "cpt_java_polymorphism",
+    "slug": "java-polymorphism",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Đa hình",
+    "nameEn": "Polymorphism",
+    "description": "Ghi đè, nạp chồng, liên kết động và ép kiểu.",
+    "chapterId": "ch_java_2",
+    "difficulty": "hard",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_java_textbook",
+      "doc_my_pdf_java_oop"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Đa hình",
+      "Ghi đè"
+    ]
+  },
+  {
+    "id": "cpt_java_interface",
+    "slug": "java-interface",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Giao diện và lớp trừu tượng",
+    "nameEn": "Interfaces and abstract classes",
+    "description": "interface, default method, so sánh với abstract class và đa kế thừa hành vi.",
+    "chapterId": "ch_java_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "interface",
+      "Trừu tượng"
+    ]
+  },
+  {
+    "id": "cpt_java_collection",
+    "slug": "java-collection",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Collection và Generic",
+    "nameEn": "Collections and generics",
+    "description": "List, Set, Map, iterator, generic và so sánh đối tượng (Comparable/Comparator).",
+    "chapterId": "ch_java_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [
+      "deck_dsa_core"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Collection",
+      "Generic"
+    ]
+  },
+  {
+    "id": "cpt_java_exception",
+    "slug": "java-exception",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Xử lý ngoại lệ",
+    "nameEn": "Exception handling",
+    "description": "try-catch-finally, ngoại lệ kiểm tra/không kiểm tra và ngoại lệ tuỳ biến.",
+    "chapterId": "ch_java_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Ngoại lệ",
+      "try-catch"
+    ]
+  },
+  {
+    "id": "cpt_java_io",
+    "slug": "java-io",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Nhập xuất và tuần tự hoá",
+    "nameEn": "Java I/O and serialization",
+    "description": "Luồng byte/ký tự, buffer, tệp nhị phân và tuần tự hoá đối tượng.",
+    "chapterId": "ch_java_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "I/O",
+      "Serialization"
+    ]
+  },
+  {
+    "id": "cpt_java_thread",
+    "slug": "java-thread",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "Đa luồng trong Java",
+    "nameEn": "Java multithreading",
+    "description": "Thread, Runnable, đồng bộ hoá, ExecutorService và an toàn luồng.",
+    "chapterId": "ch_java_5",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Thread",
+      "Executor"
+    ]
+  },
+  {
+    "id": "cpt_java_jdbc",
+    "slug": "java-jdbc",
+    "courseId": "crs_java",
+    "courseName": "Lập trình hướng đối tượng (Java)",
+    "courseShortName": "OOP Java",
+    "name": "JDBC và mẫu thiết kế",
+    "nameEn": "JDBC and design patterns",
+    "description": "Kết nối cơ sở dữ liệu, PreparedStatement, DAO, Singleton và MVC.",
+    "chapterId": "ch_java_6",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_java_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "JDBC",
+      "DAO"
+    ]
+  },
+  {
+    "id": "cpt_web_html",
+    "slug": "web-html",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "HTML và cấu trúc trang",
+    "nameEn": "HTML and page structure",
+    "description": "Thẻ ngữ nghĩa, form, accessibility và SEO cơ bản.",
+    "chapterId": "ch_web_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.2,
+    "tags": [
+      "HTML",
+      "Accessibility"
+    ]
+  },
+  {
+    "id": "cpt_web_css",
+    "slug": "web-css",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "CSS và bố cục hiện đại",
+    "nameEn": "CSS and modern layout",
+    "description": "Flexbox, Grid, responsive, biến CSS và dark mode.",
+    "chapterId": "ch_web_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "CSS",
+      "Flexbox",
+      "Grid"
+    ]
+  },
+  {
+    "id": "cpt_web_js",
+    "slug": "web-javascript",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "JavaScript cơ bản",
+    "nameEn": "JavaScript basics",
+    "description": "Kiểu dữ liệu, hàm, closure, promise/async-await và fetch API.",
+    "chapterId": "ch_web_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1.4,
+    "tags": [
+      "JavaScript",
+      "Promise"
+    ]
+  },
+  {
+    "id": "cpt_web_dom",
+    "slug": "web-dom",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "DOM và sự kiện",
+    "nameEn": "DOM and events",
+    "description": "Truy vấn DOM, thao tác phần tử, uỷ quyền sự kiện và vòng đời trang.",
+    "chapterId": "ch_web_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "DOM",
+      "Sự kiện"
+    ]
+  },
+  {
+    "id": "cpt_web_react",
+    "slug": "web-react",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "React và thành phần",
+    "nameEn": "React components",
+    "description": "JSX, props, state, danh sách - khoá và luồng dữ liệu một chiều.",
+    "chapterId": "ch_web_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_web_textbook",
+      "doc_my_yt_react"
+    ],
+    "deckIds": [
+      "deck_web_shared_react"
+    ],
+    "weight": 1.3,
+    "tags": [
+      "React",
+      "JSX"
+    ]
+  },
+  {
+    "id": "cpt_web_hooks",
+    "slug": "web-react-hooks",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "React hooks",
+    "nameEn": "React hooks",
+    "description": "useState, useEffect, useMemo, useCallback, cleanup và bẫy phụ thuộc.",
+    "chapterId": "ch_web_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_my_yt_react",
+      "doc_web_textbook"
+    ],
+    "deckIds": [
+      "deck_web_shared_react"
+    ],
+    "weight": 1,
+    "tags": [
+      "Hooks",
+      "useEffect"
+    ]
+  },
+  {
+    "id": "cpt_web_rest_api",
+    "slug": "web-rest-api",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "REST API",
+    "nameEn": "REST API",
+    "description": "Thiết kế tài nguyên, mã trạng thái, versioning và tài liệu API.",
+    "chapterId": "ch_web_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "REST",
+      "HTTP"
+    ]
+  },
+  {
+    "id": "cpt_web_auth",
+    "slug": "web-auth",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "Xác thực và bảo mật web",
+    "nameEn": "Web authentication and security",
+    "description": "Session/cookie, JWT, CORS, XSS/CSRF và nguyên tắc tối thiểu quyền.",
+    "chapterId": "ch_web_5",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_web_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "JWT",
+      "CORS",
+      "Bảo mật"
+    ]
+  },
+  {
+    "id": "cpt_web_deploy",
+    "slug": "web-deploy",
+    "courseId": "crs_web",
+    "courseName": "Lập trình Web",
+    "courseShortName": "Web",
+    "name": "Triển khai và tối ưu",
+    "nameEn": "Deployment and optimization",
+    "description": "Build, CDN, caching, đo hiệu năng (Lighthouse) và CI/CD.",
+    "chapterId": "ch_web_6",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_my_video_mp4"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "CI/CD",
+      "Hiệu năng"
+    ]
+  },
+  {
+    "id": "cpt_py_syntax",
+    "slug": "py-syntax",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Cú pháp Python",
+    "nameEn": "Python syntax",
+    "description": "Biến, kiểu dữ liệu, điều kiện, vòng lặp, comprehension và hàm.",
+    "chapterId": "ch_py_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_py_textbook",
+      "doc_my_yt_python"
+    ],
+    "deckIds": [],
+    "weight": 1.2,
+    "tags": [
+      "Python",
+      "Comprehension"
+    ]
+  },
+  {
+    "id": "cpt_py_collections",
+    "slug": "py-collections",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Cấu trúc dữ liệu trong Python",
+    "nameEn": "Python data structures",
+    "description": "list, tuple, dict, set, slicing và độ phức tạp của từng phép toán.",
+    "chapterId": "ch_py_1",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_py_textbook",
+      "doc_my_yt_python"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "dict",
+      "list"
+    ]
+  },
+  {
+    "id": "cpt_py_module",
+    "slug": "py-module-file",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Module, tệp và ngoại lệ",
+    "nameEn": "Modules, files and exceptions",
+    "description": "Package, virtualenv, đọc ghi tệp, context manager và xử lý lỗi.",
+    "chapterId": "ch_py_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_py_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Module",
+      "Ngoại lệ"
+    ]
+  },
+  {
+    "id": "cpt_py_oop",
+    "slug": "py-oop",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Lập trình hướng đối tượng trong Python",
+    "nameEn": "OOP in Python",
+    "description": "class, kế thừa, dunder method, property và dataclass.",
+    "chapterId": "ch_py_3",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_py_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "class",
+      "dataclass"
+    ]
+  },
+  {
+    "id": "cpt_py_numpy",
+    "slug": "py-numpy",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "NumPy",
+    "nameEn": "NumPy",
+    "description": "Mảng nhiều chiều, vector hoá, broadcasting và phép toán ma trận.",
+    "chapterId": "ch_py_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_py_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "NumPy",
+      "Vector hoá"
+    ]
+  },
+  {
+    "id": "cpt_py_pandas",
+    "slug": "py-pandas",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "pandas",
+    "nameEn": "pandas",
+    "description": "DataFrame, Series, lọc, gom nhóm, nối bảng và làm sạch dữ liệu.",
+    "chapterId": "ch_py_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_py_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "pandas",
+      "DataFrame"
+    ]
+  },
+  {
+    "id": "cpt_py_visualization",
+    "slug": "py-visualization",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Trực quan hoá dữ liệu",
+    "nameEn": "Data visualization",
+    "description": "matplotlib, seaborn, chọn loại biểu đồ phù hợp và đọc biểu đồ.",
+    "chapterId": "ch_py_5",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_py_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "matplotlib",
+      "Biểu đồ"
+    ]
+  },
+  {
+    "id": "cpt_py_scripting",
+    "slug": "py-scripting",
+    "courseId": "crs_py",
+    "courseName": "Lập trình Python",
+    "courseShortName": "Python",
+    "name": "Tự động hoá và scripting",
+    "nameEn": "Automation scripting",
+    "description": "Gọi API, xử lý tệp hàng loạt, argparse và lập lịch tác vụ.",
+    "chapterId": "ch_py_5",
+    "difficulty": "medium",
+    "estimatedMinutes": 60,
+    "documentIds": [
+      "doc_my_yt_python"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Automation",
+      "CLI"
+    ]
+  },
+  {
+    "id": "cpt_ai_agents",
+    "slug": "ai-agents",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Tác tử và môi trường",
+    "nameEn": "Agents and environments",
+    "description": "Khái niệm tác tử, môi trường quan sát được, tính xác định và hàm hiệu dụng.",
+    "chapterId": "ch_ai_1",
+    "difficulty": "easy",
+    "estimatedMinutes": 50,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1,
+    "tags": [
+      "Tác tử",
+      "AI"
+    ]
+  },
+  {
+    "id": "cpt_ai_search",
+    "slug": "ai-search",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Tìm kiếm mù và có thông tin",
+    "nameEn": "Search algorithms",
+    "description": "Tìm kiếm theo chiều rộng/sâu, chi phí đồng nhất và tìm kiếm A*.",
+    "chapterId": "ch_ai_2",
+    "difficulty": "medium",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "A*",
+      "Heuristic"
+    ]
+  },
+  {
+    "id": "cpt_ai_logic",
+    "slug": "ai-logic",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Logic và biểu diễn tri thức",
+    "nameEn": "Logic and knowledge representation",
+    "description": "Logic mệnh đề, logic vị từ, suy diễn và hợp giải.",
+    "chapterId": "ch_ai_3",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Logic",
+      "Suy diễn"
+    ]
+  },
+  {
+    "id": "cpt_ai_ml",
+    "slug": "ai-ml-supervised",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Học có giám sát",
+    "nameEn": "Supervised learning",
+    "description": "Hồi quy, phân loại, cây quyết định, SVM và quy trình huấn luyện.",
+    "chapterId": "ch_ai_4",
+    "difficulty": "hard",
+    "estimatedMinutes": 100,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1.4,
+    "tags": [
+      "Học máy",
+      "Phân loại"
+    ]
+  },
+  {
+    "id": "cpt_ai_eval",
+    "slug": "ai-model-eval",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Đánh giá mô hình",
+    "nameEn": "Model evaluation",
+    "description": "Chia tập dữ liệu, kiểm định chéo, precision/recall/F1 và overfitting.",
+    "chapterId": "ch_ai_4",
+    "difficulty": "medium",
+    "estimatedMinutes": 70,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1.2,
+    "tags": [
+      "Overfitting",
+      "F1"
+    ]
+  },
+  {
+    "id": "cpt_ai_neural",
+    "slug": "ai-neural-net",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Mạng nơ-ron và học sâu",
+    "nameEn": "Neural networks and deep learning",
+    "description": "Perceptron, hàm kích hoạt, lan truyền ngược, CNN và điều chỉnh siêu tham số.",
+    "chapterId": "ch_ai_5",
+    "difficulty": "hard",
+    "estimatedMinutes": 110,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [],
+    "weight": 1,
+    "tags": [
+      "Nơ-ron",
+      "Backprop"
+    ]
+  },
+  {
+    "id": "cpt_ai_nlp",
+    "slug": "ai-nlp",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Xử lý ngôn ngữ tự nhiên",
+    "nameEn": "Natural language processing",
+    "description": "Biểu diễn văn bản, mô hình ngôn ngữ, embedding và đạo đức AI.",
+    "chapterId": "ch_ai_6",
+    "difficulty": "hard",
+    "estimatedMinutes": 80,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1,
+    "tags": [
+      "NLP",
+      "Embedding"
+    ]
+  },
+  {
+    "id": "cpt_ai_llm",
+    "slug": "ai-llm",
+    "courseId": "crs_ai",
+    "courseName": "Trí tuệ nhân tạo",
+    "courseShortName": "AI",
+    "name": "Mô hình ngôn ngữ lớn & GenAI",
+    "nameEn": "Large language models & GenAI",
+    "description": "Kiến trúc Transformer, Prompt Engineering, RAG và Fine-tuning trong AI tạo sinh.",
+    "chapterId": "ch_ai_6",
+    "difficulty": "hard",
+    "estimatedMinutes": 90,
+    "documentIds": [
+      "doc_ai_textbook"
+    ],
+    "deckIds": [
+      "deck_ai_shared_ml"
+    ],
+    "weight": 1,
+    "tags": [
+      "LLM",
+      "Transformer",
+      "GenAI"
+    ]
+  }
+]

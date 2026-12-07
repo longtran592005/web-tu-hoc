@@ -1,0 +1,11 @@
+[
+  {
+    "role": "admin",
+    "code": "AD0001",
+    "fullName": "Lê Quốc Bảo",
+    "email": "admin@alh.edu.vn",
+    "phone": null,
+    "adminLevel": "super",
+    "permissions": ["all"]
+  }
+]

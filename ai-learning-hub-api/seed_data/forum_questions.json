@@ -1,0 +1,452 @@
+[
+  {
+    "id": "q_01",
+    "authorCode": "2500342",
+    "courseId": "crs_c",
+    "title": "Con trỏ trong C dùng để làm gì?",
+    "content": "Em đọc slide vẫn chưa hình dung con trỏ khác biến thường chỗ nào. Ai cho em một ví dụ với mảng động là em hiểu ngay ạ.",
+    "tags": [
+      "con-tro"
+    ],
+    "viewCount": 312,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-03T02:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_02",
+    "authorCode": "2400158",
+    "courseId": "crs_algo_adv",
+    "title": "Viết thủ tục Quick sort đếm cặp nghịch thế",
+    "content": "Bài tập đếm cặp nghịch thế dùng partition hoạt động đúng khi mảng có phần tử trùng không ạ?",
+    "tags": [
+      "sap-xep"
+    ],
+    "viewCount": 540,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-06T13:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_03",
+    "authorCode": "2600091",
+    "courseId": "crs_db",
+    "title": "Làm sao bỏ qua từ khoá LIKE có chứa dấu %?",
+    "content": "Truy vấn tìm chuỗi \"%\" bị hiểu là wildcard thay vì ký tự thật. Em đã thử ESCAPE nhưng vẫn sai kết quả.",
+    "tags": [
+      "sql"
+    ],
+    "viewCount": 205,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-07T07:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_04",
+    "authorCode": "2500219",
+    "courseId": "crs_java",
+    "title": "Đa hình Java: @Override hoạt động thế nào?",
+    "content": "Nếu không ghi @Override thì lỗi gì xảy ra khi anh em rename method? Câu hỏi ôn giữa kỳ ạ.",
+    "tags": [
+      "oop"
+    ],
+    "viewCount": 388,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-08T04:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_05",
+    "authorCode": "2500288",
+    "courseId": "crs_web",
+    "title": "fetch lỗi CORS khi gọi API nội bộ",
+    "content": "Em gọi API trường chạy trên localhost:5000 mà bị chặn CORS. Cách cấu hình header đúng là gì?",
+    "tags": [
+      "web"
+    ],
+    "viewCount": 260,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-09T09:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_06",
+    "authorCode": "2400611",
+    "courseId": "crs_os",
+    "title": "Deadlock: 4 điều kiện để xảy ra?",
+    "content": "Slide ghi được 4 điều kiện nhưng ví dụ lớp em nắm chưa chặt. Ai giải thích ngắn gọn giúp em với ạ.",
+    "tags": [
+      "he-dieu-hanh"
+    ],
+    "viewCount": 277,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-10T03:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_07",
+    "authorCode": "2600338",
+    "courseId": "crs_py",
+    "title": "Pandas xử lý NaN khi nhóm dữ liệu",
+    "content": "Khi groupby em muốn giữ các hàng NaN thay vì drop. Có tham số nào làm được không?",
+    "tags": [
+      "python"
+    ],
+    "viewCount": 154,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-11T14:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_08",
+    "authorCode": "2400523",
+    "courseId": "crs_ai",
+    "title": "Chọn mô hình nào cho dữ liệu thiểu số?",
+    "content": "Bộ dữ liệu lớp 1 chiếm 4%. SMOTETomek hay class_weight cho cây quyết định cho kết quả tốt hơn?",
+    "tags": [
+      "ai"
+    ],
+    "viewCount": 610,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-12T08:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_09",
+    "authorCode": "2300273",
+    "courseId": "crs_c",
+    "title": "Cấp phát mảng động bị leak ở char **",
+    "content": "Code của em giải phóng từng char* rồi free con trỏ mảng mà valgrind vẫn báo leak. Cho em hỏi ý nghĩa lỗi vẫn còn ạ.",
+    "tags": [
+      "con-tro"
+    ],
+    "viewCount": 141,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-12T02:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_10",
+    "authorCode": "2600310",
+    "courseId": "crs_dsa",
+    "title": "Sắp xếp theo mức độ ưu tiên đứng trước",
+    "content": "Heap hay quickselect có phù hợp variant \"chỉ sắp k phần tử lớn nhất\"?",
+    "tags": [
+      "sap-xep"
+    ],
+    "viewCount": 190,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-13T15:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_11",
+    "authorCode": "2300273",
+    "courseId": "crs_db",
+    "title": "Chuẩn hoá 3NF: bảng nào gây trùng lặp?",
+    "content": "Bài tập tách bảng trong slide CSDL: em chia theo 3NF nhưng vẫn còn một bảng trùng lặp dữ liệu. Đó là bảng nào ạ?",
+    "tags": [
+      "sql"
+    ],
+    "viewCount": 230,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-13T01:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_12",
+    "authorCode": "2500288",
+    "courseId": "crs_web",
+    "title": "Giao thức HTTP: PUT và PATCH khác nhau thế nào?",
+    "content": "Em thấy PATCH chỉ đổi một trường còn PUT cản cả object. Sự khác biệt về an toàn/idempotent thế nào?",
+    "tags": [
+      "web"
+    ],
+    "viewCount": 120,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-14T12:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_13",
+    "authorCode": "2300684",
+    "courseId": "crs_c",
+    "title": "Swap bằng XOR có lợi gì không?",
+    "content": "Thầy cô như hướng dẫn swap biến bằng bitwise tham thí mà theo em nguy hiểm?",
+    "tags": [
+      "con-tro"
+    ],
+    "viewCount": 96,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-14T16:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_14",
+    "authorCode": "2500342",
+    "courseId": "crs_dsa",
+    "title": "Cây AVL xoay đơn và kép khi nào?",
+    "content": "Em phân biệt LL, RR, LR, RL nhưng xoay kép vẫn áp dụng sai trên đề mẫu. Ai có mẹo nhớ không ạ?",
+    "tags": [
+      "sap-xep"
+    ],
+    "viewCount": 266,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-14T06:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_15",
+    "authorCode": "2300684",
+    "courseId": "crs_dsa",
+    "title": "Mua đề giữa kỳ uy tín lớp khác",
+    "content": "Ai cần đồ đề giữa kỳ CTDL&GT và giải chi tiết? Inbox nhanh nha.",
+    "tags": [
+      "sap-xep"
+    ],
+    "viewCount": 88,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-10-25T20:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_16",
+    "authorCode": "2600091",
+    "courseId": "crs_db",
+    "title": "Group by có WHERE hay HAVING?",
+    "content": "Sự khác biệt giữa WHERE và HAVING trong SQL, câu nào lọc trước?",
+    "tags": [
+      "sql"
+    ],
+    "viewCount": 421,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-10-28T03:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_17",
+    "authorCode": "2400158",
+    "courseId": "crs_web",
+    "title": "Phân trang nên làm phía client hay server?",
+    "content": "Pagination nên làm phía client hay server? Mỗi cách có điểm yếu gì ạ?",
+    "tags": [
+      "web"
+    ],
+    "viewCount": 336,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-10-29T13:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_18",
+    "authorCode": "2400611",
+    "courseId": "crs_os",
+    "title": "Tiến trình zombie có lệ tài nguyên không?",
+    "content": "Zombie dừng ở Z nhưng còn giữ bảng mô tả tiến trình đúng không?",
+    "tags": [
+      "he-dieu-hanh"
+    ],
+    "viewCount": 198,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-10-30T08:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_19",
+    "authorCode": "2500219",
+    "courseId": "crs_java",
+    "title": "Kế thừa Java: Composition ưu trường hợp nào?",
+    "content": "Hiệu ứng \"is-a\" so \"has-a\" khi cấu trúc một đồ án chấm điểm tự động?",
+    "tags": [
+      "oop"
+    ],
+    "viewCount": 350,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-10-31T04:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_20",
+    "authorCode": "2600338",
+    "courseId": "crs_py",
+    "title": "Matplotlib không hiện biểu đồ trên notebook mới",
+    "content": "Có cần %matplotlib inline trên phiên bản jupyter hiện tại nữa không?",
+    "tags": [
+      "python"
+    ],
+    "viewCount": 132,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-01T15:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_21",
+    "authorCode": "2400523",
+    "courseId": "crs_db",
+    "title": "Chọn data model nào cho vài trăm triệu hàng?",
+    "content": "Phân cụm bảng theo tháng có phải là xong chuyện phân đoạn đang cần ạ?",
+    "tags": [
+      "sql"
+    ],
+    "viewCount": 480,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-02T02:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_22",
+    "authorCode": "2400776",
+    "courseId": "crs_ai",
+    "title": "Chấm điểm mô hình khi dữ liệu mất cân bằng",
+    "content": "F1 macro hay Precision/Recall riêng phù hợp hơn khi một lớp chỉ chiếm 20 mẫu ạ?",
+    "tags": [
+      "ai"
+    ],
+    "viewCount": 402,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-03T07:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_23",
+    "authorCode": "2600310",
+    "courseId": "crs_c",
+    "title": "scanf đọc cả dòng có khoảng trắng?",
+    "content": "Có cách nào dùng scanf đọc luôn cả dòng có khoảng trắng không ạ?",
+    "tags": [
+      "con-tro"
+    ],
+    "viewCount": 118,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-04T01:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_24",
+    "authorCode": "2500342",
+    "courseId": "crs_dsa",
+    "title": "So sánh mảng và con trỏ trong C++",
+    "content": "Em phân biệt std::vector và pointer thô: khi nào nên dùng loại nào?",
+    "tags": [
+      "con-tro"
+    ],
+    "viewCount": 240,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-05T09:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_25",
+    "authorCode": "2500288",
+    "courseId": "crs_web",
+    "title": "các bước kết nối Nginx tới Node.js",
+    "content": "Cấu hình reverse proxy trên Nginx cho Node ạ. Chạy môi trường lab sẽ khó ra?",
+    "tags": [
+      "web"
+    ],
+    "viewCount": 175,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-06T12:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_26",
+    "authorCode": "2400611",
+    "courseId": "crs_os",
+    "title": "Scheduling: SRTF trên bảng thiết bị",
+    "content": "Bài tính waiting time trong slide HĐH em ra 4.6 nhưng đáp án là 4.2 — sai ở đâu ạ?",
+    "tags": [
+      "he-dieu-hanh"
+    ],
+    "viewCount": 264,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-07T05:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_27",
+    "authorCode": "2500219",
+    "courseId": "crs_java",
+    "title": "Class diagram có nên chứa hàm static?",
+    "content": "Có quy tắc nào để vẽ các hàm static trong sơ đồ lớp OOP không ạ?",
+    "tags": [
+      "oop"
+    ],
+    "viewCount": 160,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-08T10:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_28",
+    "authorCode": "2600338",
+    "courseId": "crs_py",
+    "title": "Cách cài đặt Python mà không phá hệ thống",
+    "content": "venv với conda nên chọn cái nào cho đồ án phân tích dữ liệu ạ?",
+    "tags": [
+      "python"
+    ],
+    "viewCount": 212,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-09T13:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_29",
+    "authorCode": "2400523",
+    "courseId": "crs_ai",
+    "title": "So sánh cây quyết định và k-NN",
+    "content": "Chọn cây quyết định hay k-NN cho dataset 200 hàng, 8 đặc trưng? Mẫu mô hình nào phù hợp hơn ạ?",
+    "tags": [
+      "ai"
+    ],
+    "viewCount": 309,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-10T07:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  },
+  {
+    "id": "q_30",
+    "authorCode": "2300273",
+    "courseId": "crs_dsa",
+    "title": "Duyệt cây nhị phân theo cấp dùng 1 hàng đợi",
+    "content": "DFS duyệt trước có dễ hơn BFS cho bài này không? Câu hỏi ôn thi cuối kỳ ạ.",
+    "tags": [
+      "sap-xep"
+    ],
+    "viewCount": 201,
+    "acceptedAnswerId": null,
+    "createdAt": "2026-11-11T03:00:00.000Z",
+    "isTeacherVerified": false,
+    "isSolved": false
+  }
+]

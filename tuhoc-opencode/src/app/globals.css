@@ -1,0 +1,475 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* highlight.js (theme github) dùng #d73a49 cho keyword — chỉ đạt 4.45:1 trên
+   nền code sáng. Dùng token destructive để đạt WCAG AA ở cả sáng/tối. */
+pre code .hljs-keyword,
+pre code .hljs-type,
+pre code .hljs-meta .hljs-keyword,
+pre code .hljs-meta .hljs-type {
+  color: hsl(var(--destructive));
+}
+
+pre code .hljs-comment,
+pre code .hljs-quote {
+  color: hsl(var(--muted-foreground));
+}
+
+pre code .hljs-built_in,
+pre code .hljs-literal,
+pre code .hljs-number {
+  color: hsl(var(--warning));
+}
+
+/* Sonner richColors tự đặt màu chữ success quá nhạt trên nền xanh nhạt. */
+[data-sonner-toast][data-type='success'] [data-title] {
+  color: hsl(var(--success));
+}
+
+[data-sonner-toast][data-type='error'] [data-title] {
+  color: hsl(var(--destructive));
+}
+
+[data-sonner-toast][data-type='warning'] [data-title] {
+  color: hsl(var(--warning-foreground));
+}
+
+[data-sonner-toast][data-type='info'] [data-title] {
+  color: hsl(var(--info));
+}
+
+/* github.css chỉ có bảng màu sáng; ở dark mode các token xanh đậm/violet đều
+   không đủ tương phản. Bổ sung bảng màu tối theo tinh thần github-dark. */
+.dark pre code .hljs-keyword,
+.dark pre code .hljs-type,
+.dark pre code .hljs-meta .hljs-keyword,
+.dark pre code .hljs-template-tag,
+.dark pre code .hljs-template-variable,
+.dark pre code .hljs-variable.language_ {
+  color: #ff7b72;
+}
+
+.dark pre code .hljs-title,
+.dark pre code .hljs-title.class_,
+.dark pre code .hljs-title.function_ {
+  color: #d2a8ff;
+}
+
+.dark pre code .hljs-string,
+.dark pre code .hljs-meta .hljs-string,
+.dark pre code .hljs-regexp {
+  color: #a5d6ff;
+}
+
+.dark pre code .hljs-built_in,
+.dark pre code .hljs-symbol,
+.dark pre code .hljs-literal,
+.dark pre code .hljs-number,
+.dark pre code .hljs-attr,
+.dark pre code .hljs-attribute,
+.dark pre code .hljs-operator,
+.dark pre code .hljs-variable,
+.dark pre code .hljs-meta {
+  color: #ffa657;
+}
+
+.dark pre code .hljs-comment,
+.dark pre code .hljs-code,
+.dark pre code .hljs-quote,
+.dark pre code .hljs-formula {
+  color: #b1bac4;
+}
+
+.dark pre code .hljs-name,
+.dark pre code .hljs-selector-tag,
+.dark pre code .hljs-selector-class,
+.dark pre code .hljs-selector-id,
+.dark pre code .hljs-selector-pseudo,
+.dark pre code .hljs-section {
+  color: #7ee787;
+}
+
+.dark pre code .hljs-bullet {
+  color: #f2cc60;
+}
+
+/* ============================================================
+   AI LEARNING HUB - HỆ THỐNG THIẾT KẾ (Design tokens)
+   Màu chủ đạo: xanh dương (blue) + tím nhẹ (violet)
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 220 40% 98%;
+    --foreground: 224 42% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 42% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 42% 12%;
+
+    --primary: 221 83% 51%;
+    --primary-foreground: 210 40% 99%;
+
+    --secondary: 220 30% 96%;
+    --secondary-foreground: 224 32% 24%;
+
+    --muted: 220 25% 96%;
+    --muted-foreground: 220 13% 38%;
+
+    --accent: 258 90% 96%;
+    --accent-foreground: 258 62% 42%;
+
+    --destructive: 0 72% 43%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 65% 26%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 28%;
+    --warning-foreground: 32 80% 16%;
+
+    --info: 199 90% 30%;
+    --info-foreground: 0 0% 100%;
+
+    --violet: 258 78% 58%;
+    --violet-foreground: 0 0% 100%;
+
+    --border: 220 22% 90%;
+    --input: 220 22% 90%;
+    --ring: 221 83% 51%;
+
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 224 32% 20%;
+    --sidebar-accent: 221 90% 96%;
+    --sidebar-accent-foreground: 221 72% 38%;
+    --sidebar-border: 220 22% 91%;
+
+    --shadow-color: 224 60% 22%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 258 78% 60%;
+    --chart-3: 173 70% 40%;
+    --chart-4: 32 92% 52%;
+    --chart-5: 340 75% 55%;
+
+    --heat-0: 220 22% 93%;
+    --heat-1: 221 80% 88%;
+    --heat-2: 221 80% 74%;
+    --heat-3: 221 80% 60%;
+    --heat-4: 224 76% 45%;
+
+    --radius: 0.9rem;
+
+    /* Bộ chữ dùng chung. Không nạp next/font/google để bản demo build được offline;
+       các biến này cho phép đổi font tập trung về sau. */
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  }
+
+  .dark {
+    --background: 224 42% 7%;
+    --foreground: 213 32% 95%;
+
+    --card: 224 34% 10%;
+    --card-foreground: 213 32% 95%;
+
+    --popover: 224 34% 10%;
+    --popover-foreground: 213 32% 95%;
+
+    --primary: 217 91% 68%;
+    --primary-foreground: 224 45% 9%;
+
+    --secondary: 223 24% 16%;
+    --secondary-foreground: 213 28% 92%;
+
+    --muted: 223 22% 16%;
+    --muted-foreground: 218 15% 66%;
+
+    --accent: 258 42% 20%;
+    --accent-foreground: 258 92% 88%;
+
+    --destructive: 0 74% 66%;
+    --destructive-foreground: 0 60% 10%;
+
+    --success: 152 52% 46%;
+    --success-foreground: 152 60% 8%;
+
+    --warning: 32 88% 58%;
+    --warning-foreground: 32 88% 74%;
+
+    --info: 199 85% 56%;
+    --info-foreground: 199 60% 8%;
+
+    --violet: 258 84% 70%;
+    --violet-foreground: 258 60% 10%;
+
+    --border: 223 20% 19%;
+    --input: 223 20% 22%;
+    --ring: 217 91% 60%;
+
+    --sidebar: 224 38% 9%;
+    --sidebar-foreground: 213 28% 88%;
+    --sidebar-accent: 221 42% 18%;
+    --sidebar-accent-foreground: 213 92% 90%;
+    --sidebar-border: 223 20% 16%;
+
+    --shadow-color: 0 0% 0%;
+
+    --chart-1: 217 91% 62%;
+    --chart-2: 258 84% 70%;
+    --chart-3: 173 62% 52%;
+    --chart-4: 32 90% 60%;
+    --chart-5: 340 78% 66%;
+
+    --heat-0: 223 20% 16%;
+    --heat-1: 221 55% 26%;
+    --heat-2: 221 70% 36%;
+    --heat-3: 221 78% 46%;
+    --heat-4: 217 90% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Nền gradient rất nhẹ cho toàn app (khác biệt giữa light/dark) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 8% -10%, hsl(var(--primary) / 0.1), transparent 60%),
+      radial-gradient(50rem 30rem at 100% 0%, hsl(258 90% 60% / 0.09), transparent 55%);
+  }
+
+  .dark body::before {
+    background:
+      radial-gradient(60rem 40rem at 6% -12%, hsl(var(--primary) / 0.16), transparent 60%),
+      radial-gradient(48rem 32rem at 100% 4%, hsl(258 90% 62% / 0.14), transparent 58%),
+      radial-gradient(40rem 30rem at 50% 120%, hsl(173 70% 50% / 0.07), transparent 60%);
+  }
+
+  /* Focus ring thống nhất - chuẩn truy cập bàn phím */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.24);
+  }
+
+  /* Thanh cuộn mảnh, hợp tông */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.3);
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@layer components {
+  .app-shell-grid {
+    @apply grid min-h-screen w-full;
+    grid-template-columns: var(--sidebar-width, 16rem) minmax(0, 1fr);
+    transition: grid-template-columns 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .glass-panel {
+    @apply border border-border/70 bg-card/85 backdrop-blur-xl;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-elevated;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary to-[hsl(258_85%_60%)] bg-clip-text text-transparent;
+  }
+
+  .surface-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .skeleton-shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .skeleton-shimmer::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background-image: linear-gradient(90deg, transparent, hsl(var(--background) / 0.6), transparent);
+  }
+
+  /* Markdown rendering (dùng cho chat AI, diễn đàn, đề bài, ghi chú) */
+  .markdown-body {
+    @apply text-sm leading-relaxed;
+  }
+
+  .markdown-body > * + * {
+    @apply mt-3;
+  }
+
+  .markdown-body h1 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  .markdown-body h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .markdown-body h3 {
+    @apply text-base font-semibold tracking-tight;
+  }
+
+  .markdown-body a {
+    @apply font-medium text-primary underline underline-offset-4 hover:opacity-80;
+  }
+
+  .markdown-body ul {
+    @apply list-disc space-y-1 pl-5;
+  }
+
+  .markdown-body ol {
+    @apply list-decimal space-y-1 pl-5;
+  }
+
+  .markdown-body blockquote {
+    @apply border-l-2 border-primary/50 bg-muted/60 py-1 pl-3 text-muted-foreground;
+  }
+
+  .markdown-body table {
+    @apply w-full border-collapse overflow-hidden rounded-lg border text-left text-xs;
+  }
+
+  .markdown-body th {
+    @apply bg-muted px-3 py-2 font-semibold;
+  }
+
+  .markdown-body td {
+    @apply border-t px-3 py-2 align-top;
+  }
+
+  .markdown-body code:not(pre code) {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.82em] text-[hsl(258_70%_45%)] dark:text-[hsl(258_90%_80%)];
+  }
+
+  .markdown-body pre {
+    @apply overflow-x-auto rounded-xl border bg-[hsl(224_42%_9%)] p-4 text-xs leading-relaxed text-slate-100;
+  }
+
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+
+  .markdown-body hr {
+    @apply border-border;
+  }
+
+  .markdown-body img {
+    @apply max-w-full rounded-lg border;
+  }
+}
+
+@layer utilities {
+  .animation-delay-150 {
+    animation-delay: 150ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .drag-none {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* Recharts: bỏ viền focus mặc định của SVG khi click */
+.recharts-wrapper svg:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* Tôn trọng lựa chọn giảm chuyển động của hệ điều hành và công tắc trong ứng dụng. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* In ấn: ẩn sidebar/topbar khi in báo cáo */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

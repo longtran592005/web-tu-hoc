@@ -1,0 +1,31 @@
+module_code: DATA-03
+module_title: BI & dashboard
+updated_at: '2026-11-27T04:03:07.633206+00:00'
+weeks_map:
+  1:
+  - unit_id: f05195e8-486a-45ff-9bee-b19a11fed002
+    video_id: g0m5sEHPU-s
+    title: How to Install Power BI
+    duration_seconds: 0
+    rationale: Video 'How to Install Power BI' giải thích cụ thể về nội dung làm quen
+      power bi và kết nối dữ liệu, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 16affddb-c257-4566-ba71-3ac53fec0c90
+    video_id: gP-AxNi6uxo
+    title: How to use Power Query in Power BI
+    duration_seconds: 0
+    rationale: Video 'How to use Power Query in Power BI' giải thích cụ thể về nội
+      dung biến đổi dữ liệu với power query etl, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 1c2f40fd-9768-479a-b81e-2f3e45bd71eb
+    video_id: 1CgG0t59WcM
+    title: How to setup a Star Schema Data Model in Power BI - Easy guide
+    duration_seconds: 542
+    rationale: Video 'How to setup a Star Schema Data Model in Power BI - Easy guide'
+      giải thích cụ thể về nội dung mô hình hóa dữ liệu quan hệ star schema, đáp ứng
+      đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary

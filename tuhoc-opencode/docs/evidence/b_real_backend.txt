@@ -1,0 +1,16 @@
+=== E2E REAL BACKEND CORE (2026-11-24 08:01:30) ===
+
+
+Running 8 tests using 1 worker
+
+  ok 1 [real-backend-auth] › e2e\real-backend.auth.setup.ts:17:5 › Admin: đăng nhập một lần và lưu phiên (storageState) cho nhóm ca admin (2.2s)
+  ok 2 [real-backend] › e2e\real-backend.spec.ts:31:7 › E2E Backend Thật (B1c.2): Auth, RBAC & Session Revocation › 1. Đăng ký tài khoản sinh viên mới (mã 2600xxx -> tự suy ra DH15-CNTT) (1.2s)
+  ok 3 [real-backend] › e2e\real-backend.spec.ts:55:7 › E2E Backend Thật (B1c.2): Auth, RBAC & Session Revocation › 2. Đăng nhập, đăng xuất và xác nhận thu hồi phiên (5.6s)
+  ok 4 [real-backend] › e2e\real-backend.spec.ts:76:7 › E2E Backend Thật (B1c.2): Auth, RBAC & Session Revocation › 3. Giảng viên truy cập /admin bị từ chối 403 (Forbidden) (957ms)
+  ok 5 [real-backend-admin] › e2e\real-backend.admin.spec.ts:15:7 › E2E Backend Thật (B1c.2): nhóm admin qua storageState › 4. Admin xem /admin/users và nhập CSV có 1 mã sai (1.2s)
+  ok 6 [real-backend-admin] › e2e\real-backend.admin.spec.ts:41:7 › E2E Backend Thật (B1c.2): nhóm admin qua storageState › 5. Admin khóa / mở khóa người dùng và đổi vai trò (ConfirmDialog) (1.5s)
+[real-backend] ca 6: /admin/audit hiển thị trong 0.42s
+  ok 7 [real-backend-admin] › e2e\real-backend.admin.spec.ts:77:7 › E2E Backend Thật (B1c.2): nhóm admin qua storageState › 6. Admin xem /admin/audit < 5s (không còn chờ rate-limit giữa các ca) (591ms)
+  ok 8 [real-backend-admin] › e2e\real-backend.admin.spec.ts:95:7 › E2E Backend Thật (B1c.2): nhóm admin qua storageState › 7. Giảng viên GV0219 chỉ thấy lớp được phân công so với GV0345 trên trang quản lý (618ms)
+
+  8 passed (17.5s)

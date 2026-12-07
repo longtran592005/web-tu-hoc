@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "doc_dsa_textbook",
+    "title": "Giáo trình Cấu trúc dữ liệu và Giải thuật",
+    "description": "Giáo trình chính thức của bộ môn, gồm 7 chương: phân tích độ phức tạp, danh sách liên kết, cây, bảng băm, đồ thị, sắp xếp tìm kiếm và quy hoạch động.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "GV0219",
+    "tags": [
+      {
+        "id": "tag_algo",
+        "name": "Thuật toán",
+        "slug": "thuat-toan",
+        "usageCount": 42
+      },
+      {
+        "id": "tag_dsa",
+        "name": "Cấu trúc dữ liệu",
+        "slug": "cau-truc-du-lieu",
+        "usageCount": 38
+      },
+      {
+        "id": "tag_complexity",
+        "name": "Độ phức tạp",
+        "slug": "do-phuc-tap",
+        "usageCount": 24
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 316,
+    "fileSizeBytes": 18452000,
+    "viewCount": 1284,
+    "createdAt": "2026-09-24T02:15:00.000Z",
+    "updatedAt": "2026-09-26T07:05:00.000Z"
+  },
+  {
+    "id": "doc_dsa_slide_graph",
+    "title": "Slide bài giảng - Chương 5: Đồ thị và thuật toán đồ thị",
+    "description": "Slide trình chiếu trên lớp, có ví dụ BFS, DFS, Dijkstra và cây khung nhỏ nhất trên đồ thị mẫu.",
+    "resourceType": "slide",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "GV0219",
+    "tags": [
+      {
+        "id": "tag_graph",
+        "name": "Đồ thị",
+        "slug": "do-thi",
+        "usageCount": 19
+      },
+      {
+        "id": "tag_slide",
+        "name": "Slide",
+        "slug": "slide",
+        "usageCount": 45
+      },
+      {
+        "id": "tag_algo",
+        "name": "Thuật toán",
+        "slug": "thuat-toan",
+        "usageCount": 42
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 64,
+    "fileSizeBytes": 9120000,
+    "viewCount": 742,
+    "createdAt": "2026-11-03T02:15:00.000Z",
+    "updatedAt": "2026-11-05T07:05:00.000Z"
+  },
+  {
+    "id": "doc_dsa_youtube_linkedlist",
+    "title": "Video bài giảng: Danh sách liên kết từ cơ bản đến nâng cao",
+    "description": "Video do giảng viên giới thiệu, trình bày danh sách liên kết đơn, đôi, vòng và so sánh với mảng động.",
+    "resourceType": "youtube",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "GV0219",
+    "tags": [
+      {
+        "id": "tag_dsa",
+        "name": "Cấu trúc dữ liệu",
+        "slug": "cau-truc-du-lieu",
+        "usageCount": 38
+      },
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      },
+      {
+        "id": "tag_algo",
+        "name": "Thuật toán",
+        "slug": "thuat-toan",
+        "usageCount": 42
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "reference",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_dsa_youtube_linkedlist.pdf",
+    "externalUrl": null,
+    "youtubeId": "8hly31xKli0",
+    "videoSource": "youtube",
+    "subtitleUrl": null,
+    "durationSeconds": 3126,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 986,
+    "createdAt": "2026-10-16T02:15:00.000Z",
+    "updatedAt": "2026-10-18T07:05:00.000Z"
+  },
+  {
+    "id": "doc_db_textbook",
+    "title": "Giáo trình Cơ sở dữ liệu - Bản 2026",
+    "description": "Nội dung mô hình quan hệ, đại số quan hệ, SQL nâng cao, chuẩn hoá, giao dịch và tối ưu truy vấn kèm bài tập.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_db",
+    "ownerId": "GV0219",
+    "tags": [
+      {
+        "id": "tag_sql",
+        "name": "SQL",
+        "slug": "sql",
+        "usageCount": 31
+      },
+      {
+        "id": "tag_normalization",
+        "name": "Chuẩn hoá",
+        "slug": "chuan-hoa",
+        "usageCount": 14
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 284,
+    "fileSizeBytes": 15840000,
+    "viewCount": 1402,
+    "createdAt": "2026-09-28T02:15:00.000Z",
+    "updatedAt": "2026-09-30T07:05:00.000Z"
+  },
+  {
+    "id": "doc_db_slide_sql",
+    "title": "Slide bài giảng - Chương 3: Ngôn ngữ SQL",
+    "description": "Tổng hợp câu lệnh truy vấn, JOIN, subquery, hàm cửa sổ và ví dụ trên lược đồ quản lý sinh viên.",
+    "resourceType": "slide",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_db",
+    "ownerId": "GV0219",
+    "tags": [
+      {
+        "id": "tag_sql",
+        "name": "SQL",
+        "slug": "sql",
+        "usageCount": 31
+      },
+      {
+        "id": "tag_slide",
+        "name": "Slide",
+        "slug": "slide",
+        "usageCount": 45
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 78,
+    "fileSizeBytes": 11240000,
+    "viewCount": 654,
+    "createdAt": "2026-10-26T02:15:00.000Z",
+    "updatedAt": "2026-10-28T07:05:00.000Z"
+  },
+  {
+    "id": "doc_net_textbook",
+    "title": "Giáo trình Mạng máy tính",
+    "description": "Kiến thức từ mô hình OSI đến định tuyến nâng cao, kèm bài tập subnetting và bắt gói tin.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_net",
+    "ownerId": "GV0410",
+    "tags": [
+      {
+        "id": "tag_tcpip",
+        "name": "TCP/IP",
+        "slug": "tcp-ip",
+        "usageCount": 17
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 268,
+    "fileSizeBytes": 14200000,
+    "viewCount": 902,
+    "createdAt": "2026-10-02T02:15:00.000Z",
+    "updatedAt": "2026-10-04T07:05:00.000Z"
+  },
+  {
+    "id": "doc_net_slide_routing",
+    "title": "Slide bài giảng - Chương 4: Định tuyến và địa chỉ IP",
+    "description": "Subnetting, CIDR, giao thức định tuyến OSPF, BGP và bài tập chia mạng.",
+    "resourceType": "slide",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_net",
+    "ownerId": "GV0410",
+    "tags": [
+      {
+        "id": "tag_tcpip",
+        "name": "TCP/IP",
+        "slug": "tcp-ip",
+        "usageCount": 17
+      },
+      {
+        "id": "tag_slide",
+        "name": "Slide",
+        "slug": "slide",
+        "usageCount": 45
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 58,
+    "fileSizeBytes": 8400000,
+    "viewCount": 431,
+    "createdAt": "2026-10-30T02:15:00.000Z",
+    "updatedAt": "2026-11-01T07:05:00.000Z"
+  },
+  {
+    "id": "doc_os_textbook",
+    "title": "Giáo trình Hệ điều hành",
+    "description": "Tiến trình, định thời, đồng bộ, bế tắc, bộ nhớ ảo và hệ thống tập tin với ví dụ trên Linux.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_os",
+    "ownerId": "GV0345",
+    "tags": [
+      {
+        "id": "tag_process",
+        "name": "Tiến trình",
+        "slug": "tien-trinh",
+        "usageCount": 16
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 256,
+    "fileSizeBytes": 13680000,
+    "viewCount": 688,
+    "createdAt": "2026-10-06T02:15:00.000Z",
+    "updatedAt": "2026-10-08T07:05:00.000Z"
+  },
+  {
+    "id": "doc_c_textbook",
+    "title": "Giáo trình Lập trình C và kỹ thuật gỡ lỗi",
+    "description": "Từ cú pháp cơ bản tới con trỏ, cấp phát động và kỹ thuật gỡ lỗi bằng GDB, valgrind.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_c",
+    "ownerId": "GV0345",
+    "tags": [
+      {
+        "id": "tag_pointer",
+        "name": "Con trỏ",
+        "slug": "con-tro",
+        "usageCount": 22
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 232,
+    "fileSizeBytes": 12500000,
+    "viewCount": 1024,
+    "createdAt": "2026-10-08T02:15:00.000Z",
+    "updatedAt": "2026-10-10T07:05:00.000Z"
+  },
+  {
+    "id": "doc_java_textbook",
+    "title": "Giáo trình Lập trình hướng đối tượng với Java",
+    "description": "Lớp, kế thừa, đa hình, collection, ngoại lệ, đa luồng, JDBC và mẫu thiết kế.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_java",
+    "ownerId": "GV0345",
+    "tags": [
+      {
+        "id": "tag_oop",
+        "name": "OOP",
+        "slug": "oop",
+        "usageCount": 27
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 244,
+    "fileSizeBytes": 13120000,
+    "viewCount": 942,
+    "createdAt": "2026-10-10T02:15:00.000Z",
+    "updatedAt": "2026-10-12T07:05:00.000Z"
+  },
+  {
+    "id": "doc_web_textbook",
+    "title": "Giáo trình Lập trình Web hiện đại",
+    "description": "HTML, CSS, JavaScript, React, REST API, xác thực, bảo mật và triển khai ứng dụng.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_web",
+    "ownerId": "GV0410",
+    "tags": [
+      {
+        "id": "tag_react",
+        "name": "React",
+        "slug": "react",
+        "usageCount": 25
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 288,
+    "fileSizeBytes": 16400000,
+    "viewCount": 1512,
+    "createdAt": "2026-10-12T02:15:00.000Z",
+    "updatedAt": "2026-10-14T07:05:00.000Z"
+  },
+  {
+    "id": "doc_ai_textbook",
+    "title": "Giáo trình Trí tuệ nhân tạo",
+    "description": "Tác tử, tìm kiếm, logic, học máy, mạng nơ-ron và các vấn đề đạo đức AI.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_ai",
+    "ownerId": "GV0522",
+    "tags": [
+      {
+        "id": "tag_ml",
+        "name": "Học máy",
+        "slug": "hoc-may",
+        "usageCount": 20
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 302,
+    "fileSizeBytes": 17900000,
+    "viewCount": 776,
+    "createdAt": "2026-10-18T02:15:00.000Z",
+    "updatedAt": "2026-10-20T07:05:00.000Z"
+  },
+  {
+    "id": "doc_py_textbook",
+    "title": "Giáo trình Lập trình Python cho phân tích dữ liệu",
+    "description": "Cú pháp, cấu trúc dữ liệu, NumPy, pandas, trực quan hoá và scripting tự động hoá.",
+    "resourceType": "pdf",
+    "scope": "school",
+    "status": "published",
+    "courseId": "crs_py",
+    "ownerId": "GV0522",
+    "tags": [
+      {
+        "id": "tag_ml",
+        "name": "Học máy",
+        "slug": "hoc-may",
+        "usageCount": 20
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "easy",
+    "officialLevel": "required",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 210,
+    "fileSizeBytes": 11200000,
+    "viewCount": 1186,
+    "createdAt": "2026-10-20T02:15:00.000Z",
+    "updatedAt": "2026-10-22T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_yt_sorting",
+    "title": "Thuật toán sắp xếp trực quan hoá đầy đủ (bubble, merge, quick, heap)",
+    "description": "Video trực quan hoá các thuật toán sắp xếp, xem để so sánh độ phức tạp thực nghiệm.",
+    "resourceType": "youtube",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_algo",
+        "name": "Thuật toán",
+        "slug": "thuat-toan",
+        "usageCount": 42
+      },
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "none",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_my_yt_sorting.pdf",
+    "externalUrl": null,
+    "youtubeId": "kPRA0W1kECg",
+    "videoSource": "youtube",
+    "subtitleUrl": null,
+    "durationSeconds": 2418,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 148,
+    "createdAt": "2026-11-06T02:15:00.000Z",
+    "updatedAt": "2026-11-08T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_yt_python",
+    "title": "Python cơ bản trong 4 giờ - tự học để làm đồ án dữ liệu",
+    "description": "Chuỗi bài học Python nền tảng, mình xem trước khi học pandas cho đồ án.",
+    "resourceType": "youtube",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_py",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "easy",
+    "officialLevel": "none",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_my_yt_python.pdf",
+    "externalUrl": null,
+    "youtubeId": "rfscVS0vtbw",
+    "videoSource": "youtube",
+    "subtitleUrl": null,
+    "durationSeconds": 4318,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 96,
+    "createdAt": "2026-11-01T02:15:00.000Z",
+    "updatedAt": "2026-11-03T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_yt_react",
+    "title": "React hooks từ A đến Z - làm nền cho đồ án Web",
+    "description": "Video mình tự thêm để học useEffect, useMemo, custom hook trước khi làm đồ án tốt nghiệp.",
+    "resourceType": "youtube",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_web",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_react",
+        "name": "React",
+        "slug": "react",
+        "usageCount": 25
+      },
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "none",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_my_yt_react.pdf",
+    "externalUrl": null,
+    "youtubeId": "bMknfKXIFA8",
+    "videoSource": "youtube",
+    "subtitleUrl": null,
+    "durationSeconds": 3642,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 64,
+    "createdAt": "2026-11-09T02:15:00.000Z",
+    "updatedAt": "2026-11-11T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_yt_sql",
+    "title": "SQL nâng cao: window function, index và tối ưu truy vấn",
+    "description": "Nội dung bổ trợ cho chương 3 và chương 6 của môn CSDL.",
+    "resourceType": "youtube",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_db",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_sql",
+        "name": "SQL",
+        "slug": "sql",
+        "usageCount": 31
+      },
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "none",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_my_yt_sql.pdf",
+    "externalUrl": null,
+    "youtubeId": "PkZNo7MFNFg",
+    "videoSource": "youtube",
+    "subtitleUrl": null,
+    "durationSeconds": 2964,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 42,
+    "createdAt": "2026-11-11T02:15:00.000Z",
+    "updatedAt": "2026-11-13T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_pdf_dsa_notes",
+    "title": "Ghi chú tổng hợp CTDL&GT - bản in của mình",
+    "description": "File PDF tổng hợp ghi chú tay về ngăn xếp, hàng đợi, cây nhị phân và các dạng bài tập hay gặp.",
+    "resourceType": "pdf",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_dsa",
+        "name": "Cấu trúc dữ liệu",
+        "slug": "cau-truc-du-lieu",
+        "usageCount": 38
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "none",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 42,
+    "fileSizeBytes": 3240000,
+    "viewCount": 38,
+    "createdAt": "2026-11-04T02:15:00.000Z",
+    "updatedAt": "2026-11-06T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_ppt_os",
+    "title": "Slide ôn thi Hệ điều hành (tổng hợp từ lớp)",
+    "description": "Mình gom lại slide của thầy và bổ sung ví dụ tính định thời CPU.",
+    "resourceType": "slide",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_os",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_process",
+        "name": "Tiến trình",
+        "slug": "tien-trinh",
+        "usageCount": 16
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "none",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 56,
+    "fileSizeBytes": 7840000,
+    "viewCount": 22,
+    "createdAt": "2026-11-10T02:15:00.000Z",
+    "updatedAt": "2026-11-12T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_pdf_java_oop",
+    "title": "Tóm tắt Lập trình hướng đối tượng (bản mình tự soạn)",
+    "description": "Bản tóm tắt 34 trang mình vừa tải lên, hệ thống đang trích xuất văn bản để tìm kiếm.",
+    "resourceType": "pdf",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_java",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_oop",
+        "name": "OOP",
+        "slug": "oop",
+        "usageCount": 27
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "none",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 34,
+    "fileSizeBytes": 3120000,
+    "viewCount": 1,
+    "createdAt": "2026-11-15T02:15:00.000Z",
+    "updatedAt": "2026-11-15T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_video_mp4",
+    "title": "Video bài giảng tự tải lên (mp4) - minh hoạ trình phát file",
+    "description": "Video mẫu định dạng mp4 dùng để minh hoạ trình phát video file, kèm phụ đề .vtt do mình tự tạo.",
+    "resourceType": "video",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_web",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_video",
+        "name": "Video",
+        "slug": "video",
+        "usageCount": 29
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "easy",
+    "officialLevel": "none",
+    "fileUrl": "/sample/video-bai-giang-mau.mp4",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": "file",
+    "subtitleUrl": "/sample/phu-de-bai-giang.vtt",
+    "durationSeconds": 10,
+    "pageCount": null,
+    "fileSizeBytes": 991017,
+    "viewCount": 17,
+    "createdAt": "2026-11-12T02:15:00.000Z",
+    "updatedAt": "2026-11-14T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_article_bigO",
+    "title": "Bài viết: Hiểu đúng về Big-O và cách phân tích trong phỏng vấn",
+    "description": "Bài viết mình lưu lại để ôn phần phân tích độ phức tạp trước kỳ thi giữa kỳ.",
+    "resourceType": "article",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_complexity",
+        "name": "Độ phức tạp",
+        "slug": "do-phuc-tap",
+        "usageCount": 24
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "easy",
+    "officialLevel": "none",
+    "fileUrl": "https://cdn.alh.edu.vn/documents/doc_my_article_bigO.pdf",
+    "externalUrl": "https://www.bigocheatsheet.com/",
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": null,
+    "fileSizeBytes": null,
+    "viewCount": 29,
+    "createdAt": "2026-11-08T02:15:00.000Z",
+    "updatedAt": "2026-11-10T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_note_normalization",
+    "title": "Ghi chú chuẩn hoá 1NF - BCNF kèm bài tập mẫu",
+    "description": "Tài liệu tự soạn, có 12 bài tập chuẩn hoá kèm lời giải để tự kiểm tra.",
+    "resourceType": "docx",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_db",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_normalization",
+        "name": "Chuẩn hoá",
+        "slug": "chuan-hoa",
+        "usageCount": 14
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "none",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 18,
+    "fileSizeBytes": 1120000,
+    "viewCount": 31,
+    "createdAt": "2026-11-07T02:15:00.000Z",
+    "updatedAt": "2026-11-09T07:05:00.000Z"
+  },
+  {
+    "id": "doc_my_community_graph",
+    "title": "Bộ bài tập đồ thị mình sưu tầm (đang chờ duyệt chia sẻ)",
+    "description": "Tổng hợp 35 bài tập đồ thị có lời giải, mình muốn chia sẻ cho cộng đồng cùng khoá.",
+    "resourceType": "pdf",
+    "scope": "personal",
+    "status": "published",
+    "courseId": "crs_dsa",
+    "ownerId": "2300273",
+    "tags": [
+      {
+        "id": "tag_graph",
+        "name": "Đồ thị",
+        "slug": "do-thi",
+        "usageCount": 19
+      },
+      {
+        "id": "tag_algo",
+        "name": "Thuật toán",
+        "slug": "thuat-toan",
+        "usageCount": 42
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "hard",
+    "officialLevel": "none",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 64,
+    "fileSizeBytes": 5600000,
+    "viewCount": 11,
+    "createdAt": "2026-11-13T02:15:00.000Z",
+    "updatedAt": "2026-11-15T07:05:00.000Z"
+  },
+  {
+    "id": "doc_com_os_summary",
+    "title": "Tóm tắt Hệ điều hành trong 30 trang (cộng đồng chia sẻ)",
+    "description": "Bản tóm tắt do sinh viên khoá trước chia sẻ, đã được giảng viên xác nhận nội dung.",
+    "resourceType": "pdf",
+    "scope": "community",
+    "status": "published",
+    "courseId": "crs_os",
+    "ownerId": "2300417",
+    "tags": [
+      {
+        "id": "tag_process",
+        "name": "Tiến trình",
+        "slug": "tien-trinh",
+        "usageCount": 16
+      },
+      {
+        "id": "tag_exam",
+        "name": "Ôn thi",
+        "slug": "on-thi",
+        "usageCount": 33
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "reference",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 30,
+    "fileSizeBytes": 2400000,
+    "viewCount": 512,
+    "createdAt": "2026-10-24T02:15:00.000Z",
+    "updatedAt": "2026-10-26T07:05:00.000Z"
+  },
+  {
+    "id": "doc_com_net_lab",
+    "title": "Hướng dẫn làm bài lab mạng với Cisco Packet Tracer",
+    "description": "Tài liệu cộng đồng: từng bước cấu hình VLAN, định tuyến tĩnh và kiểm tra kết nối.",
+    "resourceType": "pdf",
+    "scope": "community",
+    "status": "published",
+    "courseId": "crs_net",
+    "ownerId": "2300417",
+    "tags": [
+      {
+        "id": "tag_tcpip",
+        "name": "TCP/IP",
+        "slug": "tcp-ip",
+        "usageCount": 17
+      },
+      {
+        "id": "tag_personal",
+        "name": "Ghi chú cá nhân",
+        "slug": "ghi-chu-ca-nhan",
+        "usageCount": 12
+      }
+    ],
+    "difficulty": "medium",
+    "officialLevel": "optional",
+    "fileUrl": "/sample/tai-lieu-mau.pdf",
+    "externalUrl": null,
+    "youtubeId": null,
+    "videoSource": null,
+    "subtitleUrl": null,
+    "durationSeconds": null,
+    "pageCount": 24,
+    "fileSizeBytes": 3120000,
+    "viewCount": 288,
+    "createdAt": "2026-10-31T02:15:00.000Z",
+    "updatedAt": "2026-11-02T07:05:00.000Z"
+  }
+]

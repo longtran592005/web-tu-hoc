@@ -1,0 +1,31 @@
+module_code: FND-06
+module_title: Git, Linux & dòng lệnh
+updated_at: '2026-11-27T04:03:06.959777+00:00'
+weeks_map:
+  1:
+  - unit_id: 950b106a-d1fc-4b24-aa40-4f76240f32ad
+    video_id: Z56Jmr9Z34Q
+    title: 'Lecture 1: Course Overview + The Shell (2020)'
+    duration_seconds: 2897
+    rationale: 'Video ''Lecture 1: Course Overview + The Shell (2020)'' giải thích
+      cụ thể về nội dung lệnh linux và môi trường dòng lệnh, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.'
+    role: primary
+  2:
+  - unit_id: 637761f2-900d-4692-864b-6dae6d40f55d
+    video_id: kgII-YWo3Zw
+    title: 'Lecture 2: Shell Tools and Scripting (2020)'
+    duration_seconds: 2936
+    rationale: 'Video ''Lecture 2: Shell Tools and Scripting (2020)'' giải thích cụ
+      thể về nội dung quản lý tệp tin và tiến trình, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 23f03acc-1152-40a2-80dd-f2c5a37b2b0d
+    video_id: CckAlmHUsKA
+    title: '#2 Tạo Project với Github Tại Local và Remote'
+    duration_seconds: 0
+    rationale: Video '#2 Tạo Project với Github Tại Local và Remote' giải thích cụ
+      thể về nội dung kiểm soát phiên bản với git và github, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary

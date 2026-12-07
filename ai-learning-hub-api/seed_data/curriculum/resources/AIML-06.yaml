@@ -1,0 +1,40 @@
+module_code: AIML-06
+module_title: Thị giác máy tính
+updated_at: '2026-11-27T04:03:07.544223+00:00'
+weeks_map:
+  1:
+  - unit_id: 49acd818-0823-4198-81bf-90c5349a91e0
+    video_id: CJXIjApHYVs
+    title: How To Install OpenCV Win/Mac [0]
+    duration_seconds: 0
+    rationale: Video 'How To Install OpenCV Win/Mac [0]' giải thích cụ thể về nội
+      dung xử lý ảnh số cơ bản với opencv, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: cdde2333-4316-432d-accd-a0d5df749bd6
+    video_id: V2gmgkSqyi8
+    title: Facial Landmarks and Face Filter using OpenCV Python
+    duration_seconds: 2577
+    rationale: Video 'Facial Landmarks and Face Filter using OpenCV Python' giải thích
+      cụ thể về nội dung lọc không gian và phát hiện cạnh biên, đáp ứng đầy đủ các
+      yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 3bc4f6ed-6d31-4c5d-ad7b-6453433fb826
+    video_id: Tj4zEX_pdUg
+    title: Realtime Color Detection (Webcam) [8]
+    duration_seconds: 0
+    rationale: Video 'Realtime Color Detection (Webcam) [8]' giải thích cụ thể về
+      nội dung phát hiện vật thể với mô hình học sâu yolo, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: c6303806-a815-4bc7-8599-8c1dce359708
+    video_id: 1FJWXOO1SRI
+    title: Tracking Objects
+    duration_seconds: 0
+    rationale: Video 'Tracking Objects' giải thích cụ thể về nội dung phân đoạn ảnh
+      và theo dõi chuyển động, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ
+      năng thực hành của tuần 4.
+    role: primary

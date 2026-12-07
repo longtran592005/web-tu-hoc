@@ -1,0 +1,61 @@
+=== PHÂN TÍCH NGUYÊN NHÂN GỐC CURRICULUM-3 (ROOT CAUSE ANALYSIS) ===
+Thời gian: 2026-11-25 22:07:00 +07:00
+
+1. ĐƯỜNG CHẠY VÀ NGUYÊN NHÂN GỐC
+- Bước xác nhận Wizard Onboarding:
+  Tệp: tuhoc-opencode/src/components/features/curriculum/onboarding-wizard.tsx:181-195
+  Hàm: handleConfirmAndEnroll()
+  Endpoint được gọi: POST /api/v1/curriculum/enrollments
+  Request Payload:
+  {
+    "trackId": "trk_web",
+    "weeklyHours": 8,
+    "startDate": "2026-11-25",
+    "selfAssessmentLevel": "beginner",
+    "knownConcepts": ["HTML", "CSS"]
+  }
+  Response:
+  {
+    "success": true,
+    "data": {
+      "id": "31b26da1-2a13-4e4b-9f63-35f18c29188e",
+      "trackTitle": "Phát triển Web Fullstack",
+      "status": "active"
+    }
+  }
+  Sau khi kích hoạt xong, wizard gọi router.replace('/dashboard').
+
+- Trang /roadmap render:
+  Tệp: tuhoc-opencode/src/app/[locale]/(app)/roadmap/roadmap-page-client.tsx:20-34
+  Khi người dùng bấm vào mục "Lộ trình" từ thanh điều hướng (URL là /roadmap không kèm query param):
+  RoadmapPageClient gọi curriculumService.getMyOverallProgress() (/curriculum/me/progress).
+  Khi hasCurriculum chưa kịp load (undefined) hoặc bằng false, component render thẳng <RoadmapView /> cũ (Mốc 4).
+  Component <RoadmapView /> này tải danh sách lộ trình từ /roadmap/paths (bảng roadmap_paths cũ).
+  Nếu người dùng bấm "Tạo lộ trình" hoặc "Tạo lại lộ trình", nó gọi POST /roadmap/paths/generate hoặc POST /roadmap/paths/from-placement.
+  Tại backend app/services/roadmap.py:285-287:
+    title=f"Luyện trắc nghiệm: {c_title}"
+    duration_minutes=30
+    category="weakness_remedy"
+    reason="Bạn còn yếu ở khái niệm này (theo bài kiểm tra đầu vào hoặc trắc nghiệm gần đây)."
+  Kết quả sinh ra 17 mục trắc nghiệm "Bù điểm yếu" 30 phút.
+  Tại frontend tuhoc-opencode/src/components/features/roadmap/roadmap-view.tsx:435:
+    <Button>{t('tune')}</Button>
+    Do trong public/messages/vi/roadmap.json, "tune" là một đối tượng JSON ("tune": {"title": ...}) chứ không phải chuỗi, nên next-intl in nguyên khóa "roadmap.tune".
+    Và hiển thị nhãn "Luật thuần — miễn phí" (t('freeBadge')).
+
+2. VÌ SAO E2E 7/7 VẪN PASS
+- Ca 1: Kiểm tra sinh viên mới tự động chuyển hướng /onboarding (PASS).
+- Ca 2: Kiểm tra wizard 5 bước, chọn WEB, radar rút ngắn (PASS).
+- Ca 3: Kiểm tra chuyển tuần kèm ?from=roadmap và hoàn thành mục (PASS - chỉ bấm nút item đầu tiên mà không kiểm tra cấu trúc tuần).
+- Ca 4: Kiểm tra tab thứ hai AIML và huy hiệu học phần chung (PASS).
+- Ca 5: Kiểm tra chặn lộ trình thứ 3 (PASS).
+- Ca 6: Kiểm tra F5 giữ nguyên trạng thái (PASS).
+- Ca 7: Kiểm tra Giảng viên/Admin không bị chuyển hướng (PASS).
+-> Không có ca nào kiểm tra: (1) Tuần học phải có bài giảng và video TRƯỚC trắc nghiệm, (2) Tiêu đề tuần không chứa "Bạn còn yếu ở khái niệm này", (3) Nút "roadmap.tune" không bị lộ khóa dịch.
+
+3. GIẢI PHÁP TRIỂN KHAI TRONG CUR-3
+- Xây dựng endpoint chuẩn POST /curriculum/enrollments/{enrollment_id}/generate.
+- Trang /roadmap lấy CurriculumRoadmapView làm trục chính duy nhất.
+- Bộ sinh lộ trình cũ chuyển thành nút/chức năng phụ "Ôn lại điểm yếu" (tab phụ).
+- Sửa cấu trúc tuần theo quy tắc bắt buộc: HỌC (>=60%, bài giảng + video/tài liệu) TRƯỚC, ÔN TẬP (<=40%, flashcard + quiz 15-20p + code/lab) SAU.
+- Sửa khóa dịch t('tune.run') / t('tune.title') để triệt tiêu hoàn toàn chữ "roadmap.tune".

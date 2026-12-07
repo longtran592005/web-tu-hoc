@@ -1,0 +1,149 @@
+slug: kid-io-10-average-score
+title: Điểm trung bình ba môn học
+difficulty: easy
+topic_tags:
+- số-học
+- trung-bình-cộng
+- số-thực
+module_code: FND-09
+week_number: 1
+description: 'Kết thúc học kỳ, bạn Cúc nhận được điểm thi của ba môn Toán, Tiếng Việt
+  và Tiếng Anh lần lượt là a, b, c. Điểm trung bình được tính bằng tổng điểm ba môn
+  chia cho 3. Hãy giúp Cúc tính điểm trung bình và làm tròn đến 2 chữ số thập phân.
+
+
+  **Quy ước chính xác:**
+
+  - Tính `(a + b + c) / 3.0` và làm tròn 2 chữ số thập phân bằng `round(..., 2)`,
+  trả về kiểu `float`.
+
+
+  **Ví dụ biên:**
+
+  - Input: `a = 7.0, b = 8.0, c = 8.0` -> Output: `7.67` (`23 / 3 = 7.6666...`, làm
+  tròn 2 chữ số là `7.67`).'
+input_format: Một dòng chứa ba số thực hoặc nguyên a, b, c cách nhau một dấu cách.
+output_format: In ra điểm trung bình làm tròn đúng 2 chữ số thập phân.
+constraints: '- 0 <= a, b, c <= 10'
+hints:
+- Dùng (a + b + c) / 3 và định dạng in f'{avg:.2f}'.
+starter_code:
+  python: "def solve(a: float, b: float, c: float) -> float:\n    # Viết code của\
+    \ bạn ở đây\n    pass"
+reference_a: "def solve(a: float, b: float, c: float) -> float:\n    avg = (a + b\
+  \ + c) / 3.0\n    return round(avg, 2)\n"
+reference_b: "def solve(a: float, b: float, c: float) -> float:\n    return round(sum([a,\
+  \ b, c]) / 3, 2)\n"
+test_cases:
+- input: '8 9 10
+
+    '
+  is_sample: true
+  explanation: (8+9+10)/3 = 27/3 = 9.00
+  args_json:
+  - 8.0
+  - 9.0
+  - 10.0
+  expected_json: 9.0
+- input: '7.5 8.0 8.5
+
+    '
+  is_sample: true
+  explanation: (7.5+8.0+8.5)/3 = 24.0/3 = 8.00
+  args_json:
+  - 7.5
+  - 8.0
+  - 8.5
+  expected_json: 8.0
+- input: '7 8 8
+
+    '
+  is_sample: true
+  explanation: (7+8+8)/3 = 23/3 = 7.6666... làm tròn thành 7.67
+  args_json:
+  - 7.0
+  - 8.0
+  - 8.0
+  expected_json: 7.67
+- input: '10 10 10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10.0
+  - 10.0
+  - 10.0
+  expected_json: 10.0
+- input: '0 0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0.0
+  - 0.0
+  - 0.0
+  expected_json: 0.0
+- input: '5.5 6.25 7.75
+
+    '
+  is_hidden: true
+  args_json:
+  - 5.5
+  - 6.25
+  - 7.75
+  expected_json: 6.5
+- input: '9.25 9.5 9.75
+
+    '
+  is_hidden: true
+  args_json:
+  - 9.25
+  - 9.5
+  - 9.75
+  expected_json: 9.5
+- input: '6.0 7.0 8.0
+
+    '
+  is_hidden: true
+  args_json:
+  - 6.0
+  - 7.0
+  - 8.0
+  expected_json: 7.0
+- input: '1 2 4
+
+    '
+  is_hidden: true
+  args_json:
+  - 1.0
+  - 2.0
+  - 4.0
+  expected_json: 2.33
+- input: '8.2 8.4 8.6
+
+    '
+  is_hidden: true
+  args_json:
+  - 8.2
+  - 8.4
+  - 8.6
+  expected_json: 8.4
+- input: '9.8 9.9 10.0
+
+    '
+  is_hidden: true
+  args_json:
+  - 9.8
+  - 9.9
+  - 10.0
+  expected_json: 9.9
+function_name: solve
+params:
+- name: a
+  type: float
+- name: b
+  type: float
+- name: c
+  type: float
+return_type: float
+style: function

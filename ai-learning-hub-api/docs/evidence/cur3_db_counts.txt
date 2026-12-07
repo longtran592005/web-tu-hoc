@@ -1,0 +1,14 @@
+curriculum_tracks: 12
+curriculum_modules: 77
+curriculum_module_weeks: 327
+curriculum_week_items: 1385
+curriculum_content_sources: 327
+lecture_notes: 263
+documents: 283
+flashcard_decks: 148
+flashcards: 2306
+quiz_questions: 1858
+code_problems: 147
+code_test_cases: 862
+essay_assignments: 33
+curriculum_week_items_with_real_ref: 1385/1385

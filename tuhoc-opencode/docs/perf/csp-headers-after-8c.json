@@ -1,0 +1,76 @@
+[
+  {
+    "path": "/vi/login",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "csp": "default-src 'self'; script-src 'self' 'nonce-ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://ui-avatars.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data:; connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com http://localhost:8080; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "nonce": "ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm",
+    "htmlNonces": [
+      "ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm"
+    ],
+    "scriptSrc": "'self' 'nonce-ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='",
+    "hasUnsafeInline": false,
+    "hasUnsafeEval": false,
+    "hasWasmUnsafeEval": true,
+    "xNextCache": null,
+    "bodyBytes": 71904
+  },
+  {
+    "path": "/vi/dashboard",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "csp": "default-src 'self'; script-src 'self' 'nonce-YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://ui-avatars.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data:; connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com http://localhost:8080; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "nonce": "YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy",
+    "htmlNonces": [
+      "YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy"
+    ],
+    "scriptSrc": "'self' 'nonce-YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='",
+    "hasUnsafeInline": false,
+    "hasUnsafeEval": false,
+    "hasWasmUnsafeEval": true,
+    "xNextCache": null,
+    "bodyBytes": 73712
+  },
+  {
+    "path": "/offline.html",
+    "status": 200,
+    "contentType": "text/html; charset=UTF-8",
+    "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+    "nonce": null,
+    "htmlNonces": [],
+    "scriptSrc": "'self'",
+    "hasUnsafeInline": false,
+    "hasUnsafeEval": false,
+    "hasWasmUnsafeEval": false,
+    "xNextCache": null,
+    "bodyBytes": 2128
+  },
+  {
+    "path": "/offline.js",
+    "status": 200,
+    "contentType": "application/javascript; charset=UTF-8",
+    "csp": "(none)",
+    "nonce": null,
+    "htmlNonces": [],
+    "scriptSrc": "",
+    "hasUnsafeInline": false,
+    "hasUnsafeEval": false,
+    "hasWasmUnsafeEval": false,
+    "xNextCache": null,
+    "bodyBytes": 201
+  },
+  {
+    "path": "/icon.svg",
+    "status": 200,
+    "contentType": "image/svg+xml",
+    "csp": "(none)",
+    "nonce": null,
+    "htmlNonces": [],
+    "scriptSrc": "",
+    "hasUnsafeInline": false,
+    "hasUnsafeEval": false,
+    "hasWasmUnsafeEval": false,
+    "xNextCache": "HIT",
+    "bodyBytes": 1048
+  }
+]

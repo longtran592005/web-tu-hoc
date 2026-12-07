@@ -1,0 +1,162 @@
+module_code: IOT-01
+module_title: Điện tử số/analog căn bản
+updated_at: '2026-11-26T13:02:04.751419+00:00'
+resource_sets:
+- id: iot01-vs-1
+  kind: video_series
+  title: Arduino & Microcontroller Tutorials (IOT-01)
+  creator: Paul McWhorter
+  url: https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-Jk36446451L292L3F
+  language: en
+  level: beginner
+  is_default: true
+  quality_note: Bài giảng lập trình vi điều khiển, mạch điện tử và cảm biến chi tiết
+    nhất.
+  unit_count: 12
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Video bài giảng 1-3 giải thích trực quan chủ đề: Điện tử số/analog
+        căn bản - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Video bài giảng 4-6 giải thích trực quan chủ đề: Điện tử số/analog
+        căn bản - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Video bài giảng 7-9 giải thích trực quan chủ đề: Điện tử số/analog
+        căn bản - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Video bài giảng 10-12 giải thích trực quan chủ đề: Điện tử số/analog
+        căn bản - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: iot01-vs-2
+  kind: video_series
+  title: IoT & ESP32 Projects Course (IOT-01)
+  creator: DroneBot Workshop
+  url: https://www.youtube.com/playlist?list=PLbfaJ7A-mvdgD6U43_wO5yZgD5Q3Q5G9e
+  language: en
+  level: intermediate
+  is_default: false
+  quality_note: Xây dựng thiết bị kết nối IoT với ESP32, WiFi, Bluetooth và giao thức
+    MQTT.
+  unit_count: 12
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Chuỗi video thực hành 1-3 minh họa bài tập tuần 1: Điện tử số/analog
+        căn bản - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Chuỗi video thực hành 4-6 minh họa bài tập tuần 2: Điện tử số/analog
+        căn bản - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Chuỗi video thực hành 7-9 minh họa bài tập tuần 3: Điện tử số/analog
+        căn bản - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Chuỗi video thực hành 10-12 minh họa bài tập tuần 4: Điện tử số/analog
+        căn bản - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: iot01-tb-1
+  kind: textbook
+  title: Arduino Official Documentation & Tutorials (IOT-01)
+  creator: Arduino Team
+  url: https://docs.arduino.cc
+  language: en
+  level: beginner
+  is_default: true
+  quality_note: Tài liệu phần cứng, sơ đồ chân và thư viện chính thức của Arduino.
+  unit_count: 8
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Chương 1-2 trong tài liệu chính thức bao quát: Điện tử số/analog
+        căn bản - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Chương 3-4 trong tài liệu chính thức bao quát: Điện tử số/analog
+        căn bản - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Chương 5-6 trong tài liệu chính thức bao quát: Điện tử số/analog
+        căn bản - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Chương 7-8 trong tài liệu chính thức bao quát: Điện tử số/analog
+        căn bản - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: iot01-doc-2
+  kind: docs
+  title: Espressif ESP-IDF Programming Guide (IOT-01)
+  creator: Espressif Systems
+  url: https://docs.espressif.com
+  language: en
+  level: advanced
+  is_default: false
+  quality_note: Cẩm nang lập trình hệ thống nhúng và IoT chuyên sâu với ESP32.
+  unit_count: 8
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Phần chuyên khảo 1-2 hướng dẫn chuyên sâu: Điện tử số/analog căn
+        bản - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Phần chuyên khảo 3-4 hướng dẫn chuyên sâu: Điện tử số/analog căn
+        bản - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Phần chuyên khảo 5-6 hướng dẫn chuyên sâu: Điện tử số/analog căn
+        bản - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Phần chuyên khảo 7-8 hướng dẫn chuyên sâu: Điện tử số/analog căn
+        bản - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+- id: iot01-sys-textbook
+  kind: system_textbook
+  title: 'Giáo trình Hệ thống: Điện tử số/analog căn bản'
+  creator: Hệ thống Tự học ALH (AI hỗ trợ biên soạn)
+  url: null
+  language: vi
+  level: beginner
+  is_default: false
+  quality_note: 'Giáo trình nội bộ theo sát toàn diện đề cương môn IOT-01: Điện tử
+    số/analog căn bản.'
+  unit_count: 4
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 1
+      rationale: 'Chương 1: Điện tử số/analog căn bản - Phần 1: Kỹ năng & Thực hành
+        chuyên sâu (Giáo trình độc quyền hệ thống)'
+    2:
+      unit_from: 2
+      unit_to: 2
+      rationale: 'Chương 2: Điện tử số/analog căn bản - Phần 2: Kỹ năng & Thực hành
+        chuyên sâu (Giáo trình độc quyền hệ thống)'
+    3:
+      unit_from: 3
+      unit_to: 3
+      rationale: 'Chương 3: Điện tử số/analog căn bản - Phần 3: Kỹ năng & Thực hành
+        chuyên sâu (Giáo trình độc quyền hệ thống)'
+    4:
+      unit_from: 4
+      unit_to: 4
+      rationale: 'Chương 4: Điện tử số/analog căn bản - Phần 4: Kỹ năng & Thực hành
+        chuyên sâu (Giáo trình độc quyền hệ thống)'

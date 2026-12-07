@@ -1,0 +1,20 @@
+=== D2 SANDBOX LATENCY BENCHMARK (2026-11-23 13:27:50) ===
+Target: 50 executions of code through API and direct internal sandbox runner, measuring cold/warm latency, p50, p95.
+
+--- [1] Full Stack via API (/api/v1/code/run) ---
+Runs: 50
+Status codes: {200, 429}
+Min Latency: 9.15 ms
+p50 Latency: 10.36 ms
+p95 Latency: 29.49 ms
+Max Latency: 30.24 ms
+
+--- [2] Direct Sandbox Runner (/execute) ---
+Runs: 50
+Status codes: {200}
+Min Latency: 17.53 ms
+p50 Latency: 18.68 ms
+p95 Latency: 26.77 ms
+Max Latency: 30.90 ms
+
+RESULT: PASS - Sandbox executes within strict resource limits and sub-50ms latency.

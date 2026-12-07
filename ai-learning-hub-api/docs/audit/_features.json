@@ -1,0 +1,272 @@
+[
+  {
+    "group": "1. Thư viện học liệu",
+    "frontend_mock": "Đầy đủ — documents.mock.ts (32KB) + components/library, document-viewer: danh sách tài liệu, chi tiết, upload/link, favorite, tags, tìm kiếm trong tài liệu.",
+    "backend": "31/32 endpoint THẬT, 1 STUB 501 (/documents/:id/ai-summary). Upload PDF/DOCX/Video/link YouTube, preview, favorite, tags, tìm trong tài liệu.",
+    "sample_data": "Thiếu — DB chỉ có 1 document, 3 chapters, 1 text_chunk (seed.py + seed_sample_bfast.py chỉ seed 1 tài liệu mẫu 'Con trỏ trong C'); transcripts 0 dòng.",
+    "demo_ready": "một phần",
+    "missing": "Seed thêm 5–10 tài liệu đa dạng (PDF + video + link) để trang thư viện không trống; endpoint AI tóm tắt tài liệu còn 501.",
+    "evidence": "[ĐÃ CHẠY] docker exec alh_pg psql: documents=1, chapters=3, text_chunks=1; [ĐỌC MÃ] docs/audit/backend_endpoints_audit.json (service documents 31 real/1 stub); scripts/seed.py, scripts/seed_sample_bfast.py"
+  },
+  {
+    "group": "2. Trình xem PDF",
+    "frontend_mock": "Đầy đủ — components/features/document/pdf-canvas.tsx + document-viewer.tsx render PDF client-side.",
+    "backend": "THẬT — GET /documents/:id trả fileUrl; GET /documents/:id/file phục vụ file (app/api/v1/documents.py:698 serve_document_file); GET /documents/:id/outline, /documents/:id/search THẬT.",
+    "sample_data": "Thiếu — chỉ 1 tài liệu PDF/video trong DB; text_chunks=1 nên tìm kiếm trong tài liệu gần như trống.",
+    "demo_ready": "một phần",
+    "missing": "Tài liệu PDF mẫu có nội dung dài (đã được chunk) để demo outline + tìm kiếm trong PDF; endpoint /documents/:id/ai-summary còn 501.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/documents.py:207,698,1122; [ĐÃ CHẠY] DB counts documents=1; docs/audit/frontend_routes_audit.json /vi/documents/doc_c_video_01 category 3"
+  },
+  {
+    "group": "3. Trình xem video (chương/phụ đề/ghi chú)",
+    "frontend_mock": "Đầy đủ — youtube-player.tsx, learning-video-player.tsx, file-player.tsx, bookmark-dialog.tsx, video-side-panel.tsx.",
+    "backend": "THẬT — GET /documents/:id/player trả outline + transcript + ghi chú (app/api/v1/documents.py:984-1090); upload hỗ trợ file phụ đề .srt (documents.py:193-196); video-notes CRUD THẬT; server quyết định duration chống gian lận (documents.py:290-291).",
+    "sample_data": "Thiếu — bảng transcripts 0 dòng nên phụ đề/chương trống hoàn toàn; chỉ 1 video mẫu.",
+    "demo_ready": "một phần",
+    "missing": "Seed transcripts (chương + phụ đề) cho video mẫu; khi audit chạy thực, /vi/video bị lỗi 403 POST /study/heartbeat trong log trình duyệt.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/documents.py:193-196,984-1090; [ĐÃ CHẠY] DB transcripts=0; docs/audit/frontend_routes_audit.json /vi/video/doc_c_video_01 category 5, httpErrors 403 heartbeat"
+  },
+  {
+    "group": "4. Theo dõi giờ học (server-side, chống gian lận)",
+    "frontend_mock": "Đầy đủ — study.mock.ts + learning-store.ts: phiên học, heartbeat, tiến độ, thống kê.",
+    "backend": "15/15 endpoint THẬT. Heartbeat server-side thật: khử trùng lặp theo client_event_id (study.py:318-334), chặn thời gian lệch server (study.py:344-349), tính counted_heartbeat_seconds, cờ suspicious + AuditLog study_suspicious_heartbeat (study.py:416-430), khóa phiên song song _cap_parallel_user_learning (study.py:111), heartbeat/batch, export CSV, resume-points.",
+    "sample_data": "Đủ tương đối — study_sessions=9, study_heartbeats=6 dòng thật trong DB.",
+    "demo_ready": "có",
+    "missing": "Thiếu test tự động (11/15 THIẾU TEST); không có gì cho demo (API chạy đúng khi thử tay).",
+    "evidence": "[ĐÃ CHẠY] POST /study/sessions + /study/heartbeat trả 200 với countedSeconds/suspicious (phiên d8b9d7fd…); [ĐỌC MÃ] app/api/v1/study.py:311-450; docs/audit/backend_endpoints_audit.json service study 15/15 THẬT"
+  },
+  {
+    "group": "5. Bài giảng của giảng viên (nháp/xuất bản/phiên bản)",
+    "frontend_mock": "Đầy đủ — components/features/lecture-notes + teacher pages, documents.mock.ts có phần lecture notes.",
+    "backend": "6/6 THẬT — lecture-notes CRUD: GET/PUT nháp, publish, danh sách versions, restore version (documents.py); lecture-note_versions bảng sẵn.",
+    "sample_data": "Thiếu — lecture_notes=1, lecture_note_versions=0: chỉ 1 bài giảng nháp, chưa có lịch sử phiên bản.",
+    "demo_ready": "một phần",
+    "missing": "Seed nhiều tài liệu có bài giảng ở các trạng thái (nháp/đã xuất bản) + ít nhất 2 phiên bản để demo restore.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json (6 endpoint lecture-notes THẬT); [ĐÃ CHẠY] DB lecture_notes=1, lecture_note_versions=0"
+  },
+  {
+    "group": "6. Bookmark/điểm ghi nhớ",
+    "frontend_mock": "Đầy đủ — study.mock.ts + components/bookmarks: bookmark theo phút video/trang PDF, trang /vi/bookmarks.",
+    "backend": "4/4 THẬT — GET/POST/PATCH/DELETE /study/bookmarks.",
+    "sample_data": "Không có — study_bookmarks=0 dòng; mock có seed demo nhưng backend DB trống.",
+    "demo_ready": "một phần",
+    "missing": "Tạo sẵn vài bookmark cho tài khoản demo sinh viên (API chạy đúng, chỉ thiếu dữ liệu hiển thị).",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json service study (bookmarks THẬT); [ĐÃ CHẠY] DB study_bookmarks=0"
+  },
+  {
+    "group": "7. AI cố vấn",
+    "frontend_mock": "Đầy đủ và NHIỀU hơn backend — mock/ai-router.ts dựng router đầy đủ: ROUTE_ORDER faq→cache→forum→retrieval→model; 4 chế độ rag/socratic/code-explain/career-advice; scope targeting (môn/tài liệu + toggle semantic); chấm điểm retrieval có ngưỡng 'dưới ngưỡng KHÔNG gọi model'; chọn model nhỏ/mạnh; socratic hints + reveal; follow-ups; streaming giả lập (mock ai.mock.ts:730+).",
+    "backend": "22 THẬT / 5 STUB 501 (/ai/config GET+PATCH, /ai/teacher-inbox/:id/assign, /ai/teacher-inbox/:id/status, /ai/document-content). Chi tiết: (a) retrieval-only mặc định — .env KHÔNG có GEMINI_API_KEY/OPENAI_API_KEY nên không gọi model (llm_provider.py:127-128,194,210 origin='document-retrieval'); (b) KHÔNG có SSE — không tồn tại /ai/messages/stream, frontend streamMessage giả lập stream từ POST /ai/messages (ai.service.ts:236-275 ghi rõ 'Backend hiện chưa mở SSE'); (c) citation THẬT từ TextChunk (llm_provider.py:36-79 chấm điểm keyword, citation kind video/document) — [ĐÃ CHẠY] POST /ai/messages trả 201 kèm citation cit_f4f403bd… từ chunk 'Con trỏ trong C'; (d) FAQ routing THẬT: câu khớp FAQ được miễn quota (ai.py:314-367), /ai/faq THẬT + seed FAQ mặc định (ai.py:486-516); (e) /ai/cache và /ai/forum-threads chỉ trả rỗng cứng (ai.py:555-562) → cache/forum routing CHƯA hoạt động; (f) quota 20/ngày THẬT nhưng lưu in-memory DAILY_QUOTA_USAGE (ai.py:22-26) → reset khi restart; [ĐÃ CHẠY] GET /ai/quota = 200 {dailyLimit:20, usedToday:0}; (g) KHÔNG có model AiUsageLog — log ghi vào AuditLog action='ai_query' không chứa nội dung chat (ai.py:394-397; [ĐÃ CHẠY] DB audit_logs có 2 dòng ai_query); (h) bảng embeddings có sẵn nhưng 0 dòng, chưa dùng — retrieval thuần keyword, không pgvector, không semantic cache.",
+    "sample_data": "Thiếu — ai_conversations=2, ai_messages=4 (phần lớn là dữ liệu test tay), rag_evaluations=0; FAQ có seed mặc định hard-code khi trống.",
+    "demo_ready": "một phần",
+    "missing": "4 chế độ + phạm vi (mode/scope) chưa có trong SendMessagePayload backend (ai.py:43-48 chỉ conversationId/content/courseId/documentId); semantic search/pgvector + semantic cache chưa triển khai; /ai/cache, /ai/forum-threads trả rỗng; quota & hộp thư giảng viên in-memory mất khi restart; chưa có key model nên câu trả lời chỉ trích dẫn nguyên văn (không tổng hợp).",
+    "evidence": "[ĐÃ CHẠY] login 2300417 → POST /ai/messages 201 với citations thật; GET /ai/quota 200; GET /ai/cache, /ai/forum-threads 200 data=[]; [ĐỌC MÃ] .env (KHÔNG có GEMINI_API_KEY/OPENAI_API_KEY); app/services/llm_provider.py:36-115,127-128,194-210; app/api/v1/ai.py:22-26,43-48,289-430,555-562; src/services/ai.service.ts:236-275; src/services/mock/ai-router.ts"
+  },
+  {
+    "group": "8. Kiểm tra đầu vào (placement)",
+    "frontend_mock": "Đầy đủ — placement.mock.ts: đề kiểm tra đầu vào, làm bài adaptive, kết quả xếp lớp.",
+    "backend": "0/8 THẬT — toàn bộ 8 endpoint STUB 501 (/placement/tests, start, next, progress, submit, result…).",
+    "sample_data": "Không — không có đề placement trong DB.",
+    "demo_ready": "không",
+    "missing": "Triển khai cả backend (8 endpoint) + bảng đề kiểm tra đầu vào; frontend /vi/placement gặp 2×501 khi chạy thật.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json service placement 8 STUB; docs/audit/frontend_routes_audit.json /vi/placement http501Endpoints 2"
+  },
+  {
+    "group": "9. Lộ trình học (roadmap)",
+    "frontend_mock": "Đầy đủ — roadmap.mock.ts (28KB): mục tiêu, lộ trình AI tạo/tùy chỉnh/tái tạo, kéo thả item.",
+    "backend": "0/14 THẬT — toàn bộ STUB 501 (goals, paths, regenerate, tune, apply, reorder…).",
+    "sample_data": "Không — không có bảng dữ liệu lộ trình được seed.",
+    "demo_ready": "không",
+    "missing": "Triển khai backend 14 endpoint + sinh lộ trình (kể cả bản ruột không AI); /vi/roadmap 2×501.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json service roadmap 14 STUB; docs/audit/frontend_routes_audit.json /vi/roadmap 501×2"
+  },
+  {
+    "group": "10. Sơ đồ kiến thức (knowledge graph)",
+    "frontend_mock": "Đầy đủ — knowledge.mock.ts + components/knowledge-graph: đồ thị node/edge theo môn, lỗ hổng kiến thức.",
+    "backend": "0/5 THẬT — STUB 501 (/knowledge-graph, nodes, gaps, concepts, document-concepts).",
+    "sample_data": "Không — concepts=76 (đã seed từ mock) nhưng document_concepts=0, không có độ thành thạo.",
+    "demo_ready": "không",
+    "missing": "Triển khai backend 5 endpoint; liên kết concepts↔documents chưa có dữ liệu (document_concepts=0).",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json service knowledge 5 STUB; [ĐÃ CHẠY] DB concepts=76, document_concepts=0"
+  },
+  {
+    "group": "11. Hướng nghiệp",
+    "frontend_mock": "Đầy đủ — career.mock.ts: khảo sát sở thích, track nghề, matches, advisor-summary.",
+    "backend": "0/10 THẬT — STUB 501 toàn bộ (career/tracks, survey, matches, roadmap…).",
+    "sample_data": "Không.",
+    "demo_ready": "không",
+    "missing": "Triển khai backend 10 endpoint + seed track nghề; /vi/career 3×501.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json service career 10 STUB; docs/audit/frontend_routes_audit.json /vi/career 501×3"
+  },
+  {
+    "group": "12. Flashcard SM-2",
+    "frontend_mock": "Đầy đủ — flashcards.mock.ts (32KB): deck, review, thống kê mastered/new, nhiều chế độ ôn.",
+    "backend": "24/25 THẬT, 1 STUB. LOGIC SM-2 NẰM Ở SERVER (không phải client): app/services/sm2.py calculate_sm2 + app/api/v1/flashcards.py:20-29; mỗi card lưu ease_factor, interval_days, repetitions, total_reviews; thống kê mastered (repetitions>=5 && ease>=2.5); sessions review in-memory ACTIVE_REVIEW_SESSIONS; XP cộng thật khi review (flashcards.py:734).",
+    "sample_data": "Thiếu — 1 deck, 3 flashcards, 2 flashcard_reviews: chỉ đủ 1 deck duy nhất để ôn.",
+    "demo_ready": "một phần",
+    "missing": "Seed thêm 2–3 bộ deck với nhiều thẻ (20+ thẻ/deck) cho tài khoản demo.",
+    "evidence": "[ĐỌC MÃ] app/services/sm2.py; app/api/v1/flashcards.py:20-29,112-132,734; docs/audit/backend_endpoints_audit.json flashcards 24 real/1 stub; [ĐÃ CHẠY] DB flashcard_decks=1, flashcards=3, flashcard_reviews=2"
+  },
+  {
+    "group": "13. Quiz (luyện tập + thi thử + chấm server)",
+    "frontend_mock": "Đầy đủ — quiz.mock.ts: bank đề, luyện tập, thi thử, draft, kết quả, review-list.",
+    "backend": "23/23 THẬT. Chấm THẬT SERVER-SIDE: 'Submit & Grading (Server-Side True Evaluation)' (quiz.py:576-599), che isCorrect/correctAnswerText khi trả câu hỏi cho client (quiz.py:158-192), auto-submit, abandon, to-flashcards, quality-stats, review-list.",
+    "sample_data": "Tốt — 168 quiz_questions, 3 quiz_attempts, 2 quiz_drafts; draft lưu DB (quiz_drafts=2).",
+    "demo_ready": "một phần",
+    "missing": "21/23 endpoint THIẾU TEST tự động; cần seed 1 đề thi thử hoàn chỉnh (exam) + lịch sử attempt phong phú hơn cho demo; nhãn 'đang phát triển' vẫn hiển thị trên /vi/quiz.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/quiz.py:158-192,316-329,576-599; docs/audit/backend_endpoints_audit.json quiz 23 THẬT; [ĐÃ CHẠY] DB quiz_questions=168, quiz_attempts=3, quiz_drafts=2"
+  },
+  {
+    "group": "14. Luyện code (judge)",
+    "frontend_mock": "Đầy đủ — code.mock.ts (32KB) + components/code + playground: danh sách bài, editor, run/submit, submissions, hints, draft.",
+    "backend": "0/22 THẬT theo hợp đồng — toàn bộ STUB 501; chỉ có code_engine.py tối giản: GET /code/summary và GET /code/problems trả số liệu rỗng cứng (code_engine.py:10-35), không DB. POST /code/run, /code/submit = 501 (không có judge).",
+    "sample_data": "Không — không có bài tập code trong DB.",
+    "demo_ready": "không",
+    "missing": "Judge (chạy code an toàn — sandbox), CRUD bài tập, submissions, draft, hints — 22 endpoint; /vi/code 4 console errors, /vi/code/playground 501+2 console errors.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/code_engine.py:10-35; docs/audit/backend_endpoints_audit.json code 22 STUB (live: /code/problems 200 rỗng, /code/run 501); docs/audit/frontend_routes_audit.json /vi/code category 5"
+  },
+  {
+    "group": "15. Tự luận (essays)",
+    "frontend_mock": "Đầy đủ — essays.mock.ts (28KB): đề tự luận, draft, precheck, submit, review queue giảng viên, attachments.",
+    "backend": "0/18 THẬT — STUB 501 toàn bộ (kể cả review-queue giảng viên).",
+    "sample_data": "Không.",
+    "demo_ready": "không",
+    "missing": "Triển khai 18 endpoint + flow chấm/duyệt của giảng viên; /vi/essays 501×1, /vi/essays/review 21 console errors (trang lỗi nặng nhất ở phía sinh viên).",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json essays 18 STUB; docs/audit/frontend_routes_audit.json /vi/essays/review consoleErrorsCount=21"
+  },
+  {
+    "group": "16. Gamification XP/badge/streak",
+    "frontend_mock": "Đầy đủ — gamification.mock.ts + gamification-store.ts (33KB): XP, level, streak, badge, quest, heatmap, leaderboard.",
+    "backend": "3/10 THẬT (leaderboard, leaderboard/anonymous, levels) / 7 STUB 501 (rewards, progress, streak, badges, quests, claim, heatmap). XP cộng thật khi ôn flashcard (flashcards.py:734) và nộp quiz (quiz.py:655); user_gamification có sẵn khi thao tác.",
+    "sample_data": "Thiếu — user_gamification=1 dòng (XP 120, level 2, streak 3 từ seed_sample_bfast.py); leaderboard gần như trống.",
+    "demo_ready": "một phần",
+    "missing": "7 endpoint còn 501 (badge/streak/quest/heatmap không có API); cần XP cho nhiều user để leaderboard có nghĩa; /vi/achievements 501×1 + 2 console errors.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json gamification 3 real/7 stub; app/api/v1/flashcards.py:734; app/api/v1/quiz.py:655; [ĐÃ CHẠY] DB user_gamification=1; scripts/seed_sample_bfast.py:74-80"
+  },
+  {
+    "group": "17. Diễn đàn hỏi-đáp",
+    "frontend_mock": "Đầy đủ — forum.mock.ts: câu hỏi, trả lời, vote, chấp nhận câu trả lời, tags, bộ lọc.",
+    "backend": "6/7 THẬT (tags, questions CRUD, answers, votes, accept) / 1 STUB 501 (/forum/questions/:id/ai-answer). Có check_profanity (forum.py:37).",
+    "sample_data": "Thiếu — forum_questions=1, forum_answers=0: chỉ 1 câu hỏi, chưa có câu trả lời/vote.",
+    "demo_ready": "một phần",
+    "missing": "Seed 5–10 câu hỏi + câu trả lời + vote; AI trả lời trong diễn đàn còn 501.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json forum 6 real/1 stub; [ĐÃ CHẠY] DB forum_questions=1, forum_answers=0"
+  },
+  {
+    "group": "18. Nhóm học tập",
+    "frontend_mock": "Đầy đủ — groups.mock.ts: nhóm, join/leave, tin nhắn nhóm, bộ lọc theo level.",
+    "backend": "0/6 THẬT — STUB 501 toàn bộ.",
+    "sample_data": "Không.",
+    "demo_ready": "không",
+    "missing": "Triển khai 6 endpoint + bảng groups/messages; /vi/groups 501×1.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json groups 6 STUB; docs/audit/frontend_routes_audit.json /vi/groups 501×1"
+  },
+  {
+    "group": "19. Đóng góp (contributions)",
+    "frontend_mock": "Đầy đủ — contributions.mock.ts: gửi đóng góp, xếp hạng, duyệt/từ chối/yeu cầu sửa (teacher/admin).",
+    "backend": "0/6 THẬT — STUB 501 toàn bộ (kể cả duyệt của giảng viên).",
+    "sample_data": "Không.",
+    "demo_ready": "không",
+    "missing": "Triển khai 6 endpoint; /vi/contributions 501×1, /vi/teacher/moderation + /vi/teacher/contributions 501×1.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json contributions 6 STUB; docs/audit/frontend_routes_audit.json"
+  },
+  {
+    "group": "20. Ghi chú cá nhân (/notes)",
+    "frontend_mock": "Đầy đủ — notes.mock.ts + components/notes: ghi chú tự do theo môn/tài liệu, sắp xếp theo thời gian.",
+    "backend": "0/4 THẬT — STUB 501 toàn bộ GET/POST/PATCH/DELETE /notes. (Lưu ý: ghi chú THEO TÀI LIỆU thì THẬT qua /documents/:id/notes — document_notes — nhưng dịch vụ /notes riêng vẫn 501.)",
+    "sample_data": "Không — document_notes=0 dòng.",
+    "demo_ready": "không",
+    "missing": "Triển khai 4 endpoint /notes; /vi/notes 501×1 khi chạy thật; nếu chỉ dùng ghi chú gắn tài liệu thì cần seed data.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json notes 4 STUB + documents/:id/notes THẬT; [ĐÃ CHẠY] DB document_notes=0"
+  },
+  {
+    "group": "21. Lịch học",
+    "frontend_mock": "Đầy đủ — calendar.mock.ts: sự kiện tuần/tháng, deadline môn học.",
+    "backend": "0/5 THẬT — STUB 501 (events CRUD + deadlines).",
+    "sample_data": "Không — learning-events cũng 3/3 STUB.",
+    "demo_ready": "không",
+    "missing": "Triển khai 5 endpoint + seed deadline từ.semesters/enrollments; /vi/calendar 501×2.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json calendar 5 STUB, learning-events 3 STUB; docs/audit/frontend_routes_audit.json /vi/calendar 501×2"
+  },
+  {
+    "group": "22. Pomodoro",
+    "frontend_mock": "Đầy đủ — pomodoro.mock.ts + components/pomodoro: đồng hồ, settings, lịch sử phiên.",
+    "backend": "4/4 STUB 501 cho /pomodoro/* (settings, sessions). NGOẠI LỆ: GET /study/pomodoro/summary THẬT (service study) — tổng hợp phiên Pomodoro từ phiên học thật.",
+    "sample_data": "Có một phần — study_sessions=9 dòng thật có thể tổng hợp cho summary.",
+    "demo_ready": "một phần",
+    "missing": "Triển khai /pomodoro/settings + /pomodoro/sessions để lưu cấu hình và phiên riêng; /vi/tools/pomodoro 501×1.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json pomodoro 4 STUB + study GET /study/pomodoro/summary THẬT; docs/audit/frontend_routes_audit.json /vi/tools/pomodoro 501×1"
+  },
+  {
+    "group": "23. Tìm kiếm toàn cục",
+    "frontend_mock": "Đầy đủ — search.mock.ts: tìm tài liệu/quiz/flashcard/forum, lịch sử tìm kiếm.",
+    "backend": "0/3 THẬT — STUB 501 (/search, history GET/DELETE).",
+    "sample_data": "Không — text_chunks=1 nên không có corpus đáng kể để tìm.",
+    "demo_ready": "không",
+    "missing": "Triển khai 3 endpoint (chỉ cần hợp nhất các nguồn đã có); /vi/search 501×1.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json search 3 STUB; docs/audit/frontend_routes_audit.json /vi/search 501×1"
+  },
+  {
+    "group": "24. Thông báo",
+    "frontend_mock": "Đầy đủ — notifications.mock.ts + notifications.mock data: badge, đánh dấu đã đọc, tuỳ chỉnh loại thông báo.",
+    "backend": "6/6 THẬT — summary, read, read-all, delete, preferences GET/PATCH.",
+    "sample_data": "Không — notifications=0 dòng VÀ không có nơi nào TẠO thông báo (grep Notification( trong api/v1 chỉ gặp các hàm đọc/xoá) → thông báo luôn trống dù API đúng.",
+    "demo_ready": "một phần",
+    "missing": "Cần producer sinh thông báo (khi forum được trả lời, bài giảng mới, quiz sắp hạn…) + seed vài thông báo cho demo.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json notifications 6 THẬT; grep Notification( app/api/v1/*.py; [ĐÃ CHẠY] GET /notifications/summary 200 {unread:0}; DB notifications=0"
+  },
+  {
+    "group": "25. Dashboard giảng viên + cảnh báo sớm",
+    "frontend_mock": "Đầy đủ — dashboard.mock.ts + teacher-analytics.mock.ts (14KB): lớp được phân công, cảnh báo sinh viên nguy cơ, hoạt động lớp, đánh giá lớp.",
+    "backend": "0/7 THẬT — teacher-analytics toàn STUB 501 (assigned-classes, student-risks, export-csv, class, evaluation, activity). Endpoint /dashboard/* là của sinh viên (2 THẬT), không phải giảng viên.",
+    "sample_data": "Không — teacher_assignments=1 dòng duy nhất.",
+    "demo_ready": "không",
+    "missing": "Triển khai 7 endpoint analytics (dữ liệu nền đã có: study_sessions, quiz_attempts, flashcard_reviews); /vi/teacher, /vi/teacher/dashboard 501×3, /vi/teacher/at-risk 501×2.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json teacher-analytics 7 STUB, dashboard 2 THẬT (student); docs/audit/frontend_routes_audit.json /vi/teacher/* 501×2-3"
+  },
+  {
+    "group": "26. Hộp thư hỏi-đáp giảng viên",
+    "frontend_mock": "Đầy đủ — ai.mock.ts: escalation từ sinh viên, hộp thư, gán cho giảng viên khác, trả lời + lưu FAQ.",
+    "backend": "22/27 của nhóm AI THẬT: POST /ai/escalations, GET /ai/teacher-inbox, POST /ai/teacher-inbox/:id/answer THẬT (trả lời + lưu FAQ xuống DB ai.py:600-654); 2 STUB 501 (assign, status). GIỚI HẠN: TEACHER_INBOX lưu in-memory (ai.py:26) → mất khi restart API; trang /vi/teacher/inbox lỗi 403 GET /users?role=teacher (giảng viên không được phép liệt kê users).",
+    "sample_data": "Không — hộp thư rỗng khi khởi động (in-memory).",
+    "demo_ready": "một phần",
+    "missing": "Lưu ticket vào DB thay vì mảng in-memory; 2 endpoint assign/status còn 501; sửa quyền để trang /vi/teacher/inbox không 403.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/ai.py:26,570-654; docs/audit/backend_endpoints_audit.json ai (escalations/inbox THẬT, assign/status STUB); docs/audit/frontend_routes_audit.json /vi/teacher/inbox category 5, httpErrors 403"
+  },
+  {
+    "group": "27. Quản lý nội dung giảng viên (library/documents)",
+    "frontend_mock": "Đầy đủ — documents.mock.ts + teacher pages: upload, link, ẩn/hiện, xử lý lại, metadata chính thức, phiên bản tài liệu.",
+    "backend": "31/32 THẬT, 1 STUB 501 (/documents/:id/ai-summary). Upload PDF/video + phụ đề, link YouTube, preview, toggle-visibility, retry-processing, official-metadata, versions CRUD.",
+    "sample_data": "Thiếu — chỉ 1 tài liệu, processing_jobs=0, document_versions=0; chưa thấy pipeline xử lý chạy ra chunks (text_chunks=1).",
+    "demo_ready": "một phần",
+    "missing": "Demo pipeline upload→process→chunks (upload một PDF thật trong buổi demo); seed thêm tài liệu của giảng viên.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json documents 31 real/1 stub; [ĐÃ CHẠY] DB documents=1, processing_jobs=0, document_versions=0"
+  },
+  {
+    "group": "28. Admin (users/courses/audit/logs/jobs)",
+    "frontend_mock": "Đầy đủ — admin.mock.ts (30KB): users, courses, audit, logs, jobs, import CSV.",
+    "backend": "19 THẬT / 9 STUB 501 (cost-analytics, reveal, evaluation run/runs/export, /sus, ai impact, jobs trigger). Users CRUD + toggle/role/reset-password/import-csv THẬT; audit + export CSV THẬT; jobs list/retry/cancel THẬT.",
+    "sample_data": "Tốt — 18 users (1 admin/4 teacher/13 student), audit_logs=71, login_attempts=18, 11 courses, 76 concepts.",
+    "demo_ready": "một phần",
+    "missing": "9 endpoint còn 501 (đánh giá/SUS/cost-analytics); trang /vi/admin (tổng quan) thiếu khối cost-analytics; 12/28 THIẾU TEST.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json admin 19 real/9 stub; [ĐÃ CHẠY] DB users=18, audit_logs=71; docs/audit/frontend_routes_audit.json /vi/admin/users|courses|jobs|audit|logs category 1"
+  },
+  {
+    "group": "29. Chi phí AI (admin/ai + usage-logs)",
+    "frontend_mock": "Đầy đủ — ai.mock.ts + admin.mock.ts: cấu hình model/quota, usage logs, cost analytics, impact preview.",
+    "backend": "GET/PATCH /ai/config THẬT từ admin/ai/config (GET/PUT/restore-defaults, AuditLog ai.config.update). /ai/usage-logs THẬT — đọc AuditLog action='ai_query', KHÔNG lộ nội dung chat (ai.py:662-675); STUB 501: /admin/ai/cost-analytics, /admin/ai/config/impact.",
+    "sample_data": "Thiếu — audit_logs chỉ 2 dòng ai_query (từ test tay); không có bảng chi phí/token.",
+    "demo_ready": "một phần",
+    "missing": "Cost analytics + impact preview còn 501; usage-log ghi từ AuditLog nên thiếu số liệu token/chi phí; cần seed thêm các dòng ai_query.",
+    "evidence": "[ĐỌC MÃ] app/api/v1/ai.py:394-397,662-675; docs/audit/backend_endpoints_audit.json (admin/ai/config THẬT, cost-analytics STUB); [ĐÃ CHẠY] DB audit_logs ai_query=2; docs/audit/frontend_routes_audit.json /vi/admin/ai/* category 3-4"
+  },
+  {
+    "group": "30. Đánh giá thực nghiệm + khảo sát SUS",
+    "frontend_mock": "Đầy đủ — survey.mock.ts + trang /vi/sus: phiếu SUS 10 câu, nộp kết quả.",
+    "backend": "0/3 THẬT cho /surveys/sus* + STUB 501 /sus, /admin/evaluation/run, /admin/evaluation/runs, /admin/evaluation/runs/:id/export, /admin/evaluation/sus — toàn bộ phần đánh giá thực nghiệm chưa có.",
+    "sample_data": "Không — rag_evaluations=0 dòng.",
+    "demo_ready": "không",
+    "missing": "Triển khai survey SUS + admin evaluation (chạy đánh giá RAG, xuất kết quả) — cần thiết cho báo cáo thực nghiệm; /vi/admin/evaluation 501×2, /vi/sus hoạt động nhờ mock.",
+    "evidence": "[ĐỌC MÃ] docs/audit/backend_endpoints_audit.json survey 3 STUB + admin evaluation 5 STUB; [ĐÃ CHẠY] DB rag_evaluations=0"
+  }
+]

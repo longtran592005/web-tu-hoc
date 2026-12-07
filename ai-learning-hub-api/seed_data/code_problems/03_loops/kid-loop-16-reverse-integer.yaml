@@ -1,0 +1,119 @@
+slug: kid-loop-16-reverse-integer
+title: Gương soi số ngược
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- chữ-số
+module_code: FND-09
+week_number: 3
+statement_md: Trong xứ sở Thần Tiên, chiếc gương kỳ diệu có khả năng biến mọi số nguyên
+  dương thành số đọc theo thứ tự ngược lại. Ví dụ số 1234 sau khi soi gương thành
+  số 4321. Lưu ý rằng các chữ số 0 ở đầu của số mới sẽ không tính (ví dụ 120 đảo ngược
+  thành 21). Cho một số nguyên dương n, hãy in ra số sau khi đảo ngược.
+input_format: Một số nguyên dương n.
+output_format: In ra một số nguyên là kết quả đảo ngược.
+constraints_md: '- 1 <= n <= 10^9.'
+hints:
+- Có thể dùng chuỗi int(str(n)[::-1]) hoặc dùng vòng lặp rev = rev * 10 + n % 10;
+  n //= 10.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    return int(str(n)[::-1])"
+reference_b: "def solve(n: int) -> int:\n    rev = 0\n    while n > 0:\n        rev\
+  \ = rev * 10 + (n % 10)\n        n //= 10\n    return rev"
+test_cases:
+- input: '1234
+
+    '
+  is_sample: true
+  explanation: 1234 đảo ngược thành 4321.
+  args_json:
+  - 1234
+  expected_json: 4321
+- input: '120
+
+    '
+  is_sample: true
+  explanation: 120 đảo ngược thành 021, bỏ chữ số 0 đầu thì còn 21.
+  args_json:
+  - 120
+  expected_json: 21
+- input: '5
+
+    '
+  is_sample: true
+  explanation: Số có 1 chữ số 5 đảo ngược vẫn là 5.
+  args_json:
+  - 5
+  expected_json: 5
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 1
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 1
+- input: '909
+
+    '
+  is_hidden: true
+  args_json:
+  - 909
+  expected_json: 909
+- input: '123456789
+
+    '
+  is_hidden: true
+  args_json:
+  - 123456789
+  expected_json: 987654321
+- input: '987654321
+
+    '
+  is_hidden: true
+  args_json:
+  - 987654321
+  expected_json: 123456789
+- input: '1000000000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000000000
+  expected_json: 1
+- input: '2040608
+
+    '
+  is_hidden: true
+  args_json:
+  - 2040608
+  expected_json: 8060402
+- input: '7777777
+
+    '
+  is_hidden: true
+  args_json:
+  - 7777777
+  expected_json: 7777777
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function
+reference_c: "def solve(n: int) -> int:\n    # Recursive digit reversal using divmod\n\
+  \    def rec(x: int, acc: int) -> int:\n        if x == 0: return acc\n        q,\
+  \ r = divmod(x, 10)\n        return rec(q, acc * 10 + r)\n    return rec(n, 0)\n"

@@ -1,0 +1,49 @@
+module_code: FND-02
+module_title: Lập trình C/C++ nâng cao & OOP
+updated_at: '2026-11-27T04:03:06.850208+00:00'
+weeks_map:
+  1:
+  - unit_id: 8c2eacef-db37-49cb-822b-dcc2982cff8e
+    video_id: Gsl6Cf456GM
+    title: Lập trình C - 32. Lập trình đệ quy trong C, Tính giai thừa bằng đệ quy
+    duration_seconds: 0
+    rationale: Video 'Lập trình C - 32. Lập trình đệ quy trong C, Tính giai thừa bằng
+      đệ quy' giải thích cụ thể về nội dung đệ quy và chia để trị, đáp ứng đầy đủ
+      các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 4ab7ed82-0c2d-414b-b3e0-a99890116551
+    video_id: 2BcPm4yGWEo
+    title: '[DSLK Bài 10]. Sắp Xếp Danh Sách Liên Kết Đơn'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 10]. Sắp Xếp Danh Sách Liên Kết Đơn' giải thích cụ
+      thể về nội dung thuật toán sắp xếp và tìm kiếm, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: fcccf798-73a6-40e4-8e13-29236850839b
+    video_id: wJNJaAf9p00
+    title: Lập trình C - 66.  Cách sử dụng con trỏ và cấp phát bộ nhớ động
+    duration_seconds: 1013
+    rationale: Video 'Lập trình C - 66.  Cách sử dụng con trỏ và cấp phát bộ nhớ động'
+      giải thích cụ thể về nội dung con trỏ và quản lý bộ nhớ, đáp ứng đầy đủ các
+      yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 0429f01b-dfde-4804-b257-78e900683bb4
+    video_id: tLZypRFV-Xk
+    title: '[DSLK Bài 1]. Giới Thiệu Danh Sách Liên Kết'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 1]. Giới Thiệu Danh Sách Liên Kết' giải thích cụ thể
+      về nội dung cấp phát động và mảng con trỏ, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: 362433f9-d80b-4e3a-a1b6-8c103253386b
+    video_id: rhr874Z8jCc
+    title: '[DSLK Bài 2]. Cấu Trúc Tự Trỏ'
+    duration_seconds: 0
+    rationale: Video '[DSLK Bài 2]. Cấu Trúc Tự Trỏ' giải thích cụ thể về nội dung
+      cấu trúc dữ liệu struct và hướng đối tượng, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary

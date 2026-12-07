@@ -1,0 +1,115 @@
+slug: kid-loop-04-sum-even-numbers
+title: Tổng điểm các ngôi sao chẵn
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- tích-lũy
+module_code: FND-09
+week_number: 3
+statement_md: Trong một trò chơi thu thập sao trên điện thoại, mỗi ngôi sao mang một
+  số điểm từ 1 đến n. Người chơi chỉ được cộng điểm từ những ngôi sao có số điểm chẵn
+  (2, 4, 6,...). Em hãy viết chương trình tính tổng điểm thu được từ tất cả các ngôi
+  sao chẵn từ 1 đến n.
+input_format: Một số nguyên dương n.
+output_format: In ra một số nguyên là tổng các số chẵn trong phạm vi từ 1 đến n.
+constraints_md: '- 1 <= n <= 10000.'
+hints:
+- 'Dùng vòng lặp duyệt qua các số chẵn: for i in range(2, n + 1, 2) và cộng dồn.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    return sum(range(2, n + 1, 2))"
+reference_b: "def solve(n: int) -> int:\n    s = 0\n    for i in range(1, n + 1):\n\
+  \        if i % 2 == 0:\n            s += i\n    return s"
+test_cases:
+- input: '6
+
+    '
+  is_sample: true
+  explanation: Các số chẵn là 2, 4, 6. Tổng là 2 + 4 + 6 = 12.
+  args_json:
+  - 6
+  expected_json: 12
+- input: '1
+
+    '
+  is_sample: true
+  explanation: Không có số chẵn nào <= 1, tổng bằng 0.
+  args_json:
+  - 1
+  expected_json: 0
+- input: '7
+
+    '
+  is_sample: true
+  explanation: Các số chẵn <= 7 là 2, 4, 6. Tổng là 12.
+  args_json:
+  - 7
+  expected_json: 12
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 2
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 30
+- input: '20
+
+    '
+  is_hidden: true
+  args_json:
+  - 20
+  expected_json: 110
+- input: '50
+
+    '
+  is_hidden: true
+  args_json:
+  - 50
+  expected_json: 650
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 2550
+- input: '500
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  expected_json: 62750
+- input: '2000
+
+    '
+  is_hidden: true
+  args_json:
+  - 2000
+  expected_json: 1001000
+- input: '10000
+
+    '
+  is_hidden: true
+  args_json:
+  - 10000
+  expected_json: 25005000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

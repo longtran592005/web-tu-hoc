@@ -1,0 +1,27 @@
+=== E2E NO CONSOLE ERRORS ON 10 MAIN PAGES (2026-11-24 07:58:06) ===
+
+
+Running 20 tests using 1 worker
+
+  ok  1 [chromium] › e2e\no-console-errors.spec.ts:39:7 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Trang công khai: /vi/login sạch console (1.1s)
+  ok  2 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/dashboard không có lỗi console (1.0s)
+  ok  3 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/library không có lỗi console (1.1s)
+  ok  4 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/stats không có lỗi console (1.1s)
+  ok  5 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/advisor không có lỗi console (1.1s)
+  ok  6 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/forum không có lỗi console (1.1s)
+  ok  7 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/quiz không có lỗi console (1.1s)
+  ok  8 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/flashcards không có lỗi console (1.1s)
+  ok  9 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/tools/pomodoro không có lỗi console (1.1s)
+  ok 10 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/settings không có lỗi console (1.1s)
+  ok 11 [chromium] › e2e\no-console-errors.spec.ts:75:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên duyệt /vi/profile không có lỗi console (1.1s)
+  ok 12 [chromium] › e2e\no-console-errors.spec.ts:86:9 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Sinh viên › Sinh viên tìm kiếm trong thư viện không có lỗi console (1.2s)
+  ok 13 [chromium] › e2e\no-console-errors.spec.ts:122:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Giảng viên › Giảng viên duyệt /vi/teacher không có lỗi console (1.1s)
+  ok 14 [chromium] › e2e\no-console-errors.spec.ts:122:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Giảng viên › Giảng viên duyệt /vi/teacher/essays không có lỗi console (1.1s)
+  ok 15 [chromium] › e2e\no-console-errors.spec.ts:122:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Giảng viên › Giảng viên duyệt /vi/teacher/questions không có lỗi console (1.1s)
+  ok 16 [chromium] › e2e\no-console-errors.spec.ts:155:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Admin › Admin duyệt /vi/admin không có lỗi console (1.1s)
+  ok 17 [chromium] › e2e\no-console-errors.spec.ts:155:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Admin › Admin duyệt /vi/admin/users không có lỗi console (1.1s)
+  ok 18 [chromium] › e2e\no-console-errors.spec.ts:155:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Admin › Admin duyệt /vi/admin/ai không có lỗi console (1.1s)
+  ok 19 [chromium] › e2e\no-console-errors.spec.ts:155:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Admin › Admin duyệt /vi/admin/ai/config không có lỗi console (1.1s)
+  ok 20 [chromium] › e2e\no-console-errors.spec.ts:155:11 › FIX-2 Mục 7: Playwright no-console-errors với backend thật cho cả 3 vai trò › Vai trò Admin › Admin duyệt /vi/admin/ai/cost-analytics không có lỗi console (1.1s)
+
+  20 passed (26.1s)

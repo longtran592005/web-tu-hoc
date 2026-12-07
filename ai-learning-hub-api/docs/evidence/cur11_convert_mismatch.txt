@@ -1,0 +1,4 @@
+=== CUR-11 A5 GOLDEN OUTPUT PRESERVATION CHECK ===
+Total problems checked: 150
+Passed (100% test cases match): 150
+Mismatched (set to draft): 0

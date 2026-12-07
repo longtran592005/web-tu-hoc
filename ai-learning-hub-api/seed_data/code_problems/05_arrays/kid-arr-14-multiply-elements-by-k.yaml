@@ -1,0 +1,208 @@
+slug: kid-arr-14-multiply-elements-by-k
+title: Nhân gấp bội số kẹo thưởng
+difficulty: easy
+topic_tags:
+- mảng
+- biến-đổi
+- toán-học
+module_code: FND-09
+week_number: 5
+statement_md: 'Trong ngày hội thiếu nhi, ban tổ chức có chương trình quà tặng đặc
+  biệt: số kẹo của mỗi bạn nhỏ trong danh sách a1, a2, ..., an sẽ được nhân lên gấp
+  k lần. Cho danh sách n bạn và hệ số thưởng k, hãy in ra danh sách số kẹo của các
+  bạn sau khi đã nhân gấp k lần.'
+input_format: 'Dòng 1 chứa hai số nguyên n và k cách nhau bởi dấu cách.
+
+  Dòng 2 chứa n số nguyên số kẹo ban đầu của các bạn.'
+output_format: In ra n số nguyên sau khi nhân k trên một dòng cách nhau bởi dấu cách.
+constraints_md: '- 1 <= n <= 1000.
+
+  - 0 <= k <= 100.
+
+  - 0 <= ai <= 1000.'
+hints:
+- 'Dùng list comprehension: [x * k for x in a].'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(a: int, b: int, nums: list[int]) -> str:\n    # Viết code của\
+    \ bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int, nums: list[int]) -> str:\n    n, k = a, b\n\
+  \    a = nums\n    return ' '.join(map(str, (x * k for x in a)))\n"
+reference_b: "def solve(a: int, b: int, nums: list[int]) -> str:\n    n, k = a, b\n\
+  \    a = nums\n    return str(' '.join(str(x * k) for x in a))\n"
+test_cases:
+- input: '4 2
+
+    3 5 1 4
+
+    '
+  is_sample: true
+  explanation: 'Mỗi số nhân 2: 3*2=6, 5*2=10, 1*2=2, 4*2=8 -> ''6 10 2 8''.'
+  args_json:
+  - 4
+  - 2
+  - - 3
+    - 5
+    - 1
+    - 4
+  expected_json: 6 10 2 8
+- input: '3 0
+
+    10 20 30
+
+    '
+  is_sample: true
+  explanation: Nhân với 0 thành '0 0 0'.
+  args_json:
+  - 3
+  - 0
+  - - 10
+    - 20
+    - 30
+  expected_json: 0 0 0
+- input: '2 10
+
+    7 8
+
+    '
+  is_sample: true
+  explanation: Nhân với 10 thành '70 80'.
+  args_json:
+  - 2
+  - 10
+  - - 7
+    - 8
+  expected_json: 70 80
+- input: '1 5
+
+    12
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - 5
+  - - 12
+  expected_json: '60'
+- input: '5 1
+
+    1 2 3 4 5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - 1
+  - - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  expected_json: 1 2 3 4 5
+- input: '6 3
+
+    2 4 6 8 10 12
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - 3
+  - - 2
+    - 4
+    - 6
+    - 8
+    - 10
+    - 12
+  expected_json: 6 12 18 24 30 36
+- input: '4 100
+
+    1 0 5 10
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  - 100
+  - - 1
+    - 0
+    - 5
+    - 10
+  expected_json: 100 0 500 1000
+- input: '7 4
+
+    15 25 35 45 55 65 75
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - 4
+  - - 15
+    - 25
+    - 35
+    - 45
+    - 55
+    - 65
+    - 75
+  expected_json: 60 100 140 180 220 260 300
+- input: '3 5
+
+    0 0 0
+
+    '
+  is_hidden: true
+  args_json:
+  - 3
+  - 5
+  - - 0
+    - 0
+    - 0
+  expected_json: 0 0 0
+- input: '8 2
+
+    1 1 1 1 1 1 1 1
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - 2
+  - - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+  expected_json: 2 2 2 2 2 2 2 2
+- input: '5 7
+
+    10 20 30 40 50
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - 7
+  - - 10
+    - 20
+    - 30
+    - 40
+    - 50
+  expected_json: 70 140 210 280 350
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+- name: nums
+  type: list[int]
+return_type: str
+style: function

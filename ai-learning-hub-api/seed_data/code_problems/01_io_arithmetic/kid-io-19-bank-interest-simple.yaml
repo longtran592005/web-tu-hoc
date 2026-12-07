@@ -1,0 +1,160 @@
+slug: kid-io-19-bank-interest-simple
+title: Tiền tiết kiệm nuôi heo đất
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: 'Bé Bách mang số tiền tiết kiệm P đồng gửi vào ngân hàng với lãi suất
+  đơn r% mỗi năm. Sau 1 năm, số tiền lãi Bách nhận được là bao nhiêu? Biết tiền lãi
+  = P * (r / 100), làm tròn về số nguyên gần nhất.
+
+
+  **Quy ước chính xác:**
+
+  - Tiền lãi = `P * (r / 100.0)`, làm tròn thành số nguyên bằng hàm `int(round(...))`
+  của Python (quy tắc làm tròn số chẵn gần nhất khi `.5`).
+
+
+  **Ví dụ biên:**
+
+  - Input: `a = 10050, b = 5.0` -> Output: `502` (`10050 * 0.05 = 502.5`, `round(502.5)`
+  trong Python ra `502`).'
+input_format: Một dòng chứa số nguyên P (tiền gửi) và số thực r (lãi suất %).
+output_format: Một số nguyên duy nhất là tiền lãi nhận được (làm tròn số nguyên).
+constraints: '- 10000 <= P <= 10^8
+
+  - 0.1 <= r <= 20.0'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(a: int, b: float) -> int:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(a: int, b: float) -> int:\n    p, r = a, b\n    p, r = float(p),\
+  \ float(r)\n    return int(round(p * r / 100.0))\n"
+reference_b: "def solve(a: int, b: float) -> int:\n    p = a\n    r = b\n    interest\
+  \ = p * (r / 100)\n    return int(round(interest))"
+test_cases:
+- ord: 1
+  input: '1000000 7.0
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''1000000 7.0'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 1000000
+  - 7.0
+  expected_json: 70000
+- ord: 2
+  input: '500000 6.5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''500000 6.5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 500000
+  - 6.5
+  expected_json: 32500
+- ord: 3
+  input: '2000000 5.0
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''2000000 5.0'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2000000
+  - 5.0
+  expected_json: 100000
+- ord: 4
+  input: '10000 10.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10000
+  - 10.0
+  expected_json: 1000
+- ord: 5
+  input: '50000 8.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 50000
+  - 8.0
+  expected_json: 4000
+- ord: 6
+  input: '100000 5.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100000
+  - 5.5
+  expected_json: 5500
+- ord: 7
+  input: '300000 6.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 300000
+  - 6.0
+  expected_json: 18000
+- ord: 8
+  input: '1500000 7.2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1500000
+  - 7.2
+  expected_json: 108000
+- ord: 9
+  input: '10000000 6.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10000000
+  - 6.0
+  expected_json: 600000
+- ord: 10
+  input: '250000 4.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 250000
+  - 4.5
+  expected_json: 11250
+- ord: 11
+  input: '750000 5.8
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 750000
+  - 5.8
+  expected_json: 43500
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: float
+return_type: int
+style: function

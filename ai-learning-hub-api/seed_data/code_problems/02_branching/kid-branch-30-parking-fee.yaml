@@ -1,0 +1,136 @@
+slug: kid-branch-30-parking-fee
+title: Bãi đỗ xe trường học
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- chuỗi
+- đời-sống
+module_code: FND-09
+week_number: 2
+statement_md: 'Tại nhà thi đấu của trường, bãi đỗ xe quy định phí gửi như sau: Xe
+  đạp (''XEDAP'') gửi trong 2 giờ đầu có giá 3000 đồng, mỗi giờ phát sinh thêm tính
+  1000 đồng/giờ. Xe máy (''XEMAY'') gửi trong 2 giờ đầu giá 5000 đồng, mỗi giờ tiếp
+  theo tính thêm 2000 đồng/giờ. Cho biết loại phương tiện và số giờ gửi t (số nguyên
+  dương), hãy tính tổng tiền gửi xe.'
+input_format: Một dòng gồm chuỗi vehicle (`XEDAP` hoặc `XEMAY`) và một số nguyên t
+  cách nhau bởi dấu cách.
+output_format: In ra một số nguyên là tiền gửi xe (đồng).
+constraints_md: '- vehicle chỉ nhận `XEDAP` hoặc `XEMAY`.
+
+  - 1 <= t <= 24.'
+hints:
+- Nếu t <= 2 thì lấy giá cơ bản. Nếu t > 2 thì cộng thêm (t - 2) * đơn giá giờ thêm.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: int) -> int:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: int) -> int:\n    v, t = s1, s2\n    t = int(t)\n\
+  \    if v == 'XEDAP':\n        return int(3000 if t <= 2 else 3000 + (t - 2) * 1000)\n\
+  \    else:\n        return int(5000 if t <= 2 else 5000 + (t - 2) * 2000)\n"
+reference_b: "def solve(s1: str, s2: int) -> int:\n    v, t = s1, s2\n    base, extra\
+  \ = (3000, 1000) if v == 'XEDAP' else (5000, 2000)\n    return base + max(0, t -\
+  \ 2) * extra\n"
+test_cases:
+- input: 'XEDAP 2
+
+    '
+  is_sample: true
+  explanation: Xe đạp gửi 2 giờ tính giá cơ bản 3000 đồng.
+  args_json:
+  - XEDAP
+  - 2
+  expected_json: 3000
+- input: 'XEDAP 5
+
+    '
+  is_sample: true
+  explanation: 'Xe đạp 5 giờ: 3000 + (5 - 2) * 1000 = 6000 đồng.'
+  args_json:
+  - XEDAP
+  - 5
+  expected_json: 6000
+- input: 'XEMAY 4
+
+    '
+  is_sample: true
+  explanation: 'Xe máy 4 giờ: 5000 + (4 - 2) * 2000 = 9000 đồng.'
+  args_json:
+  - XEMAY
+  - 4
+  expected_json: 9000
+- input: 'XEDAP 1
+
+    '
+  is_hidden: true
+  args_json:
+  - XEDAP
+  - 1
+  expected_json: 3000
+- input: 'XEMAY 1
+
+    '
+  is_hidden: true
+  args_json:
+  - XEMAY
+  - 1
+  expected_json: 5000
+- input: 'XEMAY 2
+
+    '
+  is_hidden: true
+  args_json:
+  - XEMAY
+  - 2
+  expected_json: 5000
+- input: 'XEMAY 3
+
+    '
+  is_hidden: true
+  args_json:
+  - XEMAY
+  - 3
+  expected_json: 7000
+- input: 'XEDAP 10
+
+    '
+  is_hidden: true
+  args_json:
+  - XEDAP
+  - 10
+  expected_json: 11000
+- input: 'XEMAY 10
+
+    '
+  is_hidden: true
+  args_json:
+  - XEMAY
+  - 10
+  expected_json: 21000
+- input: 'XEDAP 24
+
+    '
+  is_hidden: true
+  args_json:
+  - XEDAP
+  - 24
+  expected_json: 25000
+- input: 'XEMAY 24
+
+    '
+  is_hidden: true
+  args_json:
+  - XEMAY
+  - 24
+  expected_json: 49000
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: int
+return_type: int
+style: function

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "maj_qlkt",
+    "code": "QLKT",
+    "name": "Kinh tế",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_qtkd",
+    "code": "QTKD",
+    "name": "Quản trị kinh doanh",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_tcnh",
+    "code": "TCNH",
+    "name": "Tài chính – Ngân hàng",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_kt",
+    "code": "KT",
+    "name": "Kế toán",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_cntt",
+    "code": "CNTT",
+    "name": "Công nghệ thông tin",
+    "faculty_id": "fac_tech",
+    "faculty": "Khoa Công nghệ và Kỹ thuật"
+  },
+  {
+    "id": "maj_ck",
+    "code": "CK",
+    "name": "Công nghệ kỹ thuật cơ khí",
+    "faculty_id": "fac_tech",
+    "faculty": "Khoa Công nghệ và Kỹ thuật"
+  },
+  {
+    "id": "maj_ddt",
+    "code": "DDT",
+    "name": "Công nghệ kỹ thuật điện, điện tử",
+    "faculty_id": "fac_tech",
+    "faculty": "Khoa Công nghệ và Kỹ thuật"
+  },
+  {
+    "id": "maj_luat",
+    "code": "LUAT",
+    "name": "Luật",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_cct",
+    "code": "CCT",
+    "name": "Chính trị học",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "maj_qhqt",
+    "code": "QHQT",
+    "name": "Quan hệ quốc tế",
+    "faculty_id": "fac_econ_law",
+    "faculty": "Khoa Kinh tế, Luật và Quan hệ quốc tế"
+  },
+  {
+    "id": "sem_2025_2",
+    "code": "HK2-2025",
+    "name": "Học kỳ 2, năm học 2025 - 2026"
+  },
+  {
+    "id": "sem_2026_1",
+    "code": "HK1-2026",
+    "name": "Học kỳ 1, năm học 2026 - 2027"
+  },
+  {
+    "id": "sem_2026_2",
+    "code": "HK2-2026",
+    "name": "Học kỳ 2, năm học 2026 - 2027"
+  },
+  {
+    "id": "crs_dsa",
+    "code": "INT2203",
+    "name": "Cấu trúc dữ liệu và Giải thuật"
+  },
+  {
+    "id": "crs_db",
+    "code": "INT2211",
+    "name": "Cơ sở dữ liệu"
+  },
+  {
+    "id": "crs_net",
+    "code": "INT2210",
+    "name": "Mạng máy tính"
+  },
+  {
+    "id": "crs_os",
+    "code": "INT2204",
+    "name": "Hệ điều hành"
+  },
+  {
+    "id": "crs_c",
+    "code": "INT2201",
+    "name": "Lập trình C"
+  },
+  {
+    "id": "crs_java",
+    "code": "INT2202",
+    "name": "Lập trình hướng đối tượng (Java)"
+  },
+  {
+    "id": "crs_web",
+    "code": "INT2213",
+    "name": "Lập trình Web"
+  },
+  {
+    "id": "crs_py",
+    "code": "INT2209",
+    "name": "Lập trình Python"
+  },
+  {
+    "id": "crs_ai",
+    "code": "INT2216",
+    "name": "Trí tuệ nhân tạo"
+  },
+  {
+    "id": "crs_algo_adv",
+    "code": "INT3210",
+    "name": "Giải thuật nâng cao"
+  },
+  {
+    "id": "crs_se",
+    "code": "INT2214",
+    "name": "Kỹ thuật phần mềm"
+  }
+]

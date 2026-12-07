@@ -1,0 +1,108 @@
+================================================================================
+BÁO CÁO NGUYÊN NHÂN GỐC (ROOT CAUSE ANALYSIS) - YT-FIX & CUR-4
+================================================================================
+Ngày kiểm tra: 2026-11-26
+Nhánh: yt-fix
+
+1. TÁI HIỆN VÀ KẾT QUẢ KIỂM THỬ 5 ĐỊNH DẠNG URL YOUTUBE
+--------------------------------------------------------------------------------
+(1) URL Dạng chuẩn có ID (watch?v=):
+    Input: https://www.youtube.com/watch?v=zOjov-2OZ0E
+    Response Status: HTTP 200 OK
+    Vấn đề: Server trả về thời lượng giả lập (fake duration) 1789s thay vì thời lượng
+    thực tế của video. Công thức băm ord() sinh số ngẫu nhiên.
+
+(2) URL Rút gọn (youtu.be/):
+    Input: https://youtu.be/zOjov-2OZ0E
+    Response Status: HTTP 200 OK
+    Vấn đề: Thời lượng giả lập 1789s, thiếu thông tin channelTitle chuẩn, không thể
+    lấy metadata chi tiết khi offline/oEmbed thiếu trường.
+
+(3) URL Video nằm trong Playlist (watch?v=...&list=...):
+    Input: https://www.youtube.com/watch?v=zOjov-2OZ0E&list=PL4cUxeGkcC9gC48OFV7t7B2L-1zGK5bNq
+    Response Status: HTTP 200 OK
+    Vấn đề: Backend tự hardcode sinh 3 mục giả lập:
+    - Item 1: zOjov-2OZ0E
+    - Item 2: PL4cUxe001 (title: "Video YouTube (zOjov-2OZ0E) - 2")
+    - Item 3: PL4cUxe002 (title: "Video YouTube (zOjov-2OZ0E) - 3")
+    Tất cả các item đều mang duration giả lập từ hàm băm bừa bãi.
+
+(4) URL Playlist thuần (playlist?list=...):
+    Input: https://www.youtube.com/playlist?list=PL4cUxeGkcC9gC48OFV7t7B2L-1zGK5bNq
+    Response Status: HTTP 400 Bad Request
+    Response Body: {"code": "INVALID_YOUTUBE_URL", "message": "URL YouTube không hợp lệ."}
+    Vấn đề: API endpoint documents.py kiểm tra extract_youtube_id(url) trước khi kiểm tra
+    playlist_id. Do playlist không chứa 11 ký tự video_id, API ném ngay lỗi 400.
+
+(5) URL Dạng nhúng kèm tham số thời gian và index (embed/...):
+    Input: https://www.youtube.com/embed/zOjov-2OZ0E?t=90s&index=1
+    Response Status: HTTP 200 OK
+    Vấn đề: Backend nhận diện videoId nhưng tính duration giả lập 1789s; client
+    parser trước đây chưa hỗ trợ trích xuất playlistId hoặc t khi kết hợp.
+
+2. CÁC ĐIỂM LỖI CHÍNH XÁC TRONG MÃ NGUỒN (FILE:LINE)
+--------------------------------------------------------------------------------
+A. Backend (ai-learning-hub-api):
+   - app/api/v1/documents.py:353-355:
+     ```python
+     video_id = extract_youtube_id(url)
+     if not video_id:
+         raise APIError(400, "INVALID_YOUTUBE_URL", "URL YouTube không hợp lệ.")
+     ```
+     => Chặn cứng URL playlist thuần khiến không bao giờ đến được xử lý playlist.
+
+   - app/services/youtube.py:67-70:
+     ```python
+     def calculate_server_duration(video_id: str) -> int:
+         value = sum(ord(char) for char in video_id)
+         return 600 + (value * 17) % 1200
+     ```
+     => Giả lập thời lượng bằng hàm băm ord(char) thay vì gọi YouTube API v3 hoặc yt-dlp.
+
+   - app/services/youtube.py:125-135:
+     ```python
+     if playlist_id:
+         preview["items"] = [
+             {
+                 "videoId": video_id or f"{playlist_id[:8]}{index:03d}",
+                 ...
+             }
+             for index in range(3)
+         ]
+     ```
+     => Mock cứng 3 phần tử với videoId cắt xén vô nghĩa thay vì lấy danh sách video thực.
+
+B. Frontend (tuhoc-opencode):
+   - src/lib/media-url.ts:47-76:
+     parseYouTubeUrl chỉ trả về { videoId } và trả về null nếu không tìm thấy videoId
+     11 ký tự, làm vô hiệu hóa URL playlist thuần trên giao diện nhập liệu.
+
+   - src/components/features/video/youtube-player.tsx:129-136:
+     playerVars thiếu `origin: window.location.origin` và `enablejsapi: 1`, dẫn tới
+     lỗi 153 và vi phạm chính sách postMessage của YouTube IFrame API trên production.
+
+   - src/components/features/video/youtube-player.tsx:170-174:
+     onError(event) nuốt mã lỗi (error code 2, 5, 100, 101, 150, 153), chỉ gửi chuỗi
+     chung chung 'youtube-playback' khiến UI không hiện đúng hướng dẫn cho người dùng.
+
+   - next.config.mjs & src/middleware.ts:
+     Permissions-Policy thiếu khai báo rõ ràng cho autoplay, encrypted-media,
+     picture-in-picture, fullscreen trên context iframe.
+
+3. KẾ HOẠCH KHẮC PHỤC TRIỆT ĐỂ
+--------------------------------------------------------------------------------
+1. app/services/youtube.py:
+   - Tích hợp YouTube Data API v3 (`videos.list`, `playlistItems.list`) bằng YOUTUBE_API_KEY.
+   - Thêm parser chuẩn ISO 8601 (PT#M#S) để lấy thời lượng chính xác đến từng giây.
+   - Fallback yt-dlp khi không có key hoặc quota hết.
+   - Fallback oEmbed an toàn, đánh dấu rõ ràng trạng thái.
+   - Cache Redis 1 giờ tránh spam request tới Google API.
+2. app/api/v1/documents.py:
+   - Cho phép preview_youtube nhận cả videoId và playlistId.
+   - Hỗ trợ thêm hàng loạt video từ playlist đã chọn.
+   - Thêm endpoint PATCH /documents/{id}/duration cho phép cập nhật thời lượng nếu chưa xác minh.
+3. Frontend:
+   - Nâng cấp parseYouTubeUrl hỗ trợ playlistId độc lập.
+   - Cập nhật youtube-player.tsx với origin, enablejsapi, phân loại mã lỗi (101/150 -> mở YouTube).
+   - Đảm bảo CSP và Permissions-Policy cho phép IFrame chạy trơn tru.
+================================================================================

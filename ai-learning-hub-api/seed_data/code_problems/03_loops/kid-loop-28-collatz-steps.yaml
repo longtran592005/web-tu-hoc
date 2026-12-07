@@ -1,0 +1,123 @@
+slug: kid-loop-28-collatz-steps
+title: Hành trình hạt mưa rơi Collatz
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- dãy-số
+module_code: FND-09
+week_number: 3
+statement_md: 'Dãy số Collatz (còn gọi là hành trình hạt mưa) bắt đầu từ một số nguyên
+  dương n: Nếu n chẵn, hạt mưa chia đôi n = n // 2; nếu n lẻ, hạt mưa nhân ba rồi
+  cộng một n = 3 * n + 1. Quá trình dừng lại khi hạt mưa rơi xuống đất đạt số 1. Hãy
+  đếm xem hạt mưa cần trải qua bao nhiêu bước biến đổi để từ số ban đầu n về đến số
+  1 (với n = 1 cần 0 bước).'
+input_format: Một số nguyên dương n.
+output_format: In ra một số nguyên là số bước biến đổi để đưa n về 1.
+constraints_md: '- 1 <= n <= 10000.'
+hints:
+- 'Dùng vòng lặp while n > 1: tăng biến đếm bước, kiểm tra n % 2 == 0 rồi biến đổi
+  n.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    steps = 0\n    while n > 1:\n       \
+  \ if n % 2 == 0:\n            n //= 2\n        else:\n            n = 3 * n + 1\n\
+  \        steps += 1\n    return steps"
+reference_b: "def solve(n: int) -> int:\n    cnt = 0\n    curr = n\n    while curr\
+  \ != 1:\n        curr = curr // 2 if curr % 2 == 0 else 3 * curr + 1\n        cnt\
+  \ += 1\n    return cnt"
+test_cases:
+- input: '6
+
+    '
+  is_sample: true
+  explanation: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1 (8 bước).
+  args_json:
+  - 6
+  expected_json: 8
+- input: '1
+
+    '
+  is_sample: true
+  explanation: Đã ở số 1 nên cần 0 bước.
+  args_json:
+  - 1
+  expected_json: 0
+- input: '3
+
+    '
+  is_sample: true
+  explanation: 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1 (7 bước).
+  args_json:
+  - 3
+  expected_json: 7
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 1
+- input: '4
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  expected_json: 2
+- input: '5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: 5
+- input: '7
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  expected_json: 16
+- input: '12
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 9
+- input: '27
+
+    '
+  is_hidden: true
+  args_json:
+  - 27
+  expected_json: 111
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 25
+- input: '1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  expected_json: 111
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function
+reference_c: "def solve(n: int) -> int:\n    # Recursive step counter with bit parity\
+  \ check\n    if n <= 1: return 0\n    nxt = (n >> 1) if (n & 1) == 0 else (3 * n\
+  \ + 1)\n    return 1 + solve(nxt)\n"

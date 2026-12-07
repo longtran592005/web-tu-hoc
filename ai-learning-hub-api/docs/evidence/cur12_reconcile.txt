@@ -1,0 +1,10 @@
+﻿=== BEFORE ===
+[MISMATCH] 2300273 (student): xp=210 != ledger_sum=0 | badges=0
+SUMMARY: total_users=19, mismatches=1, fixed=0
+
+=== FIX ===
+[MISMATCH] 2300273 (student): xp=210 != ledger_sum=0 | badges=0
+SUMMARY: total_users=19, mismatches=1, fixed=1
+
+=== AFTER ===
+SUMMARY: total_users=19, mismatches=0, fixed=0

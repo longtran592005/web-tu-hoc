@@ -1,0 +1,124 @@
+slug: kid-loop-33-binary-to-decimal
+title: Giải mã tín hiệu nhị phân
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- hệ-cơ-số
+- chuyển-đổi
+module_code: FND-09
+week_number: 3
+statement_md: 'Người máy tí hon gửi về một chuỗi tín hiệu nhị phân chỉ gồm các ký
+  tự ''0'' và ''1''. Trong hệ nhị phân, mỗi vị trí từ phải qua trái mang trọng số
+  là lũy thừa của 2: 2^0, 2^1, 2^2,... Để hiểu được thông điệp, các bạn nhỏ cần chuyển
+  chuỗi nhị phân này sang số thập phân quen thuộc. Cho biết chuỗi nhị phân b, hãy
+  in ra giá trị thập phân tương ứng.'
+input_format: Một dòng chứa chuỗi nhị phân b (độ dài từ 1 đến 30).
+output_format: In ra một số nguyên là giá trị thập phân.
+constraints_md: '- 1 <= len(b) <= 30.
+
+  - b chỉ chứa ký tự ''0'' và ''1''.'
+hints:
+- Có thể dùng int(b, 2) hoặc duyệt từng ký tự val = val * 2 + int(c).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    b = str(n)\n    return int(int(b, 2))\n"
+reference_b: "def solve(n: int) -> int:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    b = str(n)\n    val = 0\n    for c in b:\n        val = val * 2 + int(c)\n\
+  \    _alh_print(val)\n    _res = ''.join(_out_buf).strip()\n    return int(_res.splitlines()[0])\
+  \ if _res else 0\n"
+test_cases:
+- input: '101
+
+    '
+  is_sample: true
+  explanation: 1*4 + 0*2 + 1*1 = 5.
+  args_json:
+  - 101
+  expected_json: 5
+- input: '0
+
+    '
+  is_sample: true
+  explanation: Nhị phân 0 là số 0.
+  args_json:
+  - 0
+  expected_json: 0
+- input: '1111
+
+    '
+  is_sample: true
+  explanation: 8 + 4 + 2 + 1 = 15.
+  args_json:
+  - 1111
+  expected_json: 15
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 1
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 2
+- input: '1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  expected_json: 8
+- input: '101010
+
+    '
+  is_hidden: true
+  args_json:
+  - 101010
+  expected_json: 42
+- input: '110011
+
+    '
+  is_hidden: true
+  args_json:
+  - 110011
+  expected_json: 51
+- input: '11111111
+
+    '
+  is_hidden: true
+  args_json:
+  - 11111111
+  expected_json: 255
+- input: '1000000000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000000000
+  expected_json: 512
+- input: '1111111111111111
+
+    '
+  is_hidden: true
+  args_json:
+  - 1111111111111111
+  expected_json: 65535
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function
+reference_c: "def solve(n: int) -> int:\n    # Positional powers of 2 from right to\
+  \ left\n    ans, p = 0, 1\n    while n > 0:\n        ans += (n % 10) * p\n     \
+  \   p <<= 1\n        n //= 10\n    return ans\n"

@@ -1,0 +1,13 @@
+﻿=== ISOLATION AND XP AUDIT (2026-11-23 18:56:24) ===
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\1_Tran Van Long\NCKH\WEB-TU-HOC\ai-learning-hub-api
+configfile: pyproject.toml
+plugins: anyio-4.16.0, hypothesis-6.107.0, platformdirs-4.14.5, asyncio-1.4.1.post1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 8 items
+
+tests\integration\test_finish2_isolation_and_xp.py ..                    [ 25%]
+tests\integration\test_verify2_b_full_coverage.py ......                 [100%]
+
+============================= 8 passed in 20.94s ==============================

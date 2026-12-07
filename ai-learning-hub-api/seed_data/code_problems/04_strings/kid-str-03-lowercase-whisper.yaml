@@ -1,0 +1,114 @@
+slug: kid-str-03-lowercase-whisper
+title: Lời thì thầm trong thư viện
+difficulty: easy
+topic_tags:
+- chuỗi
+- biến-đổi
+- in-thường
+module_code: FND-09
+week_number: 4
+statement_md: Trong thư viện trường học cần giữ yên tĩnh tuyệt đối, các bạn học sinh
+  chỉ được phép thì thầm nhỏ nhẹ. Một chương trình phiên dịch 'thì thầm' sẽ biến mọi
+  thông điệp viết hoa to tiếng thành các chữ cái viết thường dịu dàng. Cho chuỗi ký
+  tự s, hãy in ra chuỗi sau khi chuyển tất cả thành chữ thường.
+input_format: Một dòng chứa chuỗi ký tự s (không chứa dấu cách).
+output_format: In ra chuỗi s ở dạng chữ in thường.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng phương thức s.lower() trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return s.lower()"
+reference_b: "def solve(s: str) -> str:\n    return ''.join(c.lower() for c in s)"
+test_cases:
+- input: 'HELLO
+
+    '
+  is_sample: true
+  explanation: '''HELLO'' chuyển thành ''hello''.'
+  args_json:
+  - HELLO
+  expected_json: hello
+- input: 'QuietPlease
+
+    '
+  is_sample: true
+  explanation: '''QuietPlease'' chuyển thành ''quietplease''.'
+  args_json:
+  - QuietPlease
+  expected_json: quietplease
+- input: 'A
+
+    '
+  is_sample: true
+  explanation: '''A'' chuyển thành ''a''.'
+  args_json:
+  - A
+  expected_json: a
+- input: 'Z
+
+    '
+  is_hidden: true
+  args_json:
+  - Z
+  expected_json: z
+- input: 'LIBRARY
+
+    '
+  is_hidden: true
+  args_json:
+  - LIBRARY
+  expected_json: library
+- input: 'Book123
+
+    '
+  is_hidden: true
+  args_json:
+  - Book123
+  expected_json: book123
+- input: 'READING_ROOM
+
+    '
+  is_hidden: true
+  args_json:
+  - READING_ROOM
+  expected_json: reading_room
+- input: 'ShhhBeQuiet
+
+    '
+  is_hidden: true
+  args_json:
+  - ShhhBeQuiet
+  expected_json: shhhbequiet
+- input: 'lowercase
+
+    '
+  is_hidden: true
+  args_json:
+  - lowercase
+  expected_json: lowercase
+- input: 'ABCXYZ
+
+    '
+  is_hidden: true
+  args_json:
+  - ABCXYZ
+  expected_json: abcxyz
+- input: 'TUTORIAL
+
+    '
+  is_hidden: true
+  args_json:
+  - TUTORIAL
+  expected_json: tutorial
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

@@ -1,0 +1,135 @@
+slug: kid-str-30-anagram-simple
+title: Trò chơi đảo chữ Anagram
+difficulty: easy
+topic_tags:
+- chuỗi
+- đảo-chữ
+- sắp-xếp
+module_code: FND-09
+week_number: 4
+statement_md: Trò chơi đảo chữ (anagram) là trò xếp lại các chữ cái của từ này để
+  tạo thành từ kia (ví dụ 'silent' và 'listen' đều gồm đúng các chữ cái e, i, l, n,
+  s, t với số lượng bằng nhau). Cho hai từ s1 và s2 chỉ gồm các chữ cái thường tiếng
+  Anh, hãy kiểm tra xem s1 và s2 có phải là hai từ đảo chữ của nhau hay không. In
+  'YES' nếu đúng, ngược lại in 'NO'.
+input_format: Một dòng chứa hai từ s1 và s2 cách nhau bởi dấu cách.
+output_format: In ra `YES` nếu hai từ là anagram của nhau, ngược lại in `NO`.
+constraints_md: '- 1 <= len(s1), len(s2) <= 100.'
+hints:
+- 'So sánh hai chuỗi sau khi sắp xếp: sorted(s1) == sorted(s2).'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: str) -> str:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: str) -> str:\n    return 'YES' if sorted(s1)\
+  \ == sorted(s2) else 'NO'"
+reference_b: "def solve(s1: str, s2: str) -> str:\n    from collections import Counter\n\
+  \    return 'YES' if Counter(s1) == Counter(s2) else 'NO'"
+test_cases:
+- input: 'silent listen
+
+    '
+  is_sample: true
+  explanation: Cả hai từ gồm các chữ e, i, l, n, s, t -> YES.
+  args_json:
+  - silent
+  - listen
+  expected_json: 'YES'
+- input: 'cat dog
+
+    '
+  is_sample: true
+  explanation: Các chữ cái hoàn toàn khác nhau -> NO.
+  args_json:
+  - cat
+  - dog
+  expected_json: 'NO'
+- input: 'heart earth
+
+    '
+  is_sample: true
+  explanation: Đảo các chữ cái tạo thành từ kia -> YES.
+  args_json:
+  - heart
+  - earth
+  expected_json: 'YES'
+- input: 'a a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  - a
+  expected_json: 'YES'
+- input: 'a b
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  - b
+  expected_json: 'NO'
+- input: 'rat tar
+
+    '
+  is_hidden: true
+  args_json:
+  - rat
+  - tar
+  expected_json: 'YES'
+- input: 'evil live
+
+    '
+  is_hidden: true
+  args_json:
+  - evil
+  - live
+  expected_json: 'YES'
+- input: 'night thing
+
+    '
+  is_hidden: true
+  args_json:
+  - night
+  - thing
+  expected_json: 'YES'
+- input: 'apple paple
+
+    '
+  is_hidden: true
+  args_json:
+  - apple
+  - paple
+  expected_json: 'YES'
+- input: 'hello world
+
+    '
+  is_hidden: true
+  args_json:
+  - hello
+  - world
+  expected_json: 'NO'
+- input: 'abcde edcba
+
+    '
+  is_hidden: true
+  args_json:
+  - abcde
+  - edcba
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: str
+return_type: str
+style: function
+reference_c: "def solve(s1: str, s2: str) -> str:\n    # Fixed 256-bucket ASCII balance\
+  \ array\n    if len(s1) != len(s2): return 'NO'\n    bal = [0] * 256\n    for a,\
+  \ b in zip(s1, s2):\n        bal[ord(a)] += 1\n        bal[ord(b)] -= 1\n    return\
+  \ 'YES' if all(v == 0 for v in bal) else 'NO'\n"

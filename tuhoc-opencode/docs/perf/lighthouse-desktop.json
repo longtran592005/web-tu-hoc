@@ -1,0 +1,16 @@
+{
+  "dashboard": {
+    "perfScore": 100,
+    "fcp": "0.2 s",
+    "lcp": "0.5 s",
+    "tbt": "40 ms",
+    "cls": "0.012"
+  },
+  "library": {
+    "perfScore": 100,
+    "fcp": "0.2 s",
+    "lcp": "0.6 s",
+    "tbt": "30 ms",
+    "cls": "0.005"
+  }
+}

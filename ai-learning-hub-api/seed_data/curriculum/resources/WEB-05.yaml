@@ -1,0 +1,42 @@
+module_code: WEB-05
+module_title: Triển khai, Docker cơ bản & dự án cuối khóa
+updated_at: '2026-11-27T04:03:07.370658+00:00'
+weeks_map:
+  1:
+  - unit_id: 8351089d-11df-414a-b5dc-29fbd1645346
+    video_id: jPdIRX6q4jA
+    title: What is Docker? Docker container concept explained
+    duration_seconds: 0
+    rationale: Video 'What is Docker? Docker container concept explained' giải thích
+      cụ thể về nội dung đóng gói ứng dụng với dockerfile, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: ae3063a9-02ba-4b98-aed7-65e5393ed848
+    video_id: MVIcrmeV_6c
+    title: Docker Compose Tutorial - Docker in Practice
+    duration_seconds: 0
+    rationale: Video 'Docker Compose Tutorial - Docker in Practice' giải thích cụ
+      thể về nội dung phối hợp đa dịch vụ với docker compose, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: d946118e-3463-4a27-a0d5-580f05c24bad
+    video_id: Vo901K64pi4
+    title: Khóa Học Deploy Siêu Tốc với Docker và Github Actions (CI/CD)
+    duration_seconds: 0
+    rationale: Video 'Khóa Học Deploy Siêu Tốc với Docker và Github Actions (CI/CD)'
+      giải thích cụ thể về nội dung quy trình tích hợp và phân phối tự động ci/cd,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      3.
+    role: primary
+  4:
+  - unit_id: 99daab87-f37d-4607-9f4c-871e64fca063
+    video_id: g3uP6cz3hbQ
+    title: '#1.1 Tại Sao Tôi Cần Mua VPS, Khi Có Thể Deploy FREE'
+    duration_seconds: 0
+    rationale: Video '#1.1 Tại Sao Tôi Cần Mua VPS, Khi Có Thể Deploy FREE' giải thích
+      cụ thể về nội dung triển khai dự án fullstack lên cloud và nghiệm thu đồ án,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      4.
+    role: primary

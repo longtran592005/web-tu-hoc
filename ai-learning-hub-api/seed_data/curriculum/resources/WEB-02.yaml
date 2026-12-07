@@ -1,0 +1,49 @@
+module_code: WEB-02
+module_title: JavaScript hiện đại ES6+/DOM/async
+updated_at: '2026-11-27T04:03:07.230759+00:00'
+weeks_map:
+  1:
+  - unit_id: ce0ec691-0fbb-4756-be1d-ac7672af10b4
+    video_id: 9cZEG1SSSQc
+    title: Kiểu dữ liệu Boolean (Boolean data type) trong JavaScript
+    duration_seconds: 219
+    rationale: Video 'Kiểu dữ liệu Boolean (Boolean data type) trong JavaScript' giải
+      thích cụ thể về nội dung cú pháp javascript và biến hiện đại es6, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 65552b3e-3cdc-4c9d-9cc0-d2d3951714cb
+    video_id: ZS2v9B9DRm8
+    title: DOM Document Object trong JavaScript
+    duration_seconds: 0
+    rationale: Video 'DOM Document Object trong JavaScript' giải thích cụ thể về nội
+      dung thao tác dom và xử lý sự kiện, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 4a59a41b-e8b8-40ca-9e04-29f9c1dfe191
+    video_id: PoRJizFvM7s
+    title: Async JS Crash Course - Callbacks, Promises, Async Await
+    duration_seconds: 1471
+    rationale: Video 'Async JS Crash Course - Callbacks, Promises, Async Await' giải
+      thích cụ thể về nội dung lập trình bất đồng bộ promise và async/await, đáp ứng
+      đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 6f504dff-4203-4960-89d4-0915a0850231
+    video_id: Oive66jrwBs
+    title: Fetch API Introduction
+    duration_seconds: 1854
+    rationale: Video 'Fetch API Introduction' giải thích cụ thể về nội dung gọi api
+      với fetch và xử lý dữ liệu json, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: bc0455a7-ab8e-452f-84c2-f57165b4572d
+    video_id: 0SJE9dYdpps
+    title: Javascript có thể làm được gì? Giới thiệu về trang F8
+    duration_seconds: 0
+    rationale: Video 'Javascript có thể làm được gì? Giới thiệu về trang F8' giải
+      thích cụ thể về nội dung lưu trữ dữ liệu trình duyệt web storage, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary

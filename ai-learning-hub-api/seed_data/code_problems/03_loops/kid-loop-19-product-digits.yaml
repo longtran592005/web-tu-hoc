@@ -1,0 +1,127 @@
+slug: kid-loop-19-product-digits
+title: Tích của các con số bí mật
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- chữ-số
+module_code: FND-09
+week_number: 3
+statement_md: Trong một trò chơi mật mã, các điệp viên nhí cần giải mã một số n thành
+  'tích bí mật' bằng cách nhân tất cả các chữ số của n lại với nhau. Ví dụ số 234
+  có tích các chữ số là 2 * 3 * 4 = 24. Nếu n = 0 thì kết quả là 0. Hãy tính tích
+  các chữ số của số nguyên không âm n.
+input_format: Một số nguyên không âm n.
+output_format: In ra một số nguyên là tích các chữ số của n.
+constraints_md: '- 0 <= n <= 10^9.'
+hints:
+- Duyệt qua từng chữ số của chuỗi str(n) và nhân dồn vào tích khởi tạo bằng 1.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    s = str(n)\n    if s == '0':\n        _alh_print(0)\n    else:\n   \
+  \     p = 1\n        for c in s:\n            p *= int(c)\n        _alh_print(p)\n\
+  \    _res = ''.join(_out_buf).strip()\n    return int(_res.splitlines()[0]) if _res\
+  \ else 0\n"
+reference_b: "def solve(n: int) -> int:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    if n == 0:\n        _alh_print(0)\n    else:\n        p = 1\n      \
+  \  while n > 0:\n            p *= (n % 10)\n            n //= 10\n        _alh_print(p)\n\
+  \    _res = ''.join(_out_buf).strip()\n    return int(_res.splitlines()[0]) if _res\
+  \ else 0\n"
+test_cases:
+- input: '234
+
+    '
+  is_sample: true
+  explanation: 2 * 3 * 4 = 24.
+  args_json:
+  - 234
+  expected_json: 24
+- input: '0
+
+    '
+  is_sample: true
+  explanation: Số 0 có tích là 0.
+  args_json:
+  - 0
+  expected_json: 0
+- input: '105
+
+    '
+  is_sample: true
+  explanation: 1 * 0 * 5 = 0.
+  args_json:
+  - 105
+  expected_json: 0
+- input: '7
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  expected_json: 7
+- input: '12
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 2
+- input: '99
+
+    '
+  is_hidden: true
+  args_json:
+  - 99
+  expected_json: 81
+- input: '1234
+
+    '
+  is_hidden: true
+  args_json:
+  - 1234
+  expected_json: 24
+- input: '5555
+
+    '
+  is_hidden: true
+  args_json:
+  - 5555
+  expected_json: 625
+- input: '9876
+
+    '
+  is_hidden: true
+  args_json:
+  - 9876
+  expected_json: 3024
+- input: '111111111
+
+    '
+  is_hidden: true
+  args_json:
+  - 111111111
+  expected_json: 1
+- input: '2468
+
+    '
+  is_hidden: true
+  args_json:
+  - 2468
+  expected_json: 384
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function
+reference_c: "def solve(n: int) -> int:\n    # functools.reduce over mapped digits\n\
+  \    from functools import reduce\n    import operator\n    return reduce(operator.mul,\
+  \ map(int, str(n)), 1)\n"

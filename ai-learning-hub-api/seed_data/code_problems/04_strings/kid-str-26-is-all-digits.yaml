@@ -1,0 +1,115 @@
+slug: kid-str-26-is-all-digits
+title: Kiểm tra chuỗi số điện thoại
+difficulty: easy
+topic_tags:
+- chuỗi
+- kiểm-tra
+- chữ-số
+module_code: FND-09
+week_number: 4
+statement_md: Trong biểu mẫu đăng ký dự thi Robocon nhí, ô 'Số điện thoại' chỉ được
+  phép chứa toàn các ký tự chữ số từ '0' đến '9'. Nếu có bất kỳ chữ cái hay ký tự
+  đặc biệt nào lẫn vào thì bị coi là không hợp lệ. Cho một chuỗi s, hãy kiểm tra xem
+  s có chứa toàn chữ số hay không. In 'YES' nếu đúng, ngược lại in 'NO'.
+input_format: Một dòng chứa chuỗi s.
+output_format: In ra `YES` nếu chuỗi chỉ gồm chữ số, ngược lại in `NO`.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng s.isdigit() trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return 'YES' if s.isdigit() else 'NO'"
+reference_b: "def solve(s: str) -> str:\n    return 'YES' if all('0' <= c <= '9' for\
+  \ c in s) else 'NO'"
+test_cases:
+- input: '0912345678
+
+    '
+  is_sample: true
+  explanation: Toàn bộ ký tự là chữ số -> YES.
+  args_json:
+  - 0912345678
+  expected_json: 'YES'
+- input: '091234567a
+
+    '
+  is_sample: true
+  explanation: Có chữ cái 'a' nên không hợp lệ -> NO.
+  args_json:
+  - 091234567a
+  expected_json: 'NO'
+- input: '123
+
+    '
+  is_sample: true
+  explanation: Toàn chữ số -> YES.
+  args_json:
+  - '123'
+  expected_json: 'YES'
+- input: 'abc
+
+    '
+  is_hidden: true
+  args_json:
+  - abc
+  expected_json: 'NO'
+- input: '0
+
+    '
+  is_hidden: true
+  args_json:
+  - '0'
+  expected_json: 'YES'
+- input: '9
+
+    '
+  is_hidden: true
+  args_json:
+  - '9'
+  expected_json: 'YES'
+- input: '123-456
+
+    '
+  is_hidden: true
+  args_json:
+  - 123-456
+  expected_json: 'NO'
+- input: '12 34
+
+    '
+  is_hidden: true
+  args_json:
+  - 12 34
+  expected_json: 'NO'
+- input: '999999999999
+
+    '
+  is_hidden: true
+  args_json:
+  - '999999999999'
+  expected_json: 'YES'
+- input: 'phone123
+
+    '
+  is_hidden: true
+  args_json:
+  - phone123
+  expected_json: 'NO'
+- input: '88888888
+
+    '
+  is_hidden: true
+  args_json:
+  - '88888888'
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

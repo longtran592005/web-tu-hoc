@@ -1,0 +1,117 @@
+slug: kid-branch-22-ticket-discount-age
+title: Vé vào cổng công viên nước
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- điều-kiện
+- đời-sống
+module_code: FND-09
+week_number: 2
+statement_md: Công viên nước đang có chính sách giá vé ưu đãi cho các bạn nhỏ theo
+  độ tuổi. Các bé dưới 6 tuổi được miễn phí vé (0 đồng). Các bạn từ 6 đến 12 tuổi
+  mua vé với giá 20000 đồng. Các bạn trên 12 tuổi mua vé người lớn với giá 50000 đồng.
+  Cho biết tuổi của một bạn nhỏ, hãy in ra giá vé bạn cần trả.
+input_format: Một dòng chứa một số nguyên age là tuổi của bạn nhỏ.
+output_format: In ra một số nguyên là giá vé cần trả (đồng).
+constraints_md: '- 0 <= age <= 100.'
+hints:
+- Sử dụng cấu trúc if - elif - else để kiểm tra các mốc tuổi < 6, <= 12 và ngược lại.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    age = n\n    if age < 6:\n        return\
+  \ int(0)\n    elif age <= 12:\n        return int(20000)\n    else:\n        return\
+  \ int(50000)\n"
+reference_b: "def solve(n: int) -> int:\n    age = n\n    price = 0 if age < 6 else\
+  \ (20000 if age <= 12 else 50000)\n    return price"
+test_cases:
+- input: '4
+
+    '
+  is_sample: true
+  explanation: Bé 4 tuổi < 6 tuổi nên được miễn phí (0 đồng).
+  args_json:
+  - 4
+  expected_json: 0
+- input: '10
+
+    '
+  is_sample: true
+  explanation: Bạn 10 tuổi trong khoảng 6-12 tuổi nên giá vé là 20000 đồng.
+  args_json:
+  - 10
+  expected_json: 20000
+- input: '15
+
+    '
+  is_sample: true
+  explanation: Bạn 15 tuổi > 12 tuổi nên giá vé người lớn là 50000 đồng.
+  args_json:
+  - 15
+  expected_json: 50000
+- input: '0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: 0
+- input: '5
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: 0
+- input: '6
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  expected_json: 20000
+- input: '12
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 20000
+- input: '13
+
+    '
+  is_hidden: true
+  args_json:
+  - 13
+  expected_json: 50000
+- input: '25
+
+    '
+  is_hidden: true
+  args_json:
+  - 25
+  expected_json: 50000
+- input: '60
+
+    '
+  is_hidden: true
+  args_json:
+  - 60
+  expected_json: 50000
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 50000
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

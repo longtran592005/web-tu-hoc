@@ -1,0 +1,53 @@
+module_code: FND-05
+module_title: Cơ sở dữ liệu & SQL
+updated_at: '2026-11-27T04:03:06.945960+00:00'
+weeks_map:
+  1:
+  - unit_id: 5f2dfee3-b07d-4715-bc3d-2b350f8ef5f3
+    video_id: z8tme072AI0
+    title: Khóa Học SQL Server - Bài 03. Chuẩn bị cơ sở dữ liệu để thực hành câu lệnh
+      SQL
+    duration_seconds: 370
+    rationale: Video 'Khóa Học SQL Server - Bài 03. Chuẩn bị cơ sở dữ liệu để thực
+      hành câu lệnh SQL' giải thích cụ thể về nội dung mô hình quan hệ và tạo bảng,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      1.
+    role: primary
+  2:
+  - unit_id: f4010133-d97e-42fe-b60a-4d51bc0f0962
+    video_id: 9WP35xwZ3tk
+    title: Constraints - SQL - Tutorial 8
+    duration_seconds: 613
+    rationale: Video 'Constraints - SQL - Tutorial 8' giải thích cụ thể về nội dung
+      ràng buộc toàn vẹn và khóa, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: eebee010-9a19-4133-bd0f-557d915cf90b
+    video_id: -dty43hPZHk
+    title: Khóa Học SQL Server - Bài 21. HAVING - Lọc dữ liệu sau GROUP BY
+    duration_seconds: 1317
+    rationale: Video 'Khóa Học SQL Server - Bài 21. HAVING - Lọc dữ liệu sau GROUP
+      BY' giải thích cụ thể về nội dung truy vấn dữ liệu select cơ bản, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: cce4b152-d79a-4fb1-953d-ee919f2718e1
+    video_id: aSMB2wOzO0M
+    title: Khóa Học SQL Server - Bài 26. Các câu lênh JOIN - LEFT JOIN - RIGHT JOIN
+      - FULL JOIN
+    duration_seconds: 1942
+    rationale: Video 'Khóa Học SQL Server - Bài 26. Các câu lênh JOIN - LEFT JOIN
+      - RIGHT JOIN - FULL JOIN' giải thích cụ thể về nội dung phép nối bảng join và
+      subquery, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành
+      của tuần 4.
+    role: primary
+  5:
+  - unit_id: 7b2d40ab-4eb1-424a-89db-378b1ccf1d69
+    video_id: 7nReuUzyqP0
+    title: Học SQL Server - Bài 45. Stored Procedures trong SQL Server
+    duration_seconds: 2563
+    rationale: Video 'Học SQL Server - Bài 45. Stored Procedures trong SQL Server'
+      giải thích cụ thể về nội dung giao dịch acid và stored procedure, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary

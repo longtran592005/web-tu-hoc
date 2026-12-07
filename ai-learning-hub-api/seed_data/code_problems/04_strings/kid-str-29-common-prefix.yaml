@@ -1,0 +1,133 @@
+slug: kid-str-29-common-prefix
+title: Tiền tố chung của hai người bạn
+difficulty: easy
+topic_tags:
+- chuỗi
+- tiền-tố
+- so-sánh
+module_code: FND-09
+week_number: 4
+statement_md: Hai bạn nhỏ cùng tham gia đội thám tử và muốn tìm xem mật mã của hai
+  bạn có chung đoạn mở đầu (tiền tố chung dài nhất) là gì. Ví dụ với hai từ 'flower'
+  và 'flow', đoạn mở đầu giống nhau dài nhất là 'flow'. Nếu hai từ không có chữ cái
+  đầu nào giống nhau thì in ra chuỗi 'Khong co'. Cho hai chuỗi s1 và s2, hãy in ra
+  tiền tố chung dài nhất.
+input_format: Một dòng chứa hai chuỗi s1 và s2 cách nhau bởi dấu cách.
+output_format: In ra tiền tố chung dài nhất, hoặc `Khong co` nếu không có.
+constraints_md: '- 1 <= len(s1), len(s2) <= 100.'
+hints:
+- So sánh từng cặp ký tự s1[i] và s2[i] cho đến khi khác nhau.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: str) -> str:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: str) -> str:\n    i = 0\n    while i < len(s1)\
+  \ and i < len(s2) and s1[i] == s2[i]:\n        i += 1\n    return s1[:i] if i >\
+  \ 0 else 'Khong co'"
+reference_b: "def solve(s1: str, s2: str) -> str:\n    prefix = []\n    for c1, c2\
+  \ in zip(s1, s2):\n        if c1 == c2: prefix.append(c1)\n        else: break\n\
+  \    return ''.join(prefix) if prefix else 'Khong co'"
+test_cases:
+- input: 'flower flow
+
+    '
+  is_sample: true
+  explanation: Tiền tố chung dài nhất là 'flow'.
+  args_json:
+  - flower
+  - flow
+  expected_json: flow
+- input: 'dog cat
+
+    '
+  is_sample: true
+  explanation: Ký tự đầu khác nhau ('d' và 'c') nên in 'Khong co'.
+  args_json:
+  - dog
+  - cat
+  expected_json: Khong co
+- input: 'apple application
+
+    '
+  is_sample: true
+  explanation: Tiền tố chung là 'appl'.
+  args_json:
+  - apple
+  - application
+  expected_json: appl
+- input: 'a a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  - a
+  expected_json: a
+- input: 'abc ab
+
+    '
+  is_hidden: true
+  args_json:
+  - abc
+  - ab
+  expected_json: ab
+- input: 'super superman
+
+    '
+  is_hidden: true
+  args_json:
+  - super
+  - superman
+  expected_json: super
+- input: 'hello help
+
+    '
+  is_hidden: true
+  args_json:
+  - hello
+  - help
+  expected_json: hel
+- input: 'sun sunshine
+
+    '
+  is_hidden: true
+  args_json:
+  - sun
+  - sunshine
+  expected_json: sun
+- input: 'xyz abc
+
+    '
+  is_hidden: true
+  args_json:
+  - xyz
+  - abc
+  expected_json: Khong co
+- input: 'antigravity antiguan
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  - antiguan
+  expected_json: antig
+- input: 'same same
+
+    '
+  is_hidden: true
+  args_json:
+  - same
+  - same
+  expected_json: same
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: str
+return_type: str
+style: function

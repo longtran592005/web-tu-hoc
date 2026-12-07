@@ -1,0 +1,178 @@
+slug: kid-branch-18-triangle-type
+title: Phân loại tam giác vuông cân thường
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Cho ba cạnh a, b, c của một tam giác hợp lệ đã được sắp xếp tăng dần:
+  a <= b <= c. Nếu a^2 + b^2 = c^2 thì tam giác là vuông (`VUONG`), nếu a = b hoặc
+  b = c thì là cân (`CAN`), còn lại là tam giác thường (`THUONG`). (Ưu tiên kiểm tra
+  vuông trước cân).
+
+
+  **Quy ước chính xác:**
+
+  - Đầu vào `a, b, c` là 3 số nguyên dương đã sắp xếp tăng dần (`a <= b <= c`) và
+  tạo thành tam giác hợp lệ.
+
+  - Thứ tự ưu tiên kiểm tra: kiểm tra tam giác vuông (`a*a + b*b == c*c` -> `''VUONG''`)
+  trước, rồi mới đến tam giác cân (`a == b` hoặc `b == c` -> `''CAN''`, bao gồm cả
+  tam giác đều), còn lại trả về `''THUONG''`.
+
+
+  **Ví dụ biên:**
+
+  - Input: `a = 5, b = 5, c = 5` -> Output: `''CAN''` (tam giác đều cũng thỏa mãn
+  `a == b` nên xếp vào `''CAN''`).'
+input_format: Một dòng chứa ba số nguyên dương a, b, c đã sắp xếp tăng dần.
+output_format: In ra `VUONG`, `CAN` hoặc `THUONG`.
+constraints: '- 1 <= a <= b <= c <= 1000'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(a: int, b: int, c: int) -> str:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(a: int, b: int, c: int) -> str:\n    a, b, c = a, b, c\n \
+  \   if a*a + b*b == c*c:\n        return str('VUONG')\n    elif a == b or b == c:\n\
+  \        return str('CAN')\n    else:\n        return str('THUONG')\n"
+reference_b: "def solve(a: int, b: int, c: int) -> str:\n    res = 'THUONG'\n    if\
+  \ a*a + b*b == c*c:\n        res = 'VUONG'\n    elif a == b or b == c:\n       \
+  \ res = 'CAN'\n    return res"
+test_cases:
+- ord: 1
+  input: '3 4 5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''3 4 5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 3
+  - 4
+  - 5
+  expected_json: VUONG
+- ord: 2
+  input: '5 5 8
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''5 5 8'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 5
+  - 5
+  - 8
+  expected_json: CAN
+- ord: 3
+  input: '4 6 7
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''4 6 7'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 4
+  - 6
+  - 7
+  expected_json: THUONG
+- ord: 4
+  input: '6 8 10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6
+  - 8
+  - 10
+  expected_json: VUONG
+- ord: 5
+  input: '5 12 13
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5
+  - 12
+  - 13
+  expected_json: VUONG
+- ord: 6
+  input: '7 7 10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7
+  - 7
+  - 10
+  expected_json: CAN
+- ord: 7
+  input: '10 10 15
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  - 10
+  - 15
+  expected_json: CAN
+- ord: 8
+  input: '8 15 17
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 8
+  - 15
+  - 17
+  expected_json: VUONG
+- ord: 9
+  input: '2 3 4
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 2
+  - 3
+  - 4
+  expected_json: THUONG
+- ord: 10
+  input: '6 6 9
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6
+  - 6
+  - 9
+  expected_json: CAN
+- ord: 11
+  input: '5 6 7
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5
+  - 6
+  - 7
+  expected_json: THUONG
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+- name: c
+  type: int
+return_type: str
+style: function

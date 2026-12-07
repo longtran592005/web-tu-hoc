@@ -1,0 +1,25 @@
+=== ĐỐI SOÁT CƠ SỞ DỮ LIỆU WEEK_ITEMS CHO LỘ TRÌNH WEB (TUẦN 1 & 2) ===
+Thời gian: 2026-11-25 22:08:30 +07:00
+
+1. Thống kê theo học phần của WEB Track:
+- Học phần FND-01 (Nền tảng):
+  Tuần 1:
+  + [lecture] Bài giảng: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản (ref: ref_fnd-01_w1_lecture) -> REAL_RECORD (có lecture_notes + documents)
+  + [flashcard_deck] Bộ thẻ ôn tập: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản (ref: ref_fnd-01_w1_flashcard_deck) -> REAL_RECORD (có 12 thẻ)
+  + [quiz] Trắc nghiệm củng cố: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản (ref: ref_fnd-01_w1_quiz) -> REAL_RECORD (có 10 câu)
+  + [code] Luyện code thực hành: Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản (ref: ref_fnd-01_w1_code) -> REAL_RECORD (có 6 test cases, 2 hidden)
+  Tuần 2:
+  + [lecture] Bài giảng: Nhập xuất dữ liệu chuẩn & Toán tử (ref: ref_fnd-01_w2_lecture) -> REAL_RECORD
+  + [flashcard_deck] Bộ thẻ ôn tập: Nhập xuất dữ liệu chuẩn & Toán tử (ref: ref_fnd-01_w2_flashcard_deck) -> REAL_RECORD
+  + [quiz] Trắc nghiệm củng cố: Nhập xuất dữ liệu chuẩn & Toán tử (ref: ref_fnd-01_w2_quiz) -> REAL_RECORD
+  + [code] Luyện code thực hành: Nhập xuất dữ liệu chuẩn & Toán tử (ref: ref_fnd-01_w2_code) -> REAL_RECORD
+
+- Học phần chuyên sâu WEB-01 đến WEB-05:
+  Hiện tại: các week_items đã có cấu trúc ref_id trong catalog nhưng bản ghi nội dung thật (lecture_notes, quiz_questions, code_problems) còn đang ở trạng thái NO_RECORD.
+  Cần bổ sung toàn diện trong Pha 3:
+  + WEB-01: Lập trình Web căn bản (HTML5/CSS3/Responsive)
+  + WEB-02: JavaScript hiện đại & DOM/Async
+  + WEB-03: TypeScript & React Framework
+  + WEB-04: Backend Node.js/Express & RESTful API
+  + WEB-05: Fullstack DevOps & Triển khai
+  Tất cả các tuần này phải có >= 2 bài giảng tự viết, >= 1 video/tài liệu ngoài xác minh, 1 bộ flashcard, 1 quiz, 1 lab/code.

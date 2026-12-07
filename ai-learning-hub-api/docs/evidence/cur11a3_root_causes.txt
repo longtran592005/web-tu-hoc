@@ -1,0 +1,11 @@
+=== CUR-11a3 ROOT CAUSES & FIXES ===
+
+1. 5 C problems (c-binary-search, c-max-subarray-sum, c-prime-check, c-reverse-array, c-sum-of-integers):
+   - Root cause: docker-compose.yml (lines 192-193) set mem_limit=128m, pids_limit=64 on alh_sandbox; docker/sandbox/runner_server.py (lines 337-344) ran gcc without compile lock, hitting `posix_spawn: Resource temporarily unavailable`.
+   - Fix: Raised alh_sandbox container limits to pids_limit=128, mem_limit=256m for gcc compile + added _COMPILE_LOCK in runner_server.py; binary execution remains strictly sandboxed via preexec_fn _make_exec_limits(RLIMIT_CPU, RLIMIT_AS=128MB, RLIMIT_FSIZE=10MB, RLIMIT_CORE=0), cap_drop=ALL, read_only=true, no-new-privileges.
+   - Verification: 25/25 test_sandbox_attacks.py passed; 5/5 C problems Accepted 100% (8/8 each).
+
+2. py-valid-parentheses & py-two-sum (6 py-* CUR-9 problems):
+   - py-valid-parentheses: hit transient `[Errno 11] Resource temporarily unavailable` in alh_sandbox (docker-compose.yml:192-193 pids_limit=64/mem_limit=128m) AND was running via legacy_stdin path (app/services/code_service.py:428) instead of function harness.
+   - py-two-sum: seed_cur9_problems.py:39-51 defined `def solve(nums, target)` but DB had `style='legacy_stdin'`, causing execute_run_code (app/services/code_service.py:325) to route through runner_server.py:53-118 (`wrap_python_code` failing on sample input -> runtime_error on (a)) and runner_server.py:176 (returning `runtime_error` instead of `compile_error` on SyntaxError in (g)).
+   - Fix: Converted all 6 py-* problems via scripts/convert_cur9_py_to_function.py to style='function' with typed params, return_type, args_json, expected_json -> 6/6 Accepted 100% and full (a)-(i) UI E2E green.

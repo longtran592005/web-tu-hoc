@@ -1,0 +1,227 @@
+module_code: CP-01
+module_title: 'Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi'
+updated_at: '2026-11-26T13:01:52.174357+00:00'
+resource_sets:
+- id: cp01-vs-1
+  kind: video_series
+  title: Algorithms & Competitive Programming (CP-01)
+  creator: Errichto (Kamil Debowski)
+  url: https://www.youtube.com/playlist?list=PLl0KD3gyoqU57S_VnO6aB9j3f5s1w4r_
+  language: en
+  level: advanced
+  is_default: true
+  quality_note: Chiến thuật thi đấu thuật toán và giải thích chuyên sâu của Grandmaster
+    Errichto.
+  unit_count: 18
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Video bài giảng 1-3 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 1: Kỹ năng & Thực hành chuyên
+        sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Video bài giảng 4-6 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 2: Kỹ năng & Thực hành chuyên
+        sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Video bài giảng 7-9 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 3: Kỹ năng & Thực hành chuyên
+        sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Video bài giảng 10-12 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 4: Kỹ năng & Thực hành chuyên
+        sâu'
+    5:
+      unit_from: 13
+      unit_to: 15
+      rationale: 'Video bài giảng 13-15 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 5: Kỹ năng & Thực hành chuyên
+        sâu'
+    6:
+      unit_from: 16
+      unit_to: 18
+      rationale: 'Video bài giảng 16-18 giải thích trực quan chủ đề: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 6: Kỹ năng & Thực hành chuyên
+        sâu'
+- id: cp01-vs-2
+  kind: video_series
+  title: Algorithms Analysis & Design (CP-01)
+  creator: Abdul Bari
+  url: https://www.youtube.com/playlist?list=PLDN4rrl48X4U7nSfl6Z8QOq9f-yX9Lh3c
+  language: en
+  level: advanced
+  is_default: false
+  quality_note: 'Phân tích và thiết kế thuật toán kinh điển thế giới: Chia để trị,
+    Tham lam, Quy hoạch động.'
+  unit_count: 18
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 3
+      rationale: 'Chuỗi video thực hành 1-3 minh họa bài tập tuần 1: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 1: Kỹ năng & Thực hành chuyên
+        sâu'
+    2:
+      unit_from: 4
+      unit_to: 6
+      rationale: 'Chuỗi video thực hành 4-6 minh họa bài tập tuần 2: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 2: Kỹ năng & Thực hành chuyên
+        sâu'
+    3:
+      unit_from: 7
+      unit_to: 9
+      rationale: 'Chuỗi video thực hành 7-9 minh họa bài tập tuần 3: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 3: Kỹ năng & Thực hành chuyên
+        sâu'
+    4:
+      unit_from: 10
+      unit_to: 12
+      rationale: 'Chuỗi video thực hành 10-12 minh họa bài tập tuần 4: Thuật toán
+        nâng cao: DP, đồ thị, segment tree, chuỗi - Phần 4: Kỹ năng & Thực hành chuyên
+        sâu'
+    5:
+      unit_from: 13
+      unit_to: 15
+      rationale: 'Chuỗi video thực hành 13-15 minh họa bài tập tuần 5: Thuật toán
+        nâng cao: DP, đồ thị, segment tree, chuỗi - Phần 5: Kỹ năng & Thực hành chuyên
+        sâu'
+    6:
+      unit_from: 16
+      unit_to: 18
+      rationale: 'Chuỗi video thực hành 16-18 minh họa bài tập tuần 6: Thuật toán
+        nâng cao: DP, đồ thị, segment tree, chuỗi - Phần 6: Kỹ năng & Thực hành chuyên
+        sâu'
+- id: cp01-tb-1
+  kind: textbook
+  title: CSES Problem Set & Handbook (CP-01)
+  creator: Antti Laaksonen (University of Helsinki)
+  url: https://cses.fi/problemset/
+  language: en
+  level: advanced
+  is_default: true
+  quality_note: Bộ bài tập luyện thi thuật toán chuẩn quốc tế và sách Competitive
+    Programmer Handbook.
+  unit_count: 12
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Chương 1-2 trong tài liệu chính thức bao quát: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Chương 3-4 trong tài liệu chính thức bao quát: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Chương 5-6 trong tài liệu chính thức bao quát: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Chương 7-8 trong tài liệu chính thức bao quát: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+    5:
+      unit_from: 9
+      unit_to: 10
+      rationale: 'Chương 9-10 trong tài liệu chính thức bao quát: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 5: Kỹ năng & Thực hành chuyên
+        sâu'
+    6:
+      unit_from: 11
+      unit_to: 12
+      rationale: 'Chương 11-12 trong tài liệu chính thức bao quát: Thuật toán nâng
+        cao: DP, đồ thị, segment tree, chuỗi - Phần 6: Kỹ năng & Thực hành chuyên
+        sâu'
+- id: cp01-doc-2
+  kind: docs
+  title: USACO Guide - Competitive Programming (CP-01)
+  creator: USACO Guide Community
+  url: https://usaco.guide
+  language: en
+  level: advanced
+  is_default: false
+  quality_note: Giáo trình luyện thi Olympic tin học từ Bronze, Silver, Gold đến Platinum.
+  unit_count: 12
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 2
+      rationale: 'Phần chuyên khảo 1-2 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 1: Kỹ năng & Thực hành chuyên sâu'
+    2:
+      unit_from: 3
+      unit_to: 4
+      rationale: 'Phần chuyên khảo 3-4 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 2: Kỹ năng & Thực hành chuyên sâu'
+    3:
+      unit_from: 5
+      unit_to: 6
+      rationale: 'Phần chuyên khảo 5-6 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 3: Kỹ năng & Thực hành chuyên sâu'
+    4:
+      unit_from: 7
+      unit_to: 8
+      rationale: 'Phần chuyên khảo 7-8 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 4: Kỹ năng & Thực hành chuyên sâu'
+    5:
+      unit_from: 9
+      unit_to: 10
+      rationale: 'Phần chuyên khảo 9-10 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 5: Kỹ năng & Thực hành chuyên sâu'
+    6:
+      unit_from: 11
+      unit_to: 12
+      rationale: 'Phần chuyên khảo 11-12 hướng dẫn chuyên sâu: Thuật toán nâng cao:
+        DP, đồ thị, segment tree, chuỗi - Phần 6: Kỹ năng & Thực hành chuyên sâu'
+- id: cp01-sys-textbook
+  kind: system_textbook
+  title: 'Giáo trình Hệ thống: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi'
+  creator: Hệ thống Tự học ALH (AI hỗ trợ biên soạn)
+  url: null
+  language: vi
+  level: advanced
+  is_default: false
+  quality_note: 'Giáo trình nội bộ theo sát toàn diện đề cương môn CP-01: Thuật toán
+    nâng cao: DP, đồ thị, segment tree, chuỗi.'
+  unit_count: 6
+  weeks_map:
+    1:
+      unit_from: 1
+      unit_to: 1
+      rationale: 'Chương 1: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 1: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'
+    2:
+      unit_from: 2
+      unit_to: 2
+      rationale: 'Chương 2: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 2: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'
+    3:
+      unit_from: 3
+      unit_to: 3
+      rationale: 'Chương 3: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 3: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'
+    4:
+      unit_from: 4
+      unit_to: 4
+      rationale: 'Chương 4: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 4: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'
+    5:
+      unit_from: 5
+      unit_to: 5
+      rationale: 'Chương 5: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 5: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'
+    6:
+      unit_from: 6
+      unit_to: 6
+      rationale: 'Chương 6: Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi -
+        Phần 6: Kỹ năng & Thực hành chuyên sâu (Giáo trình độc quyền hệ thống)'

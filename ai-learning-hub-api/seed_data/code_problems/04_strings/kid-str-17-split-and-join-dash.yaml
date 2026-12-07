@@ -1,0 +1,115 @@
+slug: kid-str-17-split-and-join-dash
+title: Nối từ bằng dấu gạch ngang
+difficulty: easy
+topic_tags:
+- chuỗi
+- biến-đổi
+- kết-nối
+module_code: FND-09
+week_number: 4
+statement_md: Để tạo đường dẫn trang web (slug) thân thiện, hệ thống thường thay thế
+  khoảng trắng giữa các từ bằng dấu gạch ngang `-` và chuyển toàn bộ thành chữ thường.
+  Ví dụ câu 'Hoc Code Vui' sẽ được biến đổi thành 'hoc-code-vui'. Cho một câu s, em
+  hãy chuyển đổi câu s thành dạng kết nối bằng gạch ngang chữ thường.
+input_format: Một dòng chứa câu s gồm các từ cách nhau bởi một khoảng trắng.
+output_format: In ra chuỗi chữ thường nối nhau bởi dấu gạch ngang `-`.
+constraints_md: '- 1 <= len(s) <= 150.'
+hints:
+- Chuyển s sang chữ thường bằng .lower() rồi thay thế khoảng trắng bằng '-'.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return '-'.join(s.lower().split())"
+reference_b: "def solve(s: str) -> str:\n    words = s.strip().split()\n    return\
+  \ '-'.join(w.lower() for w in words)\n"
+test_cases:
+- input: 'Hoc Code Vui
+
+    '
+  is_sample: true
+  explanation: Biến đổi thành 'hoc-code-vui'.
+  args_json:
+  - Hoc Code Vui
+  expected_json: hoc-code-vui
+- input: 'Tu Hoc Hub
+
+    '
+  is_sample: true
+  explanation: Biến đổi thành 'tu-hoc-hub'.
+  args_json:
+  - Tu Hoc Hub
+  expected_json: tu-hoc-hub
+- input: 'Hello
+
+    '
+  is_sample: true
+  explanation: Chỉ 1 từ thành 'hello'.
+  args_json:
+  - Hello
+  expected_json: hello
+- input: 'Lap Trinh Cho Thieu Nhi
+
+    '
+  is_hidden: true
+  args_json:
+  - Lap Trinh Cho Thieu Nhi
+  expected_json: lap-trinh-cho-thieu-nhi
+- input: 'Chuc Mung Nam Moi
+
+    '
+  is_hidden: true
+  args_json:
+  - Chuc Mung Nam Moi
+  expected_json: chuc-mung-nam-moi
+- input: 'Python Is Great
+
+    '
+  is_hidden: true
+  args_json:
+  - Python Is Great
+  expected_json: python-is-great
+- input: 'Bai Tap So Mot
+
+    '
+  is_hidden: true
+  args_json:
+  - Bai Tap So Mot
+  expected_json: bai-tap-so-mot
+- input: 'Super Cool Game
+
+    '
+  is_hidden: true
+  args_json:
+  - Super Cool Game
+  expected_json: super-cool-game
+- input: 'A B C
+
+    '
+  is_hidden: true
+  args_json:
+  - A B C
+  expected_json: a-b-c
+- input: 'Ready Set Go
+
+    '
+  is_hidden: true
+  args_json:
+  - Ready Set Go
+  expected_json: ready-set-go
+- input: 'Keep It Simple And Smart
+
+    '
+  is_hidden: true
+  args_json:
+  - Keep It Simple And Smart
+  expected_json: keep-it-simple-and-smart
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

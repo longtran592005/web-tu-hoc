@@ -1,0 +1,110 @@
+[
+  {
+    "ownerCode": "2300273",
+    "type": "deadline",
+    "title": "Còn 4 giờ tới hạn nộp bài tập lớn chương 5",
+    "body": "Bài tập lớn Đồ thị cần nộp trước 23:59 hôm nay.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T07:06:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "ai-answer",
+    "title": "AI cố vấn đã trả lời câu hỏi của bạn",
+    "body": "Câu trả lời về Dijkstra có 2 trích dẫn từ giáo trình CTDL&GT, trang 254.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T06:06:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "teacher-reply",
+    "title": "TS. Nguyễn Thị Hồng Nhung đã trả lời câu hỏi của bạn",
+    "body": "Về thao tác xoá node trong danh sách liên kết đôi.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T04:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "streak",
+    "title": "Streak 12 ngày của bạn sắp mất!",
+    "body": "Bạn cần thêm 10 phút học nữa để giữ chuỗi 12 ngày.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T03:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "badge",
+    "title": "Bạn vừa nhận huy hiệu \"Người tiết kiệm AI\"",
+    "body": "Bạn đã dùng FAQ hoặc cache thay vì gọi AI 50 lần. Nhận thêm 4 lượt AI!",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T02:21:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "quota",
+    "title": "Bạn còn 18/30 lượt AI hôm nay",
+    "body": "Hôm nay bạn đã tiết kiệm 6 lượt nhờ FAQ và câu trả lời có sẵn.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-15T00:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "forum-reply",
+    "title": "Phạm Thu Hà đã trả lời câu hỏi của bạn trên diễn đàn",
+    "body": "Câu hỏi: \"Vì sao chèn giữa danh sách liên kết là O(n)?\".",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-14T21:01:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "document-update",
+    "title": "Giáo trình Cơ sở dữ liệu đã có bản 2026.1",
+    "body": "Giảng viên cập nhật chương 6 về chỉ mục và tối ưu truy vấn.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-14T11:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "contribution-review",
+    "title": "Tài liệu của bạn đang chờ duyệt",
+    "body": "\"Bộ bài tập đồ thị mình sưu tầm\" đã được gửi tới giảng viên phụ trách.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-14T05:01:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "group-activity",
+    "title": "Nhóm \"CTDL&GT DH12 - Nhóm 3\" đã bắt đầu buổi học",
+    "body": "Buổi học nhóm đồ thị đang diễn ra, 5 thành viên tham gia.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-13T20:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "quest",
+    "title": "Nhiệm vụ tuần mới đã sẵn sàng",
+    "body": "Hoàn thành 300 phút học trong tuần để nhận 120 XP và 3 lượt AI.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-13T05:41:13.300Z"
+  },
+  {
+    "ownerCode": "2300273",
+    "type": "system",
+    "title": "Nền tảng hỗ trợ phím tắt N để ghi chú nhanh trong video",
+    "body": "Khi xem video, nhấn N để thêm ghi chú tại mốc thời gian hiện tại.",
+    "link": null,
+    "isRead": false,
+    "createdAt": "2026-11-12T09:41:13.300Z"
+  }
+]

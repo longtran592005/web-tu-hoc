@@ -1,0 +1,110 @@
+slug: kid-io-08-seconds-to-minutes
+title: Quy đổi giây sang phút và giây
+difficulty: easy
+topic_tags:
+- số-học
+- thời-gian
+- chia-lấy-dư
+module_code: FND-09
+week_number: 1
+description: Đồng hồ bấm giờ thể thao của thầy giáo ghi lại thời gian chạy chạy cự
+  ly ngắn của bạn Minh là S giây. Minh muốn đổi khoảng thời gian này thành dạng phút
+  và giây để dễ khoe với bố mẹ. Hãy giúp Minh quy đổi.
+input_format: Một số nguyên không âm S là tổng số giây.
+output_format: 'In ra dạng `M phut S giay` (ví dụ: `2 phut 15 giay`).'
+constraints: '- 0 <= S <= 10^5'
+hints:
+- Số phút là S // 60, số giây còn lại là S % 60.
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    s = n\n    return f'{s // 60} phut {s\
+  \ % 60} giay'"
+reference_b: "def solve(n: int) -> str:\n    s = n\n    m, sec = divmod(s, 60)\n \
+  \   return str(m) + ' phut ' + str(sec) + ' giay'"
+test_cases:
+- input: '135
+
+    '
+  is_sample: true
+  explanation: 135 giây = 2 phút 15 giây.
+  args_json:
+  - 135
+  expected_json: 2 phut 15 giay
+- input: '60
+
+    '
+  is_sample: true
+  explanation: 60 giây = 1 phút 0 giây.
+  args_json:
+  - 60
+  expected_json: 1 phut 0 giay
+- input: '45
+
+    '
+  is_sample: true
+  explanation: 45 giây = 0 phút 45 giây.
+  args_json:
+  - 45
+  expected_json: 0 phut 45 giay
+- input: '0
+
+    '
+  is_hidden: true
+  args_json:
+  - 0
+  expected_json: 0 phut 0 giay
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 0 phut 1 giay
+- input: '3599
+
+    '
+  is_hidden: true
+  args_json:
+  - 3599
+  expected_json: 59 phut 59 giay
+- input: '3600
+
+    '
+  is_hidden: true
+  args_json:
+  - 3600
+  expected_json: 60 phut 0 giay
+- input: '100000
+
+    '
+  is_hidden: true
+  args_json:
+  - 100000
+  expected_json: 1666 phut 40 giay
+- input: '500
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  expected_json: 8 phut 20 giay
+- input: '120
+
+    '
+  is_hidden: true
+  args_json:
+  - 120
+  expected_json: 2 phut 0 giay
+- input: '59
+
+    '
+  is_hidden: true
+  args_json:
+  - 59
+  expected_json: 0 phut 59 giay
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

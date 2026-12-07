@@ -1,0 +1,161 @@
+slug: kid-branch-07-valid-triangle
+title: Ba que tính có ghép thành tam giác
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: Bé Tuấn có ba que tính bằng gỗ với độ dài a, b, c. Ba que tính chỉ có
+  thể ghép thành một hình tam giác nếu tổng độ dài hai que bất kỳ luôn lớn hơn que
+  còn lại (a + b > c, a + c > b, b + c > a). Hãy kiểm tra xem có ghép được tam giác
+  không.
+input_format: Một dòng chứa ba số nguyên dương a, b, c cách nhau một khoảng trắng.
+output_format: In ra `HOP LE` nếu ghép được tam giác, ngược lại in ra `KHONG HOP LE`.
+constraints: '- 1 <= a, b, c <= 10^5'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(a: int, b: int, c: int) -> str:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(a: int, b: int, c: int) -> str:\n    a, b, c = a, b, c\n \
+  \   if a + b > c and a + c > b and b + c > a:\n        return str('HOP LE')\n  \
+  \  else:\n        return str('KHONG HOP LE')\n"
+reference_b: "def solve(a: int, b: int, c: int) -> str:\n    nums = sorted([a, b,\
+  \ c])\n    return 'HOP LE' if nums[0] + nums[1] > nums[2] else 'KHONG HOP LE'\n"
+test_cases:
+- ord: 1
+  input: '3 4 5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''3 4 5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 3
+  - 4
+  - 5
+  expected_json: HOP LE
+- ord: 2
+  input: '1 2 3
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''1 2 3'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 1
+  - 2
+  - 3
+  expected_json: KHONG HOP LE
+- ord: 3
+  input: '5 5 5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''5 5 5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 5
+  - 5
+  - 5
+  expected_json: HOP LE
+- ord: 4
+  input: '10 2 2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  - 2
+  - 2
+  expected_json: KHONG HOP LE
+- ord: 5
+  input: '7 10 5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7
+  - 10
+  - 5
+  expected_json: HOP LE
+- ord: 6
+  input: '6 8 10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6
+  - 8
+  - 10
+  expected_json: HOP LE
+- ord: 7
+  input: '1 1 2
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 1
+  - 1
+  - 2
+  expected_json: KHONG HOP LE
+- ord: 8
+  input: '10 10 1
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  - 10
+  - 1
+  expected_json: HOP LE
+- ord: 9
+  input: '100 100 100
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 100
+  - 100
+  - 100
+  expected_json: HOP LE
+- ord: 10
+  input: '3 5 9
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 3
+  - 5
+  - 9
+  expected_json: KHONG HOP LE
+- ord: 11
+  input: '4 5 6
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4
+  - 5
+  - 6
+  expected_json: HOP LE
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+- name: c
+  type: int
+return_type: str
+style: function

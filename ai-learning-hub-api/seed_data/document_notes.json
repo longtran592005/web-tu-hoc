@@ -1,0 +1,29 @@
+[
+  {
+    "ownerCode": "2300273",
+    "documentId": "doc_dsa_textbook",
+    "content": "Câu này chắc chắn thi: nhớ nhấn mạnh phần con trỏ tới node kế tiếp.",
+    "timestampSeconds": null,
+    "pageNumber": 45,
+    "selectedText": null,
+    "color": "yellow"
+  },
+  {
+    "ownerCode": "2300273",
+    "documentId": "doc_dsa_textbook",
+    "content": "Cần vẽ lại cây mẫu và tự cài hàm tìm kiếm, chèn, xoá.",
+    "timestampSeconds": null,
+    "pageNumber": 148,
+    "selectedText": null,
+    "color": "blue"
+  },
+  {
+    "ownerCode": "2300273",
+    "documentId": "doc_db_textbook",
+    "content": "Dạng bài tập chương 4 hay cho chuyển từ 2NF lên 3NF, cần làm lại 5 bài.",
+    "timestampSeconds": null,
+    "pageNumber": 142,
+    "selectedText": null,
+    "color": "green"
+  }
+]

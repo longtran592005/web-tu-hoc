@@ -1,0 +1,922 @@
+program:
+  code: dhtb-cntt
+  name_vi: Chương trình đào tạo Công nghệ thông tin — ĐH Thái Bình
+  name_en: Information Technology Curriculum — Thai Binh University
+  institution: Trường Đại học Thái Bình
+  major: Công nghệ thông tin
+  version: 1
+  applies_to_cohorts:
+  - DH12
+  - DH13
+  - DH14
+  - DH15
+  status: published
+  source_note: Nhập từ tệp CTĐT-gửi_Long_làm_ĐATN.docx
+elective_groups:
+- code: M4_ELECTIVE
+  name: Học phần tự chọn M4 (Chọn 2 trong 4 học phần)
+  pick_count: 2
+  credits_min: 6
+  credits_max: 10
+  note: Nguồn ghi 8 tín chỉ nhưng 4 môn gồm 3/3/5/5 tín -> khoảng hợp lệ [6, 10] tín
+    (chờ khoa xác nhận).
+- code: M5_ELECTIVE
+  name: Học phần tự chọn M5 (Chọn 4 trong 8 học phần)
+  pick_count: 4
+  credits_min: 12
+  credits_max: 18
+  note: Nguồn ghi 15 tín chỉ nhưng 8 môn từ 3-5 tín -> khoảng hợp lệ [12, 18] tín
+    (chờ khoa xác nhận).
+courses:
+- ord: 1
+  course_code: '002321'
+  raw_code: '002321'
+  name_vi: Triết học Mác – Lênin
+  name_en: Marxist-Lennist Philosophy
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 1
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 2
+  course_code: 000994
+  raw_code: 000994
+  name_vi: Pháp luật đại cương
+  name_en: Introduction to Law
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 1
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 3
+  course_code: '002322'
+  raw_code: '002322'
+  name_vi: Kinh tế chính trị Mác - Lênin
+  name_en: Marxist-Leninist Political Economy
+  credits_total: 2
+  credits_theory: 2
+  credits_practice: 0
+  credits_self: 4
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 2
+  prerequisites:
+  - '002321'
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 4
+  course_code: '002323'
+  raw_code: '002323'
+  name_vi: Chủ nghĩa xã hội khoa học
+  name_en: Scientific Socialism
+  credits_total: 2
+  credits_theory: 2
+  credits_practice: 0
+  credits_self: 4
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 2
+  prerequisites:
+  - '002321'
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 5
+  course_code: '001701'
+  raw_code: '001701'
+  name_vi: Tư tưởng Hồ Chí Minh
+  name_en: Ho Chi Minh Ideology
+  credits_total: 2
+  credits_theory: 2
+  credits_practice: 0
+  credits_self: 4
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 6
+  course_code: '002324'
+  raw_code: '002324'
+  name_vi: Lịch sử Đảng Cộng sản Việt Nam
+  name_en: History of Vietnam Communist Party
+  credits_total: 2
+  credits_theory: 2
+  credits_practice: 0
+  credits_self: 4
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 7
+  course_code: DHTB-M1-AI
+  raw_code: ''
+  name_vi: Nhập môn công nghệ số và ứng dụng trí tuệ nhân tạo
+  name_en: null
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 1
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: true
+  exclude_reason: null
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw=''); gán mã định danh DHTB-M1-AI;
+    Học phần tùy chọn phạm vi (is_optional_scope=true); chờ khoa xác nhận
+- ord: 8
+  course_code: DHTB-M1-VH
+  raw_code: ''
+  name_vi: Văn hóa Việt Nam và Văn hóa địa phương
+  name_en: null
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 2
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức giáo dục đại cương (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw=''); gán mã định danh DHTB-M1-VH
+- ord: 9
+  course_code: '000436'
+  raw_code: '000436'
+  name_vi: Giáo dục quốc phòng - an ninh (*)
+  name_en: Military Education
+  credits_total: 8
+  credits_theory: 5
+  credits_practice: 3
+  credits_self: 13
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: null
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Giáo dục quốc phòng - an ninh (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 10
+  course_code: 000388
+  raw_code: 000388
+  name_vi: Giáo dục thể chất (*)
+  name_en: Physical Education
+  credits_total: 3
+  credits_theory: 0
+  credits_practice: 3
+  credits_self: 3
+  block: M1
+  requirement: required
+  elective_group: null
+  semester_suggested: 1
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Giáo dục thể chất (M1) ngoài phạm vi chuyên ngành CNTT
+  source_note: null
+- ord: 11
+  course_code: DHTB-M2-CT
+  raw_code: ''
+  name_vi: Chính trị học đại cương và Hệ thống chính trị Việt Nam thời kỳ đổi mới
+  name_en: null
+  credits_total: 5
+  credits_theory: 5
+  credits_practice: 0
+  credits_self: 10
+  block: M2
+  requirement: required
+  elective_group: null
+  semester_suggested: 2
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức cơ sở liên ngành (M2) ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw=''); gán mã định danh DHTB-M2-CT
+- ord: 12
+  course_code: DHTB-M2-QL
+  raw_code: ''
+  name_vi: Quản lý xã hội và Quản trị địa phương
+  name_en: null
+  credits_total: 5
+  credits_theory: 5
+  credits_practice: 0
+  credits_self: 10
+  block: M2
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Kiến thức cơ sở liên ngành (M2) ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw=''); gán mã định danh DHTB-M2-QL
+- ord: 13
+  course_code: '001603'
+  raw_code: '001603'
+  name_vi: Toán trong kỹ thuật
+  name_en: null
+  credits_total: 5
+  credits_theory: 5
+  credits_practice: 0
+  credits_self: 10
+  block: M3
+  requirement: required
+  elective_group: null
+  semester_suggested: 1
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 14
+  course_code: '000640'
+  raw_code: '000640'
+  name_vi: Kỹ thuật an toàn và môi trường công nghiệp
+  name_en: Industrial Safety and Environment Engineering
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M3
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Ngoài phạm vi chuyên ngành CNTT (Kỹ thuật an toàn và môi trường
+    công nghiệp)
+  source_note: null
+- ord: 15
+  course_code: '003630'
+  raw_code: '003630'
+  name_vi: Thực tập 1
+  name_en: Practice 1
+  credits_total: 2
+  credits_theory: 0
+  credits_practice: 2
+  credits_self: 2
+  block: M3
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Ngoài phạm vi hiển thị (Thực tập 1 — chờ khoa xác nhận)
+  source_note: null
+- ord: 16
+  course_code: 003192
+  raw_code: 003192
+  name_vi: AutoCad trong kỹ thuật
+  name_en: AutoCad in Engineering
+  credits_total: 4
+  credits_theory: 1
+  credits_practice: 3
+  credits_self: 5
+  block: M3
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Ngoài phạm vi chuyên ngành CNTT (AutoCad trong kỹ thuật)
+  source_note: null
+- ord: 17
+  course_code: '003424'
+  raw_code: '003424'
+  name_vi: Kỹ thuật lập trình (Python)
+  name_en: Programming Techniques
+  credits_total: 4
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 2
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 18
+  course_code: '000321'
+  raw_code: '000321'
+  name_vi: Mạng máy tính
+  name_en: Computer Networks
+  credits_total: 3
+  credits_theory: 1
+  credits_practice: 2
+  credits_self: 4
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 19
+  course_code: 001904
+  raw_code: 001904
+  name_vi: Toán học rời rạc
+  name_en: Discrete Mathematics
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 3
+  prerequisites:
+  - '003424'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 20
+  course_code: 001906
+  raw_code: 001906
+  name_vi: Cấu trúc dữ liệu và giải thuật (Python)
+  name_en: Data Structures and Algorithms
+  credits_total: 3
+  credits_theory: 1
+  credits_practice: 2
+  credits_self: 4
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites:
+  - '003424'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 21
+  course_code: 001905
+  raw_code: 001905
+  name_vi: Cơ sở dữ liệu và Hệ quản trị Cơ sở dữ liệu
+  name_en: Database and Database Management System
+  credits_total: 5
+  credits_theory: 3
+  credits_practice: 2
+  credits_self: 8
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 22
+  course_code: 003194
+  raw_code: 003194
+  name_vi: Công nghệ IoT
+  name_en: Internet of Things Technology
+  credits_total: 3
+  credits_theory: 2
+  credits_practice: 1
+  credits_self: 5
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites:
+  - '000321'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 23
+  course_code: '002177'
+  raw_code: '002177'
+  name_vi: Kiến trúc máy tính và quản lý hệ thống máy tính
+  name_en: Computer Architecture and Management of Computer Systems
+  credits_total: 4
+  credits_theory: 3
+  credits_practice: 1
+  credits_self: 7
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 4
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 24
+  course_code: 001926
+  raw_code: 001926
+  name_vi: Lập trình hướng đối tượng
+  name_en: Object Oriented Programming
+  credits_total: 4
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 5
+  prerequisites:
+  - '003424'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 25
+  course_code: 003608
+  raw_code: 003608
+  name_vi: Thực tập 2 (ngành CNTT)
+  name_en: Practice 2
+  credits_total: 3
+  credits_theory: 0
+  credits_practice: 3
+  credits_self: 3
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 5
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 26
+  course_code: 001907
+  raw_code: 001907
+  name_vi: Nguyên lý hệ điều hành
+  name_en: Principles of Operating System
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 5
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 27
+  course_code: '002456'
+  raw_code: '002456'
+  name_vi: Phân tích thiết kế các hệ thống thông tin
+  name_en: Analysis and Design of Information Systems
+  credits_total: 3
+  credits_theory: 1
+  credits_practice: 2
+  credits_self: 4
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 5
+  prerequisites:
+  - '003424'
+  - 001905
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 28
+  course_code: '003026'
+  raw_code: '003026'
+  name_vi: Trí tuệ nhân tạo
+  name_en: Artificial Intelligence
+  credits_total: 4
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M4
+  requirement: required
+  elective_group: null
+  semester_suggested: 6
+  prerequisites:
+  - 001905
+  - 001926
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 29
+  course_code: DHTB-M4-ENG
+  raw_code: ''
+  name_vi: Tiếng Anh cho ngành CNTT
+  name_en: English for IT professionals
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M4
+  requirement: elective
+  elective_group: M4_ELECTIVE
+  semester_suggested: 5
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw=''); gán mã định danh DHTB-M4-ENG
+- ord: 30
+  course_code: 001928
+  raw_code: 001928
+  name_vi: Thu thập và phân tích yêu cầu
+  name_en: Collect and Analyze Requirements
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: M4
+  requirement: elective
+  elective_group: M4_ELECTIVE
+  semester_suggested: 6
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 31
+  course_code: 003449
+  raw_code: 003449
+  name_vi: Học máy
+  name_en: Machine Learning
+  credits_total: 5
+  credits_theory: 3
+  credits_practice: 2
+  credits_self: 8
+  block: M4
+  requirement: elective
+  elective_group: M4_ELECTIVE
+  semester_suggested: 7
+  prerequisites:
+  - '001603'
+  - '003424'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 32
+  course_code: '003433'
+  raw_code: '003433'
+  name_vi: Đồ họa máy tính
+  name_en: Computer Graphics
+  credits_total: 5
+  credits_theory: 2
+  credits_practice: 3
+  credits_self: 7
+  block: M4
+  requirement: elective
+  elective_group: M4_ELECTIVE
+  semester_suggested: 7
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 33
+  course_code: '003420'
+  raw_code: '003420'
+  name_vi: Thiết kế và quản trị mạng máy tính
+  name_en: Computer network design and administration
+  credits_total: 5
+  credits_theory: 2
+  credits_practice: 3
+  credits_self: 7
+  block: M5
+  requirement: required
+  elective_group: null
+  semester_suggested: 6
+  prerequisites:
+  - '000321'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 34
+  course_code: '003436'
+  raw_code: '003436'
+  name_vi: Lập trình nâng cao
+  name_en: Advanced Programming
+  credits_total: 5
+  credits_theory: 2
+  credits_practice: 3
+  credits_self: 7
+  block: M5
+  requirement: required
+  elective_group: null
+  semester_suggested: 6
+  prerequisites:
+  - '003424'
+  - 001905
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 35
+  course_code: 003028
+  raw_code: 003028
+  name_vi: Mạng máy tính nâng cao
+  name_en: Advanced Computer Networks
+  credits_total: 3
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 7
+  prerequisites:
+  - '000321'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 36
+  course_code: 001916
+  raw_code: 001916
+  name_vi: Mạng không dây
+  name_en: Wireless Networks
+  credits_total: 3
+  credits_theory: 2
+  credits_practice: 1
+  credits_self: 5
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 7
+  prerequisites:
+  - '000321'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 37
+  course_code: 003419
+  raw_code: 003419
+  name_vi: Phát triển ứng dụng Web
+  name_en: Web Application Development
+  credits_total: 5
+  credits_theory: 2
+  credits_practice: 3
+  credits_self: 7
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 7
+  prerequisites:
+  - '003424'
+  - 001905
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 38
+  course_code: '003422'
+  raw_code: '003422'
+  name_vi: Xử lý ngôn ngữ tự nhiên
+  name_en: Natural Language Processing
+  credits_total: 5
+  credits_theory: 3
+  credits_practice: 2
+  credits_self: 8
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 7
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 39
+  course_code: 001932
+  raw_code: 001932
+  name_vi: Phát triển ứng dụng di động
+  name_en: Mobile Application Development
+  credits_total: 4
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 6
+  prerequisites:
+  - '003424'
+  - 001905
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 40
+  course_code: '003033'
+  raw_code: '003033'
+  name_vi: Khai phá dữ liệu
+  name_en: Data Mining
+  credits_total: 4
+  credits_theory: 2
+  credits_practice: 2
+  credits_self: 6
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 7
+  prerequisites:
+  - '003424'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 41
+  course_code: '003447'
+  raw_code: '003447'
+  name_vi: Công nghệ phần mềm
+  name_en: Software Engineering
+  credits_total: 3
+  credits_theory: 2
+  credits_practice: 1
+  credits_self: 5
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 6
+  prerequisites:
+  - '003424'
+  - '002456'
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 42
+  course_code: 001921
+  raw_code: 001921
+  name_vi: Các hệ thống thương mại điện tử
+  name_en: E-Commerce Systems
+  credits_total: 3
+  credits_theory: 2
+  credits_practice: 1
+  credits_self: 5
+  block: M5
+  requirement: elective
+  elective_group: M5_ELECTIVE
+  semester_suggested: 6
+  prerequisites:
+  - '000321'
+  - 001905
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 43
+  course_code: 003598
+  raw_code: 003598
+  name_vi: Thực tập tốt nghiệp
+  name_en: Graduation Internship
+  credits_total: 5
+  credits_theory: 0
+  credits_practice: 5
+  credits_self: 5
+  block: graduation
+  requirement: graduation
+  elective_group: null
+  semester_suggested: 8
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 44
+  course_code: '003604'
+  raw_code: '003604'
+  name_vi: Đồ án tốt nghiệp
+  name_en: Graduation project
+  credits_total: 5
+  credits_theory: 0
+  credits_practice: 5
+  credits_self: 5
+  block: graduation
+  requirement: graduation
+  elective_group: null
+  semester_suggested: 8
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 45
+  course_code: '003453'
+  raw_code: '003453'
+  name_vi: Dự án CNTT
+  name_en: null
+  credits_total: 5
+  credits_theory: 2
+  credits_practice: 3
+  credits_self: 7
+  block: graduation
+  requirement: alternative
+  elective_group: null
+  semester_suggested: 8
+  prerequisites: []
+  is_in_scope: true
+  is_optional_scope: false
+  exclude_reason: null
+  source_note: null
+- ord: 46
+  course_code: DHTB-BT-01
+  raw_code: '1'
+  name_vi: Khởi nghiệp và đổi mới sáng tạo
+  name_en: Start - up and innovation
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: supplementary
+  requirement: required
+  elective_group: null
+  semester_suggested: null
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Học phần bổ trợ ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw='1'); gán mã định danh DHTB-BT-01
+- ord: 47
+  course_code: DHTB-BT-02
+  raw_code: '2'
+  name_vi: Quy hoạch và phân tích thực nghiệm
+  name_en: Experimental Planning and Analysis
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: supplementary
+  requirement: required
+  elective_group: null
+  semester_suggested: null
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Học phần bổ trợ ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw='2'); gán mã định danh DHTB-BT-02
+- ord: 48
+  course_code: DHTB-BT-03
+  raw_code: '3'
+  name_vi: Kỹ năng quản lý và làm việc nhóm
+  name_en: Management and Teamwork Skills
+  credits_total: 3
+  credits_theory: 3
+  credits_practice: 0
+  credits_self: 6
+  block: supplementary
+  requirement: required
+  elective_group: null
+  semester_suggested: null
+  prerequisites: []
+  is_in_scope: false
+  is_optional_scope: false
+  exclude_reason: Học phần bổ trợ ngoài phạm vi chuyên ngành CNTT
+  source_note: Chưa có mã HP 6 chữ số trong nguồn (raw='3'); gán mã định danh DHTB-BT-03

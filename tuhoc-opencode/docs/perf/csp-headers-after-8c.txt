@@ -1,0 +1,44 @@
+=== /vi/login (200) ===
+Content-Type: text/html; charset=utf-8
+X-Nextjs-Cache: null
+Content-Security-Policy:
+default-src 'self'; script-src 'self' 'nonce-ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://ui-avatars.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data:; connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com http://localhost:8080; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+HTML script nonces: ["ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm"]
+script-src: 'self' 'nonce-ZDJiZDgyNjctMWFmMC00NzU0LThhNjAtNjM0Y2VkNGI5Njhm' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='
+unsafe-inline=false unsafe-eval=false wasm-unsafe-eval=true
+
+=== /vi/dashboard (200) ===
+Content-Type: text/html; charset=utf-8
+X-Nextjs-Cache: null
+Content-Security-Policy:
+default-src 'self'; script-src 'self' 'nonce-YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://ui-avatars.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data:; connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com http://localhost:8080; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+HTML script nonces: ["YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy"]
+script-src: 'self' 'nonce-YjI2NzFlMGItMWU4Yy00MDQyLWI4N2QtODI1OTdmY2MxY2Uy' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='
+unsafe-inline=false unsafe-eval=false wasm-unsafe-eval=true
+
+=== /offline.html (200) ===
+Content-Type: text/html; charset=UTF-8
+X-Nextjs-Cache: null
+Content-Security-Policy:
+default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+HTML script nonces: []
+script-src: 'self'
+unsafe-inline=false unsafe-eval=false wasm-unsafe-eval=false
+
+=== /offline.js (200) ===
+Content-Type: application/javascript; charset=UTF-8
+X-Nextjs-Cache: null
+Content-Security-Policy:
+(none)
+HTML script nonces: []
+script-src: 
+unsafe-inline=false unsafe-eval=false wasm-unsafe-eval=false
+
+=== /icon.svg (200) ===
+Content-Type: image/svg+xml
+X-Nextjs-Cache: HIT
+Content-Security-Policy:
+(none)
+HTML script nonces: []
+script-src: 
+unsafe-inline=false unsafe-eval=false wasm-unsafe-eval=false

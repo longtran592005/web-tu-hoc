@@ -1,0 +1,26 @@
+=== D4 BUNDLE SIZE AUDIT (2026-11-23 13:29:30) ===
+Rule: Dashboard JS chunk < 350KB gzip, initial load < 1.5MB gzip.
+
+Total Requests: 52
+Total JS Chunks: 40
+Total JS Gzip: 570 kB
+Total JS Uncompressed: 1960 kB
+Largest Single JS Chunk: 138 kB (/_next/static/chunks/198-d2065f95ec68e419.js)
+
+Top 10 JS Chunks:
+  - 138 kB   (raw 528 kB): /_next/static/chunks/198-d2065f95ec68e419.js
+  - 52 kB    (raw 169 kB): /_next/static/chunks/fd9d1056-52c551464a0ef198.js
+  - 48 kB    (raw 172 kB): /_next/static/chunks/7142-472df690c42a2288.js
+  - 31 kB    (raw 122 kB): /_next/static/chunks/2117-49581b1ae9a7ce82.js
+  - 22 kB    (raw 75 kB): /_next/static/chunks/491-eb6cac09d0be1426.js
+  - 22 kB    (raw 87 kB): /_next/static/chunks/app/%5Blocale%5D/(app)/layout-35447da9ec1f2bf2.js
+  - 16 kB    (raw 55 kB): /_next/static/chunks/85-0467bfbf62dc666e.js
+  - 13 kB    (raw 57 kB): /_next/static/chunks/1793.13bb6581d6241010.js
+  - 12 kB    (raw 41 kB): /_next/static/chunks/7843-7f51e3cad41cd68b.js
+  - 12 kB    (raw 35 kB): /_next/static/chunks/1061-b68eaf6af2caa04b.js
+
+Gate Check:
+  - Largest chunk (138 kB) < 350 kB: PASS
+  - Total initial load (570 kB) < 1500 kB: PASS
+
+RESULT: PASS - Bundle sizes comply strictly with production budgets.

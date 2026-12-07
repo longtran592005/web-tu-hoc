@@ -1,0 +1,132 @@
+[
+  {
+    "role": "student",
+    "code": "2300273",
+    "fullName": "Trần Văn Long",
+    "email": "sinhvien@alh.edu.vn",
+    "phone": "0912 345 678",
+    "className": "DH12-CNTT",
+    "cohort": "DH12",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2400158",
+    "fullName": "Phạm Thu Hà",
+    "email": "2400158@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH13-CNTT",
+    "cohort": "DH13",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2500342",
+    "fullName": "Nguyễn Đức Huy",
+    "email": "2500342@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH14-CNTT",
+    "cohort": "DH14",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2300417",
+    "fullName": "Vũ Thị Mai",
+    "email": "2300417@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH12-CNTT",
+    "cohort": "DH12",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2600091",
+    "fullName": "Đỗ Minh Quân",
+    "email": "2600091@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH15-CNTT",
+    "cohort": "DH15",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2400523",
+    "fullName": "Hoàng Thùy Linh",
+    "email": "2400523@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH13-CNTT",
+    "cohort": "DH13",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2300684",
+    "fullName": "Bùi Anh Tuấn",
+    "email": "2300684@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH12-CNTT",
+    "cohort": "DH12",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2500219",
+    "fullName": "Ngô Thị Yến",
+    "email": "2500219@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH14-CNTT",
+    "cohort": "DH14",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2400776",
+    "fullName": "Trịnh Quốc Cường",
+    "email": "2400776@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH13-CNTT",
+    "cohort": "DH13",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2600338",
+    "fullName": "Lâm Ngọc Trân",
+    "email": "2600338@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH15-CNTT",
+    "cohort": "DH15",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2400611",
+    "fullName": "Phan Nhật Tân",
+    "email": "2400611@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH13-CNTT",
+    "cohort": "DH13",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2500288",
+    "fullName": "Đặng Khánh Vy",
+    "email": "2500288@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH14-CNTT",
+    "cohort": "DH14",
+    "majorName": "Công nghệ thông tin"
+  },
+  {
+    "role": "student",
+    "code": "2600310",
+    "fullName": "Lý Gia Bảo",
+    "email": "2600310@student.alh.edu.vn",
+    "phone": null,
+    "className": "DH15-CNTT",
+    "cohort": "DH15",
+    "majorName": "Công nghệ thông tin"
+  }
+]

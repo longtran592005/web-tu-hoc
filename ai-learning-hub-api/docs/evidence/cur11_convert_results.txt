@@ -1,0 +1,14 @@
+﻿CUR-11a DB Conversion Verification
+===================================
+Date: 2026-11-30 11:58:21
+
+Query: SELECT style, COUNT(*) FROM code_problems GROUP BY style;
+Result: function | 150
+
+Query: SELECT COUNT(*) FROM code_test_cases WHERE args_json IS NOT NULL;
+Result: 1500
+
+Query: SELECT COUNT(*) FROM code_test_cases;
+Result: 1650
+
+Conversion: 150/150 problems converted to function style (OK: 150, Mismatch: 0, Error: 0)

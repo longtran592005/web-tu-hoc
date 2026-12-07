@@ -1,0 +1,121 @@
+slug: kid-str-21-caesar-cipher-1
+title: Mật mã xoay vòng chữ cái
+difficulty: easy
+topic_tags:
+- chuỗi
+- mật-mã
+- biến-đổi
+module_code: FND-09
+week_number: 4
+statement_md: 'Hoàng đế La Mã Caesar đã phát minh ra cách mã hóa tin nhắn bằng cách
+  dịch chuyển mỗi chữ cái thường sang chữ cái kế tiếp trong bảng chữ cái: ''a'' thành
+  ''b'', ''b'' thành ''c'', ..., ''y'' thành ''z'', và đặc biệt chữ cái cuối cùng
+  ''z'' xoay vòng thành ''a''. Cho một từ s chỉ gồm các chữ cái tiếng Anh in thường,
+  hãy in ra từ sau khi mã hóa Caesar dịch 1 bước.'
+input_format: Một dòng chứa từ s (chỉ gồm các chữ cái in thường a-z).
+output_format: In ra từ sau khi đã dịch chuyển mã hóa.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Nếu c == 'z' thì thành 'a', ngược lại chr(ord(c) + 1).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return ''.join('a' if c == 'z' else chr(ord(c)\
+  \ + 1) for c in s)"
+reference_b: "def solve(s: str) -> str:\n    res = []\n    for c in s:\n        if\
+  \ c == 'z': res.append('a')\n        else: res.append(chr(ord(c) + 1))\n    return\
+  \ ''.join(res)"
+test_cases:
+- input: 'abc
+
+    '
+  is_sample: true
+  explanation: '''a''->''b'', ''b''->''c'', ''c''->''d'' thành ''bcd''.'
+  args_json:
+  - abc
+  expected_json: bcd
+- input: 'xyz
+
+    '
+  is_sample: true
+  explanation: '''x''->''y'', ''y''->''z'', ''z'' xoay vòng thành ''a'' -> ''yza''.'
+  args_json:
+  - xyz
+  expected_json: yza
+- input: 'cat
+
+    '
+  is_sample: true
+  explanation: '''c''->''d'', ''a''->''b'', ''t''->''u'' -> ''dbu''.'
+  args_json:
+  - cat
+  expected_json: dbu
+- input: 'z
+
+    '
+  is_hidden: true
+  args_json:
+  - z
+  expected_json: a
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: b
+- input: 'hello
+
+    '
+  is_hidden: true
+  args_json:
+  - hello
+  expected_json: ifmmp
+- input: 'python
+
+    '
+  is_hidden: true
+  args_json:
+  - python
+  expected_json: qzuipo
+- input: 'zebra
+
+    '
+  is_hidden: true
+  args_json:
+  - zebra
+  expected_json: afcsb
+- input: 'antigravity
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  expected_json: boujhsbwjuz
+- input: 'zzzz
+
+    '
+  is_hidden: true
+  args_json:
+  - zzzz
+  expected_json: aaaa
+- input: 'abcdefghijklmnopqrstuvwxyza
+
+    '
+  is_hidden: true
+  args_json:
+  - abcdefghijklmnopqrstuvwxyza
+  expected_json: bcdefghijklmnopqrstuvwxyzab
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function
+reference_c: "def solve(s: str) -> str:\n    # str.maketrans translation table\n \
+  \   src = 'abcdefghijklmnopqrstuvwxyz'\n    dst = 'bcdefghijklmnopqrstuvwxyza'\n\
+  \    return s.translate(str.maketrans(src, dst))\n"

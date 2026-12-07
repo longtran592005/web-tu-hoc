@@ -1,0 +1,127 @@
+slug: kid-str-27-is-all-alpha
+title: Kiểm tra tên thuần chữ cái
+difficulty: easy
+topic_tags:
+- chuỗi
+- kiểm-tra
+- chữ-cái
+module_code: FND-09
+week_number: 4
+statement_md: 'Trong mẫu đăng ký hộ tịch, ô ''Tên đệm'' chỉ được phép chứa các chữ
+  cái tiếng Anh (a-z, A-Z), không được chứa chữ số hay ký tự đặc biệt nào khác. Cho
+  chuỗi s, hãy kiểm tra xem s có phải là chuỗi thuần chữ cái hay không. In ''YES''
+  nếu đúng, ngược lại in ''NO''.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` chỉ kiểm tra chữ cái ASCII tiếng Anh (`a-z`, `A-Z`, không dấu tiếng
+  Việt, không khoảng trắng, không chữ số). Nếu `s` rỗng hoặc có ký tự ngoài `a-z`/`A-Z`
+  thì trả về `''NO''`.
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "Nguyen1"` -> Output: `''NO''` (có chứa chữ số `''1''`).'
+input_format: Một dòng chứa chuỗi s.
+output_format: In ra `YES` nếu chuỗi chỉ gồm chữ cái, ngược lại in `NO`.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng s.isalpha() trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return 'YES' if s.isalpha() else 'NO'"
+reference_b: "def solve(s: str) -> str:\n    return 'YES' if all(('a' <= c <= 'z'\
+  \ or 'A' <= c <= 'Z') for c in s) else 'NO'"
+test_cases:
+- input: 'Nguyen
+
+    '
+  is_sample: true
+  explanation: Chỉ gồm các chữ cái -> YES.
+  args_json:
+  - Nguyen
+  expected_json: 'YES'
+- input: 'Nam123
+
+    '
+  is_sample: true
+  explanation: Có chữ số '123' -> NO.
+  args_json:
+  - Nam123
+  expected_json: 'NO'
+- input: 'Alice
+
+    '
+  is_sample: true
+  explanation: Thuần chữ cái -> YES.
+  args_json:
+  - Alice
+  expected_json: 'YES'
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: 'YES'
+- input: 'Z
+
+    '
+  is_hidden: true
+  args_json:
+  - Z
+  expected_json: 'YES'
+- input: '123
+
+    '
+  is_hidden: true
+  args_json:
+  - '123'
+  expected_json: 'NO'
+- input: 'Hello_World
+
+    '
+  is_hidden: true
+  args_json:
+  - Hello_World
+  expected_json: 'NO'
+- input: 'HelloWorld
+
+    '
+  is_hidden: true
+  args_json:
+  - HelloWorld
+  expected_json: 'YES'
+- input: 'SuperStar2026
+
+    '
+  is_hidden: true
+  args_json:
+  - SuperStar2026
+  expected_json: 'NO'
+- input: 'KidCode
+
+    '
+  is_hidden: true
+  args_json:
+  - KidCode
+  expected_json: 'YES'
+- input: 'purealpha
+
+    '
+  is_hidden: true
+  args_json:
+  - purealpha
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

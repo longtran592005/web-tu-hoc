@@ -1,0 +1,135 @@
+slug: kid-branch-14-days-in-month
+title: Số ngày trong tháng
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Bạn Gấu muốn biết tháng m trong năm không nhuận có bao nhiêu ngày. Biết:
+  các tháng 1, 3, 5, 7, 8, 10, 12 có 31 ngày; tháng 4, 6, 9, 11 có 30 ngày; riêng
+  tháng 2 năm không nhuận có 28 ngày. Hãy in ra số ngày của tháng m.'
+input_format: Một số nguyên m từ 1 đến 12.
+output_format: Một số nguyên duy nhất là số ngày của tháng đó.
+constraints: '- 1 <= m <= 12'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    m = n\n    if m == 2: _alh_print(28)\n    elif m in (4, 6, 9, 11): _alh_print(30)\n\
+  \    else: _alh_print(31)\n    _res = ''.join(_out_buf).strip()\n    return int(_res.splitlines()[0])\
+  \ if _res else 0\n"
+reference_b: "def solve(n: int) -> int:\n    m = n\n    days = [31, 28, 31, 30, 31,\
+  \ 30, 31, 31, 30, 31, 30, 31]\n    return days[m - 1]"
+test_cases:
+- ord: 1
+  input: '1
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''1'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 1
+  expected_json: 31
+- ord: 2
+  input: '2
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''2'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 2
+  expected_json: 28
+- ord: 3
+  input: '4
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''4'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 4
+  expected_json: 30
+- ord: 4
+  input: '3
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 3
+  expected_json: 31
+- ord: 5
+  input: '5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5
+  expected_json: 31
+- ord: 6
+  input: '6
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6
+  expected_json: 30
+- ord: 7
+  input: '7
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7
+  expected_json: 31
+- ord: 8
+  input: '8
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 8
+  expected_json: 31
+- ord: 9
+  input: '9
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 9
+  expected_json: 30
+- ord: 10
+  input: '10
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 31
+- ord: 11
+  input: '12
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 12
+  expected_json: 31
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

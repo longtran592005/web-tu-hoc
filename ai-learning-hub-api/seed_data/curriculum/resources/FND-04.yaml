@@ -1,0 +1,40 @@
+module_code: FND-04
+module_title: Toán cho CNTT
+updated_at: '2026-11-27T04:03:06.925546+00:00'
+weeks_map:
+  1:
+  - unit_id: 80638212-41f3-4bcd-9dfe-bb610c1c4068
+    video_id: A2k3ulOJ3u4
+    title: Translating Propositional Logic Statements (1.2.1)
+    duration_seconds: 670
+    rationale: Video 'Translating Propositional Logic Statements (1.2.1)' giải thích
+      cụ thể về nội dung logic mệnh đề và vị từ, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: f7e4482f-9095-4750-8755-18dd63eb1674
+    video_id: dZbbkoYcSOE
+    title: Introduction to Sets (2.1.1)
+    duration_seconds: 762
+    rationale: Video 'Introduction to Sets (2.1.1)' giải thích cụ thể về nội dung
+      lý thuyết tập hợp và quan hệ, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: f4a7b94c-01b3-4cd8-8ad6-4782115886be
+    video_id: ZJeBDVMbhJE
+    title: Proof Using Mathematical Induction - Summation Formulae (5.1.1)
+    duration_seconds: 1404
+    rationale: Video 'Proof Using Mathematical Induction - Summation Formulae (5.1.1)'
+      giải thích cụ thể về nội dung quy nạp toán học và giải thuật đếm, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: c44f9735-27d2-49b6-9d54-6224c60c1a6c
+    video_id: 1CTzx89Kzy4
+    title: Permutations and Combinations (6.3.1)
+    duration_seconds: 888
+    rationale: Video 'Permutations and Combinations (6.3.1)' giải thích cụ thể về
+      nội dung giải tích tổ hợp, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 4.
+    role: primary

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "as_q_01_1",
+    "questionId": "q_01",
+    "authorCode": "GV0219",
+    "content": "Con trỏ là biến lưu **địa chỉ** của biến khác. Ví dụ mảng động: `int *arr = malloc(n * sizeof(int));` — thay đổi được vùng nhớ sau khi biên dịch, khác mảng tĩnh gắn sẵn kích thước. Khi `arr` không dùng nữa phải `free(arr)`.\n\nTham khảo trang 87–92 của giáo trình.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-04T09:00:00.000Z"
+  },
+  {
+    "id": "as_q_01_2",
+    "questionId": "q_01",
+    "authorCode": "2300417",
+    "content": "Cách dễ nhớ: biến thường là \"hộp chứa đồ\", con trỏ là \"giấy ghi địa chỉ hộp\". Dùng hộp chính là truy cập để lấy địa chỉ trên giấy rồi mở hộp ạ.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-04T04:00:00.000Z"
+  },
+  {
+    "id": "as_q_02_3",
+    "questionId": "q_02",
+    "authorCode": "GV0410",
+    "content": "Quick sort chuẩn (Hoare) đếm đúng cả mảng có trùng: cặp bằng nhau nằm 2 phía pivot được đếm **một lần**. Nếu dùng Lomuto với phần tử trùng → đếm dư. Đề cuối kỳ năm ngoái có 1 test riêng cho case này.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-06T14:00:00.000Z"
+  },
+  {
+    "id": "as_q_03_4",
+    "questionId": "q_03",
+    "authorCode": "2400523",
+    "content": "Dùng `LIKE '50\\%%' ESCAPE '\\'` — ký tự `\\` biến `%` tiếp sau thành ký tự thường. Với MySQL cũng có thể dùng `\\%` mặc định.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-08T03:00:00.000Z"
+  },
+  {
+    "id": "as_q_04_5",
+    "questionId": "q_04",
+    "authorCode": "GV0345",
+    "content": "`@Override` chỉ là **công cụ kiểm tra**: thiếu nó compiler không báo lỗi khi method không override thật, và polymorphism vẫn chạy. Nhưng khi rename method ở lớp cha, không có annotation thì chương trình im lặng tạo một method mới — bug rất khó lấy.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-09T08:00:00.000Z"
+  },
+  {
+    "id": "as_q_05_6",
+    "questionId": "q_05",
+    "authorCode": "2400776",
+    "content": "Server cần trả `Access-Control-Allow-Origin`. Trong dev dễ nhất là bật CORS ở Express: `app.use(cors())` hoặc proxy qua Vite/Next.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-09T10:00:00.000Z"
+  },
+  {
+    "id": "as_q_06_7",
+    "questionId": "q_06",
+    "authorCode": "GV0522",
+    "content": "4 điều kiện đồng thời: **loại trừ lẫn nhau, giữ và chờ, không chiếm đoạt, chờ hình vòng** (circular wait). Bẻ được 1 điều kiện là không deadlock — đây là dữ kiện của bảng tóm tắt Deadlock ở trang 61.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-11T04:00:00.000Z"
+  },
+  {
+    "id": "as_q_07_8",
+    "questionId": "q_07",
+    "authorCode": "2400158",
+    "content": "Không có tham số trực tiếp: phải `groupby(..., dropna=False)` (pandas ≥ 1.1) hoặc fill NaN bằng `.fillna('Không rõ')` trước khi nhóm.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-11T01:00:00.000Z"
+  },
+  {
+    "id": "as_q_08_9",
+    "questionId": "q_08",
+    "authorCode": "GV0410",
+    "content": "Với dữ liệu lệch 4%: bắt đầu bằng **class_weight='balanced'** (đơn giản, không thêm nhiễu). SMOTE chỉ dùng khi class_weight không đủ và **luôn đo bằng F1-macro + AUC-PR** trên tập giữ, tuyệt đối không SMOTE trước khi tách tập.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-12T05:00:00.000Z"
+  },
+  {
+    "id": "as_q_09_10",
+    "questionId": "q_09",
+    "authorCode": "2300417",
+    "content": "Lỗi thường: `free` từng `char*` nhưng bỏ sót con trỏ cuối khi mảng có phần tử `NULL` chen giữa. Gửi code lên nhé, hoặc chạy `valgrind --leak-check=full` để xem dòng bị mất.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-13T07:00:00.000Z"
+  },
+  {
+    "id": "as_q_11_11",
+    "questionId": "q_11",
+    "authorCode": "2500219",
+    "content": "Quy tắc nhanh: từng cột **không phải khóa** phải phụ thuộc \"toàn bộ khóa\". Em thử vẽ đồ thị phụ thuộc — ô nào vẽ trùng nghĩa là cứ chia bảng đó ra.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-14T13:00:00.000Z"
+  },
+  {
+    "id": "as_q_14_12",
+    "questionId": "q_14",
+    "authorCode": "GV0219",
+    "content": "Mẹo nhớ: **LR/RL xoay 2 bước** (xoay con trước, xoay bản thân sau); **LL/RR chỉ xoay 1 bước**. Sau xoay luôn kiểm tra 2 điều: cây cân bằng và inorder vẫn có thứ tự tăng dần.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-14T08:00:00.000Z"
+  },
+  {
+    "id": "as_q_16_13",
+    "questionId": "q_16",
+    "authorCode": "2400523",
+    "content": "`WHERE` lọc **hàng trước khi nhóm**, `HAVING` lọc **kết quả nhóm** sau `GROUP BY`. Lưu ý `HAVING` có thể dùng hàm tổng, `WHERE` thì không.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-10-29T04:00:00.000Z"
+  },
+  {
+    "id": "as_q_18_14",
+    "questionId": "q_18",
+    "authorCode": "GV0522",
+    "content": "Zombie còn giữ **entry bảng tiến trình** (PID, exit status) cho cha gọi `wait()`. Không chiếm CPU/bộ nhớ thực thi — nhưng \"rác\" meta này lắp đầy bảng tiến trình nếu cha không dọn.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-10-31T11:00:00.000Z"
+  },
+  {
+    "id": "as_q_21_15",
+    "questionId": "q_21",
+    "authorCode": "GV0345",
+    "content": "Phân đoạn theo **thời gian** (range partition theo tháng) là lựa chọn chuẩn cho 300 triệu hàng ghi nhật ký: truy vấn gần đây quét ít đoạn, xoá dữ liệu cũ = xoá cả đoạn. Tránh hash partition khi truy vấn gần luôn lọc theo khoảng thời gian.",
+    "isAccepted": false,
+    "isAiGenerated": false,
+    "isTeacherVerified": true,
+    "createdAt": "2026-11-03T09:00:00.000Z"
+  },
+  {
+    "id": "as_q_24_16",
+    "questionId": "q_24",
+    "authorCode": "2400776",
+    "content": "Quy tắc thực dụng của em: dùng `std::vector` khi cần grow/shrink và an toàn bộ nhớ; dùng pointer thô + `new[]` chỉ khi bài giảng yêu cầu hoặc giao diện C buộc dùng.",
+    "isAccepted": true,
+    "isAiGenerated": false,
+    "isTeacherVerified": false,
+    "createdAt": "2026-11-06T14:00:00.000Z"
+  }
+]

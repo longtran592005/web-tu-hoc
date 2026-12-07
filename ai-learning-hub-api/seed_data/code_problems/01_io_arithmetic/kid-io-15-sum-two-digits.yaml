@@ -1,0 +1,131 @@
+slug: kid-io-15-sum-two-digits
+title: Tổng các chữ số của số có hai chữ số
+difficulty: easy
+topic_tags:
+- số-học
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 1
+description: Mỗi khi nhìn thấy biển số nhà có hai chữ số n, bé Bống thích nhẩm tính
+  tổng hai chữ số của nó. Hãy viết chương trình giúp Bống tính tổng chữ số hàng chục
+  và chữ số hàng đơn vị của số n.
+input_format: Một số nguyên n có đúng hai chữ số (từ 10 đến 99).
+output_format: Một số nguyên duy nhất là tổng hai chữ số của n.
+constraints: '- 10 <= n <= 99'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    return n // 10 + n % 10"
+reference_b: "def solve(n: int) -> int:\n    s = str(n)\n    return int(int(s[0])\
+  \ + int(s[1]))\n"
+test_cases:
+- ord: 1
+  input: '25
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''25'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 25
+  expected_json: 7
+- ord: 2
+  input: '99
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''99'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 99
+  expected_json: 18
+- ord: 3
+  input: '10
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''10'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 10
+  expected_json: 1
+- ord: 4
+  input: '30
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 30
+  expected_json: 3
+- ord: 5
+  input: '45
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 45
+  expected_json: 9
+- ord: 6
+  input: '67
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 67
+  expected_json: 13
+- ord: 7
+  input: '89
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 89
+  expected_json: 17
+- ord: 8
+  input: '11
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 11
+  expected_json: 2
+- ord: 9
+  input: '54
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 54
+  expected_json: 9
+- ord: 10
+  input: '78
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 78
+  expected_json: 15
+- ord: 11
+  input: '90
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 90
+  expected_json: 9
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

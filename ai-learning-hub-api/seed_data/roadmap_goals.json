@@ -1,0 +1,145 @@
+[
+  {
+    "goal": "pass-course",
+    "label": "Qua môn",
+    "description": "Củng cố kiến thức trọng tâm các môn đang học để đạt điểm qua môn an toàn.",
+    "courseIds": [
+      "crs_c",
+      "crs_dsa",
+      "crs_db",
+      "crs_os",
+      "crs_net"
+    ],
+    "conceptIds": [
+      "cpt_dsa_complexity",
+      "cpt_db_sql_basic",
+      "cpt_os_process",
+      "cpt_net_osi",
+      "cpt_c_pointer"
+    ],
+    "skills": [
+      "Nền tảng CNTT",
+      "Ôn thi"
+    ],
+    "suggestedWeeklyMinutes": 420
+  },
+  {
+    "goal": "web-internship",
+    "label": "Thực tập Web",
+    "description": "Chuẩn bị kỹ năng thực tập: JavaScript/TypeScript, React, REST API, xác thực và triển khai.",
+    "courseIds": [
+      "crs_web",
+      "crs_db"
+    ],
+    "conceptIds": [
+      "cpt_web_js",
+      "cpt_web_react",
+      "cpt_web_hooks",
+      "cpt_web_rest_api",
+      "cpt_web_auth",
+      "cpt_web_deploy"
+    ],
+    "skills": [
+      "JavaScript",
+      "React",
+      "REST API",
+      "Bảo mật web"
+    ],
+    "suggestedWeeklyMinutes": 600
+  },
+  {
+    "goal": "ai-data",
+    "label": "AI / Dữ liệu",
+    "description": "Xây nền Python, numpy/pandas và học máy để làm đồ án AI hoặc thực tập phân tích dữ liệu.",
+    "courseIds": [
+      "crs_ai",
+      "crs_py"
+    ],
+    "conceptIds": [
+      "cpt_py_numpy",
+      "cpt_py_pandas",
+      "cpt_ai_ml",
+      "cpt_ai_eval",
+      "cpt_ai_neural"
+    ],
+    "skills": [
+      "Python",
+      "Học máy",
+      "Phân tích dữ liệu"
+    ],
+    "suggestedWeeklyMinutes": 600
+  },
+  {
+    "goal": "devops",
+    "label": "DevOps",
+    "description": "Nắm hệ điều hành, mạng, triển khai và tự động hoá để vận hành hệ thống.",
+    "courseIds": [
+      "crs_os",
+      "crs_net"
+    ],
+    "conceptIds": [
+      "cpt_os_filesystem",
+      "cpt_net_security",
+      "cpt_web_deploy",
+      "cpt_py_scripting"
+    ],
+    "skills": [
+      "Linux",
+      "Mạng",
+      "CI/CD",
+      "Tự động hoá"
+    ],
+    "suggestedWeeklyMinutes": 480
+  },
+  {
+    "goal": "security",
+    "label": "Bảo mật",
+    "description": "Đi từ nền mạng, hệ điều hành tới bảo mật ứng dụng web và phòng chống tấn công.",
+    "courseIds": [
+      "crs_net",
+      "crs_os"
+    ],
+    "conceptIds": [
+      "cpt_net_security",
+      "cpt_web_auth",
+      "cpt_c_malloc",
+      "cpt_os_sync"
+    ],
+    "skills": [
+      "An toàn mạng",
+      "Bảo mật ứng dụng"
+    ],
+    "suggestedWeeklyMinutes": 480
+  },
+  {
+    "goal": "mobile",
+    "label": "Lập trình di động",
+    "description": "Vững OOP Java, cấu trúc dữ liệu và API để phát triển ứng dụng di động.",
+    "courseIds": [
+      "crs_java"
+    ],
+    "conceptIds": [
+      "cpt_java_class",
+      "cpt_java_collection",
+      "cpt_java_thread",
+      "cpt_web_rest_api"
+    ],
+    "skills": [
+      "OOP",
+      "Java",
+      "API"
+    ],
+    "suggestedWeeklyMinutes": 480
+  },
+  {
+    "goal": "improve-gpa",
+    "label": "Củng cố nền tảng",
+    "description": "Vá các lỗ hổng kiến thức đang kéo điểm trung bình xuống.",
+    "courseIds": [],
+    "conceptIds": [],
+    "skills": [
+      "Nền tảng CNTT"
+    ],
+    "suggestedWeeklyMinutes": 300
+  }
+]

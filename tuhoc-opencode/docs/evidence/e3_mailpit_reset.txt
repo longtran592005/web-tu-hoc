@@ -1,0 +1,12 @@
+=== E3 PASSWORD RESET FLOW AUDIT (2026-11-23 20:35:01) ===
+Target: Request password reset OTP, retrieve one-time token, reset password, verify login with new password and restore original.
+
+1. Forgot password request status: 200
+   Response message: None
+2. Retrieved one-time reset token: ALH-1ACC***
+3. Reset password submission status: 200
+   Response: {'success': True, 'data': {'message': 'Đã đặt lại mật khẩu. Vui lòng đăng nhập lại.'}}
+4. Login with updated password status: 200
+5. Restored original password for seed account: PASS (Login 200)
+
+RESULT: PASS - Password reset lifecycle fully verified end-to-end.

@@ -1,0 +1,200 @@
+slug: kid-arr-05-count-evens
+title: Đếm quả bóng mang số chẵn
+difficulty: easy
+topic_tags:
+- mảng
+- đếm
+- số-chẵn
+module_code: FND-09
+week_number: 5
+statement_md: Trong bể bóng sắc màu, mỗi quả bóng được in một con số nguyên. Chú hải
+  cẩu chỉ được huấn luyện để vớt những quả bóng mang số chẵn. Cho danh sách n quả
+  bóng mang các số a1, a2, ..., an, hãy đếm xem có tất cả bao nhiêu quả bóng mang
+  số chẵn.
+input_format: 'Dòng 1 chứa số nguyên dương n.
+
+  Dòng 2 chứa n số nguyên cách nhau bởi dấu cách.'
+output_format: In ra một số nguyên là số lượng số chẵn trong mảng.
+constraints_md: '- 1 <= n <= 1000.
+
+  - -10000 <= ai <= 10000.'
+hints:
+- Duyệt qua từng phần tử x trong mảng, nếu x % 2 == 0 thì tăng biến đếm.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int, nums: list[int]) -> int:\n    # Viết code của bạn ở đây\n\
+    \    pass"
+reference_a: "def solve(n: int, nums: list[int]) -> int:\n    a = nums\n    return\
+  \ sum(1 for x in a if x % 2 == 0)"
+reference_b: "def solve(n: int, nums: list[int]) -> int:\n    _out_buf = []\n    def\
+  \ _alh_print(*args, sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a)\
+  \ for a in args) + end)\n    a = nums\n    cnt = 0\n    for x in a:\n        if\
+  \ x % 2 == 0: cnt += 1\n    _alh_print(cnt)\n    _res = ''.join(_out_buf).strip()\n\
+  \    return int(_res.splitlines()[0]) if _res else 0\n"
+test_cases:
+- input: '5
+
+    1 2 3 4 5
+
+    '
+  is_sample: true
+  explanation: Các số chẵn là 2, 4 (có 2 số chẵn).
+  args_json:
+  - 5
+  - - 1
+    - 2
+    - 3
+    - 4
+    - 5
+  expected_json: 2
+- input: '3
+
+    1 3 5
+
+    '
+  is_sample: true
+  explanation: Không có số chẵn nào, kết quả = 0.
+  args_json:
+  - 3
+  - - 1
+    - 3
+    - 5
+  expected_json: 0
+- input: '4
+
+    2 4 6 8
+
+    '
+  is_sample: true
+  explanation: Cả 4 số đều chẵn.
+  args_json:
+  - 4
+  - - 2
+    - 4
+    - 6
+    - 8
+  expected_json: 4
+- input: '1
+
+    0
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - - 0
+  expected_json: 1
+- input: '1
+
+    7
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  - - 7
+  expected_json: 0
+- input: '6
+
+    -2 -1 0 1 2 3
+
+    '
+  is_hidden: true
+  args_json:
+  - 6
+  - - -2
+    - -1
+    - 0
+    - 1
+    - 2
+    - 3
+  expected_json: 3
+- input: '10
+
+    10 15 20 25 30 35 40 45 50 55
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  - - 10
+    - 15
+    - 20
+    - 25
+    - 30
+    - 35
+    - 40
+    - 45
+    - 50
+    - 55
+  expected_json: 5
+- input: '5
+
+    -4 -6 -8 -10 -12
+
+    '
+  is_hidden: true
+  args_json:
+  - 5
+  - - -4
+    - -6
+    - -8
+    - -10
+    - -12
+  expected_json: 5
+- input: '7
+
+    11 22 33 44 55 66 77
+
+    '
+  is_hidden: true
+  args_json:
+  - 7
+  - - 11
+    - 22
+    - 33
+    - 44
+    - 55
+    - 66
+    - 77
+  expected_json: 3
+- input: '8
+
+    100 101 102 103 104 105 106 107
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - - 100
+    - 101
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+  expected_json: 4
+- input: '2
+
+    -1 -3
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - - -1
+    - -3
+  expected_json: 0
+function_name: solve
+params:
+- name: n
+  type: int
+- name: nums
+  type: list[int]
+return_type: int
+style: function

@@ -1,0 +1,59 @@
+[project]
+name = "ai-learning-hub-api"
+version = "1.0.0"
+description = "Backend FastAPI cho AI Learning Hub (B1: auth, quản trị người dùng, CSRF, pgvector)."
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", ".git", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RET", "RUF", "ARG", "PTH", "PL"]
+ignore = [
+    "E501",    # độ dài dòng cho phép linh hoạt ở migration và script
+    "PLR0913", # cho phép nhiều tham số hàm service
+    "PLR0917", # cho phép nhiều tham số positional (deps FastAPI)
+    "PLR2004", # so sánh hằng số nguyên (rate-limit)
+    "PLR0912", # số nhánh return dài trong file migration/seed
+    "PLR0915", # số statement lớn trong import CSV endpoint
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["E402"]
+"tests/*" = ["ARG", "PLR2004"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "alembic", "scripts", "tests"]
+explicit_package_bases = true
+mypy_path = "."
+exclude = ["build", ".venv", "reports"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "nh3.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests/integration", "tests/unit", "tests/test_contract.py"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: cần docker compose (pgvector + redis) đang chạy",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:distutils.*",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "alembic", ".venv"]
+
+[tool.bandit.assert_used]
+skips = ["*_test.py", "test_*.py"]

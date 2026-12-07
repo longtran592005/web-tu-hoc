@@ -1,0 +1,142 @@
+slug: kid-str-28-valid-email-simple
+title: Kiểm tra hòm thư điện tử đơn giản
+difficulty: easy
+topic_tags:
+- chuỗi
+- kiểm-tra
+- định-dạng
+module_code: FND-09
+week_number: 4
+statement_md: 'Để gửi giấy báo trúng tuyển câu lạc bộ Tin học, hệ thống cần kiểm tra
+  sơ bộ địa chỉ email s của học sinh. Một email đơn giản hợp lệ nếu: có đúng một ký
+  tự ''@'', có ít nhất một dấu chấm ''.'' nằm sau ký tự ''@'', và ký tự ''@'' không
+  nằm ở đầu hay cuối chuỗi, dấu ''.'' không nằm ở cuối cùng. Cho địa chỉ email s,
+  hãy in ra ''YES'' nếu hợp lệ, ngược lại in ''NO''.
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` chỉ dùng ký tự ASCII, có đúng 1 ký tự `''@''`.
+
+  - `''@''` không đứng đầu hoặc cuối chuỗi (phần tên và phần miền đều khác rỗng).
+
+  - Phần miền sau `''@''` phải chứa ít nhất một dấu `''.''`, và dấu `''.''` không
+  đứng ngay sau `''@''` (đầu phần miền) và không đứng cuối chuỗi.
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "nam@.edu"` -> Output: `''NO''` (dấu `''.''` nằm ngay đầu phần miền
+  sau `''@''`).'
+input_format: Một dòng chứa chuỗi email s (không có khoảng trắng).
+output_format: In ra `YES` nếu hợp lệ, ngược lại in `NO`.
+constraints_md: '- 3 <= len(s) <= 100.'
+hints:
+- 'Kiểm tra: s.count(''@'') == 1, và phần đuôi sau ''@'' có dấu ''.'' và không kết
+  thúc bằng ''.''.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    ok = False\n    if s.count('@') == 1\
+  \ and not s.startswith('@') and not s.endswith('@'):\n        user, domain = s.split('@')\n\
+  \        if '.' in domain and not domain.startswith('.') and not domain.endswith('.'):\n\
+  \            ok = True\n    return 'YES' if ok else 'NO'"
+reference_b: "def solve(s: str) -> str:\n    if s.count('@') == 1 and not s.startswith('@'):\n\
+  \        parts = s.split('@')\n        domain = parts[1]\n        if '.' in domain\
+  \ and not domain.startswith('.') and not domain.endswith('.'):\n            return\
+  \ str('YES')\n        else:\n            return str('NO')\n    else:\n        return\
+  \ str('NO')\n"
+test_cases:
+- input: 'nam@school.edu
+
+    '
+  is_sample: true
+  explanation: Có '@' và sau đó có domain 'school.edu' hợp lệ -> YES.
+  args_json:
+  - nam@school.edu
+  expected_json: 'YES'
+- input: 'nam_school.edu
+
+    '
+  is_sample: true
+  explanation: Thiếu ký tự '@' -> NO.
+  args_json:
+  - nam_school.edu
+  expected_json: 'NO'
+- input: 'nam@com
+
+    '
+  is_sample: true
+  explanation: Sau '@' không có dấu '.' -> NO.
+  args_json:
+  - nam@com
+  expected_json: 'NO'
+- input: '@school.edu
+
+    '
+  is_hidden: true
+  args_json:
+  - '@school.edu'
+  expected_json: 'NO'
+- input: 'user@.
+
+    '
+  is_hidden: true
+  args_json:
+  - user@.
+  expected_json: 'NO'
+- input: 'a@b.c
+
+    '
+  is_hidden: true
+  args_json:
+  - a@b.c
+  expected_json: 'YES'
+- input: 'contact@tuhoc.vn
+
+    '
+  is_hidden: true
+  args_json:
+  - contact@tuhoc.vn
+  expected_json: 'YES'
+- input: 'my.name@gmail.com
+
+    '
+  is_hidden: true
+  args_json:
+  - my.name@gmail.com
+  expected_json: 'YES'
+- input: 'user@@domain.com
+
+    '
+  is_hidden: true
+  args_json:
+  - user@@domain.com
+  expected_json: 'NO'
+- input: 'admin@domain.
+
+    '
+  is_hidden: true
+  args_json:
+  - admin@domain.
+  expected_json: 'NO'
+- input: 'kid@code.org
+
+    '
+  is_hidden: true
+  args_json:
+  - kid@code.org
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function
+reference_c: "def solve(s: str) -> str:\n    # Regex structural validation\n    import\
+  \ re\n    return 'YES' if re.fullmatch(r'[^@]+@[^@.][^@]*\\.[^@.]+', s) and '.'\
+  \ in s.split('@')[1] else 'NO'\n"

@@ -1,0 +1,156 @@
+slug: kid-str-18-char-frequency
+title: Đếm tần suất chữ cái yêu thích
+difficulty: easy
+topic_tags:
+- chuỗi
+- đếm
+- tần-suất
+module_code: FND-09
+week_number: 4
+statement_md: Bé Mai rất thích chữ cái c và muốn biết trong đoạn văn ngắn s chữ cái
+  c này xuất hiện bao nhiêu lần (không phân biệt chữ hoa hay chữ thường, ví dụ 'A'
+  và 'a' tính là như nhau). Cho chuỗi s và một chữ cái c, hãy đếm số lần xuất hiện
+  của c trong s.
+input_format: 'Dòng 1 chứa chuỗi s.
+
+  Dòng 2 chứa một chữ cái c.'
+output_format: In ra một số nguyên là số lần xuất hiện của chữ cái c trong chuỗi s.
+constraints_md: '- 1 <= len(s) <= 150.
+
+  - c là một chữ cái tiếng Anh.'
+hints:
+- Chuyển cả s và c sang chữ thường bằng .lower() rồi dùng s.count(c).
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: str) -> int:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: str) -> int:\n    s = s1\n    c = s2\n    return\
+  \ s.lower().count(c.lower())"
+reference_b: "def solve(s1: str, s2: str) -> int:\n    s = s1.strip().lower()\n  \
+  \  c = s2.strip().lower()\n    return sum(1 for ch in s if ch == c)\n"
+test_cases:
+- input: 'Banana
+
+    a
+
+    '
+  is_sample: true
+  explanation: Chữ cái 'a' xuất hiện 3 lần trong 'Banana'.
+  args_json:
+  - Banana
+  - a
+  expected_json: 3
+- input: 'Apple
+
+    p
+
+    '
+  is_sample: true
+  explanation: Chữ cái 'p' xuất hiện 2 lần trong 'Apple'.
+  args_json:
+  - Apple
+  - p
+  expected_json: 2
+- input: 'Hello World
+
+    z
+
+    '
+  is_sample: true
+  explanation: Chữ 'z' không có trong chuỗi, kết quả = 0.
+  args_json:
+  - Hello World
+  - z
+  expected_json: 0
+- input: 'Mississippi
+
+    s
+
+    '
+  is_hidden: true
+  args_json:
+  - Mississippi
+  - s
+  expected_json: 4
+- input: 'Mississippi
+
+    i
+
+    '
+  is_hidden: true
+  args_json:
+  - Mississippi
+  - i
+  expected_json: 4
+- input: 'Antigravity
+
+    a
+
+    '
+  is_hidden: true
+  args_json:
+  - Antigravity
+  - a
+  expected_json: 2
+- input: 'Programming in Python
+
+    p
+
+    '
+  is_hidden: true
+  args_json:
+  - Programming in Python
+  - p
+  expected_json: 2
+- input: 'AAAAA
+
+    a
+
+    '
+  is_hidden: true
+  args_json:
+  - AAAAA
+  - a
+  expected_json: 5
+- input: 'xyz
+
+    x
+
+    '
+  is_hidden: true
+  args_json:
+  - xyz
+  - x
+  expected_json: 1
+- input: 'test case
+
+    t
+
+    '
+  is_hidden: true
+  args_json:
+  - test case
+  - t
+  expected_json: 2
+- input: 'super star
+
+    s
+
+    '
+  is_hidden: true
+  args_json:
+  - super star
+  - s
+  expected_json: 2
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: str
+return_type: int
+style: function

@@ -1,0 +1,128 @@
+slug: kid-str-25-remove-vowels
+title: Mã tin nhắn rút gọn bỏ nguyên âm
+difficulty: easy
+topic_tags:
+- chuỗi
+- lọc
+- rút-gọn
+module_code: FND-09
+week_number: 4
+statement_md: 'Để gửi tin nhắn ngắn gọn và tiết kiệm dung lượng, các chú thỏ chuyển
+  tin bỏ đi toàn bộ các nguyên âm tiếng Anh (a, e, i, o, u, cả chữ hoa lẫn chữ thường)
+  khỏi từ s. Cho chuỗi từ s, hãy in ra chuỗi sau khi đã loại bỏ toàn bộ nguyên âm
+  (nếu từ chỉ toàn nguyên âm thì in ra chuỗi rỗng).
+
+
+  **Quy ước chính xác:**
+
+  - Chuỗi `s` chỉ gồm ký tự ASCII (không dấu tiếng Việt). Loại bỏ đúng 5 nguyên âm
+  tiếng Anh `a, e, i, o, u` (cả hoa và thường); nếu tất cả ký tự đều là nguyên âm
+  thì trả về chuỗi rỗng `""`.
+
+
+  **Ví dụ biên:**
+
+  - Input: `s = "aeiouAEIOU"` -> Output: `""`.'
+input_format: Một dòng chứa chuỗi từ s.
+output_format: In ra chuỗi sau khi đã xóa bỏ các nguyên âm.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Lọc các ký tự c sao cho c.lower() not in 'aeiou'.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return ''.join(c for c in s if c.lower()\
+  \ not in 'aeiou')"
+reference_b: "def solve(s: str) -> str:\n    vowels = set('aeiouAEIOU')\n    return\
+  \ ''.join(c for c in s if c not in vowels)"
+test_cases:
+- input: 'banana
+
+    '
+  is_sample: true
+  explanation: Bỏ hết chữ 'a' còn 'bnn'.
+  args_json:
+  - banana
+  expected_json: bnn
+- input: 'apple
+
+    '
+  is_sample: true
+  explanation: Bỏ 'a' và 'e' còn 'ppl'.
+  args_json:
+  - apple
+  expected_json: ppl
+- input: 'fly
+
+    '
+  is_sample: true
+  explanation: '''fly'' không có nguyên âm nào nên giữ nguyên ''fly''.'
+  args_json:
+  - fly
+  expected_json: fly
+- input: 'aeiou
+
+    '
+  is_hidden: true
+  args_json:
+  - aeiou
+  expected_json: ''
+- input: 'AEIOU
+
+    '
+  is_hidden: true
+  args_json:
+  - AEIOU
+  expected_json: ''
+- input: 'hello
+
+    '
+  is_hidden: true
+  args_json:
+  - hello
+  expected_json: hll
+- input: 'python
+
+    '
+  is_hidden: true
+  args_json:
+  - python
+  expected_json: pythn
+- input: 'programming
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  expected_json: prgrmmng
+- input: 'rhythm
+
+    '
+  is_hidden: true
+  args_json:
+  - rhythm
+  expected_json: rhythm
+- input: 'beautiful
+
+    '
+  is_hidden: true
+  args_json:
+  - beautiful
+  expected_json: btfl
+- input: 'antigravity
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  expected_json: ntgrvty
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

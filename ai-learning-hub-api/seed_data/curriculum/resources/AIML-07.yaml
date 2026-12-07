@@ -1,0 +1,41 @@
+module_code: AIML-07
+module_title: MLOps cơ bản & dự án
+updated_at: '2026-11-27T04:03:07.550729+00:00'
+weeks_map:
+  1:
+  - unit_id: b5e14775-8e00-4915-b295-5939a04d0300
+    video_id: D7wfMAdgdF8
+    title: 'MLOps Zoomcamp 4.2 - Web-services: Deploying models with Flask and Docker'
+    duration_seconds: 1722
+    rationale: 'Video ''MLOps Zoomcamp 4.2 - Web-services: Deploying models with Flask
+      and Docker'' giải thích cụ thể về nội dung tổng quan vòng đời mlops và đóng
+      gói mô hình, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực
+      hành của tuần 1.'
+    role: primary
+  2:
+  - unit_id: 37607e3a-0111-4cd3-ad80-d1081164c0bf
+    video_id: iaJz-T7VWec
+    title: MLOps Zoomcamp 2.3 - Experiment tracking with MLflow
+    duration_seconds: 1445
+    rationale: Video 'MLOps Zoomcamp 2.3 - Experiment tracking with MLflow' giải thích
+      cụ thể về nội dung quản lý thí nghiệm và tạo phiên bản với mlflow, đáp ứng đầy
+      đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: e02555a3-77a7-491f-9d60-3fea2f6b02e4
+    video_id: uAR4BhVCNbI
+    title: MLOps Zoomcamp 3.1 - Machine Learning Pipelines
+    duration_seconds: 784
+    rationale: Video 'MLOps Zoomcamp 3.1 - Machine Learning Pipelines' giải thích
+      cụ thể về nội dung xây dựng đường ống tự động hóa và quản lý dữ liệu dvc, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 6f531f2e-da3c-445b-b9c0-77ef8179e475
+    video_id: SQ0jBwd_3kk
+    title: MLOps Zoomcamp 5.1 - Intro to ML monitoring
+    duration_seconds: 738
+    rationale: Video 'MLOps Zoomcamp 5.1 - Intro to ML monitoring' giải thích cụ thể
+      về nội dung giám sát độ suy thoái mô hình và vận hành thực tế, đáp ứng đầy đủ
+      các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary

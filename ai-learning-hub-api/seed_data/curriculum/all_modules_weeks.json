@@ -1,0 +1,1725 @@
+{
+  "AIML-01": {
+    "title": "Toán cho ML: đại số tuyến tính, giải tích, xác suất thống kê",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Đại số tuyến tính: Vector, Ma trận & Phép toán"
+      },
+      {
+        "week_no": 2,
+        "title": "Phép biến đổi tuyến tính, Giá trị riêng & Vector riêng"
+      },
+      {
+        "week_no": 3,
+        "title": "Giải tích đa biến & Tối ưu hóa đạo hàm"
+      },
+      {
+        "week_no": 4,
+        "title": "Xác suất thống kê cho Machine Learning"
+      },
+      {
+        "week_no": 5,
+        "title": "Kiểm định giả thuyết & Thống kê suy diễn"
+      }
+    ]
+  },
+  "AIML-02": {
+    "title": "NumPy/Pandas/Matplotlib",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "NumPy: Mảng đa chiều & Tính toán Vector hóa"
+      },
+      {
+        "week_no": 2,
+        "title": "Pandas: Xử lý và Biến đổi dữ liệu có cấu trúc"
+      },
+      {
+        "week_no": 3,
+        "title": "Trực quan hóa dữ liệu với Matplotlib & Seaborn"
+      }
+    ]
+  },
+  "AIML-03": {
+    "title": "Machine Learning cổ điển (scikit-learn)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Hồi quy tuyến tính (Linear Regression)"
+      },
+      {
+        "week_no": 2,
+        "title": "Hồi quy Logistic & Phân loại nhị phân/đa lớp"
+      },
+      {
+        "week_no": 3,
+        "title": "Cây quyết định (Decision Tree) & Thuật toán láng giềng k-NN"
+      },
+      {
+        "week_no": 4,
+        "title": "Mô hình tập hợp: Random Forest & Gradient Boosting"
+      },
+      {
+        "week_no": 5,
+        "title": "Học không giám sát: Phân cụm & Giảm chiều"
+      },
+      {
+        "week_no": 6,
+        "title": "Quy trình tiền xử lý, Pipeline & Tinh chỉnh tham số"
+      }
+    ]
+  },
+  "AIML-04": {
+    "title": "Deep Learning cơ bản (PyTorch)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mạng nơ-ron truyền thẳng (MLP) & PyTorch Tensors"
+      },
+      {
+        "week_no": 2,
+        "title": "Quy trình huấn luyện mạng nơ-ron & Hàm tối ưu"
+      },
+      {
+        "week_no": 3,
+        "title": "Mạng nơ-ron tích chập (CNN) cho xử lý ảnh"
+      },
+      {
+        "week_no": 4,
+        "title": "Học chuyển giao (Transfer Learning) với ResNet"
+      },
+      {
+        "week_no": 5,
+        "title": "Mạng nơ-ron hồi quy (RNN, LSTM, GRU) cho chuỗi"
+      },
+      {
+        "week_no": 6,
+        "title": "Cơ chế chú ý (Attention Mechanism) nhập môn"
+      }
+    ]
+  },
+  "AIML-05": {
+    "title": "NLP & LLM: embedding, RAG, prompt, Hugging Face",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc Transformer: Self-Attention & Multi-Head"
+      },
+      {
+        "week_no": 2,
+        "title": "Tokenization & Vector Embedding"
+      },
+      {
+        "week_no": 3,
+        "title": "Kỹ nghệ Prompt (Prompt Engineering)"
+      },
+      {
+        "week_no": 4,
+        "title": "Retrieval-Augmented Generation (RAG) toàn diện"
+      },
+      {
+        "week_no": 5,
+        "title": "Fine-tuning mô hình ngôn ngữ nhỏ (PEFT/LoRA)"
+      }
+    ]
+  },
+  "AIML-06": {
+    "title": "Thị giác máy tính",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Xử lý ảnh số cơ bản với OpenCV"
+      },
+      {
+        "week_no": 2,
+        "title": "Phát hiện đối tượng (Object Detection) với YOLO"
+      },
+      {
+        "week_no": 3,
+        "title": "Phân đoạn ảnh (Image Segmentation) & Keypoint Detection"
+      },
+      {
+        "week_no": 4,
+        "title": "Triển khai mô hình thị giác thời gian thực"
+      }
+    ]
+  },
+  "AIML-07": {
+    "title": "MLOps cơ bản & dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Đóng gói mô hình phục vụ suy luận (Model Serving)"
+      },
+      {
+        "week_no": 2,
+        "title": "Theo dõi thí nghiệm & Quản lý phiên bản dữ liệu"
+      },
+      {
+        "week_no": 3,
+        "title": "Giám sát mô hình trong sản xuất & Data Drift"
+      },
+      {
+        "week_no": 4,
+        "title": "Dự án AI/ML Capstone & Bảo vệ"
+      }
+    ]
+  },
+  "CP-01": {
+    "title": "Thuật toán nâng cao: DP, đồ thị, segment tree, chuỗi",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Phương pháp phân tích độ phức tạp thời gian/bộ nhớ và các kỹ thuật tối ưu hóa I/O"
+      },
+      {
+        "week_no": 2,
+        "title": "Kỹ thuật hai con trỏ (Two Pointers), Cửa sổ trượt (Sliding Window) & Tìm kiếm nhị phân nâng cao"
+      },
+      {
+        "week_no": 3,
+        "title": "Lý thuyết số trong thi đấu: Sàng nguyên tố Eratosthenes, Nghịch đảo modulo & Luỹ thừa nhanh"
+      },
+      {
+        "week_no": 4,
+        "title": "Cấu trúc dữ liệu nâng cao: Cây chỉ số nhị phân Fenwick Tree (BIT) & Segment Tree"
+      },
+      {
+        "week_no": 5,
+        "title": "Kỹ thuật chia căn (Square Root Decomposition) & Thuật toán Mo"
+      },
+      {
+        "week_no": 6,
+        "title": "Luyện tập giải đề thi lập trình quốc tế ICPC / VNOI & Tổng kết chiến thuật"
+      }
+    ]
+  },
+  "CP-02": {
+    "title": "Luyện đề & chiến thuật thi",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Quy hoạch động nâng cao: Quy hoạch động chữ số (Digit DP) & Quy hoạch động trên cây"
+      },
+      {
+        "week_no": 2,
+        "title": "Tối ưu hóa quy hoạch động với bao lồi Convex Hull Trick và Knuth Optimization"
+      },
+      {
+        "week_no": 3,
+        "title": "Thuật toán đồ thị nâng cao: Luồng cực đại Max Flow (Dinic), Khớp nối & Cầu (Tarjan)"
+      },
+      {
+        "week_no": 4,
+        "title": "Xử lý chuỗi nâng cao: Mảng hậu tố Suffix Array, Cây Hậu tố & Thuật toán Aho-Corasick"
+      }
+    ]
+  },
+  "DATA-01": {
+    "title": "Thống kê ứng dụng",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thống kê mô tả & Phân phối dữ liệu"
+      },
+      {
+        "week_no": 2,
+        "title": "Phân phối xác suất & Phân tích tương quan"
+      },
+      {
+        "week_no": 3,
+        "title": "Khoảng tin cậy & Kiểm định giả thuyết"
+      },
+      {
+        "week_no": 4,
+        "title": "Kiểm định phi tham số & Phân tích phương sai (ANOVA)"
+      }
+    ]
+  },
+  "DATA-02": {
+    "title": "Phân tích dữ liệu Pandas & trực quan hóa",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Nạp và chuẩn hóa dữ liệu đa định dạng"
+      },
+      {
+        "week_no": 2,
+        "title": "Kỹ thuật làm sạch & Tiền xử lý dữ liệu"
+      },
+      {
+        "week_no": 3,
+        "title": "Phân tích chuỗi thời gian (Time Series Analysis)"
+      },
+      {
+        "week_no": 4,
+        "title": "Trực quan hóa nâng cao & Kể chuyện bằng dữ liệu"
+      }
+    ]
+  },
+  "DATA-03": {
+    "title": "BI & dashboard",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mô hình hóa dữ liệu BI & Star/Snowflake Schema"
+      },
+      {
+        "week_no": 2,
+        "title": "Biểu thức DAX & Tính toán nâng cao"
+      },
+      {
+        "week_no": 3,
+        "title": "Thiết kế Dashboard tương tác & Xuất bản báo cáo"
+      }
+    ]
+  },
+  "DATA-04": {
+    "title": "SQL nâng cao & kho dữ liệu",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Window Functions trong SQL"
+      },
+      {
+        "week_no": 2,
+        "title": "Kỹ thuật SQL phân tích phức tạp"
+      },
+      {
+        "week_no": 3,
+        "title": "Kiến trúc kho dữ liệu (Data Warehouse Architecture)"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý thay đổi dữ liệu theo thời gian (SCD)"
+      }
+    ]
+  },
+  "DATA-05": {
+    "title": "Data Engineering: ETL, Airflow, Spark cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Quy trình ETL/ELT & Thiết kế Pipeline dữ liệu"
+      },
+      {
+        "week_no": 2,
+        "title": "Điều phối đường ống dữ liệu với Apache Airflow"
+      },
+      {
+        "week_no": 3,
+        "title": "Xử lý dữ liệu phân tán với Apache Spark cơ bản"
+      },
+      {
+        "week_no": 4,
+        "title": "Tối ưu hóa hiệu năng PySpark & Phân vùng dữ liệu"
+      },
+      {
+        "week_no": 5,
+        "title": "Truyền dữ liệu sự kiện (Streaming) căn bản"
+      },
+      {
+        "week_no": 6,
+        "title": "Bảo mật dữ liệu, Governance & Lineage"
+      }
+    ]
+  },
+  "DATA-06": {
+    "title": "Dự án dữ liệu cuối khóa",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thu thập & Xây dựng kho lưu trữ dữ liệu tập trung"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng pipeline tự động hóa & Kiểm thử chất lượng"
+      },
+      {
+        "week_no": 3,
+        "title": "Phân tích nâng cao & Báo cáo Dashboard chuyên nghiệp"
+      },
+      {
+        "week_no": 4,
+        "title": "Hoàn thiện tài liệu kiến trúc & Báo cáo nghiệm thu"
+      }
+    ]
+  },
+  "DEVOPS-01": {
+    "title": "Bash scripting",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cấu trúc hệ điều hành Linux, Phân vùng ổ đĩa & Lệnh thao tác tệp tin cơ bản"
+      },
+      {
+        "week_no": 2,
+        "title": "Quản lý người dùng, Phân quyền chmod/chown & Quản lý tiến trình hệ thống"
+      },
+      {
+        "week_no": 3,
+        "title": "Lập trình Shell Scripting với Bash, Xử lý chuỗi & Tự động hóa tác vụ cron"
+      }
+    ]
+  },
+  "DEVOPS-02": {
+    "title": "Docker & container",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc Docker Engine, Quản lý Container & Vòng đời Docker Image"
+      },
+      {
+        "week_no": 2,
+        "title": "Tối ưu hóa Dockerfile đa tầng (Multi-stage Build) & Giảm kích thước ảnh"
+      },
+      {
+        "week_no": 3,
+        "title": "Phối hợp đa dịch vụ Microservices bằng Docker Compose & Cấu hình Network"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý Docker Volume lưu trữ dữ liệu bền vững & Best Practices bảo mật"
+      }
+    ]
+  },
+  "DEVOPS-03": {
+    "title": "CI/CD với GitHub Actions",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan quy trình CI/CD, Kiến trúc GitHub Actions & Cấu hình Workflow Runner"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng Automated Testing Pipeline, Linting & Kiểm tra chất lượng mã nguồn"
+      },
+      {
+        "week_no": 3,
+        "title": "Tự động đóng gói Docker Image, Đẩy lên Container Registry & Quản lý Secrets"
+      }
+    ]
+  },
+  "DEVOPS-04": {
+    "title": "Cloud căn bản (AWS/GCP) & Terraform",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc cụm Kubernetes: Control Plane, Worker Node & Khái niệm Pod"
+      },
+      {
+        "week_no": 2,
+        "title": "Quản lý ứng dụng với Deployment, ReplicaSet & Chiến lược Rolling Update"
+      },
+      {
+        "week_no": 3,
+        "title": "Cấu hình mạng nội bộ với Service (ClusterIP, NodePort, LoadBalancer) & Ingress"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý cấu hình với ConfigMap, Secret & Lưu trữ với PersistentVolume"
+      },
+      {
+        "week_no": 5,
+        "title": "Triển khai ứng dụng Helm Chart & Quản lý gói Kubernetes nâng cao"
+      }
+    ]
+  },
+  "DEVOPS-05": {
+    "title": "Kubernetes",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Khái niệm Infrastructure as Code (IaC) & Cú pháp ngôn ngữ Terraform HCL"
+      },
+      {
+        "week_no": 2,
+        "title": "Quản lý Terraform State, Remote Backend & Khóa trạng thái trên Cloud"
+      },
+      {
+        "week_no": 3,
+        "title": "Xây dựng hạ tầng tự động hóa với Modules & Tích hợp vào quy trình CI/CD"
+      },
+      {
+        "week_no": 4,
+        "title": "Mẫu hình hạ tầng nâng cao: Cấu hình VPC, Security Group & IAM với Terraform"
+      },
+      {
+        "week_no": 5,
+        "title": "Thực hành triển khai hạ tầng Multi-Region & Tự động hủy tài nguyên an toàn"
+      }
+    ]
+  },
+  "DEVOPS-06": {
+    "title": "Giám sát, logging & SRE cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thu thập chỉ số hệ thống với Prometheus, Node Exporter & Cú pháp truy vấn PromQL"
+      },
+      {
+        "week_no": 2,
+        "title": "Trực quan hóa hiệu năng hệ thống trên Grafana & Thiết lập quy tắc cảnh báo Alerting"
+      },
+      {
+        "week_no": 3,
+        "title": "Tập trung hóa nhật ký ứng dụng với Loki, Fluentd & Phân tích sự cố thời gian thực"
+      }
+    ]
+  },
+  "DEVOPS-07": {
+    "title": "Dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Khảo sát kiến trúc đồ án Capstone DevOps & Thiết kế sơ đồ hạ tầng Cloud"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng pipeline CI/CD tích hợp quét bảo mật SAST/DAST & Đóng gói container"
+      },
+      {
+        "week_no": 3,
+        "title": "Triển khai ứng dụng lên cụm Kubernetes production, Cấu hình Domain & SSL"
+      },
+      {
+        "week_no": 4,
+        "title": "Kiểm thử tải hệ thống, Tối ưu hóa tài nguyên & Báo cáo bảo vệ đồ án",
+        "objectives": "Nắm vững Kiểm thử tải hệ thống, Tối ưu hóa tài nguyên & Báo cáo bảo vệ đồ án"
+      }
+    ]
+  },
+  "FND-01": {
+    "title": "Nhập môn lập trình C/C++",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Giới thiệu lập trình, Biến & Kiểu dữ liệu cơ bản"
+      },
+      {
+        "week_no": 2,
+        "title": "Nhập xuất dữ liệu chuẩn & Toán tử"
+      },
+      {
+        "week_no": 3,
+        "title": "Cấu trúc điều khiển & Rẽ nhánh"
+      },
+      {
+        "week_no": 4,
+        "title": "Vòng lặp & Cấu trúc lặp lồng nhau"
+      },
+      {
+        "week_no": 5,
+        "title": "Hàm, Tham số, Phạm vi biến & Đệ quy nhập môn"
+      },
+      {
+        "week_no": 6,
+        "title": "Mảng, Chuỗi ký tự & Con trỏ cơ bản"
+      }
+    ]
+  },
+  "FND-02": {
+    "title": "Lập trình C/C++ nâng cao & OOP",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Con trỏ nâng cao, Cấp phát động & Quản lý bộ nhớ"
+      },
+      {
+        "week_no": 2,
+        "title": "Kiểu dữ liệu tự định nghĩa & File I/O"
+      },
+      {
+        "week_no": 3,
+        "title": "Con trỏ hàm & Thư viện chuẩn C++ STL"
+      },
+      {
+        "week_no": 4,
+        "title": "Lập trình hướng đối tượng: Class & Kế thừa"
+      },
+      {
+        "week_no": 5,
+        "title": "Đa hình, Abstract Class & Xử lý ngoại lệ"
+      }
+    ]
+  },
+  "FND-03": {
+    "title": "Cấu trúc dữ liệu & Giải thuật",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Độ phức tạp thuật toán (Big-O)"
+      },
+      {
+        "week_no": 2,
+        "title": "Mảng động & Danh sách liên kết"
+      },
+      {
+        "week_no": 3,
+        "title": "Ngăn xếp (Stack) & Hàng đợi (Queue)"
+      },
+      {
+        "week_no": 4,
+        "title": "Cây nhị phân, BST & Cây cân bằng AVL"
+      },
+      {
+        "week_no": 5,
+        "title": "Heap, Priority Queue & Bảng băm"
+      },
+      {
+        "week_no": 6,
+        "title": "Thuật toán sắp xếp & Tìm kiếm"
+      },
+      {
+        "week_no": 7,
+        "title": "Lý thuyết đồ thị & Thuật toán duyệt"
+      },
+      {
+        "week_no": 8,
+        "title": "Quy hoạch động nhập môn"
+      }
+    ]
+  },
+  "FND-04": {
+    "title": "Toán cho CNTT",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Logic mệnh đề & Lý thuyết tập hợp"
+      },
+      {
+        "week_no": 2,
+        "title": "Giải tích tổ hợp & Quy tắc đếm"
+      },
+      {
+        "week_no": 3,
+        "title": "Quan hệ & Lý thuyết đồ thị"
+      },
+      {
+        "week_no": 4,
+        "title": "Xác suất cơ bản & Số học Modulo"
+      }
+    ]
+  },
+  "FND-05": {
+    "title": "Cơ sở dữ liệu & SQL",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mô hình thực thể kết hợp (ER/EER)"
+      },
+      {
+        "week_no": 2,
+        "title": "Mô hình quan hệ & Chuẩn hóa dữ liệu"
+      },
+      {
+        "week_no": 3,
+        "title": "SQL căn bản: DDL & DML"
+      },
+      {
+        "week_no": 4,
+        "title": "SQL nâng cao: JOIN, Subquery & GROUP BY"
+      },
+      {
+        "week_no": 5,
+        "title": "Index, Tối ưu hóa truy vấn & Giao dịch"
+      }
+    ]
+  },
+  "FND-06": {
+    "title": "Git, Linux & dòng lệnh",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Dòng lệnh Linux & Quản trị hệ thống cơ bản"
+      },
+      {
+        "week_no": 2,
+        "title": "Git cơ bản: Branching, Merging & Quản lý lịch sử"
+      },
+      {
+        "week_no": 3,
+        "title": "Git Remote, Pull Request & Bash Scripting"
+      }
+    ]
+  },
+  "FND-07": {
+    "title": "Hệ điều hành",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tiến trình (Process) & Luồng (Thread)"
+      },
+      {
+        "week_no": 2,
+        "title": "Lập lịch CPU & Điều độ tiến trình"
+      },
+      {
+        "week_no": 3,
+        "title": "Quản lý bộ nhớ: Phân đoạn, Phân trang & Ảo hóa"
+      },
+      {
+        "week_no": 4,
+        "title": "Đồng bộ tiến trình, Deadlock & Hệ thống tệp"
+      }
+    ]
+  },
+  "FND-08": {
+    "title": "Mạng máy tính căn bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mô hình mạng OSI 7 tầng & TCP/IP"
+      },
+      {
+        "week_no": 2,
+        "title": "Tầng mạng: IP, Subnetting & Định tuyến"
+      },
+      {
+        "week_no": 3,
+        "title": "Tầng giao vận: TCP & UDP"
+      },
+      {
+        "week_no": 4,
+        "title": "Tầng ứng dụng: DNS, HTTP/HTTPS & Bảo mật"
+      }
+    ]
+  },
+  "FND-09": {
+    "title": "Python cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cú pháp Python & Kiểu dữ liệu động"
+      },
+      {
+        "week_no": 2,
+        "title": "Cấu trúc dữ liệu có sẵn trong Python"
+      },
+      {
+        "week_no": 3,
+        "title": "Hàm, Tham số, Module & Xử lý ngoại lệ"
+      },
+      {
+        "week_no": 4,
+        "title": "OOP trong Python & Thao tác File"
+      }
+    ]
+  },
+  "FND-10": {
+    "title": "Kỹ nghệ phần mềm căn bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Quy trình SDLC & Phương pháp Agile/Scrum"
+      },
+      {
+        "week_no": 2,
+        "title": "Phân tích yêu cầu & Thiết kế mô hình UML"
+      },
+      {
+        "week_no": 3,
+        "title": "Kiểm thử đơn vị, Code Review & CI/CD cơ bản"
+      }
+    ]
+  },
+  "GAME-01": {
+    "title": "Toán & vật lý cho game",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan ngành công nghiệp game, Các thành phần của Game Engine & Cài đặt Unity"
+      },
+      {
+        "week_no": 2,
+        "title": "Lập trình C# cơ bản cho Unity: GameObject, Component, Transform & Vòng đời Script"
+      },
+      {
+        "week_no": 3,
+        "title": "Xây dựng cơ chế di chuyển nhân vật 2D, Vật lý Rigidbody2D & Xử lý va chạm Collider"
+      },
+      {
+        "week_no": 4,
+        "title": "Tạo hoạt ảnh Animation 2D, Quản lý tài nguyên Sprite & Thiết kế màn chơi cơ bản"
+      }
+    ]
+  },
+  "GAME-02": {
+    "title": "Unity & C# cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Không gian 3D, Hệ tọa độ Vector3, Camera điều khiển & Ánh sáng môi trường"
+      },
+      {
+        "week_no": 2,
+        "title": "Cơ chế vật lý 3D: Lực, Ma sát, Khớp nối & Xử lý Raycast phát hiện tương tác"
+      },
+      {
+        "week_no": 3,
+        "title": "Xây dựng hệ thống sinh hạt Particle System (khói, lửa, hiệu ứng nổ) & Âm thanh"
+      },
+      {
+        "week_no": 4,
+        "title": "Thiết kế giao diện người dùng Game UI: Thanh máu, Điểm số, Menu tạm dừng"
+      },
+      {
+        "week_no": 5,
+        "title": "Tối ưu hóa đồ họa 3D, Đóng gói sản phẩm & Kiểm thử đa nền tảng"
+      }
+    ]
+  },
+  "GAME-03": {
+    "title": "Game 2D",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Trí tuệ nhân tạo trong game: Máy trạng thái hữu hạn FSM điều khiển hành vi quái vật"
+      },
+      {
+        "week_no": 2,
+        "title": "Thuật toán tìm đường A* và hệ thống dẫn hướng NavMesh trong không gian game"
+      },
+      {
+        "week_no": 3,
+        "title": "Xây dựng hệ thống chiến đấu: Tấn công, Tính sát thương, Phòng thủ & Hồi sinh"
+      },
+      {
+        "week_no": 4,
+        "title": "Xây dựng hệ thống nhiệm vụ Quest System & Quản lý túi đồ Inventory"
+      },
+      {
+        "week_no": 5,
+        "title": "Tích hợp AI hành vi nâng cao & Cân bằng chỉ số game chuyên nghiệp"
+      }
+    ]
+  },
+  "GAME-04": {
+    "title": "Game 3D, hoạt ảnh, AI nhân vật",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Khái niệm Shader, Pipeline kết xuất đồ họa (URP) & Công cụ tạo Shader Graph"
+      },
+      {
+        "week_no": 2,
+        "title": "Thiết kế vật liệu Material, Hiệu ứng phản xạ ánh sáng & Khử răng cưa"
+      },
+      {
+        "week_no": 3,
+        "title": "Tối ưu hóa hiệu năng đồ họa: Giảm thiểu Draw Calls, LOD & Occlusion Culling"
+      },
+      {
+        "week_no": 4,
+        "title": "Hiệu ứng xử lý hậu kỳ Post-Processing & Ánh sáng động Real-time"
+      },
+      {
+        "week_no": 5,
+        "title": "Đóng gói Asset Bundles & Tối ưu hóa hiệu năng render trên thiết bị di động"
+      }
+    ]
+  },
+  "GAME-05": {
+    "title": "Đồ họa/shader cơ bản & tối ưu",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc mạng nhiều người chơi (Multiplayer): Mô hình Client-Server & P2P"
+      },
+      {
+        "week_no": 2,
+        "title": "Đồng bộ hóa vị trí nhân vật, Trạng thái game & Kỹ thuật nội suy chuyển động"
+      },
+      {
+        "week_no": 3,
+        "title": "Quản lý phòng chơi (Lobby), Kết nối mạng với Photon/Netcode & Xử lý mất gói tin"
+      }
+    ]
+  },
+  "GAME-06": {
+    "title": "Dự án game",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thiết kế tài liệu đặc tả Game Design Document (GDD) cho dự án Capstone Game"
+      },
+      {
+        "week_no": 2,
+        "title": "Phát triển trọn vẹn vòng lặp trò chơi cốt lõi (Core Gameplay Loop)"
+      },
+      {
+        "week_no": 3,
+        "title": "Tinh chỉnh độ cân bằng game, Kiểm thử trải nghiệm người dùng & Sửa lỗi"
+      },
+      {
+        "week_no": 4,
+        "title": "Đóng gói bản cài đặt trò chơi cho Windows/Android & Trình diễn đồ án"
+      }
+    ]
+  },
+  "IOT-01": {
+    "title": "Điện tử số/analog căn bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc vi điều khiển: CPU, Bộ nhớ, Thanh ghi GPIO & Cài đặt môi trường phát triển"
+      },
+      {
+        "week_no": 2,
+        "title": "Lập trình C nhúng: Thao tác bit, Đọc nút nhấn & Điều khiển ngõ ra số LED"
+      },
+      {
+        "week_no": 3,
+        "title": "Giao tiếp nối tiếp UART: Cấu hình tốc độ Baud, Truyền nhận dữ liệu với máy tính"
+      },
+      {
+        "week_no": 4,
+        "title": "Lập trình ngắt ngoài (External Interrupts) & Giao tiếp cảm biến đa kênh"
+      }
+    ]
+  },
+  "IOT-02": {
+    "title": "Arduino & vi điều khiển",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Đọc cảm biến nhiệt độ, độ ẩm qua ngõ vào tương tự ADC & Giao thức 1-Wire"
+      },
+      {
+        "week_no": 2,
+        "title": "Giao thức truyền thông phần cứng I2C: Đọc dữ liệu từ cảm biến áp suất, Màn hình OLED"
+      },
+      {
+        "week_no": 3,
+        "title": "Giao thức truyền thông SPI: Giao tiếp bộ nhớ Flash ngoài & Thẻ nhớ microSD"
+      },
+      {
+        "week_no": 4,
+        "title": "Truyền thông không dây BLE (Bluetooth Low Energy) với ESP32"
+      },
+      {
+        "week_no": 5,
+        "title": "Truyền thông tầm xa LoRa/LoRaWAN & Thiết kế node cảm biến năng lượng thấp"
+      }
+    ]
+  },
+  "IOT-03": {
+    "title": "ESP32/Raspberry Pi, cảm biến, UART/I2C/SPI",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Khái niệm hệ điều hành thời gian thực RTOS: Luồng (Task), Ưu tiên & Bộ lập lịch"
+      },
+      {
+        "week_no": 2,
+        "title": "Đồng bộ hóa luồng với Semaphore, Mutex & Truyền tin nhắn qua Message Queue"
+      },
+      {
+        "week_no": 3,
+        "title": "Xử lý ngắt phần cứng (Interrupt ISR) an toàn trong môi trường FreeRTOS"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý năng lượng & Chế độ tiết kiệm điện Low-Power Modes trên RTOS"
+      },
+      {
+        "week_no": 5,
+        "title": "Xây dựng hệ thống giám sát công nghiệp thời gian thực & Nghiệm thu firmware"
+      }
+    ]
+  },
+  "IOT-04": {
+    "title": "Giao thức IoT (MQTT/HTTP/BLE) & cloud",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan giao thức IoT: So sánh HTTP, WebSocket, CoAP & MQTT"
+      },
+      {
+        "week_no": 2,
+        "title": "Triển khai MQTT Broker (Mosquitto) & Lập trình ESP32 Publish/Subscribe dữ liệu"
+      },
+      {
+        "week_no": 3,
+        "title": "Bảo mật kết nối IoT với giao thức MQTTS và mã hóa TLS/SSL trên vi điều khiển"
+      },
+      {
+        "week_no": 4,
+        "title": "Đồng bộ hóa dữ liệu cảm biến lên AWS IoT Core / Azure IoT Hub & Phân tích"
+      }
+    ]
+  },
+  "IOT-05": {
+    "title": "RTOS & nhúng nâng cao",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Xây dựng Dashboard giám sát IoT thời gian thực với Node-RED và Grafana"
+      },
+      {
+        "week_no": 2,
+        "title": "Lưu trữ chuỗi thời gian dữ liệu cảm biến với cơ sở dữ liệu InfluxDB"
+      },
+      {
+        "week_no": 3,
+        "title": "Thiết lập kịch bản tự động cảnh báo qua Telegram/Email khi thông số vượt ngưỡng"
+      }
+    ]
+  },
+  "IOT-06": {
+    "title": "Dự án IoT",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thiết kế sơ đồ nguyên lý hệ thống nhúng IoT hoàn chỉnh cho dự án Capstone"
+      },
+      {
+        "week_no": 2,
+        "title": "Thiết kế mạch in PCB trên phần mềm chuyên dụng (KiCad/Altium) & Lắp ráp phần cứng"
+      },
+      {
+        "week_no": 3,
+        "title": "Lập trình firmware nhúng, Tích hợp đám mây & Kiểm thử độ ổn định thiết bị"
+      },
+      {
+        "week_no": 4,
+        "title": "Đo đạc mức tiêu thụ năng lượng, Tối ưu hóa chế độ ngủ Deep Sleep & Nghiệm thu",
+        "objectives": "Nắm vững Đo đạc mức tiêu thụ năng lượng, Tối ưu hóa chế độ ngủ Deep Sleep & Nghiệm thu"
+      }
+    ]
+  },
+  "MOB-01": {
+    "title": "Dart/Kotlin nền tảng",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cú pháp ngôn ngữ Dart hiện đại: Null Safety, Hướng đối tượng & Lập trình bất đồng bộ"
+      },
+      {
+        "week_no": 2,
+        "title": "Kiến trúc Widget trong Flutter: Cây Widget, StatelessWidget & StatefulWidget"
+      },
+      {
+        "week_no": 3,
+        "title": "Thiết kế giao diện người dùng: Bố cục Layout, Material 3 Theme & Xử lý sự kiện"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý trạng thái ứng dụng (State Management) với Provider & BLoC Pattern"
+      }
+    ]
+  },
+  "MOB-02": {
+    "title": "Flutter UI & widget",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cơ sở ngôn ngữ Kotlin, Vòng đời ứng dụng Android Activity & Fragment"
+      },
+      {
+        "week_no": 2,
+        "title": "Thiết kế giao diện hiện đại với Jetpack Compose & Material Design"
+      },
+      {
+        "week_no": 3,
+        "title": "Quản lý luồng dữ liệu bất đồng bộ với Kotlin Coroutines & StateFlow"
+      },
+      {
+        "week_no": 4,
+        "title": "Tương tác cơ sở dữ liệu cục bộ với Room Database & Kiến trúc MVVM"
+      },
+      {
+        "week_no": 5,
+        "title": "Forms, Input Validation & Gestures"
+      }
+    ]
+  },
+  "MOB-03": {
+    "title": "State, điều hướng, gọi REST API",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc React Native, JSX & Cài đặt môi trường phát triển với Expo"
+      },
+      {
+        "week_no": 2,
+        "title": "Thành phần giao diện cơ bản (View, Text, Image, FlatList) & Flexbox Layout"
+      },
+      {
+        "week_no": 3,
+        "title": "Điều hướng màn hình với React Navigation & Quản lý trạng thái với Zustand"
+      },
+      {
+        "week_no": 4,
+        "title": "Tích hợp API后端 qua Axios, Lưu trữ dữ liệu với AsyncStorage & Đóng gói APK"
+      },
+      {
+        "week_no": 5,
+        "title": "Xử lý lỗi mạng, Timeout & Trạng thái tải"
+      }
+    ]
+  },
+  "MOB-04": {
+    "title": "Lưu trữ cục bộ, Firebase, cảm biến",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kết nối ứng dụng di động với Cloud: Firebase Authentication & Cloud Firestore"
+      },
+      {
+        "week_no": 2,
+        "title": "Truy cập tính năng phần cứng: Camera, Thư viện ảnh, GPS Định vị & Cảm biến"
+      },
+      {
+        "week_no": 3,
+        "title": "Triển khai thông báo đẩy (Push Notification) với Firebase Cloud Messaging (FCM)"
+      },
+      {
+        "week_no": 4,
+        "title": "Khai thác cảm biến & Thiết bị phần cứng"
+      }
+    ]
+  },
+  "MOB-05": {
+    "title": "Phát hành ứng dụng & dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Xác định bài toán ứng dụng di động Capstone, Thiết kế giao diện UI/UX trên Figma"
+      },
+      {
+        "week_no": 2,
+        "title": "Cài đặt toàn bộ luồng nghiệp vụ chính, Tích hợp API Backend & Quản lý State"
+      },
+      {
+        "week_no": 3,
+        "title": "Kiểm thử tự động UI/Unit Test, Tối ưu hóa hiệu năng & Dung lượng gói cài đặt"
+      },
+      {
+        "week_no": 4,
+        "title": "Đóng gói ứng dụng Release, Ký chứng chỉ số & Báo cáo nghiệm thu sản phẩm"
+      }
+    ]
+  },
+  "NET-01": {
+    "title": "Định tuyến & chuyển mạch (mức CCNA 1)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mô hình tham chiếu OSI 7 tầng, Kiến trúc TCP/IP & Nguyên lý truyền dữ liệu"
+      },
+      {
+        "week_no": 2,
+        "title": "Tầng mạng: Cấu trúc gói tin IPv4, Kỹ thuật chia mạng con VLSM & CIDR"
+      },
+      {
+        "week_no": 3,
+        "title": "Tầng giao vận: Cơ chế bắt tay 3 bước TCP, Điều khiển luồng & Giao thức UDP"
+      },
+      {
+        "week_no": 4,
+        "title": "Tầng liên kết dữ liệu: Khung truyền Ethernet, Địa chỉ MAC & Chuyển mạch Switch"
+      },
+      {
+        "week_no": 5,
+        "title": "Tầng ứng dụng: Giao thức DNS, DHCP, HTTP & Phân tích gói tin với Wireshark"
+      }
+    ]
+  },
+  "NET-02": {
+    "title": "VLAN, OSPF, ACL, NAT (mức CCNA 2)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cấu hình Switch Cisco, Phân chia mạng cục bộ ảo VLAN & Giao thức VTP"
+      },
+      {
+        "week_no": 2,
+        "title": "Cơ chế chống vòng lặp Spanning Tree Protocol (STP) & Kỹ thuật EtherChannel"
+      },
+      {
+        "week_no": 3,
+        "title": "Định tuyến liên VLAN (Inter-VLAN Routing) với Router-on-a-Stick & Switch L3"
+      },
+      {
+        "week_no": 4,
+        "title": "Định tuyến tĩnh (Static Route) & Giao thức định tuyến động OSPF căn bản"
+      },
+      {
+        "week_no": 5,
+        "title": "Định tuyến động đa vùng OSPF Multi-Area & Cân bằng tải"
+      },
+      {
+        "week_no": 6,
+        "title": "Giao thức định tuyến ngoài EGP/BGP & Tối ưu hóa lưu lượng mạng doanh nghiệp"
+      }
+    ]
+  },
+  "NET-03": {
+    "title": "Quản trị Linux server & dịch vụ DNS/DHCP/web",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cấu hình giao diện mạng Linux, Quản lý địa chỉ IP tĩnh & Cấu hình DNS Client"
+      },
+      {
+        "week_no": 2,
+        "title": "Triển khai máy chủ dịch vụ hạ tầng mạng: DHCP Server & DNS Server (BIND9)"
+      },
+      {
+        "week_no": 3,
+        "title": "Cấu hình dịch vụ chia sẻ tệp Samba, NFS & Quản trị máy chủ từ xa qua SSH"
+      },
+      {
+        "week_no": 4,
+        "title": "Bảo mật máy chủ Linux: Cấu hình SSH Keys, Fail2ban & Tường lửa UFW"
+      },
+      {
+        "week_no": 5,
+        "title": "Giám sát tài nguyên máy chủ mạng với Nagios/Zabbix & Báo cáo vận hành"
+      }
+    ]
+  },
+  "NET-04": {
+    "title": "Windows Server & Active Directory cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Cài đặt Windows Server, Triển khai Active Directory Domain Services (AD DS)"
+      },
+      {
+        "week_no": 2,
+        "title": "Quản lý người dùng, Nhóm, Đơn vị tổ chức OU & Thiết lập chính sách nhóm GPO"
+      },
+      {
+        "week_no": 3,
+        "title": "Cấu hình dịch vụ phân giải tên miền Windows DNS & Dịch vụ cấp phát IP DHCP"
+      }
+    ]
+  },
+  "NET-05": {
+    "title": "Ảo hóa & mạng cloud",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Triển khai Tường lửa Linux với iptables, UFW & nftables lọc gói tin"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng mạng riêng ảo VPN Site-to-Site & Remote Access với OpenVPN, WireGuard"
+      },
+      {
+        "week_no": 3,
+        "title": "Cấu hình danh sách kiểm soát truy cập ACL & Bảo vệ cổng kết nối Port Security"
+      },
+      {
+        "week_no": 4,
+        "title": "Phát hiện và ngăn chặn xâm nhập mạng với Snort/Suricata & Hoàn thiện lab"
+      }
+    ]
+  },
+  "NET-06": {
+    "title": "Giám sát & dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thiết kế sơ đồ mạng doanh nghiệp quy mô vừa: Phân vùng Core, Distribution, Access"
+      },
+      {
+        "week_no": 2,
+        "title": "Cấu hình dự phòng hạ tầng: HSRP/VRRP, OSPF Multi-Area & Tường lửa biên"
+      },
+      {
+        "week_no": 3,
+        "title": "Tối ưu hóa băng thông QoS, Giám sát lưu lượng với SNMP & Hoàn thiện đồ án"
+      }
+    ]
+  },
+  "QA-01": {
+    "title": "Nguyên lý kiểm thử & ISTQB Foundation",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan kiểm định phần mềm, Quy trình STLC & Vai trò của QA trong dự án Agile"
+      },
+      {
+        "week_no": 2,
+        "title": "Kỹ thuật thiết kế kiểm thử hộp đen: Phân vùng tương đương & Phân tích giá trị biên"
+      },
+      {
+        "week_no": 3,
+        "title": "Kỹ thuật thiết kế kiểm thử bảng quyết định (Decision Table) & Chuyển đổi trạng thái"
+      },
+      {
+        "week_no": 4,
+        "title": "Quy trình viết Test Case chuẩn, Quản lý vòng đời lỗi Bug Lifecycle trên Jira"
+      }
+    ]
+  },
+  "QA-02": {
+    "title": "Thiết kế test case",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan kiểm thử tự động (Automation Testing) & Cài đặt môi trường Playwright"
+      },
+      {
+        "week_no": 2,
+        "title": "Định vị phần tử giao diện (Locators), Thao tác click, nhập liệu & Chờ đợi tự động"
+      },
+      {
+        "week_no": 3,
+        "title": "Xây dựng mô hình Page Object Model (POM) để tái sử dụng và bảo trì mã kiểm thử"
+      },
+      {
+        "week_no": 4,
+        "title": "Tổ chức bộ kiểm thử, Sinh báo cáo HTML tương tác & Chạy test song song",
+        "objectives": "Nắm vững Tổ chức bộ kiểm thử, Sinh báo cáo HTML tương tác & Chạy test song song"
+      }
+    ]
+  },
+  "QA-03": {
+    "title": "Kiểm thử tự động web (Selenium/Playwright)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Tổng quan kiến trúc RESTful API, Các phương thức HTTP & Mã trạng thái phản hồi"
+      },
+      {
+        "week_no": 2,
+        "title": "Viết kịch bản kiểm thử API tự động với Postman, Kiểm tra Contract & Schema JSON"
+      },
+      {
+        "week_no": 3,
+        "title": "Tự động hóa chạy kiểm thử API qua dòng lệnh với Newman & Tích hợp vào CI/CD"
+      },
+      {
+        "week_no": 4,
+        "title": "Kiểm thử API nâng cao: Mô phỏng dịch vụ với Mock Server & Kiểm thử tải API"
+      },
+      {
+        "week_no": 5,
+        "title": "Tự động hóa toàn diện kiểm thử tích hợp API trong quy trình phát triển"
+      }
+    ]
+  },
+  "QA-04": {
+    "title": "Kiểm thử API (Postman/REST)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Nguyên lý kiểm thử hiệu năng phần mềm, Các chỉ số then chốt (TPS, Latency, Concurrency)"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng kịch bản kiểm thử tải (Load Testing & Stress Testing) với Apache JMeter"
+      },
+      {
+        "week_no": 3,
+        "title": "Phân tích biểu đồ nghẽn cổ chai (Bottlenecks), Đánh giá tài nguyên máy chủ & Báo cáo"
+      }
+    ]
+  },
+  "QA-05": {
+    "title": "Kiểm thử hiệu năng & bảo mật cơ bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiểm thử bảo mật ứng dụng cơ bản: Thử nghiệm tiêm mã, Kiểm tra kiểm thực đầu vào"
+      },
+      {
+        "week_no": 2,
+        "title": "Kiểm thử tính khả dụng (Usability Testing) & Tuân thủ chuẩn tiếp cận WCAG"
+      },
+      {
+        "week_no": 3,
+        "title": "Kiểm thử tương thích trên đa trình duyệt, Đa hệ điều hành & Độ phân giải"
+      }
+    ]
+  },
+  "QA-06": {
+    "title": "CI cho kiểm thử & dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Lập kế hoạch kiểm thử tổng thể (Test Plan) cho đồ án sản phẩm thực tế"
+      },
+      {
+        "week_no": 2,
+        "title": "Xây dựng khung tự động hóa kiểm thử kết hợp End-to-End từ UI đến API"
+      },
+      {
+        "week_no": 3,
+        "title": "Thực thi kiểm thử hồi quy (Regression Testing) & Đánh giá độ bao phủ kiểm thử"
+      },
+      {
+        "week_no": 4,
+        "title": "Tổng kết báo cáo chất lượng phần mềm, Đánh giá rủi ro xuất xưởng & Nghiệm thu",
+        "objectives": "Nắm vững Tổng kết báo cáo chất lượng phần mềm, Đánh giá rủi ro xuất xưởng & Nghiệm thu"
+      }
+    ]
+  },
+  "SE-01": {
+    "title": "Java nâng cao: collections, streams, đồng thời",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc phần mềm tổng thể: Mô hình phân tầng Layered, Hexagonal & Onion Architecture"
+      },
+      {
+        "week_no": 2,
+        "title": "Thiết kế hướng miền Domain-Driven Design (DDD): Bounded Context, Entities & Value Objects"
+      },
+      {
+        "week_no": 3,
+        "title": "Mô hình kiến trúc hướng sự kiện Event-Driven Architecture & Message Brokers"
+      },
+      {
+        "week_no": 4,
+        "title": "Thiết kế kiến trúc bảo mật & Quản lý danh tính phân tán trong Microservices"
+      },
+      {
+        "week_no": 5,
+        "title": "Đánh giá và tối ưu hóa kiến trúc phần mềm quy mô lớn"
+      }
+    ]
+  },
+  "SE-02": {
+    "title": "Spring Boot & REST",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Nguyên lý viết mã sạch (Clean Code), Nhận diện mã có mùi (Code Smells) & Tái cấu trúc"
+      },
+      {
+        "week_no": 2,
+        "title": "Áp dụng triệt để 5 nguyên lý thiết kế hướng đối tượng SOLID vào mã nguồn thực tế"
+      },
+      {
+        "week_no": 3,
+        "title": "Mẫu hình kiến trúc nâng cao: CQRS, Event Sourcing & Unit of Work"
+      },
+      {
+        "week_no": 4,
+        "title": "Kỹ thuật tái cấu trúc mã kế thừa (Legacy Code) an toàn & Kiểm thử hồi quy"
+      },
+      {
+        "week_no": 5,
+        "title": "Thiết kế hệ thống chịu tải cao & Xử lý sự cố phần mềm phân tán"
+      }
+    ]
+  },
+  "SE-03": {
+    "title": "Design pattern & Clean code",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Phân rã hệ thống khối nguyên khối Monolith thành các dịch vụ Microservices"
+      },
+      {
+        "week_no": 2,
+        "title": "Giao tiếp giữa các dịch vụ: Đẩy tin nhắn qua Kafka, Gọi RPC với gRPC & API Gateway"
+      },
+      {
+        "week_no": 3,
+        "title": "Mẫu hình quản lý giao dịch phân tán Saga Pattern & Xử lý lỗi với Circuit Breaker"
+      }
+    ]
+  },
+  "SE-04": {
+    "title": "Microservices & thiết kế hệ thống",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Quy trình phát triển Agile/Scrum: Lập kế hoạch Sprint, Quản lý Backlog & Họp hồi tưởng"
+      },
+      {
+        "week_no": 2,
+        "title": "Phương pháp quy định yêu cầu phần mềm chuẩn (User Stories, Use Case & Tiêu chí nghiệm thu)"
+      },
+      {
+        "week_no": 3,
+        "title": "Quản lý chất lượng dự án phần mềm, Ước lượng chi phí nỗ lực & Quản trị rủi ro"
+      },
+      {
+        "week_no": 4,
+        "title": "Quản lý nợ kỹ thuật (Technical Debt) & Báo cáo chất lượng dự án phần mềm"
+      }
+    ]
+  },
+  "SE-05": {
+    "title": "Dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Khảo sát yêu cầu bài toán doanh nghiệp phức tạp cho đồ án kỹ nghệ phần mềm"
+      },
+      {
+        "week_no": 2,
+        "title": "Thiết kế tài liệu kiến trúc kỹ thuật Software Architecture Document (SAD)"
+      },
+      {
+        "week_no": 3,
+        "title": "Lập trình hoàn thiện hệ thống, Áp dụng quy trình CI/CD & Kiểm thử tự động đa tầng"
+      },
+      {
+        "week_no": 4,
+        "title": "Đánh giá các thuộc tính chất lượng (Khả năng mở rộng, Sẵn sàng cao) & Báo cáo đồ án",
+        "objectives": "Nắm vững Đánh giá các thuộc tính chất lượng (Khả năng mở rộng, Sẵn sàng cao) & Báo cáo đồ án"
+      }
+    ]
+  },
+  "SEC-01": {
+    "title": "Mật mã học ứng dụng",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Nguyên lý an toàn thông tin, Tam giác CIA & Các bề mặt tấn công mạng"
+      },
+      {
+        "week_no": 2,
+        "title": "Cơ chế xác thực, Quản lý phiên làm việc & Phân quyền theo vai trò RBAC"
+      },
+      {
+        "week_no": 3,
+        "title": "Mô hình hóa đe dọa (Threat Modeling) & Chiến lược phòng thủ theo chiều sâu"
+      },
+      {
+        "week_no": 4,
+        "title": "Kiểm toán an ninh thông tin, Đánh giá rủi ro & Tiêu chuẩn bảo mật ISO 27001"
+      }
+    ]
+  },
+  "SEC-02": {
+    "title": "An toàn ứng dụng web (OWASP)",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Mật mã học đối xứng AES, DES & Chế độ vận hành khối mã (Block Cipher Modes)"
+      },
+      {
+        "week_no": 2,
+        "title": "Mật mã học khóa công khai RSA, Trao đổi khóa Diffie-Hellman & Đường cong Elliptic"
+      },
+      {
+        "week_no": 3,
+        "title": "Hàm băm mật mã SHA-256, Chữ ký số điện tử & Cơ sở hạ tầng khóa công khai PKI"
+      },
+      {
+        "week_no": 4,
+        "title": "Giao thức bảo mật tầng giao vận TLS/SSL, Cấu hình HTTPS & Đánh giá rủi ro"
+      },
+      {
+        "week_no": 5,
+        "title": "Thực hành thiết lập hạ tầng PKI nội bộ & Cấu hình chứng chỉ TLS cho Web Server"
+      }
+    ]
+  },
+  "SEC-03": {
+    "title": "Kiểm thử xâm nhập căn bản & công cụ",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Lỗ hổng tiêm mã SQL Injection: Nguyên nhân, Kỹ thuật khai thác & Biện pháp phòng chống"
+      },
+      {
+        "week_no": 2,
+        "title": "Lỗ hổng Cross-Site Scripting (XSS): Stored, Reflected, DOM-based & CSP"
+      },
+      {
+        "week_no": 3,
+        "title": "Lỗ hổng CSRF, SSRF, IDOR & Kiểm thử thâm nhập ứng dụng Web với Burp Suite"
+      },
+      {
+        "week_no": 4,
+        "title": "Lỗ hổng phân quyền Broken Access Control & Kỹ thuật tấn công vượt quyền"
+      },
+      {
+        "week_no": 5,
+        "title": "Phân tích mã nguồn tìm kiếm lỗ hổng Web & Hoàn thiện báo cáo khắc phục"
+      }
+    ]
+  },
+  "SEC-04": {
+    "title": "An toàn mạng & hệ thống",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Phương pháp quét cổng & Thăm dò dịch vụ mạng với Nmap, Wireshark"
+      },
+      {
+        "week_no": 2,
+        "title": "Phân tích lỗ hổng dịch vụ, Khai thác với Metasploit & Leo thang đặc quyền"
+      },
+      {
+        "week_no": 3,
+        "title": "Viết báo cáo đánh giá an ninh mạng chuyên nghiệp & Khuyến nghị khắc phục"
+      },
+      {
+        "week_no": 4,
+        "title": "Khai thác lỗ hổng ứng dụng mạng với Metasploit & Đánh giá mức độ tổn thương"
+      }
+    ]
+  },
+  "SEC-05": {
+    "title": "Phân tích mã độc & forensics căn bản",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Thu thập nhật ký an ninh, Phân tích chỉ số thỏa hiệp IoC & Giám sát SIEM"
+      },
+      {
+        "week_no": 2,
+        "title": "Quy trình xử lý sự cố an toàn thông tin (Incident Response) theo tiêu chuẩn NIST"
+      },
+      {
+        "week_no": 3,
+        "title": "Điều tra số học Forensic bộ nhớ RAM, Tệp tin hệ thống & Khôi phục sau sự cố"
+      },
+      {
+        "week_no": 4,
+        "title": "Phân tích mã độc (Malware Analysis) cơ bản & Báo cáo điều tra số học"
+      }
+    ]
+  },
+  "SEC-06": {
+    "title": "CTF & dự án",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Xây dựng kịch bản diễn tập an ninh mạng: Đội đỏ (Red Team) & Đội xanh (Blue Team)"
+      },
+      {
+        "week_no": 2,
+        "title": "Thực hiện tấn công có kiểm soát vào hệ thống mục tiêu mô phỏng"
+      },
+      {
+        "week_no": 3,
+        "title": "Kích hoạt cơ chế phát hiện, Ngăn chặn xâm nhập & Cô lập vùng mạng bị nhiễm"
+      },
+      {
+        "week_no": 4,
+        "title": "Đánh giá hiệu quả phòng thủ, Rút kinh nghiệm & Báo cáo đồ án chuyên sâu",
+        "objectives": "Nắm vững Đánh giá hiệu quả phòng thủ, Rút kinh nghiệm & Báo cáo đồ án chuyên sâu"
+      }
+    ]
+  },
+  "WEB-01": {
+    "title": "HTML/CSS responsive",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "HTML5 chuẩn ngữ nghĩa & Cấu trúc trang"
+      },
+      {
+        "week_no": 2,
+        "title": "CSS3 Core, Box Model & Định dạng hiển thị"
+      },
+      {
+        "week_no": 3,
+        "title": "CSS Flexbox & CSS Grid bố cục hiện đại"
+      },
+      {
+        "week_no": 4,
+        "title": "Responsive Web Design & Tailwind CSS"
+      }
+    ]
+  },
+  "WEB-02": {
+    "title": "JavaScript hiện đại ES6+/DOM/async",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "ES6+ cú pháp: let/const, Destructuring, Spread"
+      },
+      {
+        "week_no": 2,
+        "title": "DOM Manipulation & Xử lý sự kiện (Events)"
+      },
+      {
+        "week_no": 3,
+        "title": "Bất đồng bộ trong JavaScript: Callback & Promise"
+      },
+      {
+        "week_no": 4,
+        "title": "Async/Await & Gọi API với Fetch API"
+      },
+      {
+        "week_no": 5,
+        "title": "Quản lý trạng thái cục bộ & Web Storage"
+      }
+    ]
+  },
+  "WEB-03": {
+    "title": "React + TypeScript",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "TypeScript nền tảng cho lập trình Web"
+      },
+      {
+        "week_no": 2,
+        "title": "React Core: JSX, Components & Props"
+      },
+      {
+        "week_no": 3,
+        "title": "React Hooks: useState, useEffect & Custom Hooks"
+      },
+      {
+        "week_no": 4,
+        "title": "Điều hướng trang & Quản lý Form"
+      },
+      {
+        "week_no": 5,
+        "title": "Quản lý trạng thái toàn cục & Tối ưu hiệu năng"
+      }
+    ]
+  },
+  "WEB-04": {
+    "title": "Backend REST & xác thực",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Kiến trúc RESTful API & Thiết kế Endpoint chuẩn"
+      },
+      {
+        "week_no": 2,
+        "title": "Validation dữ liệu & Middleware"
+      },
+      {
+        "week_no": 3,
+        "title": "Tương tác CSDL qua ORM & Migration"
+      },
+      {
+        "week_no": 4,
+        "title": "Xác thực người dùng: Password Hash & JWT"
+      },
+      {
+        "week_no": 5,
+        "title": "Phân quyền người dùng & Tải lên tệp"
+      }
+    ]
+  },
+  "WEB-05": {
+    "title": "Triển khai, Docker cơ bản & dự án cuối khóa",
+    "weeks": [
+      {
+        "week_no": 1,
+        "title": "Docker hóa ứng dụng Fullstack"
+      },
+      {
+        "week_no": 2,
+        "title": "CI/CD & Triển khai lên Cloud"
+      },
+      {
+        "week_no": 3,
+        "title": "Tối ưu hóa, Giám sát & Bảo mật môi trường Prod"
+      },
+      {
+        "week_no": 4,
+        "title": "Dự án Fullstack Capstone & Bảo vệ"
+      }
+    ]
+  }
+}

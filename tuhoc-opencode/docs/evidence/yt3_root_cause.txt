@@ -1,0 +1,33 @@
+BẰNG CHỨNG CHẨN ĐOÁN NGUYÊN NHÂN GỐC (YT-FIX-3)
+Thời gian: 2026-11-26 09:16:30
+
+1. Trạng thái container đang chạy:
+- tu-hoc-hub-api-1: Image ID 2f1627c70578 (Created 19 hours ago)
+- tu-hoc-hub-worker-1: Image ID 1b66e49bce8a (Created 2 days ago)
+- tu-hoc-hub-web-1: Image ID 7e5f9fcb48c0 (Created 5 minutes ago)
+
+2. Trạng thái YOUTUBE_API_KEY trong container đang chạy:
+- Key present: False, length: 0
+- Lý do: Container api được khởi tạo từ 19 giờ trước bằng lệnh up cũ. Khi restart, Docker giữ nguyên snapshot environment lúc tạo, không nạp lại biến từ .env mới trừ khi chạy `docker compose up -d api worker`.
+
+3. Dấu vết mã giả trong container và repo (/app/app/services/youtube.py):
+- calculate_server_duration (dòng 147):
+  value = sum(ord(char) for char in video_id)
+  return 600 + (value * 17) % 1200
+  => Dẫn tới video 0SJE9dYdpps (thực tế 473s ~ 7:53) bị tính băm ra 1303s (21p43s).
+- range(3) và "YouTube Creator" / "Danh sách phát YouTube":
+  Dòng 414 & 452: hardcoded `range(3)` tạo đúng 3 video giả.
+  Dòng 160, 248, 425: fallback giả "YouTube Creator", "Danh sách phát YouTube".
+  => Dẫn tới playlist F8 Javascript (PL_-VfJajZj0VgpFpEVFzS5Z-lkXtBe-x5) bị rơi vào nhánh giả này và trả về đúng 3 item giả mỗi item ~16p.
+
+4. Raw response thực tế từ container trước khi sửa:
+- Playlist:
+  {"success": true, "data": {"videoId": null, "title": "Danh sách phát YouTube", "channelTitle": "YouTube Creator", "isPlaylist": true, "items": [{"videoId": "PL_-VfJa000", "title": "Danh sách phát YouTube", "durationSeconds": 983}, {"videoId": "PL_-VfJa001", "title": "Danh sách phát YouTube - 2", "durationSeconds": 1000}, {"videoId": "PL_-VfJa002", "title": "Danh sách phát YouTube - 3", "durationSeconds": 1017}], "playlistId": "PL_-VfJajZj0VgpFpEVFzS5Z-lkXtBe-x5"}}
+- Video:
+  {"success": true, "data": {"videoId": "0SJE9dYdpps", "title": "Javascript có thể làm được gì? Giới thiệu về trang F8 | Học lập trình Javascript cơ bản", "channelTitle": "F8 Official", "durationSeconds": 1303}}
+
+5. Kết luận nguyên nhân gốc:
+- CẢ BA YẾU TỐ ĐỀU TỒN TẠI:
+  (a) Image api/worker cũ (19h và 2 ngày trước) chưa được rebuild với yt-dlp.
+  (b) Container chưa được recreate bằng `docker compose up -d` để nhận YOUTUBE_API_KEY.
+  (c) Mã giả (calculate_server_duration, range(3), default fake strings) vẫn còn trong repo ở app/services/youtube.py và hoạt động như một fallback khi không có API key.

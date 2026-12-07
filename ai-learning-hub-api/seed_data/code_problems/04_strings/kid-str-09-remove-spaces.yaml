@@ -1,0 +1,111 @@
+slug: kid-str-09-remove-spaces
+title: Nén dòng chữ liền mạch
+difficulty: easy
+topic_tags:
+- chuỗi
+- xử-lý-chuỗi
+- khoảng-trắng
+module_code: FND-09
+week_number: 4
+statement_md: Để tạo hashtag trên mạng xã hội, các bạn trẻ thường bỏ đi toàn bộ các
+  dấu cách giữa các từ để tạo thành một chuỗi duy nhất viết liền. Cho một câu s gồm
+  nhiều từ cách nhau bởi dấu cách, em hãy viết chương trình loại bỏ tất cả dấu cách
+  để tạo thành chuỗi ký tự viết liền.
+input_format: Một dòng chứa chuỗi ký tự s.
+output_format: In ra chuỗi sau khi đã xóa bỏ toàn bộ ký tự dấu cách.
+constraints_md: '- 1 <= len(s) <= 200.'
+hints:
+- Sử dụng phương thức s.replace(' ', '') trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return s.replace(' ', '')"
+reference_b: "def solve(s: str) -> str:\n    return ''.join(c for c in s if c != '\
+  \ ')"
+test_cases:
+- input: 'hoc tap tot
+
+    '
+  is_sample: true
+  explanation: Bỏ khoảng trắng thành 'hoctaptot'.
+  args_json:
+  - hoc tap tot
+  expected_json: hoctaptot
+- input: 'tu hoc hub
+
+    '
+  is_sample: true
+  explanation: Thành 'tuhochub'.
+  args_json:
+  - tu hoc hub
+  expected_json: tuhochub
+- input: 'hello
+
+    '
+  is_sample: true
+  explanation: Không có dấu cách giữ nguyên 'hello'.
+  args_json:
+  - hello
+  expected_json: hello
+- input: 'a b c d e
+
+    '
+  is_hidden: true
+  args_json:
+  - a b c d e
+  expected_json: abcde
+- input: "  chao  ban  \n"
+  is_hidden: true
+  args_json:
+  - '  chao  ban  '
+  expected_json: chaoban
+- input: 'lap trinh python rat vui
+
+    '
+  is_hidden: true
+  args_json:
+  - lap trinh python rat vui
+  expected_json: laptrinhpythonratvui
+- input: 'one two three four five
+
+    '
+  is_hidden: true
+  args_json:
+  - one two three four five
+  expected_json: onetwothreefourfive
+- input: 'x y
+
+    '
+  is_hidden: true
+  args_json:
+  - x y
+  expected_json: xy
+- input: "      \n"
+  is_hidden: true
+  args_json:
+  - '      '
+  expected_json: ''
+- input: 'code for kids 2026
+
+    '
+  is_hidden: true
+  args_json:
+  - code for kids 2026
+  expected_json: codeforkids2026
+- input: 'keep moving forward
+
+    '
+  is_hidden: true
+  args_json:
+  - keep moving forward
+  expected_json: keepmovingforward
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

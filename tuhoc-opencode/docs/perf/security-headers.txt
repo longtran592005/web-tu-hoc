@@ -1,0 +1,17 @@
+﻿Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Connection: keep-alive
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-NzRmOTIzY2QtZTQ2MS00YTJkLWE4ZjItZGMyZWU3OTYzYjE0' 'strict-dynamic' 'wasm-unsafe-eval' 'sha256-4sLjVttpz+zGl8p8I3/zPpMstbjMhCQKRgvgAtxjmbk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.youtube.com https://i.ytimg.com https://images.unsplash.com https://ui-avatars.com https://picsum.photos https://fastly.picsum.photos; font-src 'self' data:; connect-src 'self' blob: data: https://www.youtube.com https://i.ytimg.com http://localhost:8080; media-src 'self' blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+Content-Type: text/html; charset=utf-8
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Date: Tue, 27 Oct 2026 04:55:16 GMT
+Keep-Alive: timeout=5
+link: <http://localhost:3000/vi/login>; rel="alternate"; hreflang="vi", <http://localhost:3000/en/login>; rel="alternate"; hreflang="en"
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+referrer-policy: strict-origin-when-cross-origin
+Set-Cookie: NEXT_LOCALE=vi; Path=/; Expires=Wed, 27 Oct 2027 04:55:16 GMT; Max-Age=31536000; SameSite=lax
+Transfer-Encoding: chunked
+Vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-middleware-rewrite: /vi/login

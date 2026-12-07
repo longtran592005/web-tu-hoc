@@ -1,0 +1,126 @@
+slug: kid-io-05-pencil-cost
+title: Mua bút chì đầu năm học
+difficulty: easy
+topic_tags:
+- số-học
+- phép-nhân
+- đơn-giá
+module_code: FND-09
+week_number: 1
+description: Để chuẩn bị cho năm học mới, bé Hoa đến nhà sách mua bút chì màu. Mỗi
+  chiếc bút chì có giá x đồng. Hoa muốn mua tất cả n chiếc để tặng thêm cho bạn thân.
+  Hãy tính tổng số tiền Hoa cần thanh toán.
+input_format: Một dòng chứa hai số nguyên dương n (số lượng bút) và x (giá mỗi chiếc
+  tính bằng đồng).
+output_format: Một số nguyên duy nhất là tổng số tiền Hoa phải trả.
+constraints: '- 1 <= n <= 1000
+
+  - 1000 <= x <= 100000'
+hints:
+- Tổng tiền = số lượng * đơn giá.
+starter_code:
+  python: "def solve(a: int, b: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(a: int, b: int) -> int:\n    n = a\n    x = b\n    return\
+  \ n * x"
+reference_b: "def solve(a: int, b: int) -> int:\n    n = a\n    x = b\n    ans = 0\n\
+  \    for _ in range(n):\n        ans += x\n    return ans"
+test_cases:
+- input: '5 5000
+
+    '
+  is_sample: true
+  explanation: '5 chiếc bút giá 5000 đồng/chiếc: 5 * 5000 = 25000 đồng.'
+  args_json:
+  - 5
+  - 5000
+  expected_json: 25000
+- input: '10 8000
+
+    '
+  is_sample: true
+  explanation: '10 chiếc bút giá 8000 đồng: 10 * 8000 = 80000 đồng.'
+  args_json:
+  - 10
+  - 8000
+  expected_json: 80000
+- input: '1 15000
+
+    '
+  is_sample: true
+  explanation: 1 chiếc giá 15000 đồng.
+  args_json:
+  - 1
+  - 15000
+  expected_json: 15000
+- input: '2 2000
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  - 2000
+  expected_json: 4000
+- input: '100 3500
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  - 3500
+  expected_json: 350000
+- input: '500 12000
+
+    '
+  is_hidden: true
+  args_json:
+  - 500
+  - 12000
+  expected_json: 6000000
+- input: '1000 100000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  - 100000
+  expected_json: 100000000
+- input: '12 4500
+
+    '
+  is_hidden: true
+  args_json:
+  - 12
+  - 4500
+  expected_json: 54000
+- input: '50 7000
+
+    '
+  is_hidden: true
+  args_json:
+  - 50
+  - 7000
+  expected_json: 350000
+- input: '8 6500
+
+    '
+  is_hidden: true
+  args_json:
+  - 8
+  - 6500
+  expected_json: 52000
+- input: '24 10000
+
+    '
+  is_hidden: true
+  args_json:
+  - 24
+  - 10000
+  expected_json: 240000
+function_name: solve
+params:
+- name: a
+  type: int
+- name: b
+  type: int
+return_type: int
+style: function

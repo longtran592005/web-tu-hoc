@@ -1,0 +1,29 @@
+[
+  {
+    "documentId": "doc_dsa_youtube_linkedlist",
+    "authorCode": "GV0219",
+    "contentMarkdown": "",
+    "status": "published",
+    "publishedAt": null,
+    "createdAt": null,
+    "updatedAt": "2026-11-12T02:20:00.000Z"
+  },
+  {
+    "documentId": "doc_my_yt_react",
+    "authorCode": "GV0219",
+    "contentMarkdown": "",
+    "status": "published",
+    "publishedAt": null,
+    "createdAt": null,
+    "updatedAt": "2026-11-14T14:05:00.000Z"
+  },
+  {
+    "documentId": "doc_dsa_textbook",
+    "authorCode": "GV0219",
+    "contentMarkdown": "",
+    "status": "published",
+    "publishedAt": null,
+    "createdAt": null,
+    "updatedAt": "2026-11-13T08:40:00.000Z"
+  }
+]

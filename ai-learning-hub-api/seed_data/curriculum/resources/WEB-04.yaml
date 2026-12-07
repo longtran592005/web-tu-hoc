@@ -1,0 +1,49 @@
+module_code: WEB-04
+module_title: Backend REST & xác thực
+updated_at: '2026-11-27T04:03:07.355615+00:00'
+weeks_map:
+  1:
+  - unit_id: 35d0ad01-2a62-4cef-933d-130c9d34c050
+    video_id: gDx56fF1mJw
+    title: '#9. NPM - Node Package Manager'
+    duration_seconds: 0
+    rationale: Video '#9. NPM - Node Package Manager' giải thích cụ thể về nội dung
+      tổng quan nền tảng node.js và npm, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 04ebf362-ff39-4799-9b3e-a5c18e6a2161
+    video_id: bR4TTne4Bok
+    title: '#14. Hello world với Express'
+    duration_seconds: 0
+    rationale: Video '#14. Hello world với Express' giải thích cụ thể về nội dung
+      xây dựng máy chủ web với express và middleware, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: c8d3a6ad-b72d-427c-b0e0-d4c9b4ead9a7
+    video_id: ErkIx4GisYU
+    title: '#72. GET All Users API'
+    duration_seconds: 0
+    rationale: Video '#72. GET All Users API' giải thích cụ thể về nội dung thiết
+      kế chuẩn restful api, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 117e86b3-74cd-4752-996b-6b5265ad6d18
+    video_id: jR-n-cQnpNI
+    title: '#0 Demo Kết Quả Đạt Được Khi Kết Thúc Khóa Học'
+    duration_seconds: 0
+    rationale: Video '#0 Demo Kết Quả Đạt Được Khi Kết Thúc Khóa Học' giải thích cụ
+      thể về nội dung xác thực người dùng với jwt token, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: a08581c3-74e3-435c-b6c5-2b5c65b3720c
+    video_id: OzsRM4lsXfw
+    title: '#34. Test Performance Query Database'
+    duration_seconds: 0
+    rationale: Video '#34. Test Performance Query Database' giải thích cụ thể về nội
+      dung kết nối và thao tác cơ sở dữ liệu với orm, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary

@@ -1,0 +1,61 @@
+module_code: AIML-03
+module_title: Machine Learning cổ điển (scikit-learn)
+updated_at: '2026-11-27T04:03:07.454123+00:00'
+weeks_map:
+  1:
+  - unit_id: 0bc1872c-ee5d-4698-86e0-f288f6ee82df
+    video_id: PaFPbb66DxQ
+    title: The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares
+      and Linear Regression.)
+    duration_seconds: 562
+    rationale: Video 'The Main Ideas of Fitting a Line to Data (The Main Ideas of
+      Least Squares and Linear Regression.)' giải thích cụ thể về nội dung mô hình
+      hồi quy tuyến tính, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng
+      thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: ac72c440-e138-4153-8c4f-f40a660ae9ce
+    video_id: yIYKR4sgzI8
+    title: 'StatQuest: Logistic Regression'
+    duration_seconds: 528
+    rationale: 'Video ''StatQuest: Logistic Regression'' giải thích cụ thể về nội
+      dung hồi quy logistic và bài toán phân loại, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 725ed0a1-572d-468f-ba89-ff909bede261
+    video_id: wpNl-JwwplA
+    title: 'StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data'
+    duration_seconds: 316
+    rationale: 'Video ''StatQuest: Decision Trees, Part 2 - Feature Selection and
+      Missing Data'' giải thích cụ thể về nội dung cây quyết định và random forest,
+      đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần
+      3.'
+    role: primary
+  4:
+  - unit_id: 796059d1-7e5a-4163-afc4-b74d95426080
+    video_id: 4jRBRDbJemM
+    title: ROC and AUC, Clearly Explained!
+    duration_seconds: 977
+    rationale: Video 'ROC and AUC, Clearly Explained!' giải thích cụ thể về nội dung
+      đánh giá mô hình học máy và chọn đặc trưng, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: 2f244432-85e0-4e55-b5d2-3be2e3ef444d
+    video_id: Gv9_4yMHFhI
+    title: A Gentle Introduction to Machine Learning
+    duration_seconds: 765
+    rationale: 'Video ''A Gentle Introduction to Machine Learning'' giải thích cụ
+      thể về nội dung học không giám sát: phân cụm & giảm chiều, đáp ứng đầy đủ các
+      yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 5.'
+    role: primary
+  6:
+  - unit_id: 61c74de0-b38f-404a-9f1e-89081329e034
+    video_id: fSytzGwwBVw
+    title: 'Machine Learning Fundamentals: Cross Validation'
+    duration_seconds: 365
+    rationale: 'Video ''Machine Learning Fundamentals: Cross Validation'' giải thích
+      cụ thể về nội dung quy trình tiền xử lý, pipeline & tinh chỉnh tham số, đáp
+      ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 6.'
+    role: primary

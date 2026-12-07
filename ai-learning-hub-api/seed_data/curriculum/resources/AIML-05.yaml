@@ -1,0 +1,49 @@
+module_code: AIML-05
+module_title: 'NLP & LLM: embedding, RAG, prompt, Hugging Face'
+updated_at: '2026-11-27T04:03:07.529333+00:00'
+weeks_map:
+  1:
+  - unit_id: 41c1426e-51e2-461d-b962-952729c21290
+    video_id: VFp38yj8h3A
+    title: Tokenizers Overview
+    duration_seconds: 56
+    rationale: Video 'Tokenizers Overview' giải thích cụ thể về nội dung tiền xử lý
+      văn bản và nhúng từ word embedding, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: d8173df6-8df8-4812-818d-d89eff6a6666
+    video_id: 0_4KEb08xrE
+    title: 'Transformer models: Encoder-Decoders'
+    duration_seconds: 407
+    rationale: 'Video ''Transformer models: Encoder-Decoders'' giải thích cụ thể về
+      nội dung kiến trúc transformer và cơ chế attention, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 2.'
+    role: primary
+  3:
+  - unit_id: 9772f791-bd8b-4bfa-95b3-f140a0d11e26
+    video_id: 00GKzGyWFEs
+    title: Welcome to the Hugging Face course
+    duration_seconds: 273
+    rationale: Video 'Welcome to the Hugging Face course' giải thích cụ thể về nội
+      dung mô hình ngôn ngữ tiền huấn luyện với hugging face, đáp ứng đầy đủ các yêu
+      cầu kiến thức trọng tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 8689b7b3-cc8c-4979-a4a6-26b9fc43aa29
+    video_id: tiZFewofSLM
+    title: The pipeline function
+    duration_seconds: 276
+    rationale: Video 'The pipeline function' giải thích cụ thể về nội dung kỹ thuật
+      rag và cơ sở dữ liệu vectơ, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 4.
+    role: primary
+  5:
+  - unit_id: 25ea7d6b-4c77-4028-a6f3-c062a52001c3
+    video_id: AUozVp78dhk
+    title: Fine-tuning with TensorFlow
+    duration_seconds: 305
+    rationale: Video 'Fine-tuning with TensorFlow' giải thích cụ thể về nội dung kỹ
+      thuật prompt engineering và tinh chỉnh fine-tuning, đáp ứng đầy đủ các yêu cầu
+      kiến thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary

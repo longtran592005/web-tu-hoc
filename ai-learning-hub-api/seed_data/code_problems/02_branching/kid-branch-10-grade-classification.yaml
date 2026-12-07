@@ -1,0 +1,139 @@
+slug: kid-branch-10-grade-classification
+title: Xếp loại học tập
+difficulty: easy
+topic_tags:
+- rẽ-nhánh
+- nhập-môn
+- cơ-bản
+module_code: FND-09
+week_number: 2
+description: 'Dựa vào điểm trung bình tổng kết môn học m, nhà trường xếp loại học
+  tập cho học sinh: Xuất sắc (m >= 9.0), Giỏi (8.0 <= m < 9.0), Khá (6.5 <= m < 8.0),
+  Trung bình (5.0 <= m < 6.5), Chưa đạt (m < 5.0). Hãy in ra xếp loại tương ứng.'
+input_format: Một số thực m là điểm trung bình.
+output_format: 'In ra tên xếp loại: `XUAT SAC`, `GIOI`, `KHA`, `TRUNG BINH`, hoặc
+  `CHUA DAT`.'
+constraints: '- 0.0 <= m <= 10.0'
+hints:
+- Đọc kỹ định dạng dữ liệu vào và áp dụng công thức tương ứng.
+starter_code:
+  python: "def solve(x: float) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(x: float) -> str:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    m = x\n    if m >= 9.0: _alh_print('XUAT SAC')\n    elif m >= 8.0: _alh_print('GIOI')\n\
+  \    elif m >= 6.5: _alh_print('KHA')\n    elif m >= 5.0: _alh_print('TRUNG BINH')\n\
+  \    else: _alh_print('CHUA DAT')\n    _res = ''.join(_out_buf).rstrip('\\n')\n\
+  \    return _res.splitlines()[0] if _res else ''\n"
+reference_b: "def solve(x: float) -> str:\n    m = x\n    grades = [(9.0, 'XUAT SAC'),\
+  \ (8.0, 'GIOI'), (6.5, 'KHA'), (5.0, 'TRUNG BINH')]\n    res = 'CHUA DAT'\n    for\
+  \ cutoff, label in grades:\n        if m >= cutoff:\n            res = label\n \
+  \           break\n    return res"
+test_cases:
+- ord: 1
+  input: '9.5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 1: với input ''9.5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 9.5
+  expected_json: XUAT SAC
+- ord: 2
+  input: '8.2
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 2: với input ''8.2'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 8.2
+  expected_json: GIOI
+- ord: 3
+  input: '4.5
+
+    '
+  is_sample: true
+  is_hidden: false
+  explanation: 'Ví dụ 3: với input ''4.5'' ta nhận được kết quả tương ứng.'
+  args_json:
+  - 4.5
+  expected_json: CHUA DAT
+- ord: 4
+  input: '9.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 9.0
+  expected_json: XUAT SAC
+- ord: 5
+  input: '8.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 8.0
+  expected_json: GIOI
+- ord: 6
+  input: '6.5
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6.5
+  expected_json: KHA
+- ord: 7
+  input: '5.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 5.0
+  expected_json: TRUNG BINH
+- ord: 8
+  input: '4.9
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 4.9
+  expected_json: CHUA DAT
+- ord: 9
+  input: '7.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 7.0
+  expected_json: KHA
+- ord: 10
+  input: '6.4
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 6.4
+  expected_json: TRUNG BINH
+- ord: 11
+  input: '10.0
+
+    '
+  is_sample: false
+  is_hidden: true
+  args_json:
+  - 10.0
+  expected_json: XUAT SAC
+function_name: solve
+params:
+- name: x
+  type: float
+return_type: str
+style: function

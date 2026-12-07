@@ -1,0 +1,115 @@
+slug: kid-str-24-swap-case
+title: Đảo ngược hoa thường vui nhộn
+difficulty: easy
+topic_tags:
+- chuỗi
+- biến-đổi
+- hoa-thường
+module_code: FND-09
+week_number: 4
+statement_md: Trong một trò đùa tinh nghịch của chú hề xiếc, mọi chữ in hoa sẽ bị
+  biến thành chữ in thường, và ngược lại chữ in thường sẽ biến thành chữ in hoa. Các
+  ký tự khác (chữ số, dấu gạch) được giữ nguyên. Cho một chuỗi s, hãy in ra chuỗi
+  s sau khi đã hoán đổi hoa thường.
+input_format: Một dòng chứa chuỗi s.
+output_format: In ra chuỗi sau khi hoán đổi chữ hoa chữ thường.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- Sử dụng phương thức s.swapcase() trong Python.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return s.swapcase()"
+reference_b: "def solve(s: str) -> str:\n    return ''.join(c.lower() if c.isupper()\
+  \ else c.upper() for c in s)"
+test_cases:
+- input: 'Hello
+
+    '
+  is_sample: true
+  explanation: '''H'' thành ''h'', ''ello'' thành ''ELLO'' -> ''hELLO''.'
+  args_json:
+  - Hello
+  expected_json: hELLO
+- input: 'Python3
+
+    '
+  is_sample: true
+  explanation: '''P''->''p'', ''ython''->''YTHON'', số 3 giữ nguyên -> ''pYTHON3''.'
+  args_json:
+  - Python3
+  expected_json: pYTHON3
+- input: 'ABC
+
+    '
+  is_sample: true
+  explanation: '''ABC'' thành ''abc''.'
+  args_json:
+  - ABC
+  expected_json: abc
+- input: 'xyz
+
+    '
+  is_hidden: true
+  args_json:
+  - xyz
+  expected_json: XYZ
+- input: 'aBcDeF
+
+    '
+  is_hidden: true
+  args_json:
+  - aBcDeF
+  expected_json: AbCdEf
+- input: 'SuperStar
+
+    '
+  is_hidden: true
+  args_json:
+  - SuperStar
+  expected_json: sUPERsTAR
+- input: 'kId_cOdE
+
+    '
+  is_hidden: true
+  args_json:
+  - kId_cOdE
+  expected_json: KiD_CoDe
+- input: 'X
+
+    '
+  is_hidden: true
+  args_json:
+  - X
+  expected_json: x
+- input: 'y
+
+    '
+  is_hidden: true
+  args_json:
+  - y
+  expected_json: Y
+- input: 'TeStInG123
+
+    '
+  is_hidden: true
+  args_json:
+  - TeStInG123
+  expected_json: tEsTiNg123
+- input: 'AntiGravity
+
+    '
+  is_hidden: true
+  args_json:
+  - AntiGravity
+  expected_json: aNTIgRAVITY
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function

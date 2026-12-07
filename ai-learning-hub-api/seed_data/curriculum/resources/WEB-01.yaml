@@ -1,0 +1,40 @@
+module_code: WEB-01
+module_title: HTML/CSS responsive
+updated_at: '2026-11-27T04:03:07.168566+00:00'
+weeks_map:
+  1:
+  - unit_id: 33b3b916-2dbf-4cb4-aff6-83f4dc3113f6
+    video_id: LYnrFSGLCl8
+    title: Cấu trúc file HTML
+    duration_seconds: 0
+    rationale: Video 'Cấu trúc file HTML' giải thích cụ thể về nội dung cấu trúc trang
+      web và thẻ html ngữ nghĩa, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: e0e0bd81-ac8b-4b28-83cd-25a9f8e5da59
+    video_id: 4J6d8cr0X48
+    title: ID và Class trong CSS selectors
+    duration_seconds: 258
+    rationale: Video 'ID và Class trong CSS selectors' giải thích cụ thể về nội dung
+      định dạng giao diện với css, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm
+      và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: 03c29f2c-7ab4-4bdf-bf50-79d597c6f17b
+    video_id: aj-lD4XXr8A
+    title: Thuộc tính Padding trong CSS
+    duration_seconds: 0
+    rationale: Video 'Thuộc tính Padding trong CSS' giải thích cụ thể về nội dung
+      mô hình hộp css box model, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 512dfd49-15e3-40a9-a893-d7bdb04c84fc
+    video_id: bVUN6nS82k8
+    title: Giới thiệu Flexbox
+    duration_seconds: 0
+    rationale: Video 'Giới thiệu Flexbox' giải thích cụ thể về nội dung bố cục trang
+      web hiện đại với flexbox, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và
+      kỹ năng thực hành của tuần 4.
+    role: primary

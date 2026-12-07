@@ -1,0 +1,119 @@
+slug: kid-loop-30-largest-digit
+title: Vua chữ số lớn nhất
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- toán-học
+- chữ-số
+module_code: FND-09
+week_number: 3
+statement_md: Trong một đàn chim di cư mang số hiệu n, mỗi chữ số đại diện cho chiều
+  dài sải cánh của một chú chim đầu đàn. Chú chim dũng mãnh nhất có sải cánh tương
+  ứng với chữ số lớn nhất xuất hiện trong số n. Cho biết số nguyên không âm n, hãy
+  tìm và in ra chữ số lớn nhất của n.
+input_format: Một số nguyên không âm n.
+output_format: In ra một chữ số từ 0 đến 9 là chữ số lớn nhất trong n.
+constraints_md: '- 0 <= n <= 10^12.'
+hints:
+- Có thể dùng max(int(c) for c in str(n)) hoặc lặp n % 10 cập nhật max.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> int:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> int:\n    s = str(n)\n    return int(max(s))\n"
+reference_b: "def solve(n: int) -> int:\n    _out_buf = []\n    def _alh_print(*args,\
+  \ sep=' ', end='\\n'):\n        _out_buf.append(sep.join(str(a) for a in args) +\
+  \ end)\n    if n == 0:\n        _alh_print(0)\n    else:\n        m = 0\n      \
+  \  while n > 0:\n            d = n % 10\n            if d > m: m = d\n         \
+  \   n //= 10\n        _alh_print(m)\n    _res = ''.join(_out_buf).strip()\n    return\
+  \ int(_res.splitlines()[0]) if _res else 0\n"
+test_cases:
+- input: '3845
+
+    '
+  is_sample: true
+  explanation: Các chữ số là 3, 8, 4, 5. Chữ số lớn nhất là 8.
+  args_json:
+  - 3845
+  expected_json: 8
+- input: '0
+
+    '
+  is_sample: true
+  explanation: Số 0 có chữ số lớn nhất là 0.
+  args_json:
+  - 0
+  expected_json: 0
+- input: '912
+
+    '
+  is_sample: true
+  explanation: Chữ số lớn nhất là 9.
+  args_json:
+  - 912
+  expected_json: 9
+- input: '1
+
+    '
+  is_hidden: true
+  args_json:
+  - 1
+  expected_json: 1
+- input: '77
+
+    '
+  is_hidden: true
+  args_json:
+  - 77
+  expected_json: 7
+- input: '1000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000
+  expected_json: 1
+- input: '43210
+
+    '
+  is_hidden: true
+  args_json:
+  - 43210
+  expected_json: 4
+- input: '123456789
+
+    '
+  is_hidden: true
+  args_json:
+  - 123456789
+  expected_json: 9
+- input: '555555
+
+    '
+  is_hidden: true
+  args_json:
+  - 555555
+  expected_json: 5
+- input: '808080
+
+    '
+  is_hidden: true
+  args_json:
+  - 808080
+  expected_json: 8
+- input: '1000000000000
+
+    '
+  is_hidden: true
+  args_json:
+  - 1000000000000
+  expected_json: 1
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: int
+style: function

@@ -1,0 +1,118 @@
+slug: kid-str-11-palindrome-string
+title: Từ ngữ gương soi Palindrome
+difficulty: easy
+topic_tags:
+- chuỗi
+- đối-xứng
+- cơ-bản
+module_code: FND-09
+week_number: 4
+statement_md: 'Một từ được gọi là từ đối xứng (palindrome) nếu đọc xuôi hay đọc ngược
+  đều cho kết quả y hệt nhau (ví dụ: ''radar'', ''level'', ''madam''). Cho một từ
+  s (chỉ gồm các chữ cái viết thường), hãy kiểm tra xem từ s có phải là palindrome
+  không. In ''YES'' nếu đúng, ngược lại in ''NO''.'
+input_format: Một dòng chứa từ s (không có khoảng trắng, chỉ gồm chữ cái thường).
+output_format: In ra `YES` nếu s là palindrome, ngược lại in `NO`.
+constraints_md: '- 1 <= len(s) <= 100.'
+hints:
+- So sánh s == s[::-1].
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s: str) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(s: str) -> str:\n    return 'YES' if s == s[::-1] else 'NO'"
+reference_b: "def solve(s: str) -> str:\n    rev = ''.join(reversed(s))\n    return\
+  \ 'YES' if s == rev else 'NO'"
+test_cases:
+- input: 'radar
+
+    '
+  is_sample: true
+  explanation: '''radar'' đọc ngược lại vẫn là ''radar'' -> YES.'
+  args_json:
+  - radar
+  expected_json: 'YES'
+- input: 'hello
+
+    '
+  is_sample: true
+  explanation: '''hello'' đọc ngược là ''olleh'' khác ''hello'' -> NO.'
+  args_json:
+  - hello
+  expected_json: 'NO'
+- input: 'noon
+
+    '
+  is_sample: true
+  explanation: '''noon'' đọc ngược là ''noon'' -> YES.'
+  args_json:
+  - noon
+  expected_json: 'YES'
+- input: 'a
+
+    '
+  is_hidden: true
+  args_json:
+  - a
+  expected_json: 'YES'
+- input: 'ab
+
+    '
+  is_hidden: true
+  args_json:
+  - ab
+  expected_json: 'NO'
+- input: 'aba
+
+    '
+  is_hidden: true
+  args_json:
+  - aba
+  expected_json: 'YES'
+- input: 'level
+
+    '
+  is_hidden: true
+  args_json:
+  - level
+  expected_json: 'YES'
+- input: 'racecar
+
+    '
+  is_hidden: true
+  args_json:
+  - racecar
+  expected_json: 'YES'
+- input: 'python
+
+    '
+  is_hidden: true
+  args_json:
+  - python
+  expected_json: 'NO'
+- input: 'deified
+
+    '
+  is_hidden: true
+  args_json:
+  - deified
+  expected_json: 'YES'
+- input: 'abcdefedcba
+
+    '
+  is_hidden: true
+  args_json:
+  - abcdefedcba
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s
+  type: str
+return_type: str
+style: function
+reference_c: "def solve(s: str) -> str:\n    # Two-pointer index scan\n    i, j =\
+  \ 0, len(s) - 1\n    while i < j:\n        if s[i] != s[j]: return 'NO'\n      \
+  \  i += 1; j -= 1\n    return 'YES'\n"

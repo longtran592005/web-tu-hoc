@@ -1,0 +1,123 @@
+slug: kid-loop-06-countdown-rocket
+title: Đếm ngược phóng tên lửa đồ chơi
+difficulty: easy
+topic_tags:
+- vòng-lặp
+- cơ-bản
+- dãy-số
+module_code: FND-09
+week_number: 3
+statement_md: Bé Nam và các bạn chuẩn bị phóng tên lửa nước tại sân vận động. Trước
+  khi mở van khí nén, cả đội cùng hô đếm ngược từ số giây n về 1, và khi kết thúc
+  sẽ hô to 'Phong!'. Em hãy viết chương trình in ra khẩu lệnh đếm ngược từ n về 1,
+  theo sau là từ 'Phong!' trên cùng một dòng.
+input_format: Một số nguyên dương n.
+output_format: In ra dãy số từ n giảm dần về 1 và kết thúc bằng `Phong!`, các từ cách
+  nhau bởi dấu cách.
+constraints_md: '- 1 <= n <= 100.'
+hints:
+- Sử dụng range(n, 0, -1) để đếm lùi, rồi ghép thêm 'Phong!' ở cuối.
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(n: int) -> str:\n    # Viết code của bạn ở đây\n    pass"
+reference_a: "def solve(n: int) -> str:\n    counts = [str(x) for x in range(n, 0,\
+  \ -1)]\n    return ' '.join(counts) + ' Phong!'"
+reference_b: "def solve(n: int) -> str:\n    res = []\n    curr = n\n    while curr\
+  \ >= 1:\n        res.append(str(curr))\n        curr -= 1\n    res.append('Phong!')\n\
+  \    return ' '.join(res)"
+test_cases:
+- input: '5
+
+    '
+  is_sample: true
+  explanation: 'Đếm từ 5 về 1 rồi phóng: ''5 4 3 2 1 Phong!'''
+  args_json:
+  - 5
+  expected_json: 5 4 3 2 1 Phong!
+- input: '3
+
+    '
+  is_sample: true
+  explanation: 'Đếm từ 3: ''3 2 1 Phong!'''
+  args_json:
+  - 3
+  expected_json: 3 2 1 Phong!
+- input: '1
+
+    '
+  is_sample: true
+  explanation: 'Đếm từ 1: ''1 Phong!'''
+  args_json:
+  - 1
+  expected_json: 1 Phong!
+- input: '2
+
+    '
+  is_hidden: true
+  args_json:
+  - 2
+  expected_json: 2 1 Phong!
+- input: '4
+
+    '
+  is_hidden: true
+  args_json:
+  - 4
+  expected_json: 4 3 2 1 Phong!
+- input: '10
+
+    '
+  is_hidden: true
+  args_json:
+  - 10
+  expected_json: 10 9 8 7 6 5 4 3 2 1 Phong!
+- input: '15
+
+    '
+  is_hidden: true
+  args_json:
+  - 15
+  expected_json: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 Phong!
+- input: '20
+
+    '
+  is_hidden: true
+  args_json:
+  - 20
+  expected_json: 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 Phong!
+- input: '30
+
+    '
+  is_hidden: true
+  args_json:
+  - 30
+  expected_json: 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9
+    8 7 6 5 4 3 2 1 Phong!
+- input: '50
+
+    '
+  is_hidden: true
+  args_json:
+  - 50
+  expected_json: 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29
+    28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 Phong!
+- input: '100
+
+    '
+  is_hidden: true
+  args_json:
+  - 100
+  expected_json: 100 99 98 97 96 95 94 93 92 91 90 89 88 87 86 85 84 83 82 81 80 79
+    78 77 76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53
+    52 51 50 49 48 47 46 45 44 43 42 41 40 39 38 37 36 35 34 33 32 31 30 29 28 27
+    26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 Phong!
+function_name: solve
+params:
+- name: n
+  type: int
+return_type: str
+style: function

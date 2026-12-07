@@ -1,0 +1,153 @@
+slug: kid-str-15-check-substring
+title: Tìm từ khóa bí mật
+difficulty: easy
+topic_tags:
+- chuỗi
+- tìm-kiếm
+- chuỗi-con
+module_code: FND-09
+week_number: 4
+statement_md: Trong trò chơi truy tìm kho báu bí mật, các bạn nhỏ phải tìm xem từ
+  khóa bí mật sub có xuất hiện bên trong lá thư s hay không. Nếu có xuất hiện, hãy
+  in ra 'YES', ngược lại in ra 'NO'.
+input_format: 'Dòng 1 chứa chuỗi lá thư s.
+
+  Dòng 2 chứa chuỗi từ khóa sub.'
+output_format: In ra `YES` nếu sub là chuỗi con của s, ngược lại in `NO`.
+constraints_md: '- 1 <= len(sub) <= len(s) <= 100.'
+hints:
+- 'Sử dụng toán tử ''in'' trong Python: sub in s.'
+time_limit_ms: 2000
+memory_limit_mb: 128
+languages_allowed:
+- python
+- c
+starter_code:
+  python: "def solve(s1: str, s2: str) -> str:\n    # Viết code của bạn ở đây\n  \
+    \  pass"
+reference_a: "def solve(s1: str, s2: str) -> str:\n    s = s1\n    sub = s2\n    return\
+  \ 'YES' if sub in s else 'NO'"
+reference_b: "def solve(s1: str, s2: str) -> str:\n    s = s1\n    sub = s2\n    return\
+  \ 'YES' if s.find(sub) != -1 else 'NO'"
+test_cases:
+- input: 'superman
+
+    man
+
+    '
+  is_sample: true
+  explanation: '''man'' có xuất hiện ở đuôi ''superman'' -> YES.'
+  args_json:
+  - superman
+  - man
+  expected_json: 'YES'
+- input: 'elephant
+
+    cat
+
+    '
+  is_sample: true
+  explanation: '''cat'' không có trong ''elephant'' -> NO.'
+  args_json:
+  - elephant
+  - cat
+  expected_json: 'NO'
+- input: 'kidcode
+
+    code
+
+    '
+  is_sample: true
+  explanation: '''code'' có trong ''kidcode'' -> YES.'
+  args_json:
+  - kidcode
+  - code
+  expected_json: 'YES'
+- input: 'apple
+
+    a
+
+    '
+  is_hidden: true
+  args_json:
+  - apple
+  - a
+  expected_json: 'YES'
+- input: 'banana
+
+    na
+
+    '
+  is_hidden: true
+  args_json:
+  - banana
+  - na
+  expected_json: 'YES'
+- input: 'watermelon
+
+    melon
+
+    '
+  is_hidden: true
+  args_json:
+  - watermelon
+  - melon
+  expected_json: 'YES'
+- input: 'programming
+
+    gram
+
+    '
+  is_hidden: true
+  args_json:
+  - programming
+  - gram
+  expected_json: 'YES'
+- input: 'computer
+
+    put
+
+    '
+  is_hidden: true
+  args_json:
+  - computer
+  - put
+  expected_json: 'YES'
+- input: 'antigravity
+
+    grav
+
+    '
+  is_hidden: true
+  args_json:
+  - antigravity
+  - grav
+  expected_json: 'YES'
+- input: 'python
+
+    java
+
+    '
+  is_hidden: true
+  args_json:
+  - python
+  - java
+  expected_json: 'NO'
+- input: 'learning
+
+    earn
+
+    '
+  is_hidden: true
+  args_json:
+  - learning
+  - earn
+  expected_json: 'YES'
+function_name: solve
+params:
+- name: s1
+  type: str
+- name: s2
+  type: str
+return_type: str
+style: function

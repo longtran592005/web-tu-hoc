@@ -1,0 +1,49 @@
+module_code: AIML-01
+module_title: 'Toán cho ML: đại số tuyến tính, giải tích, xác suất thống kê'
+updated_at: '2026-11-27T04:03:07.383443+00:00'
+weeks_map:
+  1:
+  - unit_id: 398a7e30-48d6-48fb-864b-7c0e5c1e5df9
+    video_id: k7RM-ot2NWY
+    title: Linear combinations, span, and basis vectors
+    duration_seconds: 0
+    rationale: Video 'Linear combinations, span, and basis vectors' giải thích cụ
+      thể về nội dung vectơ và không gian vectơ, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 1.
+    role: primary
+  2:
+  - unit_id: 60d04d8f-43e5-4dbb-9567-b714609ac10b
+    video_id: kYB8IZa5AuE
+    title: Linear transformations and matrices
+    duration_seconds: 0
+    rationale: Video 'Linear transformations and matrices' giải thích cụ thể về nội
+      dung ma trận và phép biến đổi tuyến tính, đáp ứng đầy đủ các yêu cầu kiến thức
+      trọng tâm và kỹ năng thực hành của tuần 2.
+    role: primary
+  3:
+  - unit_id: ea878677-f126-4428-8a62-d3379bcee456
+    video_id: 9vKqVkMQHKk
+    title: The paradox of the derivative
+    duration_seconds: 0
+    rationale: Video 'The paradox of the derivative' giải thích cụ thể về nội dung
+      đạo hàm và gradient trong tối ưu hóa, đáp ứng đầy đủ các yêu cầu kiến thức trọng
+      tâm và kỹ năng thực hành của tuần 3.
+    role: primary
+  4:
+  - unit_id: 5540607b-4457-4311-8d2d-01682e640a59
+    video_id: fNk_zzaMoSs
+    title: Vectors
+    duration_seconds: 0
+    rationale: Video 'Vectors' giải thích cụ thể về nội dung lý thuyết xác suất cho
+      học máy, đáp ứng đầy đủ các yêu cầu kiến thức trọng tâm và kỹ năng thực hành
+      của tuần 4.
+    role: primary
+  5:
+  - unit_id: e6f00186-6880-4d3f-b403-f1e41bcbacf7
+    video_id: XkY2DOUCWMU
+    title: Matrix multiplication as composition
+    duration_seconds: 0
+    rationale: Video 'Matrix multiplication as composition' giải thích cụ thể về nội
+      dung kiểm định giả thuyết & thống kê suy diễn, đáp ứng đầy đủ các yêu cầu kiến
+      thức trọng tâm và kỹ năng thực hành của tuần 5.
+    role: primary
