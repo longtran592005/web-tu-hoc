@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildContentSecurityPolicy, THEME_INIT_SCRIPT_HASH } from '@/middleware';
+import { buildContentSecurityPolicy, THEME_INIT_SCRIPT_HASH } from '@/lib/security-headers';
 
 describe('Content Security Policy (CSP) Header Unit Tests', () => {
   const dummyNonce = 'test-nonce-12345';
