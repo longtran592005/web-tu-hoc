@@ -25,6 +25,7 @@ from sqlalchemy import and_, delete, func, or_, select
 from app.api.deps import DB, CurrentUser
 from app.core.config import settings
 from app.core.errors import APIError
+from app.models.curriculum import CurriculumResourceUnit
 from app.models.models import (
     AiUsageLog,
     Chapter,
@@ -721,6 +722,26 @@ async def get_document(
     result = await db.execute(select(Document).where(Document.id == document_id))
     doc = result.scalar_one_or_none()
     if not doc:
+        unit = await _get_resource_unit_by_id(db, document_id)
+        if unit is not None:
+            payload = _serialize_resource_unit_as_document(unit)
+            payload.update(
+                {
+                    "fileSize": None,
+                    "sha256Hash": None,
+                    "hasLectureNotes": False,
+                    "contentMarkdown": None,
+                    "isAiGenerated": False,
+                    "currentVersion": 1,
+                    "chapterId": None,
+                    "tags": [],
+                    "processingStatus": "ready",
+                    "processingProgress": 100,
+                    "processingError": None,
+                    "updatedAt": payload["createdAt"],
+                }
+            )
+            return payload
         raise APIError(404, "NOT_FOUND", "Không tìm thấy tài liệu.")
 
     _check_doc_access(doc, user)
@@ -1060,6 +1081,49 @@ def _serialize_document(doc: Document) -> dict[str, Any]:
     }
 
 
+async def _get_resource_unit_by_id(db: DB, raw_id: str) -> CurriculumResourceUnit | None:
+    try:
+        unit_uuid = uuid.UUID(raw_id)
+    except ValueError:
+        return None
+    return await db.scalar(
+        select(CurriculumResourceUnit).where(CurriculumResourceUnit.id == unit_uuid)
+    )
+
+
+def _serialize_resource_unit_as_document(unit: CurriculumResourceUnit) -> dict[str, Any]:
+    locator = (unit.locator or "").strip()
+    is_video = unit.kind == "video"
+    youtube_id: str | None = None
+    external_url: str | None = locator or None
+    if is_video and locator and "/" not in locator and not locator.startswith("http"):
+        youtube_id = locator
+        external_url = f"https://www.youtube.com/watch?v={locator}"
+    elif is_video and locator:
+        youtube_id = extract_youtube_id(locator)
+    resource_type = "video" if is_video else ("pdf" if locator.lower().endswith(".pdf") else "external")
+    return {
+        "id": str(unit.id),
+        "title": unit.title,
+        "description": None,
+        "resourceType": resource_type,
+        "scope": "official",
+        "status": "ready",
+        "officialLevel": "official",
+        "courseId": None,
+        "uploadedBy": "system",
+        "fileUrl": None,
+        "fileSize": None,
+        "externalUrl": external_url,
+        "youtubeId": youtube_id,
+        "videoSource": "youtube" if youtube_id else "external",
+        "durationSeconds": unit.duration_seconds,
+        "totalPages": None,
+        "viewCount": 0,
+        "createdAt": unit.created_at.isoformat() if unit.created_at else None,
+    }
+
+
 # ==============================================================================
 # B-FAST Lát A: Player Data, Outline, Notes, Favorites, Link Preview, Lecture Notes
 # ==============================================================================
@@ -1094,21 +1158,32 @@ async def get_player_data(
     doc = await db.scalar(
         select(Document).where(Document.id == document_id, Document.deleted_at.is_(None))
     )
+    unit: CurriculumResourceUnit | None = None
     if not doc:
-        raise APIError(404, "NOT_FOUND", "Không tìm thấy tài liệu.")
+        unit = await _get_resource_unit_by_id(db, document_id)
+        if unit is None:
+            raise APIError(404, "NOT_FOUND", "Không tìm thấy tài liệu.")
 
     chapters = (
-        await db.scalars(
-            select(Chapter).where(Chapter.document_id == document_id).order_by(Chapter.order_index)
-        )
-    ).all()
+        (
+            await db.scalars(
+                select(Chapter).where(Chapter.document_id == document_id).order_by(Chapter.order_index)
+            )
+        ).all()
+        if doc
+        else []
+    )
     transcripts = (
-        await db.scalars(
-            select(Transcript)
-            .where(Transcript.document_id == document_id)
-            .order_by(Transcript.start_seconds)
-        )
-    ).all()
+        (
+            await db.scalars(
+                select(Transcript)
+                .where(Transcript.document_id == document_id)
+                .order_by(Transcript.start_seconds)
+            )
+        ).all()
+        if doc
+        else []
+    )
     notes = (
         await db.scalars(
             select(DocumentNote)
@@ -1133,7 +1208,7 @@ async def get_player_data(
     progress_payload = None
     saved_pos = 0
     progress_pct = 0.0
-    dur = doc.duration_seconds or 0
+    dur = (doc.duration_seconds if doc else (unit.duration_seconds if unit else 0)) or 0
     if last_session:
         dur = last_session.duration_seconds or dur
         pct = round((last_session.covered_seconds / max(1, dur)) * 100, 1)
@@ -1169,7 +1244,11 @@ async def get_player_data(
     return {
         "success": True,
         "data": {
-            "document": _serialize_document(doc),
+            "document": (
+                _serialize_document(doc)
+                if doc
+                else _serialize_resource_unit_as_document(unit)  # type: ignore[arg-type]
+            ),
             "chapters": [
                 {
                     "id": str(c.id),
