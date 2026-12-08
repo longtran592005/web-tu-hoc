@@ -326,7 +326,42 @@ def create_storage_backend(config: Settings = settings) -> StorageBackend:
     return LocalStorageBackend()
 
 
-storage = create_storage_backend()
+class _LazyStorageProxy(StorageBackend):
+    """Khởi tạo backend lưu trữ khi dùng lần đầu để không làm sập import app nếu thiếu cấu hình S3."""
+
+    def __init__(self) -> None:
+        self._backend: StorageBackend | None = None
+
+    def _get_backend(self) -> StorageBackend:
+        if self._backend is None:
+            self._backend = create_storage_backend()
+        return self._backend
+
+    def save(
+        self, data: bytes | BinaryIO, original_filename: str, subfolder: str = ""
+    ) -> tuple[str, str, int]:
+        return self._get_backend().save(data, original_filename, subfolder)
+
+    def load(self, storage_path: str) -> bytes:
+        return self._get_backend().load(storage_path)
+
+    def read_range(self, storage_path: str, start: int, end: int) -> bytes:
+        return self._get_backend().read_range(storage_path, start, end)
+
+    def delete(self, storage_path: str) -> bool:
+        return self._get_backend().delete(storage_path)
+
+    def exists(self, storage_path: str) -> bool:
+        return self._get_backend().exists(storage_path)
+
+    def get_size(self, storage_path: str) -> int:
+        return self._get_backend().get_size(storage_path)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._get_backend(), name)
+
+
+storage: StorageBackend = _LazyStorageProxy()
 
 
 def parse_range_header(range_header: str | None, file_size: int) -> tuple[int, int] | None:
