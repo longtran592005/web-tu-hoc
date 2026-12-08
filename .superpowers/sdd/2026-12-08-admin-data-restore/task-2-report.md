@@ -83,3 +83,29 @@ Implemented and committed Task 2 only. Commit: `1d60be3` (`feat: export verified
 - The regressions include `test_unknown_filename_database_column_is_rejected`, `test_unknown_database_column_aborts_before_dump_or_upload`, `test_compound_storage_reference_names_are_candidates`, `test_unknown_compound_json_key_rejects_short_relative_filename`, `test_external_url_under_candidate_json_key_remains_a_reference`, and `test_unrelated_names_are_not_storage_reference_candidates`.
 - Ruff check and format check passed; mypy reported no issues in 5 source files; compileall passed. The focused pytest suite emitted the same 3 existing pytest/anyio config/deprecation warnings.
 - Self-review confirmed unknown text columns are rejected before metadata can reach `pg_dump`; candidate JSON external URLs remain values only and no fetch path exists. No database or S3/Neon service was contacted.
+
+## Fix round 4
+
+### Changes made
+
+- Replaced the previous substring-heavy field check with a bounded text-column name guard and an explicit classification registry. Current mapped file/path/upload/attachment/media/image columns are independently audited against SQLAlchemy metadata and classified as `local_storage`, `local_route`, `external_reference`, or `non_storage`. This explicitly marks `documents.file_size`, `documents.uploaded_by`, `document_versions.file_size`, `essay_attachments.uploaded_at`, and `roadmap_items.path_id` as non-storage. It retains the required owned references and the legacy essay `/uploads/essays/...` mapping.
+- Added `JSON_COLUMN_REFERENCE_REGISTRY` for every mapped JSON/JSONB column. The metadata test compares it to SQLAlchemy's actual model metadata, without invoking the runtime column-name detector. Runtime metadata discovery now rejects any unregistered database JSON/JSONB column before reading values; every currently registered JSON column is recursively scanned for unregistered local paths.
+- Tightened path recognition to cover absolute/file-URI paths, known storage roots, and relative multi-component filenames while preserving external URLs, API routes, deep links, prose, and symbolic icon values. External URLs are treated as database references only and are never fetched.
+- Added regressions for `filename`, false positives `filed_by` and `asset_category`, a newly unregistered JSON column, novel JSON keys including a `payload` wrapper, external URLs, API routes/prose, and explicit model/JSON registry coverage.
+
+### Verification
+
+- Focused command (from `ai-learning-hub-api`, with `SECRET_KEY=test-only-snapshot-schema-audit` and `TEST_DATABASE_URL=postgresql://snapshot_test@127.0.0.1/snapshot_test`):
+  `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py -v -ra --disable-warnings`
+  Output: **57 passed, 1 skipped, 1 warning in 2.32s**. The skipped case is the guarded disposable PostgreSQL round-trip; no DB was contacted.
+- `python -m ruff check scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m ruff format --check scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m mypy --follow-imports=silent scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed, no issues in 2 files. A plain targeted mypy invocation also traversed unchanged `app/models/curriculum.py:400` and reported its pre-existing missing generic type argument.
+- `python -m compileall -q scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `git diff --check` — passed.
+
+### Self-review
+
+- Completeness evidence is the model-metadata equality test for all mapped JSON/JSONB columns and set inclusion for every mapped semantically named file/path/upload/attachment/media/image column. The registry also fails closed if a new JSON column exists only in live schema metadata. A future mapped asset-semantic text field fails the independent model audit until classified.
+- `filename` is caught as a specific compound reference name; `filed_by` and `asset_category` are not mistaken for storage columns. Unknown JSON paths are rejected based on their values even under novel/generic keys. External avatar/contribution URLs, API routes, and prose are retained without upload or fetch behavior.
+- No production database, S3/Neon service, or live container was contacted. The round-trip test was skipped because disposable database configuration was intentionally not supplied.

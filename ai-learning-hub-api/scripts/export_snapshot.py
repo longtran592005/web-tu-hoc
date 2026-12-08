@@ -40,38 +40,22 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _S3_SINGLE_PUT_LIMIT = 5_000_000_000
 _S3_MULTIPART_LIMIT = 5_000_000_000_000
 _S3_PART_SIZE = 64 * 1024**2
-_STORAGE_REFERENCE_TOKENS = frozenset(
-    {
-        "attachment",
-        "asset",
-        "avatar",
-        "banner",
-        "cover",
-        "file",
-        "image",
-        "icon",
-        "logo",
-        "media",
-        "path",
-        "photo",
-        "picture",
-        "poster",
-        "thumbnail",
-        "upload",
-        "url",
-        "uri",
-    }
-)
-# Classify every asset-like text column in the models here. Future owned fields must be added.
+# Classify every model field whose name denotes a possible file reference. Keep
+# ordinary metadata (for example uploaded_by and file_size) explicitly non-storage.
 STORAGE_REFERENCE_FIELD_REGISTRY = {
-    ("documents", "storage_path"): "local_storage",
-    ("document_versions", "storage_path"): "local_storage",
-    ("essay_attachments", "storage_path"): "local_storage",
-    ("essay_attachments", "file_url"): "local_storage",
-    ("documents", "file_url"): "local_route",
     ("contributions", "file_url"): "external_reference",
-    ("users", "avatar_url"): "external_reference",
+    ("documents", "uploaded_by"): "non_storage",
+    ("documents", "file_size"): "non_storage",
+    ("documents", "storage_path"): "local_storage",
+    ("documents", "file_url"): "local_route",
+    ("document_versions", "storage_path"): "local_storage",
+    ("document_versions", "file_size"): "non_storage",
+    ("essay_attachments", "file_url"): "local_storage",
+    ("essay_attachments", "uploaded_at"): "non_storage",
+    ("essay_attachments", "storage_path"): "local_storage",
+    ("roadmap_items", "path_id"): "non_storage",
     ("study_groups", "avatar_url"): "external_reference",
+    ("users", "avatar_url"): "external_reference",
     ("courses", "cover_url"): "external_reference",
     ("documents", "external_url"): "external_reference",
     ("contributions", "external_url"): "external_reference",
@@ -86,24 +70,109 @@ STORAGE_REFERENCE_FIELD_REGISTRY = {
     ("career_tracks", "icon"): "external_reference",
 }
 _LOCAL_STORAGE_URL_PREFIXES = {("essay_attachments", "file_url"): ("/uploads/essays/", "essays")}
-# Register audited generic JSON path keys here; unknown local-path values fail closed.
+# Every mapped JSON/JSONB column is classified here. New model or database
+# columns must be registered before discovery can proceed.
+JSON_COLUMN_REFERENCE_REGISTRY = {
+    ("student_profiles", "courses"): "scan_local_paths",
+    ("teacher_profiles", "assigned_class_names"): "scan_local_paths",
+    ("admin_profiles", "permissions"): "scan_local_paths",
+    ("study_heartbeats", "payload"): "scan_local_paths",
+    ("audit_logs", "details"): "scan_local_paths",
+    ("app_settings", "value"): "scan_local_paths",
+    ("rag_evaluations", "config_snapshot"): "scan_local_paths",
+    ("rag_evaluations", "results_summary"): "scan_local_paths",
+    ("rag_evaluations", "details"): "scan_local_paths",
+    ("rag_gold_questions", "expected_source"): "scan_local_paths",
+    ("rag_gold_questions", "expected_keywords"): "scan_local_paths",
+    ("courses", "tags"): "scan_local_paths",
+    ("notifications", "deep_link"): "scan_local_paths",
+    ("notification_preferences", "channels"): "scan_local_paths",
+    ("notification_preferences", "rules"): "scan_local_paths",
+    ("notification_preferences", "quiet_hours"): "scan_local_paths",
+    ("documents", "tags"): "scan_local_paths",
+    ("flashcard_decks", "tags"): "scan_local_paths",
+    ("quiz_questions", "options"): "scan_local_paths",
+    ("quiz_attempts", "answers"): "scan_local_paths",
+    ("quiz_drafts", "answers"): "scan_local_paths",
+    ("ai_messages", "citations"): "scan_local_paths",
+    ("ai_cache", "citations"): "scan_local_paths",
+    ("forum_questions", "tags"): "scan_local_paths",
+    ("user_gamification", "daily_xp"): "scan_local_paths",
+    ("concept_mastery", "weak_signals"): "scan_local_paths",
+    ("placement_attempts", "answers"): "scan_local_paths",
+    ("placement_results", "topic_scores"): "scan_local_paths",
+    ("placement_results", "weak_topics"): "scan_local_paths",
+    ("placement_results", "strong_topics"): "scan_local_paths",
+    ("placement_results", "weaknesses"): "scan_local_paths",
+    ("roadmap_goals", "course_ids"): "scan_local_paths",
+    ("roadmap_goals", "concept_ids"): "scan_local_paths",
+    ("roadmap_goals", "skills"): "scan_local_paths",
+    ("roadmap_paths", "skills"): "scan_local_paths",
+    ("career_tracks", "core_skills"): "scan_local_paths",
+    ("career_tracks", "typical_roles"): "scan_local_paths",
+    ("career_tracks", "required_concept_ids"): "scan_local_paths",
+    ("career_survey_questions", "options"): "scan_local_paths",
+    ("career_surveys", "answers"): "scan_local_paths",
+    ("career_matches", "reasons"): "scan_local_paths",
+    ("career_matches", "missing_skills"): "scan_local_paths",
+    ("learning_events", "concept_ids"): "scan_local_paths",
+    ("learning_events", "payload"): "scan_local_paths",
+    ("personal_notes", "tags"): "scan_local_paths",
+    ("calendar_events", "reminder_minutes"): "scan_local_paths",
+    ("study_groups", "tags"): "scan_local_paths",
+    ("contributions", "tags"): "scan_local_paths",
+    ("code_problems", "supported_languages"): "scan_local_paths",
+    ("code_problems", "starter_code"): "scan_local_paths",
+    ("code_problems", "hints"): "scan_local_paths",
+    ("code_problems", "tags"): "scan_local_paths",
+    ("code_problems", "topic_tags"): "scan_local_paths",
+    ("code_problems", "languages_allowed"): "scan_local_paths",
+    ("code_problems", "params"): "scan_local_paths",
+    ("code_problems", "signature_by_lang"): "scan_local_paths",
+    ("code_test_cases", "args_json"): "scan_local_paths",
+    ("code_test_cases", "expected_json"): "scan_local_paths",
+    ("code_submissions", "results"): "scan_local_paths",
+    ("code_submissions", "test_results"): "scan_local_paths",
+    ("essay_assignments", "rubric"): "scan_local_paths",
+    ("essay_assignments", "required_keywords"): "scan_local_paths",
+    ("essay_assignments", "required_sections"): "scan_local_paths",
+    ("essay_assignments", "materials"): "scan_local_paths",
+    ("essay_submissions", "rubric_scores"): "scan_local_paths",
+    ("essay_grade_revisions", "rubric_scores"): "scan_local_paths",
+    ("essay_ai_feedback", "strengths"): "scan_local_paths",
+    ("essay_ai_feedback", "improvements"): "scan_local_paths",
+    ("essay_ai_feedback", "rubric_scores"): "scan_local_paths",
+    ("essay_ai_feedback", "suggestions"): "scan_local_paths",
+    ("curriculum_tracks", "roles"): "scan_local_paths",
+    ("curriculum_tracks", "learning_outcomes"): "scan_local_paths",
+    ("curriculum_tracks", "final_project"): "scan_local_paths",
+    ("curriculum_module_weeks", "objectives"): "scan_local_paths",
+    ("curriculum_week_items", "payload"): "scan_local_paths",
+    ("curriculum_user_enrollments", "skipped_module_ids"): "scan_local_paths",
+    ("curriculum_user_enrollments", "condensed_module_ids"): "scan_local_paths",
+    ("curriculum_user_item_progress", "payload"): "scan_local_paths",
+    ("curriculum_week_resources", "matched_keywords"): "scan_local_paths",
+    ("resource_sets", "weeks_covered"): "scan_local_paths",
+    ("link_units_verified", "toc_json"): "scan_local_paths",
+    ("curriculum_items", "custom_metadata"): "scan_local_paths",
+    ("curriculum_versions", "snapshot_data"): "scan_local_paths",
+    ("field_versions", "snapshot_json"): "scan_local_paths",
+    ("onboarding_settings", "rules_json"): "scan_local_paths",
+    ("programs", "applies_to_cohorts"): "scan_local_paths",
+    ("program_versions", "snapshot_json"): "scan_local_paths",
+}
 _JSON_LOCAL_STORAGE_KEYS = frozenset({"storage_path", "file_path", "attachment_path"})
+_JSON_LOCAL_ROUTE_KEYS = frozenset({"deep_link"})
 _JSON_SYMBOLIC_REFERENCE_KEYS = frozenset({"icon"})
 _MAJOR_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)")
 
 
 def _is_candidate_storage_reference_name(name: str) -> bool:
     normalized_name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
-    if normalized_name.endswith("_id"):
-        return False
     tokens = set(normalized_name.split("_"))
-    if tokens & _STORAGE_REFERENCE_TOKENS:
-        return True
-    compact_name = re.sub(r"[^a-z0-9]", "", normalized_name)
-    prefix_tokens = _STORAGE_REFERENCE_TOKENS - {"cover"}
-    suffix_tokens = _STORAGE_REFERENCE_TOKENS - {"file"}
-    return any(compact_name.startswith(token) for token in prefix_tokens) or any(
-        compact_name.endswith(token) for token in suffix_tokens
+    return bool(
+        tokens & {"attachment", "file", "image", "media", "path", "upload", "uploaded"}
+        or normalized_name == "filename"
     )
 
 
@@ -118,6 +187,9 @@ def _looks_like_local_storage_path(value: str) -> bool:
         return False
     path = unquote(parsed.path).replace("\\", "/")
     normalized = path.lstrip("/")
+    if normalized.lower().startswith("api/"):
+        return False
+    is_absolute_path = path.startswith("/")
     known_prefix = re.match(
         r"^(?:uploads|storage|documents|document_versions|essays|attachments|files|media|images|avatars)(?:/|$)",
         normalized,
@@ -125,8 +197,15 @@ def _looks_like_local_storage_path(value: str) -> bool:
     )
     filename = normalized.rsplit("/", 1)[-1]
     has_file_extension = re.search(r"\.[a-z0-9]{1,10}$", filename, re.IGNORECASE)
+    has_directory = "/" in normalized
     return bool(
-        path and (known_prefix or path.startswith(("/", "./", "../")) or has_file_extension)
+        path
+        and (
+            is_absolute_path
+            or known_prefix
+            or path.startswith(("./", "../"))
+            or (has_directory and has_file_extension)
+        )
     )
 
 
@@ -163,6 +242,8 @@ def _extract_json_storage_references(value: object, table_name: str) -> set[str]
     if isinstance(value, dict):
         for key, nested in value.items():
             if isinstance(key, str) and isinstance(nested, str):
+                if key in _JSON_LOCAL_ROUTE_KEYS:
+                    continue
                 field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table_name, key))
                 if key in _JSON_LOCAL_STORAGE_KEYS and field_kind is None:
                     references.add(_safe_storage_path(nested))
@@ -224,6 +305,8 @@ async def _collect_storage_references(connection: Any) -> list[str]:
             continue
         if field_kind in {"local_route", "external_reference"}:
             continue
+        if field_kind == "non_storage":
+            continue
         if field_kind != "local_storage":
             raise SnapshotExportError(
                 f"Invalid storage-reference classification for '{table}.{name}'."
@@ -253,10 +336,21 @@ async def _collect_storage_references(connection: Any) -> list[str]:
     for column in json_columns:
         schema = str(column["table_schema"]).replace('"', '""')
         table = str(column["table_name"])
+        name = str(column["column_name"])
+        classification = JSON_COLUMN_REFERENCE_REGISTRY.get((table, name))
+        if classification is None:
+            raise SnapshotExportError(
+                f"Unclassified JSON/JSONB column '{table}.{name}'; register it before exporting."
+            )
+        if classification == "non_storage":
+            continue
+        if classification != "scan_local_paths":
+            raise SnapshotExportError(f"Invalid JSON/JSONB classification for '{table}.{name}'.")
         quoted_table = table.replace('"', '""')
-        name = str(column["column_name"]).replace('"', '""')
+        quoted_name = name.replace('"', '""')
         rows = await connection.fetch(
-            f'SELECT "{name}" AS data FROM "{schema}"."{quoted_table}" WHERE "{name}" IS NOT NULL'
+            f'SELECT "{quoted_name}" AS data FROM "{schema}"."{quoted_table}" '
+            f'WHERE "{quoted_name}" IS NOT NULL'
         )
         for row in rows:
             data = row["data"]

@@ -1,16 +1,17 @@
-import ast
 import asyncio
+import re
 import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
 
 import pytest
+from sqlalchemy import JSON
+from sqlalchemy.dialects.postgresql import JSONB
 
+from app.models import metadata
 from app.services import snapshot_manifest
 from scripts import export_snapshot as exporter
-
-_MODEL_DIR = Path(__file__).resolve().parents[2] / "app" / "models"
 
 
 class FakeReferenceCatalog:
@@ -33,62 +34,52 @@ class FakeReferenceCatalog:
         return []
 
 
-def _is_reference_field(name: str) -> bool:
-    return exporter._is_candidate_storage_reference_name(name)
-
-
-def _current_model_reference_fields() -> set[tuple[str, str]]:
+def _model_asset_semantic_fields() -> set[tuple[str, str]]:
     fields: set[tuple[str, str]] = set()
-    for model_file in _MODEL_DIR.glob("*.py"):
-        tree = ast.parse(model_file.read_text(encoding="utf-8"))
-        for node in tree.body:
-            if not isinstance(node, ast.ClassDef):
-                continue
-            table_name = next(
-                (
-                    statement.value.value
-                    for statement in node.body
-                    if isinstance(statement, ast.Assign)
-                    and any(
-                        isinstance(target, ast.Name) and target.id == "__tablename__"
-                        for target in statement.targets
-                    )
-                    and isinstance(statement.value, ast.Constant)
-                    and isinstance(statement.value.value, str)
-                ),
-                None,
-            )
-            if table_name is None:
-                continue
-            for statement in node.body:
-                if (
-                    isinstance(statement, ast.AnnAssign)
-                    and isinstance(statement.target, ast.Name)
-                    and "str" in ast.unparse(statement.annotation)
-                    and _is_reference_field(statement.target.id)
-                ):
-                    fields.add((table_name, statement.target.id))
+    semantic_parts = {"file", "path", "upload", "uploaded", "attachment", "media", "image"}
+    for table in metadata.tables.values():
+        for column in table.columns:
+            name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", column.name).lower()
+            if set(name.split("_")) & semantic_parts or name == "filename":
+                fields.add((table.name, column.name))
     return fields
 
 
+def _model_json_fields() -> set[tuple[str, str]]:
+    return {
+        (table.name, column.name)
+        for table in metadata.tables.values()
+        for column in table.columns
+        if isinstance(column.type, (JSON, JSONB))
+    }
+
+
 def test_model_audit_classifies_every_current_asset_reference_field() -> None:
-    fields = _current_model_reference_fields()
+    fields = _model_asset_semantic_fields()
     registry = exporter.STORAGE_REFERENCE_FIELD_REGISTRY
-    valid_classifications = {"local_storage", "local_route", "external_reference"}
+    valid_classifications = {
+        "local_storage",
+        "local_route",
+        "external_reference",
+        "non_storage",
+    }
 
     assert fields
     assert fields <= set(registry)
-    assert set(registry) - fields == {("essay_attachments", "storage_path")}
     assert {registry[field] for field in fields} <= valid_classifications
-    assert registry[("essay_attachments", "storage_path")] == "local_storage"
     assert registry[("documents", "storage_path")] == "local_storage"
     assert registry[("document_versions", "storage_path")] == "local_storage"
     assert registry[("essay_attachments", "file_url")] == "local_storage"
     assert registry[("documents", "file_url")] == "local_route"
     assert registry[("contributions", "file_url")] == "external_reference"
-    assert registry[("users", "avatar_url")] == "external_reference"
-    assert registry[("study_groups", "avatar_url")] == "external_reference"
-    assert registry[("courses", "icon")] == "external_reference"
+    assert registry[("documents", "file_size")] == "non_storage"
+    assert registry[("documents", "uploaded_by")] == "non_storage"
+    assert registry[("roadmap_items", "path_id")] == "non_storage"
+
+
+def test_every_model_json_column_has_an_explicit_classification() -> None:
+    assert set(exporter.JSON_COLUMN_REFERENCE_REGISTRY) == _model_json_fields()
+    assert set(exporter.JSON_COLUMN_REFERENCE_REGISTRY.values()) == {"scan_local_paths"}
 
 
 def test_unknown_candidate_database_column_is_rejected() -> None:
@@ -123,6 +114,27 @@ def test_unknown_filename_database_column_is_rejected() -> None:
         asyncio.run(exporter._collect_storage_references(connection))
 
 
+def test_non_reference_column_names_are_not_inferred_as_storage() -> None:
+    connection = FakeReferenceCatalog(
+        text_columns=[
+            {
+                "table_schema": "public",
+                "table_name": "submissions",
+                "column_name": "filed_by",
+                "data_type": "text",
+            },
+            {
+                "table_schema": "public",
+                "table_name": "submissions",
+                "column_name": "asset_category",
+                "data_type": "text",
+            },
+        ]
+    )
+
+    assert asyncio.run(exporter._collect_storage_references(connection)) == []
+
+
 @pytest.mark.parametrize(
     "name",
     ["filename", "attachmentURL", "uploadObjectKey", "imageFile"],
@@ -131,7 +143,7 @@ def test_compound_storage_reference_names_are_candidates(name: str) -> None:
     assert exporter._is_candidate_storage_reference_name(name)
 
 
-@pytest.mark.parametrize("name", ["coverage", "profile"])
+@pytest.mark.parametrize("name", ["filed_by", "asset_category", "coverage", "profile"])
 def test_unrelated_names_are_not_storage_reference_candidates(name: str) -> None:
     assert not exporter._is_candidate_storage_reference_name(name)
 
@@ -182,15 +194,33 @@ def test_unknown_database_column_aborts_before_dump_or_upload(
     assert uploads == []
 
 
+def test_new_unregistered_json_column_fails_closed_before_value_reads() -> None:
+    connection = FakeReferenceCatalog(
+        text_columns=[],
+        json_columns=[
+            {
+                "table_schema": "public",
+                "table_name": "future_records",
+                "column_name": "payload",
+            }
+        ],
+    )
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="Unclassified JSON"):
+        asyncio.run(exporter._collect_storage_references(connection))
+    assert connection.value_queries == []
+
+
 @pytest.mark.parametrize(
     "payload",
     [
         {"archive_image": "uploads/private/submission.pdf"},
         {"metadata": "documents/submission.pdf"},
         {"filename": "submission.pdf"},
+        {"payload": {"novel_key": "storage/private/object.blob"}},
     ],
 )
-def test_unknown_json_key_with_local_path_is_rejected(payload: dict[str, str]) -> None:
+def test_unknown_json_key_with_local_path_is_rejected(payload: dict[str, Any]) -> None:
     with pytest.raises(snapshot_manifest.SnapshotExportError, match=r"JSON.*register"):
         exporter._extract_json_storage_references(
             payload,
@@ -198,10 +228,10 @@ def test_unknown_json_key_with_local_path_is_rejected(payload: dict[str, str]) -
         )
 
 
-def test_unknown_compound_json_key_rejects_short_relative_filename() -> None:
+def test_unknown_json_filename_key_rejects_short_relative_filename() -> None:
     with pytest.raises(snapshot_manifest.SnapshotExportError, match=r"JSON.*register"):
         exporter._extract_json_storage_references(
-            {"assetname": "a"},
+            {"filename": "a"},
             table_name="submissions",
         )
 
@@ -209,7 +239,7 @@ def test_unknown_compound_json_key_rejects_short_relative_filename() -> None:
 def test_external_url_under_candidate_json_key_remains_a_reference() -> None:
     assert (
         exporter._extract_json_storage_references(
-            {"assetname": "https://cdn.example.test/a"},
+            {"filename": "https://cdn.example.test/a"},
             table_name="submissions",
         )
         == set()
@@ -222,6 +252,38 @@ def test_unknown_json_array_value_with_local_path_is_rejected() -> None:
             ["storage/private/submission.pdf"],
             table_name="submissions",
         )
+
+
+def test_json_api_routes_are_preserved() -> None:
+    assert (
+        exporter._extract_json_storage_references(
+            {"deep_link": "/api/v1/documents/export.pdf"},
+            table_name="notifications",
+        )
+        == set()
+    )
+
+
+def test_json_prose_and_document_api_route_are_preserved() -> None:
+    assert (
+        exporter._extract_json_storage_references(
+            {"summary": "Please review report.pdf", "deep_link": "/documents/123"},
+            table_name="notifications",
+        )
+        == set()
+    )
+    connection = FakeReferenceCatalog(
+        text_columns=[
+            {
+                "table_schema": "public",
+                "table_name": "documents",
+                "column_name": "file_url",
+                "data_type": "character varying",
+            }
+        ]
+    )
+    assert asyncio.run(exporter._collect_storage_references(connection)) == []
+    assert connection.value_queries == []
 
 
 def test_json_symbolic_icon_identifier_is_not_a_file_reference() -> None:
