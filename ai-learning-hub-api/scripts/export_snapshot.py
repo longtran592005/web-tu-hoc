@@ -96,7 +96,15 @@ def _is_candidate_storage_reference_name(name: str) -> bool:
     normalized_name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
     if normalized_name.endswith("_id"):
         return False
-    return bool(set(normalized_name.split("_")) & _STORAGE_REFERENCE_TOKENS)
+    tokens = set(normalized_name.split("_"))
+    if tokens & _STORAGE_REFERENCE_TOKENS:
+        return True
+    compact_name = re.sub(r"[^a-z0-9]", "", normalized_name)
+    prefix_tokens = _STORAGE_REFERENCE_TOKENS - {"cover"}
+    suffix_tokens = _STORAGE_REFERENCE_TOKENS - {"file"}
+    return any(compact_name.startswith(token) for token in prefix_tokens) or any(
+        compact_name.endswith(token) for token in suffix_tokens
+    )
 
 
 def _looks_like_local_storage_path(value: str) -> bool:

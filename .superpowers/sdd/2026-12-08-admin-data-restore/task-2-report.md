@@ -66,3 +66,20 @@ Implemented and committed Task 2 only. Commit: `1d60be3` (`feat: export verified
 - `python -m mypy app/services/snapshot_manifest.py scripts/export_snapshot.py tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
 - `python -m compileall -q scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` and `git diff --check` — passed.
 - Round 2 used mocks/static model parsing only; no database or network/object store was accessed.
+
+## Fix round 3
+
+### Changes made
+
+- Candidate reference names now match explicit tokens plus compound-prefix/suffix forms, catching `filename`, `attachmentURL`, `uploadObjectKey`, `imageFile`, and lowercase `assetname`. This is intentionally bounded to token boundaries/compound edges rather than arbitrary inner substrings; regression checks keep unrelated names such as `coverage` and `profile` from being misclassified.
+- Unregistered candidate text columns are rejected from catalog metadata alone, without checking whether they contain rows or values. The abort-before-dump/upload regression now uses the previously missed `filename` column.
+- Unknown candidate JSON keys fail closed for any non-empty non-external value, including short relative strings that do not match `_looks_like_local_storage_path`. Explicit external URLs under candidate keys remain database references and are not fetched. The model audit now uses the production candidate-name detector.
+
+### TDD and verification
+
+- RED command: `python -m pytest tests/unit/test_snapshot_storage_reference_audit.py -q --tb=short -k "filename_database_column or compound_storage_reference_names or compound_json_key or external_url_under_candidate"` — failed as expected: `filename` was not rejected/classified, and `assetname: "a"` was accepted as an unregistered JSON reference.
+- GREEN focused audit: `python -m pytest tests/unit/test_snapshot_storage_reference_audit.py -q --tb=short` — **18 passed**.
+- Final focused command: `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py -v -ra --disable-warnings` — **49 passed, 1 skipped**. The guarded PostgreSQL round-trip is skipped because disposable DBs were not configured.
+- The regressions include `test_unknown_filename_database_column_is_rejected`, `test_unknown_database_column_aborts_before_dump_or_upload`, `test_compound_storage_reference_names_are_candidates`, `test_unknown_compound_json_key_rejects_short_relative_filename`, `test_external_url_under_candidate_json_key_remains_a_reference`, and `test_unrelated_names_are_not_storage_reference_candidates`.
+- Ruff check and format check passed; mypy reported no issues in 5 source files; compileall passed. The focused pytest suite emitted the same 3 existing pytest/anyio config/deprecation warnings.
+- Self-review confirmed unknown text columns are rejected before metadata can reach `pg_dump`; candidate JSON external URLs remain values only and no fetch path exists. No database or S3/Neon service was contacted.
