@@ -46,3 +46,23 @@ Implemented and committed Task 2 only. Commit: `1d60be3` (`feat: export verified
 - Disposable round-trip command: `python3 -m pytest tests/unit/test_export_snapshot.py::test_pg16_snapshot_round_trip_preserves_ids_sequences_and_foreign_keys -q -s` — **1 passed**. It ran in a new, removed `pgvector/pgvector:pg16` container with fresh `snapshot_source_test` and `snapshot_target_test` databases, populated only with synthetic Alembic, parent/item, sequence, and FK data. The test verified inventory, selected IDs, foreign keys, sequence state, and revision equality.
 - `python -m ruff check ...` — passed; `python -m ruff format --check ...` — passed; `python -m mypy ...` — passed; `python -m compileall -q app/services/snapshot_manifest.py scripts/export_snapshot.py` — passed; `git diff --check` — passed.
 - The isolated container run emitted existing pytest warnings for unrecognized `asyncio_mode` and `asyncio_default_fixture_loop_scope`, plus a transient pip-root warning. No existing database container was used or changed. No production/Neon database, staging bucket, real snapshot upload, or Vercel request was used.
+
+## Fix round 2
+
+### Changes made
+
+- Expanded `STORAGE_REFERENCE_FIELD_REGISTRY` to classify every current asset-like mapped string field found by the model audit as `local_storage`, `local_route`, or `external_reference`. This includes the planned `essay_attachments.storage_path`, essay legacy upload URL, document API route, external contribution/avatar URLs, curriculum/resource URLs, course cover URL, group meeting URL, and symbolic icon identifiers.
+- Added a fail-closed live catalog scan of text/varchar columns. Any path/file/attachment/upload/image/media-like column absent from the registry aborts metadata collection with a registration error, before `pg_dump`; explicitly external and route fields are not read as local assets.
+- JSON/JSONB values are scanned recursively through objects and arrays. Known local path keys are included; unknown candidate keys or path-like leaf values (including local upload prefixes, file URIs, and file names) fail with a clear registration error. External URLs are retained as DB values and are never fetched.
+- Added `tests/unit/test_snapshot_storage_reference_audit.py`. Its AST audit enumerates current string-valued model fields with asset-reference semantics and verifies registry classifications plus the Task 3 field. Mock catalog tests cover an unregistered DB column, abort-before-dump/upload, unknown JSON keys and array values, and external avatar/contribution references without asset fetches.
+
+### TDD and verification
+
+- RED: `python -m pytest tests/unit/test_snapshot_storage_reference_audit.py -q --tb=short` initially failed because current URL/cover fields were unclassified, unknown DB/JSON references were accepted, and external fields were queried as local assets. A later focused case also failed for a JSON array containing a local path. These failures drove the registry expansion and recursive fail-closed checks.
+- GREEN: `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py -v -ra --disable-warnings` — **40 passed, 1 skipped** (the guarded PG16 round-trip was not configured in this round). Three pre-existing pytest/anyio config/deprecation warnings remain.
+- Specific coverage: `test_model_audit_classifies_every_current_asset_reference_field`, `test_unknown_candidate_database_column_is_rejected`, `test_unknown_database_column_aborts_before_dump_or_upload`, parameterized `test_unknown_json_key_with_local_path_is_rejected`, `test_unknown_json_array_value_with_local_path_is_rejected`, and `test_external_avatar_and_contribution_urls_are_not_asset_fetches`.
+- `python -m ruff check app/services/snapshot_manifest.py scripts/export_snapshot.py tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m ruff format --check app/services/snapshot_manifest.py scripts/export_snapshot.py tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m mypy app/services/snapshot_manifest.py scripts/export_snapshot.py tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m compileall -q scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` and `git diff --check` — passed.
+- Round 2 used mocks/static model parsing only; no database or network/object store was accessed.

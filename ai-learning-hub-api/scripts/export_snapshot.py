@@ -40,78 +40,192 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _S3_SINGLE_PUT_LIMIT = 5_000_000_000
 _S3_MULTIPART_LIMIT = 5_000_000_000_000
 _S3_PART_SIZE = 64 * 1024**2
-_STORAGE_REFERENCE_COLUMNS = ("storage_path", "file_path", "attachment_path")
-_JSON_STORAGE_REFERENCE_KEYS = frozenset(
-    {"storage_path", "file_path", "attachment_path", "file_url"}
+_STORAGE_REFERENCE_TOKENS = frozenset(
+    {
+        "attachment",
+        "asset",
+        "avatar",
+        "banner",
+        "cover",
+        "file",
+        "image",
+        "icon",
+        "logo",
+        "media",
+        "path",
+        "photo",
+        "picture",
+        "poster",
+        "thumbnail",
+        "upload",
+        "url",
+        "uri",
+    }
 )
-# Add owned table/column pairs here when the application persists local asset references.
+# Classify every asset-like text column in the models here. Future owned fields must be added.
 STORAGE_REFERENCE_FIELD_REGISTRY = {
-    ("documents", "storage_path"): "path",
-    ("document_versions", "storage_path"): "path",
-    ("essay_attachments", "storage_path"): "path",
-    ("essay_attachments", "file_url"): "essay_upload_url",
-    ("documents", "file_url"): "api_route",
-    ("contributions", "file_url"): "external_url",
-    ("users", "avatar_url"): "external_url",
-    ("study_groups", "avatar_url"): "external_url",
+    ("documents", "storage_path"): "local_storage",
+    ("document_versions", "storage_path"): "local_storage",
+    ("essay_attachments", "storage_path"): "local_storage",
+    ("essay_attachments", "file_url"): "local_storage",
+    ("documents", "file_url"): "local_route",
+    ("contributions", "file_url"): "external_reference",
+    ("users", "avatar_url"): "external_reference",
+    ("study_groups", "avatar_url"): "external_reference",
+    ("courses", "cover_url"): "external_reference",
+    ("documents", "external_url"): "external_reference",
+    ("contributions", "external_url"): "external_reference",
+    ("curriculum_content_sources", "url"): "external_reference",
+    ("curriculum_module_resources", "url"): "external_reference",
+    ("resource_sets", "url"): "external_reference",
+    ("link_units_verified", "url"): "external_reference",
+    ("roadmap_items", "target_url"): "external_reference",
+    ("study_groups", "meeting_url"): "external_reference",
+    ("curriculum_tracks", "icon"): "external_reference",
+    ("courses", "icon"): "external_reference",
+    ("career_tracks", "icon"): "external_reference",
 }
+_LOCAL_STORAGE_URL_PREFIXES = {("essay_attachments", "file_url"): ("/uploads/essays/", "essays")}
+# Register audited generic JSON path keys here; unknown local-path values fail closed.
+_JSON_LOCAL_STORAGE_KEYS = frozenset({"storage_path", "file_path", "attachment_path"})
+_JSON_SYMBOLIC_REFERENCE_KEYS = frozenset({"icon"})
 _MAJOR_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)")
+
+
+def _is_candidate_storage_reference_name(name: str) -> bool:
+    normalized_name = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower()
+    if normalized_name.endswith("_id"):
+        return False
+    return bool(set(normalized_name.split("_")) & _STORAGE_REFERENCE_TOKENS)
+
+
+def _looks_like_local_storage_path(value: str) -> bool:
+    value = value.strip()
+    if re.match(r"^[A-Za-z]:[\\/]", value) or value.startswith("\\\\"):
+        return True
+    parsed = urlsplit(value)
+    if parsed.scheme.lower() == "file":
+        return True
+    if parsed.scheme or parsed.netloc:
+        return False
+    path = unquote(parsed.path).replace("\\", "/")
+    normalized = path.lstrip("/")
+    known_prefix = re.match(
+        r"^(?:uploads|storage|documents|document_versions|essays|attachments|files|media|images|avatars)(?:/|$)",
+        normalized,
+        flags=re.IGNORECASE,
+    )
+    filename = normalized.rsplit("/", 1)[-1]
+    has_file_extension = re.search(r"\.[a-z0-9]{1,10}$", filename, re.IGNORECASE)
+    return bool(
+        path and (known_prefix or path.startswith(("/", "./", "../")) or has_file_extension)
+    )
 
 
 def _resolve_legacy_file_reference(table_name: str, column_name: str, value: str) -> str | None:
     field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table_name, column_name))
-    if field_kind is None and column_name in _STORAGE_REFERENCE_COLUMNS:
-        field_kind = "path"
-    if not value or field_kind in {"api_route", "external_url", None}:
+    if not value or field_kind in {"local_route", "external_reference", None}:
         return None
-    if field_kind == "path":
-        return _safe_storage_path(value)
-    if field_kind == "essay_upload_url":
+    if field_kind == "local_storage":
+        local_url = _LOCAL_STORAGE_URL_PREFIXES.get((table_name, column_name))
+        if local_url is None:
+            return _safe_storage_path(value)
+        prefix, storage_prefix = local_url
         parsed = urlsplit(value)
-        if parsed.scheme or parsed.netloc or not parsed.path.startswith("/uploads/essays/"):
+        if parsed.scheme or parsed.netloc:
             return None
-        filename = unquote(parsed.path.removeprefix("/uploads/essays/"))
-        return _safe_storage_path(f"essays/{filename}")
+        if not parsed.path.startswith(prefix):
+            if _looks_like_local_storage_path(value):
+                raise SnapshotExportError(
+                    "Unregistered local storage URL prefix; register this field mapping."
+                )
+            return None
+        filename = unquote(parsed.path.removeprefix(prefix))
+        return _safe_storage_path(f"{storage_prefix}/{filename}")
     return None
+
+
+def _is_external_url(value: str) -> bool:
+    parsed = urlsplit(value.strip())
+    return bool(parsed.netloc) and parsed.scheme.lower() in {"", "http", "https", "s3", "gs"}
 
 
 def _extract_json_storage_references(value: object, table_name: str) -> set[str]:
     references: set[str] = set()
     if isinstance(value, dict):
         for key, nested in value.items():
-            if key in _JSON_STORAGE_REFERENCE_KEYS and isinstance(nested, str):
-                reference = _resolve_legacy_file_reference(table_name, key, nested)
-                if reference is not None:
-                    references.add(reference)
+            if isinstance(key, str) and isinstance(nested, str):
+                field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table_name, key))
+                if key in _JSON_LOCAL_STORAGE_KEYS and field_kind is None:
+                    references.add(_safe_storage_path(nested))
+                elif field_kind == "local_storage":
+                    reference = _resolve_legacy_file_reference(table_name, key, nested)
+                    if reference is not None:
+                        references.add(reference)
+                elif field_kind not in {"local_route", "external_reference"}:
+                    looks_local = _looks_like_local_storage_path(nested)
+                    is_candidate_key = _is_candidate_storage_reference_name(key)
+                    is_symbolic_identifier = (
+                        key in _JSON_SYMBOLIC_REFERENCE_KEYS and not looks_local
+                    )
+                    if looks_local or (
+                        is_candidate_key
+                        and not _is_external_url(nested)
+                        and not is_symbolic_identifier
+                    ):
+                        raise SnapshotExportError(
+                            f"Unregistered JSON storage reference key '{key}' in "
+                            f"'{table_name}'; register it before exporting."
+                        )
+                continue
             references.update(_extract_json_storage_references(nested, table_name))
     elif isinstance(value, list):
         for nested in value:
             references.update(_extract_json_storage_references(nested, table_name))
+    elif isinstance(value, str) and _looks_like_local_storage_path(value):
+        raise SnapshotExportError(
+            f"Unregistered JSON storage reference value in '{table_name}'; "
+            "register its key before exporting."
+        )
     return references
 
 
 async def _collect_storage_references(connection: Any) -> list[str]:
-    column_names = sorted(
-        set(_STORAGE_REFERENCE_COLUMNS) | {column for _, column in STORAGE_REFERENCE_FIELD_REGISTRY}
-    )
-    column_rows = await connection.fetch(
+    text_columns = await connection.fetch(
         """
-        SELECT table_schema, table_name, column_name
+        SELECT table_schema, table_name, column_name, data_type
         FROM information_schema.columns
-        WHERE column_name = ANY($1::text[])
+        WHERE data_type IN ('text', 'character varying', 'character')
           AND table_schema NOT IN ('pg_catalog', 'information_schema')
           AND table_schema NOT LIKE 'pg_%'
         ORDER BY table_schema, table_name, column_name
-        """,
-        column_names,
+        """
     )
     references: set[str] = set()
-    for column in column_rows:
+    for column in text_columns:
+        table = str(column["table_name"])
+        name = str(column["column_name"])
+        field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table, name))
+        if field_kind is None:
+            if _is_candidate_storage_reference_name(name):
+                schema = str(column["table_schema"])
+                raise SnapshotExportError(
+                    f"Unclassified storage-reference column '{schema}.{table}.{name}'; "
+                    "register it before exporting."
+                )
+            continue
+        if field_kind in {"local_route", "external_reference"}:
+            continue
+        if field_kind != "local_storage":
+            raise SnapshotExportError(
+                f"Invalid storage-reference classification for '{table}.{name}'."
+            )
         schema = str(column["table_schema"]).replace('"', '""')
-        table = str(column["table_name"]).replace('"', '""')
-        name = str(column["column_name"]).replace('"', '""')
+        quoted_table = table.replace('"', '""')
+        quoted_name = name.replace('"', '""')
         rows = await connection.fetch(
-            f'SELECT "{name}" AS path FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
+            f'SELECT "{quoted_name}" AS path FROM "{schema}"."{quoted_table}" '
+            f'WHERE "{quoted_name}" IS NOT NULL'
         )
         for row in rows:
             reference = _resolve_legacy_file_reference(table, name, str(row["path"]))
@@ -130,10 +244,11 @@ async def _collect_storage_references(connection: Any) -> list[str]:
     )
     for column in json_columns:
         schema = str(column["table_schema"]).replace('"', '""')
-        table = str(column["table_name"]).replace('"', '""')
+        table = str(column["table_name"])
+        quoted_table = table.replace('"', '""')
         name = str(column["column_name"]).replace('"', '""')
         rows = await connection.fetch(
-            f'SELECT "{name}" AS data FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
+            f'SELECT "{name}" AS data FROM "{schema}"."{quoted_table}" WHERE "{name}" IS NOT NULL'
         )
         for row in rows:
             data = row["data"]

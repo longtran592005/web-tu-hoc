@@ -548,15 +548,19 @@ def test_pg18_7_and_pgvector_0_8_7_are_compatible_with_pg16_source() -> None:
 def test_reference_registry_distinguishes_local_bytes_from_urls_and_routes() -> None:
     assert (
         exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("essay_attachments", "file_url")]
-        == "essay_upload_url"
+        == "local_storage"
     )
-    assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("documents", "file_url")] == "api_route"
+    assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("documents", "file_url")] == "local_route"
     assert (
-        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("contributions", "file_url")] == "external_url"
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("contributions", "file_url")]
+        == "external_reference"
     )
-    assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("users", "avatar_url")] == "external_url"
     assert (
-        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("study_groups", "avatar_url")] == "external_url"
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("users", "avatar_url")] == "external_reference"
+    )
+    assert (
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("study_groups", "avatar_url")]
+        == "external_reference"
     )
 
 
