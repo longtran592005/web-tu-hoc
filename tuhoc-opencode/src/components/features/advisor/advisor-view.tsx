@@ -9,7 +9,6 @@ import { coursesService, aiService } from '@/services';
 import { cn } from '@/lib/utils';
 import { useOpenCitation } from '@/hooks/use-open-citation';
 import { useAdvisorStore } from '@/stores/advisor.store';
-import { PageHeader } from '@/components/common/page-header';
 import { Button } from '@/components/ui/button';
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/components/ui/drawer';
 import type { AdvisorContext, AiChatMode, AiCitation, AiScopeConfig, ID } from '@/types';
@@ -176,46 +175,39 @@ export function AdvisorView() {
 
   return (
     <div
-      className="flex h-[calc(100dvh-5.5rem)] min-h-[540px] flex-col gap-3 overflow-hidden"
+      className="flex h-[calc(100dvh-5.25rem)] min-h-[540px] flex-col gap-3 overflow-hidden"
       data-testid="advisor-view"
     >
-      <PageHeader
-        title={t('title')}
-        description={t('subtitle')}
-        eyebrow={t('eyebrow', { course: activeConversation?.courseName ?? t('eyebrowGeneral') })}
-        actions={
-          <div className="flex items-center gap-2 xl:hidden">
-            <Drawer>
-              <DrawerTrigger asChild>
-                <Button size="sm" variant="outline" className="gap-1.5">
-                  <MessagesSquare className="size-4" aria-hidden="true" />
-                  {t('history.title')}
-                </Button>
-              </DrawerTrigger>
-              <DrawerContent className="max-h-[85vh]">
-                <DrawerHeader>
-                  <DrawerTitle className="text-base">{t('history.title')}</DrawerTitle>
-                </DrawerHeader>
-                <div className="min-h-0 flex-1 overflow-hidden px-4 pb-4">{conversationList}</div>
-              </DrawerContent>
-            </Drawer>
-            <Drawer>
-              <DrawerTrigger asChild>
-                <Button size="sm" variant="outline" className="gap-1.5">
-                  <Quote className="size-4" aria-hidden="true" />
-                  {t('sources.title')}
-                </Button>
-              </DrawerTrigger>
-              <DrawerContent className="max-h-[85vh]">
-                <DrawerHeader>
-                  <DrawerTitle className="text-base">{t('sources.title')}</DrawerTitle>
-                </DrawerHeader>
-                <div className="min-h-0 flex-1 overflow-hidden px-4 pb-4">{sourcePanel}</div>
-              </DrawerContent>
-            </Drawer>
-          </div>
-        }
-      />
+      <div className="flex items-center justify-end gap-2 xl:hidden">
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button size="sm" variant="outline" className="gap-1.5">
+              <MessagesSquare className="size-4" aria-hidden="true" />
+              {t('history.title')}
+            </Button>
+          </DrawerTrigger>
+          <DrawerContent className="max-h-[85vh]">
+            <DrawerHeader>
+              <DrawerTitle className="text-base">{t('history.title')}</DrawerTitle>
+            </DrawerHeader>
+            <div className="min-h-0 flex-1 overflow-hidden px-4 pb-4">{conversationList}</div>
+          </DrawerContent>
+        </Drawer>
+        <Drawer>
+          <DrawerTrigger asChild>
+            <Button size="sm" variant="outline" className="gap-1.5">
+              <Quote className="size-4" aria-hidden="true" />
+              {t('sources.title')}
+            </Button>
+          </DrawerTrigger>
+          <DrawerContent className="max-h-[85vh]">
+            <DrawerHeader>
+              <DrawerTitle className="text-base">{t('sources.title')}</DrawerTitle>
+            </DrawerHeader>
+            <div className="min-h-0 flex-1 overflow-hidden px-4 pb-4">{sourcePanel}</div>
+          </DrawerContent>
+        </Drawer>
+      </div>
 
       <div className="grid min-h-0 flex-1 gap-4 overflow-hidden lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_19rem]">
         <aside className="hidden min-h-0 overflow-hidden rounded-2xl border border-border bg-card/80 p-3 lg:flex lg:flex-col">

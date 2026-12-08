@@ -6,12 +6,10 @@ import {
   GraduationCap,
   Palette,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { PageHeader } from '@/components/common/page-header';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AiSettings } from './ai-settings';
 import { AppearanceSettings } from './appearance-settings';
 import { DataSettings } from './data-settings';
 import { NotificationSettings } from './notification-settings';
@@ -21,7 +19,6 @@ import { StudySettings } from './study-settings';
 const TABS = [
   { value: 'appearance', namespace: 'appearance', icon: Palette, Component: AppearanceSettings },
   { value: 'study', namespace: 'study', icon: GraduationCap, Component: StudySettings },
-  { value: 'ai', namespace: 'ai', icon: Sparkles, Component: AiSettings },
   { value: 'notifications', namespace: 'notifications', icon: BellRing, Component: NotificationSettings },
   { value: 'security', namespace: 'security', icon: ShieldCheck, Component: SecuritySettings },
   { value: 'data', namespace: 'data', icon: DatabaseBackup, Component: DataSettings },
