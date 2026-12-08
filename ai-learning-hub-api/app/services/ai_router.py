@@ -674,7 +674,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
             origin="strong-model" if use_strong else "document-small-model",
             route="socratic",
             billed=True,
-            model=selected_model,
+            model="socratic-template",
             confidence=r_score,
             answer=answer_text,
             citations=citations,

@@ -194,9 +194,8 @@ async def answer_question(
 
     context_text = "\n".join(snippets)
 
-    # 1. Thử adapter LLM nếu có biến môi trường
+    # 1. Thử adapter Google Gemini (mặc định gemini-2.5-flash) nếu đã cấu hình key
     gemini_key = (settings.gemini_api_key or os.getenv("GEMINI_API_KEY") or "").strip()
-    openai_key = os.getenv("OPENAI_API_KEY")
 
     if gemini_key:
         prompt = (
@@ -212,41 +211,7 @@ async def answer_question(
                 citations=citations,
             )
 
-    if openai_key:
-        try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                resp = await client.post(
-                    "https://api.openai.com/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {openai_key}"},
-                    json={
-                        "model": "gpt-4o-mini",
-                        "messages": [
-                            {
-                                "role": "system",
-                                "content": (
-                                    "Bạn là trợ lý học tập. Trả lời dựa trên ngữ cảnh được cấp."
-                                ),
-                            },
-                            {
-                                "role": "user",
-                                "content": f"Ngữ cảnh:\n{context_text}\n\nCâu hỏi: {question}",
-                            },
-                        ],
-                    },
-                )
-                if resp.status_code == 200:
-                    ans = resp.json()["choices"][0]["message"]["content"]
-                    if ans:
-                        return AnswerResult(
-                            content=ans.strip(),
-                            origin="strong-model",
-                            billed=True,
-                            citations=citations,
-                        )
-        except Exception:
-            logger.warning("OpenAI adapter failed, fallback to retrieval-only", exc_info=True)
-
-    # 2. Retrieval-only (mặc định)
+    # 2. Retrieval-only (mặc định khi chưa cấu hình GEMINI_API_KEY)
     primary_doc_title = chunks_with_doc[0][1]
     primary_content = " ".join(chunks_with_doc[0][0].content.split())
     if len(primary_content) > 300:
