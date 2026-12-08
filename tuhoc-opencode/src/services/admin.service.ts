@@ -44,6 +44,41 @@ export interface AdminDataHealth {
   tables: DataHealthTableRow[];
 }
 
+export interface RestoreSnapshot {
+  snapshotId: string;
+  sha256: string;
+  createdAt: string;
+  appCommit?: string | null;
+  alembicRevision: string;
+  postgresVersion?: string | null;
+  extensions?: Record<string, string>;
+  assetCount?: number;
+}
+
+export interface RestoreSnapshotsResponse {
+  enabled: boolean;
+  snapshots: RestoreSnapshot[];
+}
+
+export interface RestoreJob {
+  jobId: string;
+  status: string;
+  phase: string;
+  percent: number;
+  createdAt: string | null;
+  updatedAt: string | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  backupReference: string | null;
+  result: Record<string, unknown> | null;
+  error: string | null;
+}
+
+export interface StartRestoreResponse {
+  jobId: string;
+  status: string;
+}
+
 export interface AdminService {
   // Users
   listUsers(query?: { search?: string; role?: string; status?: string }): Promise<AdminUser[]>;
@@ -99,6 +134,9 @@ export interface AdminService {
   // Search — phạm vi do backend suy từ phiên đăng nhập, không nhận teacherId
   searchStudents(query: string): Promise<AdminUser[]>;
   getDataHealth(): Promise<AdminDataHealth>;
+  listRestoreSnapshots(): Promise<RestoreSnapshotsResponse>;
+  startRestore(snapshotId: string, confirmation: string): Promise<StartRestoreResponse>;
+  getRestoreJob(jobId: string): Promise<RestoreJob>;
 }
 
 export const httpAdminService: AdminService = {
@@ -149,6 +187,10 @@ export const httpAdminService: AdminService = {
   exportSystemLogsCsv: () => http.get<string>('/admin/logs/export.csv'),
   searchStudents: (query) => http.get<AdminUser[]>('/admin/search/students', { query: { query } }),
   getDataHealth: () => http.get<AdminDataHealth>('/admin/data-health'),
+  listRestoreSnapshots: () => http.get<RestoreSnapshotsResponse>('/admin/data-restore/snapshots'),
+  startRestore: (snapshotId, confirmation) =>
+    http.post<StartRestoreResponse>('/admin/data-restore/jobs', { snapshotId, confirmation }),
+  getRestoreJob: (jobId) => http.get<RestoreJob>(`/admin/data-restore/jobs/${jobId}`),
 };
 
 export const adminService: AdminService = env.useMock ? mockAdminService : httpAdminService;

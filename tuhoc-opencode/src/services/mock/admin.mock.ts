@@ -706,5 +706,28 @@ export const mockAdminService: AdminService = {
     groups: [],
     tables: [],
   }),
+
+  listRestoreSnapshots: async () => ({
+    enabled: false,
+    snapshots: [],
+  }),
+
+  startRestore: async () => {
+    throw new Error('Snapshot restore is disabled in mock mode.');
+  },
+
+  getRestoreJob: async (jobId) => ({
+    jobId,
+    status: 'failed',
+    phase: 'failed',
+    percent: 0,
+    createdAt: null,
+    updatedAt: null,
+    startedAt: null,
+    completedAt: null,
+    backupReference: null,
+    result: null,
+    error: 'Snapshot restore is disabled in mock mode.',
+  }),
 };
 

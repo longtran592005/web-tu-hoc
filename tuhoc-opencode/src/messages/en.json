@@ -3914,7 +3914,28 @@
       "colGroup": "Group",
       "colRows": "Rows",
       "colMin": "Minimum",
-      "colStatus": "Status"
+      "colStatus": "Status",
+      "restore": {
+        "title": "Restore Verified Snapshot to Cloud",
+        "description": "Restore all PostgreSQL tables and verified assets from private object storage into Neon.",
+        "warningTitle": "Destructive Cloud Overwrite Warning",
+        "warningBody": "This action replaces all cloud database rows, users, sessions, and owned assets with the selected snapshot. A full cloud backup is created before any write.",
+        "disabledNotice": "Snapshot restore is currently disabled by the server-side feature flag.",
+        "emptySnapshots": "No verified snapshots are available in private storage.",
+        "selectLabel": "Select verified snapshot",
+        "snapshotMeta": "Alembic: {revision} · PG: {pg} · Assets: {assets} · SHA256: {sha}",
+        "confirmLabel": "Type exact confirmation phrase: RESTORE LOCAL SNAPSHOT",
+        "confirmPlaceholder": "RESTORE LOCAL SNAPSHOT",
+        "submitButton": "Start Snapshot Restore",
+        "submittingButton": "Queueing restore...",
+        "activeJobNotice": "A restore job is already active; duplicate submissions are disabled.",
+        "jobStatusTitle": "Restore Job Progress",
+        "phaseLabel": "Phase:",
+        "backupLabel": "Cloud Backup:",
+        "errorLabel": "Failure details:",
+        "successTitle": "Restore Completed",
+        "reloginNotice": "Cloud users and sessions have been replaced. Please sign out and log in again using an account from the restored snapshot."
+      }
     },
     "dashboard": {
       "title": "Admin Overview",

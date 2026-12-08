@@ -1,21 +1,82 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle2, Database, RefreshCw } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { AlertTriangle, CheckCircle2, Database, RefreshCw, ShieldAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { PageHeader } from '@/components/common/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { adminService } from '@/services/admin.service';
+
+const RESTORE_CONFIRMATION_PHRASE = 'RESTORE LOCAL SNAPSHOT';
+const TERMINAL_JOB_STATUSES = new Set(['completed', 'succeeded', 'failed', 'rolled_back', 'cancelled']);
 
 export function DataHealthView() {
   const t = useTranslations('admin.dataHealth');
+  const [selectedSnapshotId, setSelectedSnapshotId] = useState<string>('');
+  const [confirmation, setConfirmation] = useState<string>('');
+  const [activeJobId, setActiveJobId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
   const { data, isLoading, isFetching, refetch, error } = useQuery({
     queryKey: ['admin', 'data-health'],
     queryFn: () => adminService.getDataHealth(),
   });
+
+  const snapshotsQuery = useQuery({
+    queryKey: ['admin', 'data-restore', 'snapshots'],
+    queryFn: () => adminService.listRestoreSnapshots(),
+  });
+
+  useEffect(() => {
+    const snapshots = snapshotsQuery.data?.snapshots ?? [];
+    if (!selectedSnapshotId && snapshots.length > 0) {
+      setSelectedSnapshotId(snapshots[0].snapshotId);
+    }
+  }, [snapshotsQuery.data, selectedSnapshotId]);
+
+  const jobQuery = useQuery({
+    queryKey: ['admin', 'data-restore', 'job', activeJobId],
+    queryFn: () => adminService.getRestoreJob(activeJobId as string),
+    enabled: Boolean(activeJobId),
+    refetchInterval: (query) => {
+      const status = query.state.data?.status;
+      if (!status || !TERMINAL_JOB_STATUSES.has(status)) {
+        return 2500;
+      }
+      return false;
+    },
+  });
+
+  const startRestoreMutation = useMutation({
+    mutationFn: () => adminService.startRestore(selectedSnapshotId, confirmation),
+    onSuccess: (res) => {
+      setSubmitError(null);
+      setConfirmation('');
+      setActiveJobId(res.jobId);
+    },
+    onError: (err) => {
+      setSubmitError((err as Error).message || 'Failed to queue restore job.');
+    },
+  });
+
+  const currentJob = jobQuery.data;
+  const isJobActive = Boolean(
+    activeJobId && (!currentJob || !TERMINAL_JOB_STATUSES.has(currentJob.status)),
+  );
+  const snapshots = snapshotsQuery.data?.snapshots ?? [];
+  const restoreEnabled = snapshotsQuery.data?.enabled ?? false;
+  const selectedSnapshot = snapshots.find((s) => s.snapshotId === selectedSnapshotId) ?? snapshots[0];
+  const canSubmitRestore =
+    restoreEnabled &&
+    Boolean(selectedSnapshot) &&
+    confirmation === RESTORE_CONFIRMATION_PHRASE &&
+    !isJobActive &&
+    !startRestoreMutation.isPending;
 
   if (error) {
     return (
@@ -155,6 +216,147 @@ export function DataHealthView() {
                     ))}
                 </tbody>
               </table>
+            </CardContent>
+          </Card>
+
+          <Card data-testid="admin-restore-panel">
+            <CardHeader>
+              <CardTitle className="text-base flex items-center gap-2">
+                <ShieldAlert className="h-5 w-5 text-destructive" />
+                {t('restore.title')}
+              </CardTitle>
+              <CardDescription>{t('restore.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-xs space-y-1">
+                <p className="font-semibold text-destructive">{t('restore.warningTitle')}</p>
+                <p className="text-muted-foreground">{t('restore.warningBody')}</p>
+              </div>
+
+              {snapshotsQuery.data && !restoreEnabled && (
+                <p className="text-xs text-amber-700 dark:text-amber-400 font-medium">
+                  {t('restore.disabledNotice')}
+                </p>
+              )}
+
+              {snapshots.length === 0 ? (
+                <p className="text-xs text-muted-foreground">{t('restore.emptySnapshots')}</p>
+              ) : (
+                <div className="space-y-3">
+                  <div className="space-y-1.5">
+                    <label htmlFor="restore-snapshot-select" className="text-xs font-medium">
+                      {t('restore.selectLabel')}
+                    </label>
+                    <select
+                      id="restore-snapshot-select"
+                      data-testid="restore-snapshot-select"
+                      className="w-full rounded-md border bg-background px-3 py-2 text-xs"
+                      value={selectedSnapshot?.snapshotId ?? ''}
+                      onChange={(e) => setSelectedSnapshotId(e.target.value)}
+                      disabled={isJobActive}
+                    >
+                      {snapshots.map((snap) => (
+                        <option key={snap.snapshotId} value={snap.snapshotId}>
+                          {snap.createdAt} — {snap.snapshotId.slice(0, 8)} ({snap.alembicRevision})
+                        </option>
+                      ))}
+                    </select>
+                    {selectedSnapshot && (
+                      <p className="text-[11px] font-mono text-muted-foreground">
+                        {t('restore.snapshotMeta', {
+                          revision: selectedSnapshot.alembicRevision,
+                          pg: selectedSnapshot.postgresVersion ?? '16',
+                          assets: selectedSnapshot.assetCount ?? 0,
+                          sha: selectedSnapshot.sha256.slice(0, 12),
+                        })}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="restore-confirmation-input" className="text-xs font-medium">
+                      {t('restore.confirmLabel')}
+                    </label>
+                    <Input
+                      id="restore-confirmation-input"
+                      data-testid="restore-confirmation-input"
+                      value={confirmation}
+                      onChange={(e) => setConfirmation(e.target.value)}
+                      placeholder={t('restore.confirmPlaceholder')}
+                      disabled={isJobActive || !restoreEnabled}
+                    />
+                  </div>
+
+                  {submitError && (
+                    <p className="text-xs text-destructive" role="alert">
+                      {submitError}
+                    </p>
+                  )}
+
+                  {isJobActive && (
+                    <p className="text-xs text-amber-700 dark:text-amber-400">
+                      {t('restore.activeJobNotice')}
+                    </p>
+                  )}
+
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    data-testid="restore-submit-button"
+                    disabled={!canSubmitRestore}
+                    onClick={() => startRestoreMutation.mutate()}
+                  >
+                    {startRestoreMutation.isPending
+                      ? t('restore.submittingButton')
+                      : t('restore.submitButton')}
+                  </Button>
+                </div>
+              )}
+
+              {currentJob && (
+                <div className="rounded-lg border p-3 space-y-2 text-xs" data-testid="restore-job-status">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold">{t('restore.jobStatusTitle')}</span>
+                    <Badge
+                      variant={
+                        currentJob.status === 'failed'
+                          ? 'destructive'
+                          : currentJob.status === 'completed' || currentJob.status === 'succeeded'
+                            ? 'secondary'
+                            : 'outline'
+                      }
+                    >
+                      {currentJob.status} · {currentJob.percent}%
+                    </Badge>
+                  </div>
+                  <p>
+                    <span className="text-muted-foreground">{t('restore.phaseLabel')} </span>
+                    <span className="font-mono">{currentJob.phase}</span>
+                  </p>
+                  {currentJob.backupReference && (
+                    <p>
+                      <span className="text-muted-foreground">{t('restore.backupLabel')} </span>
+                      <span className="font-mono">{currentJob.backupReference}</span>
+                    </p>
+                  )}
+                  {currentJob.error && (
+                    <p className="text-destructive">
+                      <span className="font-medium">{t('restore.errorLabel')} </span>
+                      {currentJob.error}
+                    </p>
+                  )}
+                  {(currentJob.status === 'completed' || currentJob.status === 'succeeded') && (
+                    <div
+                      className="rounded border border-emerald-500/40 bg-emerald-500/10 p-2 text-emerald-800 dark:text-emerald-300"
+                      data-testid="restore-relogin-notice"
+                    >
+                      <p className="font-semibold">{t('restore.successTitle')}</p>
+                      <p>{t('restore.reloginNotice')}</p>
+                    </div>
+                  )}
+                </div>
+              )}
             </CardContent>
           </Card>
         </>

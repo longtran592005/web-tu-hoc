@@ -3915,7 +3915,28 @@
       "colGroup": "Nhóm",
       "colRows": "Số dòng",
       "colMin": "Tối thiểu",
-      "colStatus": "Trạng thái"
+      "colStatus": "Trạng thái",
+      "restore": {
+        "title": "Khôi phục Snapshot dữ liệu lên Cloud",
+        "description": "Khôi phục toàn bộ bảng PostgreSQL và tệp đã xác minh từ kho lưu trữ riêng tư lên Neon.",
+        "warningTitle": "Cảnh báo ghi đè toàn bộ dữ liệu Cloud",
+        "warningBody": "Thao tác này sẽ thay thế toàn bộ các dòng dữ liệu, tài khoản người dùng, phiên đăng nhập và tài sản trên cloud bằng snapshot đã chọn. Hệ thống luôn tạo bản sao lưu trước khi ghi.",
+        "disabledNotice": "Tính năng khôi phục snapshot đang bị tắt bởi cờ cấu hình máy chủ.",
+        "emptySnapshots": "Chưa có snapshot hợp lệ nào trong kho lưu trữ riêng tư.",
+        "selectLabel": "Chọn snapshot đã xác minh",
+        "snapshotMeta": "Alembic: {revision} · PG: {pg} · Tệp: {assets} · SHA256: {sha}",
+        "confirmLabel": "Nhập chính xác cụm từ xác nhận: RESTORE LOCAL SNAPSHOT",
+        "confirmPlaceholder": "RESTORE LOCAL SNAPSHOT",
+        "submitButton": "Bắt đầu khôi phục Snapshot",
+        "submittingButton": "Đang đưa vào hàng đợi...",
+        "activeJobNotice": "Đang có tác vụ khôi phục đang chạy; không thể gửi trùng lặp.",
+        "jobStatusTitle": "Tiến trình tác vụ khôi phục",
+        "phaseLabel": "Giai đoạn:",
+        "backupLabel": "Bản sao lưu Cloud:",
+        "errorLabel": "Chi tiết lỗi:",
+        "successTitle": "Khôi phục hoàn tất",
+        "reloginNotice": "Dữ liệu người dùng và phiên trên cloud đã được thay thế. Vui lòng đăng xuất và đăng nhập lại bằng tài khoản từ snapshot."
+      }
     },
     "dashboard": {
       "title": "Tổng quan quản trị",
