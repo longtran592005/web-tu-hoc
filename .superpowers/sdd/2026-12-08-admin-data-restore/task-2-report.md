@@ -109,3 +109,28 @@ Implemented and committed Task 2 only. Commit: `1d60be3` (`feat: export verified
 - Completeness evidence is the model-metadata equality test for all mapped JSON/JSONB columns and set inclusion for every mapped semantically named file/path/upload/attachment/media/image column. The registry also fails closed if a new JSON column exists only in live schema metadata. A future mapped asset-semantic text field fails the independent model audit until classified.
 - `filename` is caught as a specific compound reference name; `filed_by` and `asset_category` are not mistaken for storage columns. Unknown JSON paths are rejected based on their values even under novel/generic keys. External avatar/contribution URLs, API routes, and prose are retained without upload or fetch behavior.
 - No production database, S3/Neon service, or live container was contacted. The round-trip test was skipped because disposable database configuration was intentionally not supplied.
+
+## Fix round 5
+
+### Changes made
+
+- Added a static exhaustive inventory of all 505 current SQLAlchemy text-like model columns and explicit classifications. The default is `non_storage`; local storage, local route, and external-reference fields override it. The independent contract test derives text-like and JSON/JSONB fields directly from actual SQLAlchemy metadata and asserts the declared inventory/JSON registry matches it. This contract does not use the runtime name detector.
+- Runtime discovery now rejects every unclassified text-like database column, regardless of its name, and rejects non-`public` schemas rather than accidentally applying another schema's table/column classification. Unregistered JSON/JSONB columns still fail before their values are read.
+- JSON scanning recognizes standalone common file-like basenames such as `report.pdf` under generic keys, while external URLs remain values and are never fetched. Kept routes/deep links, prose, symbolic identifiers, `filed_by`, and `asset_category` out of local-file detection.
+- Added regressions for unregistered `object_key` and `source`, generic JSON `resource: report.pdf`, registered current `avatar_url`/`cover_url` external classifications, unregistered future avatar/cover fields, non-public schemas, and non-file false positives.
+
+### Verification
+
+- Focused command (from `ai-learning-hub-api`, with `SECRET_KEY=test-only-snapshot-schema-audit` and a synthetic `TEST_DATABASE_URL`):
+  `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py -v -ra --disable-warnings`
+  Output: **65 passed, 1 skipped, 1 warning in 2.37s**. The skipped case is the guarded disposable PostgreSQL round-trip; no DB was contacted.
+- `python -m ruff check scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m ruff format --check scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed.
+- `python -m mypy --follow-imports=silent scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` — passed, no issues in 2 source files.
+- `python -m compileall -q scripts/export_snapshot.py tests/unit/test_snapshot_storage_reference_audit.py` and `git diff --check` — passed.
+
+### Self-review
+
+- New database text columns such as `object_key`, `source`, and future `avatar_url`/`cover_url` are rejected before metadata reads unless explicitly added to the schema contract. Current mapped avatar/cover URLs are explicitly external references; current model text fields and JSON/JSONB fields are exhaustively checked against SQLAlchemy metadata.
+- A JSON basename under a generic key is rejected as an unregistered local reference; an external URL using that basename is not treated as a local file. Existing focused tests also preserve API routes, deep links, prose, symbolic identifiers, and the `filed_by`/`asset_category` non-file cases.
+- No production/test database, S3/Neon service, existing container, or network resource was contacted. The round-trip test was skipped because no disposable database configuration was supplied.

@@ -40,35 +40,161 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 _S3_SINGLE_PUT_LIMIT = 5_000_000_000
 _S3_MULTIPART_LIMIT = 5_000_000_000_000
 _S3_PART_SIZE = 64 * 1024**2
-# Classify every model field whose name denotes a possible file reference. Keep
-# ordinary metadata (for example uploaded_by and file_size) explicitly non-storage.
-STORAGE_REFERENCE_FIELD_REGISTRY = {
-    ("contributions", "file_url"): "external_reference",
-    ("documents", "uploaded_by"): "non_storage",
-    ("documents", "file_size"): "non_storage",
-    ("documents", "storage_path"): "local_storage",
-    ("documents", "file_url"): "local_route",
-    ("document_versions", "storage_path"): "local_storage",
-    ("document_versions", "file_size"): "non_storage",
-    ("essay_attachments", "file_url"): "local_storage",
-    ("essay_attachments", "uploaded_at"): "non_storage",
-    ("essay_attachments", "storage_path"): "local_storage",
-    ("roadmap_items", "path_id"): "non_storage",
-    ("study_groups", "avatar_url"): "external_reference",
-    ("users", "avatar_url"): "external_reference",
-    ("courses", "cover_url"): "external_reference",
-    ("documents", "external_url"): "external_reference",
-    ("contributions", "external_url"): "external_reference",
-    ("curriculum_content_sources", "url"): "external_reference",
-    ("curriculum_module_resources", "url"): "external_reference",
-    ("resource_sets", "url"): "external_reference",
-    ("link_units_verified", "url"): "external_reference",
-    ("roadmap_items", "target_url"): "external_reference",
-    ("study_groups", "meeting_url"): "external_reference",
-    ("curriculum_tracks", "icon"): "external_reference",
-    ("courses", "icon"): "external_reference",
-    ("career_tracks", "icon"): "external_reference",
+# Snapshot schema contract: this is the complete current SQLAlchemy inventory of
+# text-like columns. Each field is non-storage unless explicitly overridden below.
+_TEXT_COLUMN_MODEL_INVENTORY = {
+    "users": "student_code email full_name phone role status password avatar_url bio learning_goal career_interest preferred_learning_style",
+    "student_profiles": "class_name cohort department major",
+    "teacher_profiles": "department_name",
+    "sessions": "token_hash refresh_token_hash user_agent ip",
+    "study_sessions": "resource_id course_id resource_type device_key",
+    "study_heartbeats": "client_event_id suspicious_reason",
+    "study_bookmarks": "resource_id note",
+    "audit_logs": "action target_type target_id description level ip user_agent",
+    "login_attempts": "code reason ip ua",
+    "app_settings": "key",
+    "rag_evaluations": "label",
+    "rag_gold_questions": "id category corpus_type refusal_type question expected_behavior course_id expected_answer_summary",
+    "sus_surveys": "user_id_hash role q_open1 q_open2 q_open3",
+    "embeddings": "content",
+    "faculties": "id code name name_en short_name description",
+    "majors": "id code name faculty faculty_id description",
+    "semesters": "code name",
+    "courses": "id code name short_name color_hex description cover_url major_id icon",
+    "concepts": "id course_id code name name_en description",
+    "enrollments": "course_id class_code status",
+    "teacher_assignments": "course_id class_code",
+    "password_reset_tokens": "token",
+    "notifications": "id type title body href priority",
+    "documents": "id title description resource_type scope status course_id file_url storage_path storage_key sha256_hash mime_type external_url youtube_id processing_status processing_error difficulty official_level",
+    "document_versions": "document_id storage_path storage_key sha256_hash change_summary",
+    "document_concepts": "document_id concept_id",
+    "processing_jobs": "document_id job_type stage error_message",
+    "transcripts": "document_id text speaker",
+    "chapters": "document_id title",
+    "text_chunks": "document_id content",
+    "document_favorites": "document_id",
+    "document_notes": "document_id content selected_text color",
+    "lecture_notes": "document_id title content_markdown content_html status",
+    "lecture_note_versions": "content_markdown content_html change_summary",
+    "flashcard_decks": "id course_id name description color_hex source_document_id",
+    "flashcards": "id deck_id front back hint due_date",
+    "flashcard_reviews": "card_id deck_id",
+    "quiz_questions": "id quiz_id course_id chapter_id chapter_title concept_id topic difficulty type content code_snippet code_language correct_answer_text explanation created_by",
+    "quiz_attempts": "id course_id bank_id mode",
+    "quiz_drafts": "attempt_id",
+    "quiz_review_items": "question_id",
+    "ai_conversations": "id title course_id",
+    "ai_messages": "id conversation_id role content",
+    "ai_usage_logs": "course_id route origin model conversation_id",
+    "ai_cache": "course_id document_id question_normalized question_raw answer",
+    "forum_questions": "id course_id title content_markdown content_html accepted_answer_id",
+    "forum_answers": "id question_id content_markdown content_html",
+    "forum_votes": "target_type target_id",
+    "user_gamification": "last_activity_date",
+    "xp_ledger": "event_type event_key ref_id reason",
+    "user_badges": "badge_id",
+    "teacher_inbox_tickets": "id course_id status question_text answer_text",
+    "ai_quota_usage": "date",
+    "concept_edges": "source_concept_id target_concept_id kind label",
+    "concept_mastery": "concept_id level",
+    "placement_tests": "id course_id title description",
+    "placement_attempts": "id test_id status current_question_id",
+    "placement_results": "test_id attempt_id level",
+    "roadmap_goals": "id label description",
+    "roadmap_paths": "id goal title description status start_date target_date placement_test_id",
+    "roadmap_items": "id path_id milestone_title concept_id type title description status target_url resource_id course_id course_name reason addresses_weakness",
+    "career_tracks": "id name description icon color_hex salary_range demand_level",
+    "career_survey_questions": "id question type",
+    "career_surveys": "status",
+    "career_matches": "track_id",
+    "learning_events": "id type course_id",
+    "personal_notes": "title content target_type target_id target_title course_id course_name position_label highlighted_text color",
+    "calendar_events": "id title description type course_id course_name color_hex location resource_id resource_type priority created_by",
+    "study_groups": "id name description course_id course_name course_short_name level meeting_schedule meeting_platform meeting_url avatar_url",
+    "study_group_members": "group_id role",
+    "study_group_messages": "id group_id content",
+    "pomodoro_sessions": "id task_label mode course_id",
+    "search_history": "query",
+    "contributions": "id title description course_id course_name resource_type file_url external_url status review_note",
+    "contribution_ratings": "contribution_id",
+    "user_quest_claims": "quest_id claimed_date",
+    "code_problems": "slug title description_markdown difficulty language solution_code solution_approach statement_md constraints_md input_format output_format reference_solution editorial_md status module_code course_id chapter_id function_name return_type style",
+    "code_test_cases": "input_data expected_output sql_setup explanation explanation_md",
+    "code_submissions": "language code status compile_error stdout stderr",
+    "code_drafts": "language code",
+    "code_playground_drafts": "language code custom_input",
+    "essay_assignments": "title description course_id chapter_id concept_id status",
+    "essay_submissions": "title content_markdown status teacher_feedback reopen_reason",
+    "essay_drafts": "content_markdown",
+    "essay_attachments": "name kind file_url",
+    "essay_grade_revisions": "kind comment",
+    "essay_ai_feedback": "summary",
+    "curriculum_tracks": "id code title description prerequisites name_en icon status",
+    "curriculum_modules": "id code title description",
+    "curriculum_track_modules": "track_id module_id role tier",
+    "curriculum_module_weeks": "module_id title",
+    "curriculum_week_concepts": "concept_id",
+    "curriculum_week_items": "item_type title description ref_type ref_id",
+    "curriculum_user_enrollments": "track_id status",
+    "curriculum_user_item_progress": "status",
+    "curriculum_content_sources": "module_code url title publisher source_type license language status",
+    "curriculum_module_resources": "module_id kind url title author license language",
+    "curriculum_week_resources": "locator role",
+    "curriculum_module_prerequisites": "from_module_id to_module_id kind",
+    "resource_sets": "module_id kind title creator publisher url language level license edition_year quality_note",
+    "resource_units": "kind title locator",
+    "week_unit_map": "role rationale rationale_vi reviewed_by",
+    "youtube_videos_verified": "id title channel_id channel_title privacy_status status rejection_reason",
+    "link_units_verified": "url title content_hash",
+    "user_module_prefs": "module_id",
+    "curriculum_items": "module_code block_type item_type item_id title",
+    "curriculum_versions": "module_code changelog",
+    "field_versions": "track_id status note",
+    "onboarding_settings": "id",
+    "student_path_overrides": "track_id module_code action reason",
+    "programs": "code name_vi name_en institution major status source_note",
+    "program_elective_groups": "code name note",
+    "program_courses": "course_code name_vi name_en block requirement exclude_reason source_note",
+    "program_prerequisites": "kind",
+    "program_course_modules": "module_code coverage note",
+    "student_program_enrollments": "cohort learning_mode status",
+    "program_versions": "note",
 }
+STORAGE_REFERENCE_FIELD_REGISTRY = {
+    (table, column): "non_storage"
+    for table, columns in _TEXT_COLUMN_MODEL_INVENTORY.items()
+    for column in columns.split()
+}
+STORAGE_REFERENCE_FIELD_REGISTRY.update(
+    {
+        ("documents", "uploaded_by"): "non_storage",
+        ("documents", "file_size"): "non_storage",
+        ("contributions", "file_url"): "external_reference",
+        ("documents", "storage_path"): "local_storage",
+        ("documents", "file_url"): "local_route",
+        ("document_versions", "file_size"): "non_storage",
+        ("document_versions", "storage_path"): "local_storage",
+        ("essay_attachments", "file_url"): "local_storage",
+        ("essay_attachments", "uploaded_at"): "non_storage",
+        ("essay_attachments", "storage_path"): "local_storage",
+        ("roadmap_items", "path_id"): "non_storage",
+        ("study_groups", "avatar_url"): "external_reference",
+        ("users", "avatar_url"): "external_reference",
+        ("courses", "cover_url"): "external_reference",
+        ("documents", "external_url"): "external_reference",
+        ("contributions", "external_url"): "external_reference",
+        ("curriculum_content_sources", "url"): "external_reference",
+        ("curriculum_module_resources", "url"): "external_reference",
+        ("resource_sets", "url"): "external_reference",
+        ("link_units_verified", "url"): "external_reference",
+        ("roadmap_items", "target_url"): "external_reference",
+        ("study_groups", "meeting_url"): "external_reference",
+        ("curriculum_tracks", "icon"): "external_reference",
+        ("courses", "icon"): "external_reference",
+        ("career_tracks", "icon"): "external_reference",
+    }
+)
 _LOCAL_STORAGE_URL_PREFIXES = {("essay_attachments", "file_url"): ("/uploads/essays/", "essays")}
 # Every mapped JSON/JSONB column is classified here. New model or database
 # columns must be registered before discovery can proceed.
@@ -165,6 +291,39 @@ _JSON_LOCAL_STORAGE_KEYS = frozenset({"storage_path", "file_path", "attachment_p
 _JSON_LOCAL_ROUTE_KEYS = frozenset({"deep_link"})
 _JSON_SYMBOLIC_REFERENCE_KEYS = frozenset({"icon"})
 _MAJOR_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)")
+_FILE_REFERENCE_EXTENSIONS = frozenset(
+    {
+        "7z",
+        "avi",
+        "csv",
+        "doc",
+        "docx",
+        "gif",
+        "jpeg",
+        "jpg",
+        "json",
+        "md",
+        "mkv",
+        "mov",
+        "mp3",
+        "mp4",
+        "odt",
+        "pdf",
+        "png",
+        "ppt",
+        "pptx",
+        "rtf",
+        "svg",
+        "tar",
+        "txt",
+        "webm",
+        "webp",
+        "xls",
+        "xlsx",
+        "xml",
+        "zip",
+    }
+)
 
 
 def _is_candidate_storage_reference_name(name: str) -> bool:
@@ -198,6 +357,7 @@ def _looks_like_local_storage_path(value: str) -> bool:
     filename = normalized.rsplit("/", 1)[-1]
     has_file_extension = re.search(r"\.[a-z0-9]{1,10}$", filename, re.IGNORECASE)
     has_directory = "/" in normalized
+    has_file_like_basename = _is_file_like_basename(normalized)
     return bool(
         path
         and (
@@ -205,7 +365,20 @@ def _looks_like_local_storage_path(value: str) -> bool:
             or known_prefix
             or path.startswith(("./", "../"))
             or (has_directory and has_file_extension)
+            or has_file_like_basename
         )
+    )
+
+
+def _is_file_like_basename(value: str) -> bool:
+    if "/" in value or "\\" in value:
+        return False
+    basename = value.strip()
+    suffix = basename.rsplit(".", 1)
+    return bool(
+        len(suffix) == 2
+        and suffix[1].lower() in _FILE_REFERENCE_EXTENSIONS
+        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", basename)
     )
 
 
@@ -292,17 +465,19 @@ async def _collect_storage_references(connection: Any) -> list[str]:
     )
     references: set[str] = set()
     for column in text_columns:
+        schema = str(column["table_schema"])
+        if schema != "public":
+            raise SnapshotExportError(
+                f"Unclassified text-like schema '{schema}'; register it before exporting."
+            )
         table = str(column["table_name"])
         name = str(column["column_name"])
         field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table, name))
         if field_kind is None:
-            if _is_candidate_storage_reference_name(name):
-                schema = str(column["table_schema"])
-                raise SnapshotExportError(
-                    f"Unclassified storage-reference column '{schema}.{table}.{name}'; "
-                    "register it before exporting."
-                )
-            continue
+            raise SnapshotExportError(
+                f"Unclassified text-like column '{schema}.{table}.{name}'; "
+                "register an explicit classification before exporting."
+            )
         if field_kind in {"local_route", "external_reference"}:
             continue
         if field_kind == "non_storage":
@@ -334,7 +509,12 @@ async def _collect_storage_references(connection: Any) -> list[str]:
         """
     )
     for column in json_columns:
-        schema = str(column["table_schema"]).replace('"', '""')
+        schema = str(column["table_schema"])
+        if schema != "public":
+            raise SnapshotExportError(
+                f"Unclassified JSON/JSONB schema '{schema}'; register it before exporting."
+            )
+        schema = schema.replace('"', '""')
         table = str(column["table_name"])
         name = str(column["column_name"])
         classification = JSON_COLUMN_REFERENCE_REGISTRY.get((table, name))

@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from sqlalchemy import JSON
+from sqlalchemy import JSON, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 
 from app.models import metadata
@@ -77,6 +77,33 @@ def test_model_audit_classifies_every_current_asset_reference_field() -> None:
     assert registry[("roadmap_items", "path_id")] == "non_storage"
 
 
+def test_every_model_textlike_column_has_an_explicit_classification() -> None:
+    model_textlike_fields = {
+        (table.name, column.name)
+        for table in metadata.tables.values()
+        for column in table.columns
+        if isinstance(column.type, (String, Text))
+    }
+    declared_textlike_fields = {
+        (table, column)
+        for table, columns in exporter._TEXT_COLUMN_MODEL_INVENTORY.items()
+        for column in columns.split()
+    }
+    registry = exporter.STORAGE_REFERENCE_FIELD_REGISTRY
+
+    assert model_textlike_fields
+    assert declared_textlike_fields == model_textlike_fields
+    assert model_textlike_fields <= set(registry)
+    assert {registry[field] for field in model_textlike_fields} <= {
+        "local_storage",
+        "local_route",
+        "external_reference",
+        "non_storage",
+    }
+    assert registry[("users", "avatar_url")] == "external_reference"
+    assert registry[("courses", "cover_url")] == "external_reference"
+
+
 def test_every_model_json_column_has_an_explicit_classification() -> None:
     assert set(exporter.JSON_COLUMN_REFERENCE_REGISTRY) == _model_json_fields()
     assert set(exporter.JSON_COLUMN_REFERENCE_REGISTRY.values()) == {"scan_local_paths"}
@@ -114,25 +141,53 @@ def test_unknown_filename_database_column_is_rejected() -> None:
         asyncio.run(exporter._collect_storage_references(connection))
 
 
-def test_non_reference_column_names_are_not_inferred_as_storage() -> None:
+@pytest.mark.parametrize("name", ["object_key", "source"])
+def test_unknown_textlike_columns_fail_closed_independent_of_name_heuristics(
+    name: str,
+) -> None:
     connection = FakeReferenceCatalog(
         text_columns=[
             {
                 "table_schema": "public",
-                "table_name": "submissions",
-                "column_name": "filed_by",
+                "table_name": "future_records",
+                "column_name": name,
                 "data_type": "text",
-            },
-            {
-                "table_schema": "public",
-                "table_name": "submissions",
-                "column_name": "asset_category",
-                "data_type": "text",
-            },
+            }
         ]
     )
 
-    assert asyncio.run(exporter._collect_storage_references(connection)) == []
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="Unclassified text-like"):
+        asyncio.run(exporter._collect_storage_references(connection))
+    assert connection.value_queries == []
+
+
+@pytest.mark.parametrize("name", ["avatar_url", "cover_url"])
+def test_unregistered_future_avatar_and_cover_columns_fail_closed(name: str) -> None:
+    connection = FakeReferenceCatalog(
+        text_columns=[
+            {
+                "table_schema": "public",
+                "table_name": "future_records",
+                "column_name": name,
+                "data_type": "character varying",
+            }
+        ]
+    )
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="Unclassified text-like"):
+        asyncio.run(exporter._collect_storage_references(connection))
+
+
+def test_non_reference_column_names_are_not_inferred_as_storage() -> None:
+    assert not exporter._is_candidate_storage_reference_name("filed_by")
+    assert not exporter._is_candidate_storage_reference_name("asset_category")
+    assert (
+        exporter._extract_json_storage_references(
+            {"filed_by": "alice", "asset_category": "course"},
+            table_name="submissions",
+        )
+        == set()
+    )
 
 
 @pytest.mark.parametrize(
@@ -211,6 +266,38 @@ def test_new_unregistered_json_column_fails_closed_before_value_reads() -> None:
     assert connection.value_queries == []
 
 
+@pytest.mark.parametrize("kind", ["text", "json"])
+def test_non_public_schema_columns_fail_closed(kind: str) -> None:
+    text_columns = (
+        [
+            {
+                "table_schema": "other",
+                "table_name": "users",
+                "column_name": "avatar_url",
+                "data_type": "text",
+            }
+        ]
+        if kind == "text"
+        else []
+    )
+    json_columns = (
+        [
+            {
+                "table_schema": "other",
+                "table_name": "courses",
+                "column_name": "tags",
+            }
+        ]
+        if kind == "json"
+        else []
+    )
+    connection = FakeReferenceCatalog(text_columns=text_columns, json_columns=json_columns)
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="schema"):
+        asyncio.run(exporter._collect_storage_references(connection))
+    assert connection.value_queries == []
+
+
 @pytest.mark.parametrize(
     "payload",
     [
@@ -234,6 +321,21 @@ def test_unknown_json_filename_key_rejects_short_relative_filename() -> None:
             {"filename": "a"},
             table_name="submissions",
         )
+
+
+def test_unknown_generic_json_key_with_file_like_basename_is_rejected() -> None:
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match=r"JSON.*register"):
+        exporter._extract_json_storage_references(
+            {"resource": "report.pdf"},
+            table_name="submissions",
+        )
+    assert (
+        exporter._extract_json_storage_references(
+            {"resource": "https://cdn.example.test/report.pdf"},
+            table_name="submissions",
+        )
+        == set()
+    )
 
 
 def test_external_url_under_candidate_json_key_remains_a_reference() -> None:
@@ -309,6 +411,12 @@ def test_external_avatar_and_contribution_urls_are_not_asset_fetches() -> None:
                 "table_schema": "public",
                 "table_name": "contributions",
                 "column_name": "file_url",
+                "data_type": "character varying",
+            },
+            {
+                "table_schema": "public",
+                "table_name": "courses",
+                "column_name": "cover_url",
                 "data_type": "character varying",
             },
         ]
