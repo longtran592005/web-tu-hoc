@@ -34,7 +34,7 @@ from app.models.models import (
     TextChunk,
     User,
 )
-from app.services.storage import storage
+from app.services.storage import LocalStorageBackend, storage
 from app.worker.tasks import execute_processing_job
 from tests.integration.helpers import CSRF_HEADERS, create_user, flush_lockout, login
 
@@ -160,7 +160,9 @@ async def test_path_traversal_contained(client: AsyncClient) -> None:
         doc = (await db.execute(select(Document).where(Document.id == doc_id))).scalar_one()
         assert doc.storage_path is not None
         assert "etc" not in doc.storage_path
+        assert isinstance(storage, LocalStorageBackend)
         assert storage.exists(doc.storage_path)
+        assert storage.load(doc.storage_path) == pdf_bytes
 
 
 @pytest.mark.asyncio

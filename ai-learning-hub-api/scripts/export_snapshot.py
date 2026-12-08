@@ -127,7 +127,7 @@ _TEXT_COLUMN_MODEL_INVENTORY = {
     "essay_assignments": "title description course_id chapter_id concept_id status",
     "essay_submissions": "title content_markdown status teacher_feedback reopen_reason",
     "essay_drafts": "content_markdown",
-    "essay_attachments": "name kind file_url",
+    "essay_attachments": "name kind file_url storage_path",
     "essay_grade_revisions": "kind comment",
     "essay_ai_feedback": "summary",
     "curriculum_tracks": "id code title description prerequisites name_en icon status",

@@ -1,12 +1,17 @@
 """Dịch vụ lưu trữ tệp (Storage layer) với bảo vệ path traversal và HTTP Range."""
 
 import contextlib
+import os
 import uuid
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO, cast
+from urllib.parse import urlsplit
 
-from app.core.config import settings
+import boto3  # type: ignore[import-untyped]
+from botocore.exceptions import ClientError  # type: ignore[import-untyped]
+
+from app.core.config import Settings, settings
 
 
 class StorageBackend(ABC):
@@ -151,7 +156,177 @@ class LocalStorageBackend(StorageBackend):
         return file_path.stat().st_size
 
 
-storage = LocalStorageBackend()
+class S3StorageBackend(StorageBackend):
+    """Private S3-compatible object storage using opaque relative object keys."""
+
+    def __init__(
+        self,
+        bucket: str | None,
+        *,
+        region_name: str | None,
+        access_key_id: str | None,
+        secret_access_key: str | None,
+        endpoint_url: str | None = None,
+        client: Any | None = None,
+    ) -> None:
+        missing = [
+            name
+            for name, value in (
+                ("STORAGE_S3_BUCKET", bucket),
+                ("STORAGE_S3_REGION", region_name),
+                ("STORAGE_S3_ACCESS_KEY_ID", access_key_id),
+                ("STORAGE_S3_SECRET_ACCESS_KEY", secret_access_key),
+            )
+            if not value or not value.strip()
+        ]
+        if missing:
+            raise ValueError(f"Missing required object storage configuration: {', '.join(missing)}")
+        if endpoint_url:
+            parsed_endpoint = urlsplit(endpoint_url)
+            if parsed_endpoint.scheme not in {"http", "https"} or not parsed_endpoint.netloc:
+                raise ValueError("STORAGE_S3_ENDPOINT_URL must be an HTTP(S) URL.")
+
+        assert bucket is not None
+        self.bucket = bucket.strip()
+        self.client = (
+            client
+            if client is not None
+            else boto3.client(
+                "s3",
+                endpoint_url=endpoint_url,
+                region_name=region_name,
+                aws_access_key_id=access_key_id,
+                aws_secret_access_key=secret_access_key,
+            )
+        )
+
+    @staticmethod
+    def _safe_key(storage_path: str) -> str:
+        if (
+            not storage_path
+            or "\x00" in storage_path
+            or "\\" in storage_path
+            or storage_path.startswith("/")
+            or any(part in {"", ".", ".."} for part in storage_path.split("/"))
+        ):
+            raise ValueError(f"Unsafe storage key: {storage_path}")
+        return storage_path
+
+    @staticmethod
+    def _is_missing_object(error: ClientError) -> bool:
+        response = error.response
+        code = str(response.get("Error", {}).get("Code", ""))
+        status_code = response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+        return code in {"404", "NoSuchKey", "NotFound"} or status_code == 404
+
+    @staticmethod
+    def _sanitize_extension(filename: str) -> str:
+        ext = Path(filename).suffix.lower()
+        clean_ext = "".join(char for char in ext if char.isalnum() or char == ".")
+        return clean_ext if clean_ext.startswith(".") else f".{clean_ext}"
+
+    def save(
+        self, data: bytes | BinaryIO, original_filename: str, subfolder: str = ""
+    ) -> tuple[str, str, int]:
+        safe_ext = self._sanitize_extension(original_filename)
+        subfolder_name = Path(subfolder).name if subfolder else ""
+        if subfolder_name in {".", ".."}:
+            raise ValueError(f"Unsafe storage subfolder: {subfolder}")
+        storage_key = f"{subfolder_name}/{uuid.uuid4().hex}{safe_ext}" if subfolder_name else (
+            f"{uuid.uuid4().hex}{safe_ext}"
+        )
+        content = data if isinstance(data, bytes) else data.read()
+        if not isinstance(content, bytes):
+            raise TypeError("Storage uploads must provide bytes.")
+        self.client.put_object(Bucket=self.bucket, Key=storage_key, Body=content)
+        return storage_key, storage_key, len(content)
+
+    def load(self, storage_path: str) -> bytes:
+        key = self._safe_key(storage_path)
+        try:
+            body = self.client.get_object(Bucket=self.bucket, Key=key)["Body"]
+        except ClientError as error:
+            if self._is_missing_object(error):
+                raise FileNotFoundError(f"File not found: {storage_path}") from error
+            raise
+        try:
+            return cast(bytes, body.read())
+        finally:
+            with contextlib.suppress(Exception):
+                body.close()
+
+    def read_range(self, storage_path: str, start: int, end: int) -> bytes:
+        key = self._safe_key(storage_path)
+        file_size = self.get_size(key)
+        if start < 0 or start >= file_size:
+            raise ValueError(f"Invalid start byte: {start}")
+        if end < start:
+            raise ValueError(f"Invalid range: {start}-{end}")
+        end = min(end, file_size - 1)
+        try:
+            body = self.client.get_object(
+                Bucket=self.bucket,
+                Key=key,
+                Range=f"bytes={start}-{end}",
+            )["Body"]
+        except ClientError as error:
+            if self._is_missing_object(error):
+                raise FileNotFoundError(f"File not found: {storage_path}") from error
+            raise
+        try:
+            return cast(bytes, body.read())
+        finally:
+            with contextlib.suppress(Exception):
+                body.close()
+
+    def delete(self, storage_path: str) -> bool:
+        try:
+            key = self._safe_key(storage_path)
+        except ValueError:
+            return False
+        if not self.exists(key):
+            return False
+        self.client.delete_object(Bucket=self.bucket, Key=key)
+        return True
+
+    def exists(self, storage_path: str) -> bool:
+        try:
+            key = self._safe_key(storage_path)
+        except ValueError:
+            return False
+        try:
+            self.client.head_object(Bucket=self.bucket, Key=key)
+        except ClientError as error:
+            if self._is_missing_object(error):
+                return False
+            raise
+        return True
+
+    def get_size(self, storage_path: str) -> int:
+        key = self._safe_key(storage_path)
+        try:
+            response = self.client.head_object(Bucket=self.bucket, Key=key)
+        except ClientError as error:
+            if self._is_missing_object(error):
+                raise FileNotFoundError(f"File not found: {storage_path}") from error
+            raise
+        return int(response["ContentLength"])
+
+
+def create_storage_backend(config: Settings = settings) -> StorageBackend:
+    """Use private object storage in production/Vercel and local files elsewhere."""
+    if config.is_production or os.environ.get("VERCEL"):
+        return S3StorageBackend(
+            bucket=config.storage_s3_bucket,
+            endpoint_url=config.storage_s3_endpoint_url,
+            region_name=config.storage_s3_region,
+            access_key_id=config.storage_s3_access_key_id,
+            secret_access_key=config.storage_s3_secret_access_key,
+        )
+    return LocalStorageBackend()
+
+
+storage = create_storage_backend()
 
 
 def parse_range_header(range_header: str | None, file_size: int) -> tuple[int, int] | None:

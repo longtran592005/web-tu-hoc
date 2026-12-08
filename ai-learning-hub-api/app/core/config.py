@@ -106,6 +106,26 @@ class Settings(BaseSettings):
         default_factory=lambda: "/tmp/alh_storage" if os.environ.get("VERCEL") else "data/storage",
         validation_alias=AliasChoices("STORAGE_DIR"),
     )
+    storage_s3_bucket: str = Field(
+        default="",
+        validation_alias=AliasChoices("STORAGE_S3_BUCKET"),
+    )
+    storage_s3_endpoint_url: str | None = Field(
+        default=None,
+        validation_alias=AliasChoices("STORAGE_S3_ENDPOINT_URL"),
+    )
+    storage_s3_region: str = Field(
+        default="",
+        validation_alias=AliasChoices("STORAGE_S3_REGION", "AWS_REGION"),
+    )
+    storage_s3_access_key_id: str = Field(
+        default="",
+        validation_alias=AliasChoices("STORAGE_S3_ACCESS_KEY_ID", "AWS_ACCESS_KEY_ID"),
+    )
+    storage_s3_secret_access_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("STORAGE_S3_SECRET_ACCESS_KEY", "AWS_SECRET_ACCESS_KEY"),
+    )
     max_upload_size_bytes: int = Field(
         default=50 * 1024 * 1024,  # 50MB
         validation_alias=AliasChoices("MAX_UPLOAD_SIZE_BYTES"),

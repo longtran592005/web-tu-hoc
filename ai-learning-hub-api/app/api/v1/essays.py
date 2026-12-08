@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import contextlib
+import unicodedata
 import uuid
 from datetime import UTC, datetime
-from typing import Any
+from typing import Annotated, Any
+from urllib.parse import quote
 
-from fastapi import APIRouter, File, HTTPException, Query, Response, UploadFile
+from fastapi import APIRouter, File, Header, HTTPException, Query, Response, UploadFile, status
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 
 from app.api.deps import DB, CurrentUser
+from app.core.search_utils import sql_ilike_unaccent
 from app.models.models import (
     AiQuotaUsage,
     Course,
@@ -29,6 +33,7 @@ from app.services.essay_service import (
     run_essay_precheck,
     validate_rubric_criteria,
 )
+from app.services.storage import parse_range_header, storage
 
 router = APIRouter(prefix="/essays", tags=["essays"])
 
@@ -96,9 +101,6 @@ async def get_assignments(
     sortBy: str | None = Query(None),
 ) -> list[dict[str, Any]]:
     """List essay assignments filtered by course, status, or search keyword."""
-    from sqlalchemy import func, or_
-    from app.core.search_utils import sql_ilike_unaccent
-
     order_col = EssayAssignmentRecord.title.asc() if sortBy == "title" else EssayAssignmentRecord.published_at.desc()
     stmt = select(EssayAssignmentRecord).order_by(order_col)
     if courseId and courseId != "all":
@@ -311,6 +313,99 @@ async def post_lookup_attachment(
         "url": att.file_url,
         "uploadedAt": att.uploaded_at.isoformat(),
     }
+
+
+@router.get("/attachments/{attachment_id}/file")
+async def get_attachment_file(
+    attachment_id: str,
+    current_user: CurrentUser,
+    db: DB,
+    range_header: Annotated[str | None, Header(alias="range")] = None,
+) -> Response:
+    """Download a private essay attachment through the configured storage backend."""
+    try:
+        attachment_uuid = uuid.UUID(attachment_id)
+    except ValueError:
+        raise HTTPException(status_code=404, detail="Tệp đính kèm không tồn tại.") from None
+
+    attachment = await db.get(EssayAttachmentRecord, attachment_uuid)
+    if not attachment:
+        raise HTTPException(status_code=404, detail="Tệp đính kèm không tồn tại.")
+    if attachment.user_id != current_user.id and current_user.role not in {"teacher", "admin"}:
+        raise HTTPException(status_code=403, detail="Bạn không có quyền tải tệp này.")
+    storage_path = attachment.storage_path
+    if not storage_path:
+        raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại.")
+
+    try:
+        if not storage.exists(storage_path):
+            raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại.")
+        total_size = storage.get_size(storage_path)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại.") from None
+    except HTTPException:
+        raise
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Kho lưu trữ hiện không khả dụng.") from error
+
+    ascii_name = (
+        unicodedata.normalize("NFKD", attachment.name)
+        .encode("ascii", "ignore")
+        .decode("ascii")
+        .replace('"', "")
+        .replace("'", "")
+        .strip()
+    ) or "essay-attachment"
+    utf8_name = attachment.name.replace('"', "").replace("'", "")
+    quoted_name = quote(utf8_name, safe="")
+    mime_type = (
+        "application/pdf"
+        if attachment.kind == "pdf"
+        else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
+    content_disposition = (
+        f'attachment; filename="{ascii_name}"; filename*=UTF-8\'\'{quoted_name}'
+    )
+
+    range_span = parse_range_header(range_header, total_size)
+    if range_header and range_span is None:
+        return Response(
+            status_code=status.HTTP_416_REQUESTED_RANGE_NOT_SATISFIABLE,
+            headers={"Content-Range": f"bytes */{total_size}"},
+        )
+    try:
+        if range_span is not None:
+            start, end = range_span
+            chunk = storage.read_range(storage_path, start, end)
+            return Response(
+                content=chunk,
+                status_code=status.HTTP_206_PARTIAL_CONTENT,
+                headers={
+                    "Content-Range": f"bytes {start}-{end}/{total_size}",
+                    "Accept-Ranges": "bytes",
+                    "Content-Length": str(len(chunk)),
+                    "Content-Type": mime_type,
+                    "Content-Disposition": content_disposition,
+                    "X-Content-Type-Options": "nosniff",
+                },
+            )
+        content = storage.load(storage_path)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="Tệp vật lý không tồn tại.") from None
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Kho lưu trữ hiện không khả dụng.") from error
+
+    return Response(
+        content=content,
+        status_code=status.HTTP_200_OK,
+        headers={
+            "Accept-Ranges": "bytes",
+            "Content-Length": str(total_size),
+            "Content-Type": mime_type,
+            "Content-Disposition": content_disposition,
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
 
 
 @router.get("/{id}")
@@ -648,19 +743,31 @@ async def post_upload_attachment(
     if size_kb > 20 * 1024:  # 20 MB
         raise HTTPException(status_code=400, detail="Kích thước tệp vượt quá 20MB.")
 
+    try:
+        _storage_key, storage_path, _stored_size = storage.save(content, fname, "essays")
+    except Exception as error:
+        raise HTTPException(status_code=503, detail="Kho lưu trữ hiện không khả dụng.") from error
+
+    attachment_id = uuid.uuid4()
     rec = EssayAttachmentRecord(
-        id=uuid.uuid4(),
+        id=attachment_id,
         assignment_id=assign_id,
         user_id=current_user.id,
         name=fname,
         size_kb=size_kb,
         kind=ext,
-        file_url=f"/uploads/essays/{uuid.uuid4().hex[:8]}_{fname}",
+        file_url=f"/api/v1/essays/attachments/{attachment_id}/file",
+        storage_path=storage_path,
         is_sample=False,
     )
-    db.add(rec)
-    await db.flush()
-    await db.refresh(rec)
+    try:
+        db.add(rec)
+        await db.flush()
+        await db.refresh(rec)
+    except Exception:
+        with contextlib.suppress(Exception):
+            storage.delete(storage_path)
+        raise
 
     return {
         "id": str(rec.id),

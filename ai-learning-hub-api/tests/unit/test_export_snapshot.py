@@ -459,6 +459,7 @@ def test_storage_reference_registry_covers_current_application_fields() -> None:
     }
 
     assert expected_fields <= set(exporter.STORAGE_REFERENCE_FIELD_REGISTRY)
+    assert "storage_path" in exporter._TEXT_COLUMN_MODEL_INVENTORY["essay_attachments"].split()
 
 
 def test_local_legacy_urls_are_mapped_but_external_avatar_urls_are_not_fetched() -> None:
@@ -467,6 +468,14 @@ def test_local_legacy_urls_are_mapped_but_external_avatar_urls_are_not_fetched()
             "essay_attachments", "file_url", "/uploads/essays/essay.pdf"
         )
         == "essays/essay.pdf"
+    )
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "essay_attachments",
+            "file_url",
+            "/api/v1/essays/attachments/attachment-id/file",
+        )
+        is None
     )
     assert (
         exporter._resolve_legacy_file_reference(
@@ -550,6 +559,10 @@ def test_reference_registry_distinguishes_local_bytes_from_urls_and_routes() -> 
         exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("essay_attachments", "file_url")]
         == "local_storage"
     )
+    assert (
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("essay_attachments", "storage_path")]
+        == "local_storage"
+    )
     assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("documents", "file_url")] == "local_route"
     assert (
         exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("contributions", "file_url")]
@@ -562,6 +575,36 @@ def test_reference_registry_distinguishes_local_bytes_from_urls_and_routes() -> 
         exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("study_groups", "avatar_url")]
         == "external_reference"
     )
+
+
+def test_snapshot_preflight_rejects_missing_legacy_essay_attachment() -> None:
+    class LegacyEssayReferenceConnection:
+        async def fetch(self, query: str, *_args: Any) -> list[dict[str, Any]]:
+            if "data_type IN ('text', 'character varying', 'character')" in query:
+                return [
+                    {
+                        "table_schema": "public",
+                        "table_name": "essay_attachments",
+                        "column_name": "file_url",
+                        "data_type": "character varying",
+                    }
+                ]
+            if "(data_type = 'json' OR udt_name = 'jsonb')" in query:
+                return []
+            if 'SELECT "file_url" AS path' in query:
+                return [{"path": "/uploads/essays/legacy-submission.pdf"}]
+            raise AssertionError(f"Unexpected metadata query: {query}")
+
+    references = asyncio.run(
+        exporter._collect_storage_references(LegacyEssayReferenceConnection())
+    )
+    assert references == ["essays/legacy-submission.pdf"]
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="missing"):
+        exporter._check_storage_references(
+            {"storage_references": references},
+            storage_files=[],
+        )
 
 
 @pytest.mark.integration

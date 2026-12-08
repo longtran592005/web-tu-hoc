@@ -90,6 +90,18 @@ python scripts/seed.py
 
 `.env` mẫu xem `.env.example`; port host: Postgres 5433, Redis 6380.
 
+## Lưu trữ tệp tải lên
+
+- Dùng `LocalStorageBackend` với `STORAGE_DIR` ngoài production/Vercel.
+- `ENVIRONMENT=production` hoặc triển khai trên Vercel sẽ dùng S3-compatible
+  object storage; cấu hình `STORAGE_S3_BUCKET`, `STORAGE_S3_REGION`,
+  `STORAGE_S3_ACCESS_KEY_ID` và `STORAGE_S3_SECRET_ACCESS_KEY`. Có thể đặt
+  `STORAGE_S3_ENDPOINT_URL` cho nhà cung cấp không phải AWS S3.
+- Bucket phải private. Thiếu cấu hình bucket/region/credentials sẽ làm ứng dụng
+  dừng khởi động, không chuyển ngầm sang filesystem tạm.
+- Tệp essay được tải qua route API có xác thực; URL trả về không chứa bucket hay
+  object key công khai.
+
 ## CSRF (không phụ thuộc Origin)
 
 Mọi phương thức **POST/PUT/PATCH/DELETE** đều yêu cầu header
