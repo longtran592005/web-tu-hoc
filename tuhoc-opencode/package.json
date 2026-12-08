@@ -121,6 +121,6 @@
     "dompurify": "$dompurify"
   },
   "engines": {
-    "node": ">=18.17.0"
+    "node": "24.x"
   }
 }
