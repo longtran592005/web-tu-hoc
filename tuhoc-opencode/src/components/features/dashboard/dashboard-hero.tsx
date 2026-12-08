@@ -30,6 +30,8 @@ export function DashboardHero({
       : 0;
 
   const displayName = greeting?.fullName ? greeting.fullName.trim().split(/\s+/).slice(-1)[0] : '';
+  const streakCompat = streak as StreakInfo & { currentStreak?: number; longestStreak?: number };
+  const currentStreak = streak?.current ?? streakCompat?.currentStreak ?? 0;
 
   return (
     <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-violet/10 p-5 shadow-soft sm:p-7">
@@ -58,7 +60,7 @@ export function DashboardHero({
                 streak.atRisk && 'animate-pulse',
               )}
             >
-              {t('stats.streak', { days: streak.current })}
+              {t('stats.streak', { days: currentStreak })}
             </Chip>
             <Chip icon={<Sparkles className="size-3.5" aria-hidden="true" />} className="border-primary/30 bg-primary/10 text-primary">
               {progress.levelName}

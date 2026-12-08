@@ -204,6 +204,9 @@ async def get_dashboard_summary(
                 "rank": "Chăm chỉ",
             },
             "streak": {
+                "current": streak_days,
+                "longest": max(gamification.longest_streak if gamification else 0, streak_days),
+                "atRisk": streak_days > 0 and study_minutes_today < target_minutes,
                 "currentStreak": streak_days,
                 "longestStreak": max(gamification.longest_streak if gamification else 0, streak_days),
                 "todayCompleted": study_minutes_today >= target_minutes,

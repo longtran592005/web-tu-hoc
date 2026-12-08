@@ -424,8 +424,13 @@ async def route_ai_pipeline(  # noqa: PLR0911
             await _record_usage_log(db, user.id, course_id, decision, conversation_id)
             return decision
 
+    routing_cfg = cfg.get("routing") or {}
+    faq_first = bool(routing_cfg.get("faqFirst", True))
+    cache_first = bool(routing_cfg.get("cacheFirst", True))
+    forum_fallback = bool(routing_cfg.get("forumFallback", True))
+
     # ---------------- BƯỚC 1: FAQ DO GIẢNG VIÊN XÁC NHẬN ----------------
-    faq_match = await _check_faq(db, question, course_id, faq_thresh)
+    faq_match = await _check_faq(db, question, course_id, faq_thresh) if faq_first else None
     if faq_match:
         ans_msg, faq_score = faq_match
         citations = ans_msg.citations or []
@@ -456,7 +461,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
     # ---------------- BƯỚC 2: CACHE NGỮ NGHĨA DÙNG CHUNG (CHỈ KIẾN THỨC CHUNG) ----------------
     cache_match = (
         await _check_cache(db, question, course_id, cache_thresh)
-        if intent_cls.allow_shared_cache
+        if (cache_first and intent_cls.allow_shared_cache)
         else None
     )
     if cache_match:
@@ -488,7 +493,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
         return decision
 
     # ---------------- BƯỚC 3: DIỄN ĐÀN THẢO LUẬN ----------------
-    forum_match = await _check_forum(db, question, course_id, forum_thresh)
+    forum_match = await _check_forum(db, question, course_id, forum_thresh) if forum_fallback else None
     if forum_match:
         f_q, f_ans, f_score = forum_match
         ans_preview = (
@@ -566,7 +571,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
                         logger.debug("Failed to store general-knowledge cache entry", exc_info=True)
                 decision = RouteDecision(
                     step="model",
-                    origin="document-small-model",
+                    origin="general-knowledge",
                     route="small",
                     billed=True,
                     model=small_model_name,

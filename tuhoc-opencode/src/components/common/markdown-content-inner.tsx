@@ -98,7 +98,10 @@ const components: Components = {
     const raw = extractText(children);
     return (
       <div className="group relative my-3">
-        <pre {...props} className="overflow-x-auto rounded-xl border border-border bg-muted/40 p-3 text-xs leading-relaxed">
+        <pre
+          {...props}
+          className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-3.5 text-xs leading-relaxed text-slate-100 [&>code]:!bg-transparent [&>code]:!text-slate-100"
+        >
           {children}
         </pre>
         <div className="absolute right-2 top-2 opacity-0 transition-opacity group-hover:opacity-100">

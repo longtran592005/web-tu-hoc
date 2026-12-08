@@ -175,7 +175,10 @@ export function AdvisorView() {
   );
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-4" data-testid="advisor-view">
+    <div
+      className="flex h-[calc(100dvh-5.5rem)] min-h-[540px] flex-col gap-3 overflow-hidden"
+      data-testid="advisor-view"
+    >
       <PageHeader
         title={t('title')}
         description={t('subtitle')}
@@ -214,12 +217,12 @@ export function AdvisorView() {
         }
       />
 
-      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_20rem]">
-        <aside className="hidden min-h-0 rounded-2xl border border-border bg-card p-3 lg:flex lg:flex-col">
+      <div className="grid min-h-0 flex-1 gap-4 overflow-hidden lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)_19rem]">
+        <aside className="hidden min-h-0 overflow-hidden rounded-2xl border border-border bg-card/80 p-3 lg:flex lg:flex-col">
           {conversationList}
         </aside>
 
-        <section className={cn('flex min-h-0 flex-col rounded-2xl border border-border bg-card p-4')}>
+        <section className={cn('flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-3 sm:p-4')}>
           <AdvisorChat
             conversationId={store.conversationId}
             onConversationCreated={(id) => {

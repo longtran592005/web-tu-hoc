@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertTriangle, ArrowRight, Check, Compass, Copy, Flag, ListTree, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, Compass, Copy, Flag, ListTree, RefreshCw, Sparkles, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { isCitationRuleViolated } from '@/lib/ai-citations';
@@ -84,8 +84,14 @@ export function ChatMessage({
   }
 
   return (
-    <div className={cn('flex justify-start', className)} data-message-id={message.id} data-origin={message.origin}>
-      <div className="w-full max-w-[92%] space-y-2">
+    <div className={cn('flex items-start gap-3', className)} data-message-id={message.id} data-origin={message.origin}>
+      <div
+        className="mt-1 hidden size-8 shrink-0 items-center justify-center rounded-full border border-primary/25 bg-primary/10 text-primary sm:flex"
+        aria-hidden="true"
+      >
+        <Sparkles className="size-4" />
+      </div>
+      <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <AiCostBadge billed={message.billed} origin={message.origin} costBadge={message.costBadge} />
           {message.originDetail ? (
@@ -109,7 +115,7 @@ export function ChatMessage({
         <div
           aria-live={streaming ? 'polite' : undefined}
           aria-busy={streaming || undefined}
-          className="rounded-2xl rounded-tl-md border border-border bg-card px-4 py-3"
+          className="rounded-2xl border border-border/60 bg-background/70 px-4 py-3.5 shadow-sm"
         >
           {message.content ? (
             <MarkdownContent
@@ -143,17 +149,17 @@ export function ChatMessage({
           ) : null}
 
           {message.actionCards && message.actionCards.length > 0 ? (
-            <div className="mt-3 space-y-2" data-testid="advisor-action-cards">
+            <div className="mt-3 space-y-2.5" data-testid="advisor-action-cards">
               {message.actionCards.map((card, index) => (
                 <div
                   key={`${card.type}-${card.href}-${index}`}
-                  className="flex flex-col gap-2 rounded-xl border border-primary/25 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2.5 rounded-xl border border-primary/25 bg-primary/5 p-3.5"
                 >
-                  <div className="space-y-0.5">
+                  <div className="min-w-0 space-y-1">
                     {card.title ? (
-                      <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                        <Compass className="h-4 w-4 text-primary" />
-                        {card.title}
+                      <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-foreground">
+                        <Compass className="size-4 shrink-0 text-primary" />
+                        <span>{card.title}</span>
                         {card.standardWeeks ? (
                           <span className="text-xs font-normal text-muted-foreground">
                             · {card.standardWeeks} tuần
@@ -162,13 +168,18 @@ export function ChatMessage({
                       </p>
                     ) : null}
                     {card.description ? (
-                      <p className="text-xs text-muted-foreground line-clamp-2">{card.description}</p>
+                      <p className="text-xs leading-relaxed text-muted-foreground line-clamp-2">{card.description}</p>
                     ) : null}
                   </div>
-                  <Button asChild size="sm" variant={card.type === 'roadmap_proposal' ? 'default' : 'outline'} className="shrink-0">
+                  <Button
+                    asChild
+                    size="sm"
+                    variant={card.type === 'roadmap_proposal' ? 'default' : 'outline'}
+                    className="h-auto w-full justify-between whitespace-normal py-2 text-left sm:w-auto sm:self-start"
+                  >
                     <Link href={card.href}>
-                      {card.label}
-                      <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                      <span>{card.label}</span>
+                      <ArrowRight className="ml-2 size-3.5 shrink-0" />
                     </Link>
                   </Button>
                 </div>

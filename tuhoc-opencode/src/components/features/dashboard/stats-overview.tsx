@@ -24,6 +24,9 @@ export function StatsOverview({
   const minMinutes = Math.round(studyStats?.totalMinutes ?? 0);
   const change = studyStats?.vsPreviousPeriodPercent ?? 0;
   const targetPerDay = studyStats?.targetMinutesPerDay ?? 60;
+  const streakCompat = streak as StreakInfo & { currentStreak?: number; longestStreak?: number };
+  const currentStreak = streak?.current ?? streakCompat?.currentStreak ?? 0;
+  const longestStreak = streak?.longest ?? streakCompat?.longestStreak ?? 0;
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -45,11 +48,11 @@ export function StatsOverview({
         href="/achievements"
       />
       <StatCard
-        label={t('streak', { days: streak.current })}
-        value={`${streak.current} 🔥`}
+        label={t('streak', { days: currentStreak })}
+        value={`${currentStreak} 🔥`}
         icon={<Flame className="size-5" aria-hidden="true" />}
         accent="warning"
-        hint={t('longestStreak', { days: streak.longest })}
+        hint={t('longestStreak', { days: longestStreak })}
         href="/achievements"
       />
       <StatCard

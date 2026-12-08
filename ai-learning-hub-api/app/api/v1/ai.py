@@ -12,6 +12,7 @@ from sqlalchemy import func, select
 from app.api.deps import DB, CurrentUser
 from app.api.v1.admin import read_ai_config
 from app.core.cache import runtime_state
+from app.core.config import settings
 from app.core.errors import APIError
 from app.models.models import (
     AiCache,
@@ -112,6 +113,12 @@ async def increment_user_daily_used(db: DB, user_id: uuid.UUID) -> int:
         return 1
     row.used = int(row.used) + 1
     return int(row.used)
+
+
+@router.get("/config")
+async def get_public_ai_config(db: DB, _current_user: CurrentUser) -> dict[str, Any]:
+    """Trả cấu hình AI hiện hành cho người dùng đã đăng nhập (trang Cài đặt)."""
+    return await read_ai_config(db)
 
 
 @router.get("/quota")
@@ -380,14 +387,35 @@ async def send_message(
 
     # 3. Chạy qua bộ định tuyến AI 5 bước (app/services/ai_router.py)
     ai_config = await read_ai_config(db)
+    if not ai_config.get("enabled", True):
+        raise APIError(403, "AI_DISABLED", "Trợ lý AI hiện đang tạm tắt bởi quản trị viên.")
 
-    # Kiểm tra cấu hình LLM nếu cần khóa mô hình mà chưa có
-    has_llm_key = bool(os.getenv("OPENAI_API_KEY") or os.getenv("GEMINI_API_KEY"))
+    max_chars = int(ai_config.get("maxInputCharacters", 6000))
+    if len(payload.content) > max_chars:
+        raise APIError(
+            400,
+            "INPUT_TOO_LONG",
+            f"Câu hỏi vượt quá giới hạn {max_chars} ký tự theo cấu hình hệ thống.",
+        )
+
+    features = ai_config.get("features") or {}
+    if payload.mode == "code-explain" and not features.get("codeExplain", True):
+        raise APIError(403, "FEATURE_DISABLED", "Tính năng giải thích code đang tạm tắt.")
+    if payload.mode == "career-advice" and not features.get("careerAdvice", True):
+        raise APIError(403, "FEATURE_DISABLED", "Tính năng tư vấn nghề nghiệp đang tạm tắt.")
+
+    routing = ai_config.get("routing") or {}
+    allow_general = bool(payload.allowGeneralKnowledge or routing.get("allowGeneralKnowledge", False))
+
+    # Kiểm tra cấu hình LLM nếu người dùng chủ động yêu cầu kiến thức chung mà chưa có key
+    has_llm_key = bool(
+        settings.gemini_api_key or os.getenv("OPENAI_API_KEY") or os.getenv("GEMINI_API_KEY")
+    )
     if payload.allowGeneralKnowledge and not has_llm_key:
         raise APIError(
             503,
             "LLM_NOT_CONFIGURED",
-            "Cần cấu hình khóa AI (OPENAI_API_KEY hoặc GEMINI_API_KEY) để sinh câu trả lời bằng kiến thức chung.",
+            "Cần cấu hình khóa AI (GEMINI_API_KEY hoặc OPENAI_API_KEY) để sinh câu trả lời bằng kiến thức chung.",
         )
 
     decision = await route_ai_pipeline(
@@ -399,7 +427,7 @@ async def send_message(
         mode=payload.mode,
         scope=payload.scope,
         conversation_id=conv.id,
-        allow_general_knowledge=payload.allowGeneralKnowledge,
+        allow_general_knowledge=allow_general,
         reveal_answer=payload.revealAnswer,
         socratic_turns=payload.socraticTurns,
         config=ai_config,

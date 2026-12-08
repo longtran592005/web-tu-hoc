@@ -108,8 +108,8 @@ def default_ai_config() -> dict[str, Any]:
         "monthlySpendLimitUsd": 20.0,
         "warnAtPercent": 70,
         "models": {
-            "small": "gpt-4o-mini",
-            "strong": "gpt-4o",
+            "small": "gemini-2.5-flash",
+            "strong": "gemini-2.5-flash",
             "embedding": "text-embedding-3-small",
         },
         "routing": {

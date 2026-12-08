@@ -219,11 +219,12 @@ export function AdvisorChat({
 
       <div
         ref={listRef}
-        className="min-h-0 flex-1 space-y-4 overflow-y-auto pr-1"
+        className="min-h-0 flex-1 overflow-y-auto px-1 pr-2"
         role="log"
         aria-live="polite"
         aria-label={t('conversationLabel')}
       >
+        <div className="mx-auto w-full max-w-3xl space-y-5 pb-4">
         {chat.isLoading ? (
           <ListSkeleton rows={4} />
         ) : chat.messages.length === 0 && !chat.live && !chat.pendingQuestion ? (
@@ -321,9 +322,11 @@ export function AdvisorChat({
             disabled={chat.isStreaming}
           />
         ) : null}
+        </div>
       </div>
 
-      <ChatComposer
+      <div className="mx-auto w-full max-w-3xl shrink-0 border-t border-border/60 pt-3">
+        <ChatComposer
         value={draft}
         onChange={onDraftChange}
         onSubmit={submit}
@@ -336,7 +339,8 @@ export function AdvisorChat({
         compact={compact}
         maxChars={settingsAi.inputLimit}
         scopeLabel={t(`scopes.${scope.scope === 'school-only' ? 'schoolOnly' : scope.scope === 'personal-only' ? 'personalOnly' : scope.scope}`)}
-      />
+        />
+      </div>
 
       <ReportDialog
         open={Boolean(reportTarget)}

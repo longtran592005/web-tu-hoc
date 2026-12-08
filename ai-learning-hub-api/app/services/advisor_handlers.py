@@ -48,6 +48,18 @@ class Tier0Output:
     follow_up_questions: list[str] = field(default_factory=list)
 
 
+_TRACK_PHRASE_HINTS: dict[str, tuple[str, ...]] = {
+    "NET": ("mang may tinh", "mmt", "networking", "ccna", "tcp/ip", "cisco"),
+    "WEB": ("lap trinh web", "web", "frontend", "backend", "fullstack", "react", "nextjs"),
+    "AIML": ("tri tue nhan tao", "machine learning", "deep learning", "hoc may", "ai/ml"),
+    "SEC": ("an toan thong tin", "attt", "bao mat", "cybersecurity", "pentest"),
+    "ATTT": ("an toan thong tin", "attt", "bao mat", "cybersecurity", "pentest"),
+    "DEVOPS": ("devops", "docker", "kubernetes", "ci/cd", "cicd", "cloud"),
+    "DATA": ("khoa hoc du lieu", "data science", "phan tich du lieu", "data engineering"),
+    "MOBILE": ("lap trinh di dong", "mobile", "flutter", "react native", "android", "ios"),
+}
+
+
 async def _find_matching_tracks(
     db: AsyncSession, expanded_text: str, limit: int = 3
 ) -> list[CurriculumTrack]:
@@ -57,10 +69,17 @@ async def _find_matching_tracks(
     q_tokens = set(expanded_text.split())
     scored: list[tuple[int, CurriculumTrack]] = []
     for tr in tracks:
+        title_norm = normalize_vi(tr.title)
+        code_upper = tr.code.upper()
         hay = normalize_vi(f"{tr.code} {tr.title} {tr.description}")
         score = sum(1 for tok in q_tokens if len(tok) >= 2 and tok in hay)
         if normalize_vi(tr.code) in q_tokens:
-            score += 4
+            score += 8
+        if title_norm and title_norm in expanded_text:
+            score += 20
+        for hint in _TRACK_PHRASE_HINTS.get(code_upper, ()):
+            if hint in expanded_text:
+                score += 15
         if score > 0:
             scored.append((score, tr))
     scored.sort(key=lambda item: item[0], reverse=True)
