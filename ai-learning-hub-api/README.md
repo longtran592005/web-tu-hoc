@@ -102,6 +102,20 @@ python scripts/seed.py
 - Tệp essay được tải qua route API có xác thực; URL trả về không chứa bucket hay
   object key công khai.
 
+## Worker khôi phục snapshot Admin
+
+- Restore bị khóa mặc định (`RESTORE_ENABLED=false`). Chỉ bật sau khi đã hoàn tất
+  kiểm thử trên Neon branch cô lập và có phê duyệt riêng cho môi trường đích.
+- API và worker phải dùng `RESTORE_CONTROL_DATABASE_URL` riêng với
+  `RESTORE_TARGET_DATABASE_URL`; snapshot nằm trong bucket private
+  `SNAPSHOT_BUCKET`. Cấu hình `RESTORE_EXPECTED_ALEMBIC_REVISION` khớp bản
+  triển khai.
+- Compose cung cấp worker tùy chọn qua profile `restore`; worker production phải
+  chạy trên host bền vững ngoài Vercel, với quyền tối thiểu cần thiết tới target
+  database, control database, snapshot bucket và upload bucket.
+- Không bật restore trên môi trường production như một phần của triển khai phần
+  mềm. Mỗi lần chạy cần chọn snapshot và phê duyệt riêng.
+
 ## CSRF (không phụ thuộc Origin)
 
 Mọi phương thức **POST/PUT/PATCH/DELETE** đều yêu cầu header

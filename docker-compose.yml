@@ -142,6 +142,33 @@ services:
       retries: 5
       start_period: 15s
 
+  restore_worker:
+    profiles: ["restore"]
+    build:
+      context: ./ai-learning-hub-api
+      dockerfile: Dockerfile
+      args:
+        BUILD_COMMIT: ${BUILD_COMMIT:-}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app
+      RESTORE_ENABLED: ${RESTORE_ENABLED:-false}
+      RESTORE_CONTROL_DATABASE_URL: ${RESTORE_CONTROL_DATABASE_URL:-}
+      RESTORE_TARGET_DATABASE_URL: ${RESTORE_TARGET_DATABASE_URL:-}
+      RESTORE_EXPECTED_ALEMBIC_REVISION: ${RESTORE_EXPECTED_ALEMBIC_REVISION:-}
+      SNAPSHOT_BUCKET: ${SNAPSHOT_BUCKET:-}
+      SNAPSHOT_REGION: ${SNAPSHOT_REGION:-}
+      RESTORE_WORK_DIR: /app/data/restore-work
+    volumes:
+      - ./ai-learning-hub-api/app:/app/app
+      - ./ai-learning-hub-api/scripts:/app/scripts
+      - restore_work:/app/data/restore-work
+    command: python -m app.worker.restore_worker
+    # Production restore workers must run on a durable host outside Vercel.
+    # Grant only target-DB, control-DB, snapshot-bucket and upload-bucket access.
+
   web:
     build:
       context: ./tuhoc-opencode
@@ -208,6 +235,7 @@ volumes:
   alh_pgdata:
   alh_redisdata:
   alh_storage:
+  restore_work:
 
 networks:
   default:

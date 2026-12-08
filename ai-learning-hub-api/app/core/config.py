@@ -126,6 +126,34 @@ class Settings(BaseSettings):
         default="",
         validation_alias=AliasChoices("STORAGE_S3_SECRET_ACCESS_KEY", "AWS_SECRET_ACCESS_KEY"),
     )
+    snapshot_bucket: str = Field(
+        default="",
+        validation_alias=AliasChoices("SNAPSHOT_BUCKET"),
+    )
+    snapshot_region: str = Field(
+        default="",
+        validation_alias=AliasChoices("SNAPSHOT_REGION"),
+    )
+    restore_control_database_url: str = Field(
+        default="",
+        validation_alias=AliasChoices("RESTORE_CONTROL_DATABASE_URL"),
+    )
+    restore_target_database_url: str = Field(
+        default="",
+        validation_alias=AliasChoices("RESTORE_TARGET_DATABASE_URL"),
+    )
+    restore_expected_alembic_revision: str = Field(
+        default="",
+        validation_alias=AliasChoices("RESTORE_EXPECTED_ALEMBIC_REVISION"),
+    )
+    restore_enabled: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("RESTORE_ENABLED"),
+    )
+    restore_work_dir: str = Field(
+        default="data/restore-work",
+        validation_alias=AliasChoices("RESTORE_WORK_DIR"),
+    )
     max_upload_size_bytes: int = Field(
         default=50 * 1024 * 1024,  # 50MB
         validation_alias=AliasChoices("MAX_UPLOAD_SIZE_BYTES"),

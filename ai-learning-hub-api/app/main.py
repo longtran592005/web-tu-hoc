@@ -40,6 +40,7 @@ from app.core.errors import (
     http_exception_handler,
     validation_error_handler,
 )
+from app.core.restore_control import close_control_database
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("alh.main")
@@ -89,6 +90,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         runtime_state.limiter = None
         runtime_state.lockout = None
         await redis_mgr.close()
+        await close_control_database()
         await dispose_engine()
 
 
