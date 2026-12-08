@@ -16,6 +16,27 @@ export type AiAnswerOrigin =
   /** Chỉ trả về các đoạn tài liệu liên quan, CHƯA gọi model (khi hết lượt AI) */
   | 'document-retrieval';
 
+export type AiExtendedOrigin = AiAnswerOrigin | (string & {});
+
+export interface AiActionCard {
+  type: 'roadmap_proposal' | 'navigate' | 'action_confirm' | string;
+  label: string;
+  href: string;
+  title?: string;
+  description?: string;
+  trackId?: string;
+  trackCode?: string;
+  standardWeeks?: number;
+  moduleCount?: number | null;
+  requiresConfirmation?: boolean;
+}
+
+export interface AiCostBadgeMeta {
+  label: string;
+  billed: boolean;
+  tier: string;
+}
+
 /** Chế độ hội thoại của AI cố vấn */
 export type AiChatMode = 'rag' | 'socratic' | 'code-explain' | 'career-advice';
 
@@ -73,6 +94,12 @@ export interface AiMessage {
   feedback?: 'like' | 'dislike' | null;
   reported?: boolean;
   followUpQuestions?: string[];
+  /** Thẻ hành động có cấu trúc từ AI (ví dụ: mở lộ trình, mở bài học, Pomodoro) */
+  actionCards?: AiActionCard[];
+  /** Nút chọn nhanh khi câu hỏi mơ hồ / xã giao */
+  quickReplies?: string[];
+  /** Nhãn chi phí do máy chủ trả về */
+  costBadge?: AiCostBadgeMeta;
   /** Với chế độ Socratic: các câu hỏi gợi mở */
   socraticHints?: string[];
   codeBlock?: { language: string; code: string };

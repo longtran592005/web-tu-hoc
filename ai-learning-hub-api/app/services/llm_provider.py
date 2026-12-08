@@ -10,9 +10,51 @@ import httpx
 from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.models.models import Document, TextChunk
 
 logger = logging.getLogger("alh.llm_provider")
+
+
+async def generate_gemini_answer(
+    prompt: str,
+    *,
+    system_instruction: str | None = None,
+    model: str | None = None,
+    timeout_seconds: float = 12.0,
+) -> str | None:
+    """Gọi Google Gemini API (mặc định gemini-2.5-flash); trả None nếu chưa có key hoặc lỗi."""
+    api_key = (settings.gemini_api_key or os.getenv("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        return None
+    target_model = (model or settings.gemini_model or "gemini-2.5-flash").strip()
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{target_model}:generateContent?key={api_key}"
+    )
+    payload: dict[str, Any] = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 1024},
+    }
+    if system_instruction:
+        payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+    try:
+        async with httpx.AsyncClient(timeout=timeout_seconds) as client:
+            resp = await client.post(url, json=payload)
+        if resp.status_code != 200:
+            logger.warning("Gemini API returned HTTP %s for model %s", resp.status_code, target_model)
+            return None
+        data = resp.json()
+        text = (
+            data.get("candidates", [{}])[0]
+            .get("content", {})
+            .get("parts", [{}])[0]
+            .get("text")
+        )
+        return str(text).strip() if text else None
+    except Exception:
+        logger.warning("Gemini adapter failed, fallback to deterministic/retrieval", exc_info=True)
+        return None
 
 
 @dataclass
@@ -153,38 +195,22 @@ async def answer_question(
     context_text = "\n".join(snippets)
 
     # 1. Thử adapter LLM nếu có biến môi trường
-    gemini_key = os.getenv("GEMINI_API_KEY")
+    gemini_key = (settings.gemini_api_key or os.getenv("GEMINI_API_KEY") or "").strip()
     openai_key = os.getenv("OPENAI_API_KEY")
 
     if gemini_key:
-        try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={gemini_key}"
-                prompt = (
-                    f"Dựa trên các đoạn tài liệu học tập sau đây:\n{context_text}\n\n"
-                    f"Hãy trả lời ngắn gọn và chính xác câu hỏi: {question}"
-                )
-                resp = await client.post(
-                    url,
-                    json={"contents": [{"parts": [{"text": prompt}]}]},
-                )
-                if resp.status_code == 200:
-                    data = resp.json()
-                    ans = (
-                        data.get("candidates", [{}])[0]
-                        .get("content", {})
-                        .get("parts", [{}])[0]
-                        .get("text")
-                    )
-                    if ans:
-                        return AnswerResult(
-                            content=ans.strip(),
-                            origin="strong-model",
-                            billed=True,
-                            citations=citations,
-                        )
-        except Exception:
-            logger.warning("Gemini adapter failed, fallback to retrieval-only", exc_info=True)
+        prompt = (
+            f"Dựa trên các đoạn tài liệu học tập sau đây:\n{context_text}\n\n"
+            f"Hãy trả lời ngắn gọn và chính xác câu hỏi: {question}"
+        )
+        ans = await generate_gemini_answer(prompt)
+        if ans:
+            return AnswerResult(
+                content=ans,
+                origin="document-small-model",
+                billed=True,
+                citations=citations,
+            )
 
     if openai_key:
         try:

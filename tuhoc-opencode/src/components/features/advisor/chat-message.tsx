@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { AlertTriangle, Check, Copy, Flag, ListTree, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, Compass, Copy, Flag, ListTree, RefreshCw, ThumbsDown, ThumbsUp } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { isCitationRuleViolated } from '@/lib/ai-citations';
 import { formatTimecode } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -86,7 +87,7 @@ export function ChatMessage({
     <div className={cn('flex justify-start', className)} data-message-id={message.id} data-origin={message.origin}>
       <div className="w-full max-w-[92%] space-y-2">
         <div className="flex flex-wrap items-center gap-2">
-          <AiCostBadge billed={message.billed} origin={message.origin} />
+          <AiCostBadge billed={message.billed} origin={message.origin} costBadge={message.costBadge} />
           {message.originDetail ? (
             <Tooltip>
               <TooltipTrigger asChild>
@@ -139,6 +140,55 @@ export function ChatMessage({
             <Button size="sm" variant="outline" className="mt-3" onClick={onRevealAnswer}>
               {t('socratic.reveal')}
             </Button>
+          ) : null}
+
+          {message.actionCards && message.actionCards.length > 0 ? (
+            <div className="mt-3 space-y-2" data-testid="advisor-action-cards">
+              {message.actionCards.map((card, index) => (
+                <div
+                  key={`${card.type}-${card.href}-${index}`}
+                  className="flex flex-col gap-2 rounded-xl border border-primary/25 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="space-y-0.5">
+                    {card.title ? (
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                        <Compass className="h-4 w-4 text-primary" />
+                        {card.title}
+                        {card.standardWeeks ? (
+                          <span className="text-xs font-normal text-muted-foreground">
+                            · {card.standardWeeks} tuần
+                          </span>
+                        ) : null}
+                      </p>
+                    ) : null}
+                    {card.description ? (
+                      <p className="text-xs text-muted-foreground line-clamp-2">{card.description}</p>
+                    ) : null}
+                  </div>
+                  <Button asChild size="sm" variant={card.type === 'roadmap_proposal' ? 'default' : 'outline'} className="shrink-0">
+                    <Link href={card.href}>
+                      {card.label}
+                      <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {message.quickReplies && message.quickReplies.length > 0 ? (
+            <div className="mt-3 flex flex-wrap gap-2" data-testid="advisor-quick-replies">
+              {message.quickReplies.map((reply) => (
+                <button
+                  key={reply}
+                  type="button"
+                  className="rounded-full border border-primary/30 bg-primary/5 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+                  onClick={() => onFollowUp?.(reply)}
+                >
+                  {reply}
+                </button>
+              ))}
+            </div>
           ) : null}
 
           {message.followUpQuestions && message.followUpQuestions.length > 0 ? (

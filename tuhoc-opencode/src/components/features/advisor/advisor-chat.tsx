@@ -121,6 +121,9 @@ export function AdvisorChat({
         billed: chat.live.billed,
         citations: chat.live.citations.length > 0 ? chat.live.citations : undefined,
         followUpQuestions: chat.live.followUpQuestions.length > 0 ? chat.live.followUpQuestions : undefined,
+        actionCards: chat.live.actionCards,
+        quickReplies: chat.live.quickReplies,
+        costBadge: chat.live.costBadge,
         feedback: null,
       }
     : null;

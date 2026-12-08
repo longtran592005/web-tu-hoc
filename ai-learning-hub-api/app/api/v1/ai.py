@@ -458,6 +458,14 @@ async def send_message(
             "latencyMs": decision.latency_ms,
             "socraticHints": decision.socratic_hints,
             "followUpQuestions": decision.follow_up_questions,
+            "actionCards": decision.action_cards,
+            "quickReplies": decision.quick_replies,
+            "costBadge": decision.cost_badge
+            or {
+                "label": "AI (-1 lượt)" if decision.billed else "Miễn phí · Dữ liệu hệ thống",
+                "billed": decision.billed,
+                "tier": decision.step,
+            },
             "createdAt": ai_msg.created_at.isoformat(),
         },
     }

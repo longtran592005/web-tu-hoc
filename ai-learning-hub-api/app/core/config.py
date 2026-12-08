@@ -176,6 +176,16 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("YOUTUBE_API_KEY"),
     )
 
+    # AI Advisor LLM Adapter (Google Gemini 2.5 Flash default)
+    gemini_api_key: str = Field(
+        default="",
+        validation_alias=AliasChoices("GEMINI_API_KEY", "GOOGLE_API_KEY"),
+    )
+    gemini_model: str = Field(
+        default="gemini-2.5-flash",
+        validation_alias=AliasChoices("GEMINI_MODEL"),
+    )
+
     @property
     def is_production(self) -> bool:
         """True nếu chạy môi trường production (Redis, cookie phải chuẩn)."""

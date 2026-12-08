@@ -29,6 +29,7 @@ from fastapi import HTTPException
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.core.errors import APIError
 from app.models.models import (
     AiCache,
@@ -44,8 +45,10 @@ from app.models.models import (
     TextChunk,
     User,
 )
+from app.services.advisor_handlers import handle_tier0_intent
+from app.services.advisor_intent import classify_advisor_intent
 from app.services.ai_analytics import PRICE_SMALL_PER_1K, PRICE_STRONG_PER_1K
-from app.services.llm_provider import answer_question
+from app.services.llm_provider import answer_question, generate_gemini_answer
 from app.services.sm2 import vn_date_key
 
 logger = logging.getLogger("alh.ai_router")
@@ -270,9 +273,9 @@ def extract_concept(question: str) -> str:
 
 @dataclass
 class RouteDecision:
-    step: str  # "faq" | "cache" | "forum" | "retrieval" | "no-context" | "model"
-    origin: str  # "faq" | "cache" | "forum" | "document-retrieval" | "document-small-model" | "strong-model" | "no-context" | "career-advice"
-    route: str  # "faq" | "cache" | "forum" | "retrieval" | "small" | "strong" | "no-context" | "career-advice" | "code-explain" | "socratic"
+    step: str  # "tier0" | "faq" | "cache" | "forum" | "retrieval" | "no-context" | "model"
+    origin: str
+    route: str
     billed: bool
     model: str
     confidence: float
@@ -280,12 +283,40 @@ class RouteDecision:
     citations: list[dict[str, Any]] = field(default_factory=list)
     socratic_hints: list[str] = field(default_factory=list)
     follow_up_questions: list[str] = field(default_factory=list)
+    action_cards: list[dict[str, Any]] = field(default_factory=list)
+    quick_replies: list[str] = field(default_factory=list)
+    cost_badge: dict[str, Any] = field(default_factory=dict)
     tokens_in: int = 0
     tokens_out: int = 0
     latency_ms: int = 0
     cache_hit: bool = False
     source_id: str | None = None
     reason: str = ""
+
+
+def _build_cost_badge(decision: RouteDecision) -> dict[str, Any]:
+    if decision.billed:
+        label = f"AI {decision.model or 'Gemini 2.5 Flash'} (-1 lượt)"
+        tier = "llm"
+    elif decision.origin == "cache":
+        label = "Miễn phí · Cache"
+        tier = "cache"
+    elif decision.origin == "faq":
+        label = "Miễn phí · FAQ"
+        tier = "faq"
+    elif decision.origin == "forum":
+        label = "Miễn phí · Diễn đàn"
+        tier = "forum"
+    elif decision.origin == "document-retrieval":
+        label = "Miễn phí · Học liệu"
+        tier = "retrieval"
+    elif decision.origin == "no-context":
+        label = "Miễn phí · Chưa đủ ngữ cảnh"
+        tier = "no-context"
+    else:
+        label = "Miễn phí · Dữ liệu hệ thống"
+        tier = "tier0"
+    return {"label": label, "billed": decision.billed, "tier": tier}
 
 
 # ------------------------------------------------------------------------------
@@ -320,16 +351,78 @@ async def route_ai_pipeline(  # noqa: PLR0911
     forum_thresh = float(cfg.get("forumSimilarityThreshold", 0.72))
     doc_thresh = float(cfg.get("documentRetrievalThreshold", 0.65))
 
-    small_model_name = cfg.get("models", {}).get("small", "gemini-1.5-flash")
-    strong_model_name = cfg.get("models", {}).get("strong", "gemini-1.5-pro")
+    small_model_name = cfg.get("models", {}).get("small", settings.gemini_model or "gemini-2.5-flash")
+    strong_model_name = cfg.get("models", {}).get("strong", settings.gemini_model or "gemini-2.5-flash")
+
+    history_turns = 0
+    if conversation_id:
+        history_turns = int(
+            await db.scalar(
+                select(func.count(AiMessage.id)).where(AiMessage.conversation_id == conversation_id)
+            )
+            or 0
+        )
+
+    intent_cls = classify_advisor_intent(
+        question,
+        has_document_context=bool(document_id),
+        history_turns=history_turns,
+    )
+
+    # Chính sách an toàn & prompt injection luôn chặn trước ở mọi mode
+    if intent_cls.intent in ("policy_injection", "policy_cheating", "policy_mental_health", "policy_out_of_scope"):
+        t0 = await handle_tier0_intent(db, user, question, intent_cls)
+        if t0 is not None:
+            decision = RouteDecision(
+                step="tier0",
+                origin=t0.origin,
+                route=t0.route,
+                billed=False,
+                model="",
+                confidence=t0.confidence,
+                answer=t0.answer,
+                action_cards=t0.action_cards,
+                quick_replies=t0.quick_replies,
+                follow_up_questions=t0.follow_up_questions,
+                reason=t0.reason,
+            )
+            decision.cost_badge = _build_cost_badge(decision)
+            decision.latency_ms = max(int((time.perf_counter() - t_start) * 1000), 10)
+            await _record_usage_log(db, user.id, course_id, decision, conversation_id)
+            return decision
 
     # Đặc biệt: Career-advice mode xử lý riêng từ hồ sơ sinh viên
     if mode == "career-advice":
         decision = await _handle_career_advice(db, user, question, course_id)
+        decision.cost_badge = _build_cost_badge(decision)
         latency = int((time.perf_counter() - t_start) * 1000)
         decision.latency_ms = max(latency, 25)
         await _record_usage_log(db, user.id, course_id, decision, conversation_id)
         return decision
+
+    # ---------------- BƯỚC 0: TIER 0 DETERMINISTIC ROUTER (0 LLM) ----------------
+    if mode == "rag":
+        t0 = await handle_tier0_intent(db, user, question, intent_cls)
+        if t0 is not None:
+            decision = RouteDecision(
+                step="tier0",
+                origin=t0.origin,
+                route=t0.route,
+                billed=False,
+                model="",
+                confidence=t0.confidence,
+                answer=t0.answer,
+                action_cards=t0.action_cards,
+                quick_replies=t0.quick_replies,
+                follow_up_questions=t0.follow_up_questions,
+                tokens_in=len(tokenize(question)) * 2,
+                tokens_out=len(tokenize(t0.answer)) * 2,
+                reason=t0.reason,
+            )
+            decision.cost_badge = _build_cost_badge(decision)
+            decision.latency_ms = max(int((time.perf_counter() - t_start) * 1000), 12)
+            await _record_usage_log(db, user.id, course_id, decision, conversation_id)
+            return decision
 
     # ---------------- BƯỚC 1: FAQ DO GIẢNG VIÊN XÁC NHẬN ----------------
     faq_match = await _check_faq(db, question, course_id, faq_thresh)
@@ -360,23 +453,12 @@ async def route_ai_pipeline(  # noqa: PLR0911
         await _record_usage_log(db, user.id, course_id, decision, conversation_id)
         return decision
 
-    # Kiểm tra trần quota trong ngày nếu không phải FAQ
-    if user.role == "student":
-        today_key = vn_date_key(datetime.now(UTC))
-        q_row = await db.scalar(
-            select(AiQuotaUsage).where(
-                AiQuotaUsage.user_id == user.id, AiQuotaUsage.date == today_key
-            )
-        )
-        if q_row and int(q_row.used) >= 20:
-            raise APIError(
-                429,
-                "QUOTA_EXCEEDED",
-                "Bạn đã dùng hết hạn mức hỏi AI trong ngày (20 câu/ngày theo giờ Việt Nam UTC+7). Vui lòng thử lại vào ngày mai hoặc tra cứu trong kho câu hỏi thường gặp (FAQ).",
-            )
-
-    # ---------------- BƯỚC 2: CACHE NGỮ NGHĨA DÙNG CHUNG ----------------
-    cache_match = await _check_cache(db, question, course_id, cache_thresh)
+    # ---------------- BƯỚC 2: CACHE NGỮ NGHĨA DÙNG CHUNG (CHỈ KIẾN THỨC CHUNG) ----------------
+    cache_match = (
+        await _check_cache(db, question, course_id, cache_thresh)
+        if intent_cls.allow_shared_cache
+        else None
+    )
     if cache_match:
         cache_entry, c_score = cache_match
         cache_entry.hit_count += 1
@@ -453,9 +535,77 @@ async def route_ai_pipeline(  # noqa: PLR0911
 
     # Nếu không tìm thấy ngữ cảnh phù hợp (< doc_thresh)
     if r_score < doc_thresh:
-        if allow_general_knowledge or mode in ("socratic", "code-explain", "career-advice"):
-            # Chế độ chuyên biệt hoặc cho phép kiến thức chung -> sang bước 5
+        if mode in ("socratic", "code-explain", "career-advice"):
             pass
+        elif allow_general_knowledge:
+            # Gọi Gemini 2.5 Flash với kiến thức CNTT tổng quát nếu đã có GEMINI_API_KEY
+            await _check_student_quota_before_llm(db, user)
+            sys_prompt = (
+                "Bạn là AI Cố vấn học tập CNTT. Trả lời ngắn gọn, chính xác bằng tiếng Việt, "
+                "kèm ví dụ rõ ràng. Không bịa đặt số liệu lương hoặc thông tin nội bộ trường."
+            )
+            llm_ans = await generate_gemini_answer(question, system_instruction=sys_prompt)
+            if llm_ans:
+                await _enforce_quota(db, user)
+                if not skip_cache_write and intent_cls.allow_shared_cache and len(llm_ans) > 30:
+                    try:
+                        db.add(
+                            AiCache(
+                                course_id=course_id,
+                                document_id=document_id,
+                                question_normalized=normalize_question(question),
+                                question_raw=question,
+                                answer=llm_ans,
+                                citations=[],
+                                tokens_saved=800,
+                                hit_count=1,
+                                is_sample=False,
+                            )
+                        )
+                    except Exception:
+                        logger.debug("Failed to store general-knowledge cache entry", exc_info=True)
+                decision = RouteDecision(
+                    step="model",
+                    origin="document-small-model",
+                    route="small",
+                    billed=True,
+                    model=small_model_name,
+                    confidence=0.80,
+                    answer=llm_ans,
+                    citations=[],
+                    tokens_in=max(20, len(tokenize(question)) * 4),
+                    tokens_out=max(40, len(tokenize(llm_ans)) * 4),
+                    cache_hit=False,
+                    reason=f"Dùng {small_model_name} cho kiến thức CNTT tổng quát (đã lưu cache dùng chung).",
+                    follow_up_questions=["Cho ví dụ minh họa thêm", "Gửi câu hỏi cho giảng viên"],
+                )
+                decision.cost_badge = _build_cost_badge(decision)
+                decision.latency_ms = max(int((time.perf_counter() - t_start) * 1000), 120)
+                await _record_usage_log(db, user.id, course_id, decision, conversation_id)
+                return decision
+
+            decision = RouteDecision(
+                step="no-context",
+                origin="no-context",
+                route="no-context",
+                billed=False,
+                model="",
+                confidence=r_score,
+                answer=(
+                    "Nội dung này chưa có trong kho học liệu và hiện máy chủ chưa cấu hình khóa Gemini API để tổng hợp thêm. "
+                    "Bạn có thể gửi câu hỏi cho giảng viên hoặc đăng lên diễn đàn (miễn phí)."
+                ),
+                citations=[],
+                tokens_in=len(tokenize(question)) * 2,
+                tokens_out=30,
+                cache_hit=False,
+                reason="Chưa có GEMINI_API_KEY nên KHÔNG trừ lượt.",
+                follow_up_questions=["Gửi câu hỏi cho giảng viên", "Đăng lên diễn đàn môn học"],
+            )
+            decision.cost_badge = _build_cost_badge(decision)
+            decision.latency_ms = max(int((time.perf_counter() - t_start) * 1000), 20)
+            await _record_usage_log(db, user.id, course_id, decision, conversation_id)
+            return decision
         else:
             decision = RouteDecision(
                 step="no-context",
@@ -476,12 +626,14 @@ async def route_ai_pipeline(  # noqa: PLR0911
                 reason="Điểm truy xuất thấp hơn ngưỡng nên KHÔNG gọi model và KHÔNG trừ lượt.",
                 follow_up_questions=["Gửi câu hỏi cho giảng viên", "Đăng lên diễn đàn môn học"],
             )
+            decision.cost_badge = _build_cost_badge(decision)
             latency = int((time.perf_counter() - t_start) * 1000)
             decision.latency_ms = max(latency, 25)
             await _record_usage_log(db, user.id, course_id, decision, conversation_id)
             return decision
 
     # ---------------- BƯỚC 5: GỌI MÔ HÌNH (HOẶC RETRIEVAL-ONLY NẾU KHÔNG CÓ KHÓA) ----------------
+    await _check_student_quota_before_llm(db, user)
     q_kind = classify_question(question)
     use_strong = (
         (q_kind == "reasoning")
@@ -543,7 +695,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
     )
 
     final_content = ans_res.content
-    final_billed = route_name != "refused-policy"
+    final_billed = bool(ans_res.billed) and route_name != "refused-policy"
     final_origin = ans_res.origin
 
     # Nếu mode là code-explain: áp dụng explain guard
@@ -557,9 +709,10 @@ async def route_ai_pipeline(  # noqa: PLR0911
     if final_billed:
         await _enforce_quota(db, user)
 
-    # Lưu vào ai_cache nếu là câu trả lời giá trị (có nguồn tài liệu và không phải câu riêng tư)
+    # Lưu vào ai_cache CHỈ khi là kiến thức chung hợp lệ và không phải câu riêng tư/tiếp nối
     if (
         not skip_cache_write
+        and intent_cls.allow_shared_cache
         and ans_res.citations
         and len(final_content) > 30
         and route_name != "refused-policy"
@@ -602,6 +755,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
         ),
         follow_up_questions=["Cho ví dụ minh hoạ cụ thể", "Khác gì so với phần liền trước?"],
     )
+    decision.cost_badge = _build_cost_badge(decision)
     latency = int((time.perf_counter() - t_start) * 1000)
     decision.latency_ms = max(latency, 120 if final_billed else 35)
     await _record_usage_log(db, user.id, course_id, decision, conversation_id)
@@ -611,6 +765,24 @@ async def route_ai_pipeline(  # noqa: PLR0911
 # ------------------------------------------------------------------------------
 # Helpers: Quota, FAQ, Cache, Forum, Retrieval, Usage Logs
 # ------------------------------------------------------------------------------
+
+
+async def _check_student_quota_before_llm(db: AsyncSession, user: User) -> None:
+    """Chỉ chặn quota khi chuẩn bị gọi LLM trả phí (Tầng 0-4 vẫn dùng miễn phí)."""
+    if user.role != "student":
+        return
+    today_key = vn_date_key(datetime.now(UTC))
+    q_row = await db.scalar(
+        select(AiQuotaUsage).where(
+            AiQuotaUsage.user_id == user.id, AiQuotaUsage.date == today_key
+        )
+    )
+    if q_row and int(q_row.used) >= 20:
+        raise APIError(
+            429,
+            "QUOTA_EXCEEDED",
+            "Bạn đã dùng hết hạn mức gọi mô hình AI trong ngày (20 lượt/ngày). Bạn vẫn có thể hỏi lộ trình, tiến độ, FAQ hoặc gửi câu hỏi cho giảng viên.",
+        )
 
 
 async def _enforce_quota(db: AsyncSession, user: User) -> None:

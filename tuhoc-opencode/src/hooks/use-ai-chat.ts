@@ -9,10 +9,12 @@ import { normalizeQuestion, questionCacheKey } from '@/lib/ai-questions';
 import { aiService } from '@/services';
 import type {
   AdvisorContext,
+  AiActionCard,
   AiAnswerOrigin,
   AiCitation,
   AiChatMode,
   AiConversationDetail,
+  AiCostBadgeMeta,
   AiMessage,
   AiScopeConfig,
   ID,
@@ -28,6 +30,9 @@ export interface LiveAnswer {
   billed: boolean;
   citations: AiCitation[];
   followUpQuestions: string[];
+  actionCards?: AiActionCard[];
+  quickReplies?: string[];
+  costBadge?: AiCostBadgeMeta;
   error?: string;
 }
 
@@ -99,6 +104,9 @@ export function useAiChat({
   const queryClient = useQueryClient();
   const [live, setLive] = useState<LiveAnswer | null>(null);
   const [pendingQuestion, setPendingQuestion] = useState<string | null>(null);
+  const [extrasByMsgId, setExtrasByMsgId] = useState<
+    Record<string, Pick<AiMessage, 'actionCards' | 'quickReplies' | 'costBadge' | 'origin' | 'originDetail' | 'billed'>>
+  >({});
   const handleRef = useRef<{ abort: () => void } | null>(null);
   const createdRef = useRef(onConversationCreated);
   createdRef.current = onConversationCreated;
@@ -110,7 +118,14 @@ export function useAiChat({
     staleTime: QUERY_STALE_TIME.short,
   });
 
-  const messages = useMemo(() => data?.messages ?? [], [data]);
+  const messages = useMemo(
+    () =>
+      (data?.messages ?? []).map((msg) => {
+        const extras = extrasByMsgId[msg.id];
+        return extras ? { ...msg, ...extras } : msg;
+      }),
+    [data, extrasByMsgId],
+  );
 
   const invalidate = useCallback(
     async (targetConversationId?: ID) => {
@@ -192,8 +207,21 @@ export function useAiChat({
         onFollowUp: (questions) => {
           setLive((prev) => (prev ? { ...prev, followUpQuestions: questions } : prev));
         },
-        onDone: () => {
+        onDone: (doneMessage) => {
           handleRef.current = null;
+          if (doneMessage?.id) {
+            setExtrasByMsgId((prev) => ({
+              ...prev,
+              [doneMessage.id]: {
+                actionCards: doneMessage.actionCards,
+                quickReplies: doneMessage.quickReplies,
+                costBadge: doneMessage.costBadge,
+                origin: doneMessage.origin,
+                originDetail: doneMessage.originDetail,
+                billed: doneMessage.billed,
+              },
+            }));
+          }
           void invalidate(activeConversationId).then(() => {
             setLive(null);
             setPendingQuestion(null);
