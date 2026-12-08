@@ -1,0 +1,676 @@
+#!/usr/bin/env python3
+"""Export and privately upload a complete, verified local PostgreSQL snapshot."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import base64
+import contextlib
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path, PurePosixPath
+from typing import Any
+from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
+
+import asyncpg  # type: ignore[import-untyped]
+import boto3  # type: ignore[import-untyped]
+
+from app.services.snapshot_manifest import (
+    SNAPSHOT_MANIFEST_VERSION,
+    SUPPORTED_POSTGRES_MAJORS,
+    SnapshotAsset,
+    SnapshotExportError,
+    SnapshotExtension,
+    SnapshotManifest,
+    SnapshotObjectStore,
+    SnapshotValidationError,
+    validate_snapshot,
+)
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_S3_SINGLE_PUT_LIMIT = 5_000_000_000
+_S3_MULTIPART_LIMIT = 5_000_000_000_000
+_S3_PART_SIZE = 64 * 1024**2
+_STORAGE_REFERENCE_COLUMNS = ("storage_path", "file_path", "attachment_path")
+_MAJOR_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)")
+
+
+def _safe_storage_path(value: str) -> str:
+    if "\\" in value or "\x00" in value or re.match(r"^[A-Za-z]:", value):
+        raise SnapshotExportError("A database file reference uses an unsafe path.")
+    path = PurePosixPath(value)
+    if (
+        not value
+        or path.is_absolute()
+        or any(part in {"", ".", ".."} for part in value.split("/"))
+        or path.as_posix() != value
+    ):
+        raise SnapshotExportError("A database file reference uses an unsafe path.")
+    return value
+
+
+def _parse_storage_url(database_url: str) -> tuple[str, str | None, str | None]:
+    try:
+        parsed = urlsplit(database_url)
+        if parsed.scheme not in {"postgres", "postgresql", "postgresql+asyncpg"}:
+            raise ValueError
+        query = parse_qsl(parsed.query, keep_blank_values=True)
+        password = unquote(parsed.password) if parsed.password is not None else None
+        if password is None:
+            password = next((value for key, value in query if key.lower() == "password"), None)
+        ssl_password = next(
+            (value for key, value in query if key.lower() == "sslpassword"),
+            None,
+        )
+        host_and_user = parsed.netloc.rsplit("@", 1)
+        netloc = (
+            f"{host_and_user[0].split(':', 1)[0]}@{host_and_user[1]}"
+            if len(host_and_user) == 2
+            else parsed.netloc
+        )
+        safe_query = [
+            (key, value) for key, value in query if key.lower() not in {"password", "sslpassword"}
+        ]
+        clean_url = urlunsplit(
+            (
+                "postgresql" if parsed.scheme == "postgresql+asyncpg" else parsed.scheme,
+                netloc,
+                parsed.path,
+                urlencode(safe_query),
+                "",
+            )
+        )
+        return clean_url, password, ssl_password
+    except (ValueError, TypeError):
+        raise SnapshotExportError("The database URL is invalid.") from None
+
+
+def _app_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=_REPO_ROOT,
+            check=True,
+            capture_output=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        raise SnapshotExportError("Unable to determine the application source commit.") from None
+    commit = result.stdout.decode("utf-8").strip()
+    if not re.fullmatch(r"(?:[0-9a-f]{40}|[0-9a-f]{64})", commit):
+        raise SnapshotExportError("The application source commit is invalid.")
+    return commit
+
+
+async def _collect_database_metadata(database_url: str) -> dict[str, Any]:
+    try:
+        parsed_url = urlsplit(database_url)
+        asyncpg_url = urlunsplit(
+            (
+                "postgresql" if parsed_url.scheme == "postgresql+asyncpg" else parsed_url.scheme,
+                parsed_url.netloc,
+                parsed_url.path,
+                parsed_url.query,
+                "",
+            )
+        )
+        connection = await asyncpg.connect(asyncpg_url)
+    except Exception:
+        raise SnapshotExportError("Unable to connect to the configured source database.") from None
+
+    try:
+        version_row = await connection.fetchrow(
+            "SELECT version() AS full_version, current_setting('server_version_num') AS version_num"
+        )
+        if version_row is None:
+            raise SnapshotExportError("Unable to read PostgreSQL source version.")
+        full_version = str(version_row["full_version"])
+        version_match = _MAJOR_VERSION_RE.match(full_version)
+        version_num = int(version_row["version_num"])
+        postgres_major = version_num // 10000
+        if not version_match or int(version_match.group(1)) != postgres_major:
+            raise SnapshotExportError("PostgreSQL source version metadata is inconsistent.")
+        if postgres_major not in SUPPORTED_POSTGRES_MAJORS:
+            raise SnapshotExportError(f"Unsupported PostgreSQL source major: {postgres_major}.")
+
+        extension_rows = await connection.fetch(
+            """
+            SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema
+            FROM pg_extension AS e
+            JOIN pg_namespace AS n ON n.oid = e.extnamespace
+            ORDER BY e.extname
+            """
+        )
+        schema_rows = await connection.fetch(
+            """
+            SELECT nspname AS name
+            FROM pg_namespace
+            WHERE nspname NOT IN ('pg_catalog', 'information_schema')
+              AND nspname NOT LIKE 'pg_toast%'
+              AND nspname NOT LIKE 'pg_temp_%'
+              AND nspname NOT LIKE 'pg_toast_temp_%'
+            ORDER BY nspname
+            """
+        )
+        table_rows = await connection.fetch(
+            """
+            SELECT n.nspname AS schema, c.relname AS name, c.relkind AS kind,
+                   COALESCE((
+                       SELECT array_agg(a.attname ORDER BY k.ordinality)
+                       FROM unnest(pk.conkey) WITH ORDINALITY AS k(attnum, ordinality)
+                       JOIN pg_attribute AS a
+                         ON a.attrelid = c.oid AND a.attnum = k.attnum
+                   ), ARRAY[]::name[]) AS primary_key
+            FROM pg_class AS c
+            JOIN pg_namespace AS n ON n.oid = c.relnamespace
+            LEFT JOIN pg_constraint AS pk ON pk.conrelid = c.oid AND pk.contype = 'p'
+            WHERE c.relkind IN ('r', 'p')
+              AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+              AND n.nspname NOT LIKE 'pg_toast%'
+              AND n.nspname NOT LIKE 'pg_temp_%'
+              AND n.nspname NOT LIKE 'pg_toast_temp_%'
+            ORDER BY n.nspname, c.relname
+            """
+        )
+        sequence_rows = await connection.fetch(
+            """
+            SELECT n.nspname AS schema, c.relname AS name,
+                   s.seqstart AS start_value, s.seqincrement AS increment_by,
+                   s.seqmin AS min_value, s.seqmax AS max_value, s.seqcache AS cache_size,
+                   s.seqcycle AS cycle
+            FROM pg_class AS c
+            JOIN pg_namespace AS n ON n.oid = c.relnamespace
+            JOIN pg_sequence AS s ON s.seqrelid = c.oid
+            WHERE c.relkind = 'S'
+              AND n.nspname NOT IN ('pg_catalog', 'information_schema')
+              AND n.nspname NOT LIKE 'pg_toast%'
+              AND n.nspname NOT LIKE 'pg_temp_%'
+              AND n.nspname NOT LIKE 'pg_toast_temp_%'
+            ORDER BY n.nspname, c.relname
+            """
+        )
+        foreign_key_rows = await connection.fetch(
+            """
+            SELECT source_ns.nspname AS schema, source.relname AS table, con.conname AS name,
+                   ARRAY(
+                       SELECT source_attr.attname
+                       FROM unnest(con.conkey) WITH ORDINALITY AS key(attnum, ordinality)
+                       JOIN pg_attribute AS source_attr
+                         ON source_attr.attrelid = source.oid AND source_attr.attnum = key.attnum
+                       ORDER BY key.ordinality
+                   ) AS columns,
+                   target_ns.nspname AS referenced_schema, target.relname AS referenced_table,
+                   ARRAY(
+                       SELECT target_attr.attname
+                       FROM unnest(con.confkey) WITH ORDINALITY AS key(attnum, ordinality)
+                       JOIN pg_attribute AS target_attr
+                         ON target_attr.attrelid = target.oid AND target_attr.attnum = key.attnum
+                       ORDER BY key.ordinality
+                   ) AS referenced_columns
+            FROM pg_constraint AS con
+            JOIN pg_class AS source ON source.oid = con.conrelid
+            JOIN pg_namespace AS source_ns ON source_ns.oid = source.relnamespace
+            JOIN pg_class AS target ON target.oid = con.confrelid
+            JOIN pg_namespace AS target_ns ON target_ns.oid = target.relnamespace
+            WHERE con.contype = 'f'
+              AND source_ns.nspname NOT IN ('pg_catalog', 'information_schema')
+            ORDER BY source_ns.nspname, source.relname, con.conname
+            """
+        )
+        revision_table = await connection.fetchval("SELECT to_regclass('alembic_version')")
+        if revision_table is None:
+            raise SnapshotExportError("Source database has no alembic_version table.")
+        revisions = await connection.fetch(
+            "SELECT version_num FROM alembic_version ORDER BY version_num"
+        )
+        if len(revisions) != 1 or not revisions[0]["version_num"]:
+            raise SnapshotExportError("Source database must have exactly one Alembic revision.")
+
+        reference_columns = await connection.fetch(
+            """
+            SELECT table_schema, table_name, column_name
+            FROM information_schema.columns
+            WHERE column_name = ANY($1::text[])
+              AND table_schema NOT IN ('pg_catalog', 'information_schema')
+              AND table_schema NOT LIKE 'pg_%'
+            ORDER BY table_schema, table_name, column_name
+            """,
+            list(_STORAGE_REFERENCE_COLUMNS),
+        )
+        references: set[str] = set()
+        for column in reference_columns:
+            schema = str(column["table_schema"]).replace('"', '""')
+            table = str(column["table_name"]).replace('"', '""')
+            name = str(column["column_name"]).replace('"', '""')
+            rows = await connection.fetch(
+                f'SELECT "{name}" AS path FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
+            )
+            references.update(str(row["path"]) for row in rows if row["path"])
+
+        return {
+            "postgres_major": postgres_major,
+            "postgres_version": full_version,
+            "extensions": [
+                {
+                    "name": str(row["name"]),
+                    "version": str(row["version"]),
+                    "schema": str(row["schema"]),
+                }
+                for row in extension_rows
+            ],
+            "alembic_revision": str(revisions[0]["version_num"]),
+            "schemas": [str(row["name"]) for row in schema_rows],
+            "tables": [
+                {
+                    "schema": str(row["schema"]),
+                    "name": str(row["name"]),
+                    "kind": str(row["kind"]),
+                    "primary_key": [str(column) for column in row["primary_key"]],
+                }
+                for row in table_rows
+            ],
+            "sequences": [dict(row) for row in sequence_rows],
+            "foreign_keys": [
+                {
+                    "schema": str(row["schema"]),
+                    "table": str(row["table"]),
+                    "name": str(row["name"]),
+                    "columns": [str(column) for column in row["columns"]],
+                    "referenced_schema": str(row["referenced_schema"]),
+                    "referenced_table": str(row["referenced_table"]),
+                    "referenced_columns": [str(column) for column in row["referenced_columns"]],
+                }
+                for row in foreign_key_rows
+            ],
+            "storage_references": sorted(references),
+        }
+    except SnapshotExportError:
+        raise
+    except Exception:
+        raise SnapshotExportError("Unable to collect complete source database metadata.") from None
+    finally:
+        await connection.close()
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        while chunk := source.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _storage_files(storage_dir: Path) -> list[tuple[Path, str]]:
+    if storage_dir.is_symlink():
+        raise SnapshotExportError("Snapshot storage directory cannot be a symbolic link.")
+    root = storage_dir.resolve()
+    if not root.is_dir():
+        raise SnapshotExportError("The configured local storage directory does not exist.")
+    files: list[tuple[Path, str]] = []
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise SnapshotExportError("Snapshot storage cannot contain symbolic links.")
+        if path.is_file():
+            relative = path.relative_to(root).as_posix()
+            files.append((path, _safe_storage_path(relative)))
+    return files
+
+
+def _ensure_disjoint_paths(left: Path, right: Path) -> None:
+    left = left.resolve()
+    right = right.resolve()
+    if left == right or left in right.parents or right in left.parents:
+        raise SnapshotExportError(
+            "Snapshot output and application storage must be separate directories."
+        )
+
+
+def _copy_storage_files(storage_files: list[tuple[Path, str]], package_dir: Path) -> None:
+    for source, relative in storage_files:
+        destination = package_dir.joinpath("storage", *PurePosixPath(relative).parts)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+
+
+def _check_storage_references(
+    metadata: dict[str, Any], storage_files: list[tuple[Path, str]]
+) -> None:
+    references = metadata.get("storage_references")
+    if not isinstance(references, list):
+        raise SnapshotExportError("Source database file-reference metadata is incomplete.")
+    available = {relative for _, relative in storage_files}
+    for reference in references:
+        if not isinstance(reference, str):
+            raise SnapshotExportError("Source database has an invalid file reference.")
+        safe_reference = _safe_storage_path(reference)
+        if safe_reference not in available:
+            raise SnapshotExportError("Snapshot storage is missing a database-referenced file.")
+
+
+def _run_database_dump(database_url: str, dump_path: Path) -> None:
+    pg_dump = shutil.which("pg_dump")
+    pg_restore = shutil.which("pg_restore")
+    if not pg_dump:
+        raise SnapshotExportError("pg_dump executable was not found; no snapshot was created.")
+    if not pg_restore:
+        raise SnapshotExportError(
+            "pg_restore executable was not found; snapshot verification is unavailable."
+        )
+    safe_url, password, ssl_password = _parse_storage_url(database_url)
+    environment = os.environ.copy()
+    if password is not None:
+        environment["PGPASSWORD"] = password
+    if ssl_password is not None:
+        environment["PGSSLPASSWORD"] = ssl_password
+    command = [
+        pg_dump,
+        "--dbname",
+        safe_url,
+        "--format=custom",
+        "--no-owner",
+        "--no-acl",
+        "--file",
+        str(dump_path),
+    ]
+    try:
+        subprocess.run(command, check=True, capture_output=True, env=environment)
+    except (OSError, subprocess.CalledProcessError):
+        raise SnapshotExportError("pg_dump failed; no snapshot was uploaded.") from None
+    try:
+        result = subprocess.run(
+            [pg_restore, "--list", str(dump_path)],
+            check=True,
+            capture_output=True,
+            env=environment,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        raise SnapshotExportError("pg_restore could not verify the custom-format dump.") from None
+    listing = result.stdout.decode("utf-8", errors="replace")
+    if "format: custom" not in listing.lower():
+        raise SnapshotExportError("The database dump is not a valid custom-format archive.")
+
+
+def _build_archive(package_dir: Path, archive_path: Path) -> None:
+    with tarfile.open(archive_path, "w:gz") as archive:
+        for path in sorted(package_dir.rglob("*")):
+            if path.is_file():
+                archive.add(path, arcname=path.relative_to(package_dir).as_posix())
+
+
+def export_snapshot(
+    output_dir: Path,
+    database_url: str,
+    storage_dir: Path,
+    object_store: SnapshotObjectStore,
+) -> SnapshotManifest:
+    """Create, validate, and immutably upload one complete local snapshot."""
+    output_dir = Path(output_dir)
+    storage_dir = Path(storage_dir)
+    _ensure_disjoint_paths(output_dir, storage_dir)
+    if not shutil.which("pg_dump"):
+        raise SnapshotExportError("pg_dump executable was not found; no snapshot was created.")
+    if not shutil.which("pg_restore"):
+        raise SnapshotExportError(
+            "pg_restore executable was not found; snapshot verification is unavailable."
+        )
+
+    try:
+        metadata = asyncio.run(_collect_database_metadata(database_url))
+    except SnapshotExportError:
+        raise
+    except RuntimeError:
+        raise SnapshotExportError(
+            "Database metadata collection must run outside an active event loop."
+        ) from None
+    storage_files = _storage_files(storage_dir)
+    _check_storage_references(metadata, storage_files)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    snapshot_id = str(uuid.uuid4())
+    final_package = output_dir / snapshot_id
+    staging_package = output_dir / f".{snapshot_id}.partial"
+    archive_path = output_dir / f"{snapshot_id}.tar.gz"
+    staging_archive = output_dir / f".{snapshot_id}.partial.tar.gz"
+    if final_package.exists() or archive_path.exists():
+        raise SnapshotExportError("A snapshot with this identifier already exists.")
+
+    try:
+        staging_package.mkdir()
+        dump_path = staging_package / "database.dump"
+        _run_database_dump(database_url, dump_path)
+        metadata_path = staging_package / "database_metadata.json"
+        metadata_path.write_text(
+            json.dumps(metadata, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        _copy_storage_files(storage_files, staging_package)
+        try:
+            final_metadata = asyncio.run(_collect_database_metadata(database_url))
+        except SnapshotExportError:
+            raise
+        except RuntimeError:
+            raise SnapshotExportError(
+                "Database metadata collection must run outside an active event loop."
+            ) from None
+        if final_metadata != metadata:
+            raise SnapshotExportError("Source database metadata changed during snapshot creation.")
+
+        assets: list[SnapshotAsset] = []
+        for path in sorted(staging_package.rglob("*")):
+            if path.is_file():
+                relative = path.relative_to(staging_package).as_posix()
+                assets.append(
+                    SnapshotAsset(
+                        path=relative,
+                        size_bytes=path.stat().st_size,
+                        sha256=_sha256_file(path),
+                    )
+                )
+        extensions = tuple(
+            SnapshotExtension(
+                name=str(extension["name"]),
+                version=str(extension["version"]),
+                schema=str(extension["schema"]),
+            )
+            for extension in sorted(metadata["extensions"], key=lambda item: item["name"])
+        )
+        manifest = SnapshotManifest(
+            manifest_version=SNAPSHOT_MANIFEST_VERSION,
+            snapshot_id=snapshot_id,
+            created_at=datetime.now(UTC).isoformat(),
+            app_commit=_app_commit(),
+            alembic_revision=str(metadata["alembic_revision"]),
+            postgres_major=int(metadata["postgres_major"]),
+            postgres_version=str(metadata["postgres_version"]),
+            extensions=extensions,
+            assets=tuple(assets),
+        )
+        manifest_path = staging_package / "manifest.json"
+        manifest_path.write_text(
+            json.dumps(manifest.to_dict(), ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        manifest = validate_snapshot(staging_package, expected_revision=manifest.alembic_revision)
+        _build_archive(staging_package, staging_archive)
+        validate_snapshot(staging_archive, expected_revision=manifest.alembic_revision)
+        archive_hash = _sha256_file(staging_archive)
+        object_store.put_immutable(
+            f"snapshots/{snapshot_id}/snapshot.tar.gz",
+            staging_archive,
+            archive_hash,
+        )
+        staging_package.rename(final_package)
+        staging_archive.rename(archive_path)
+        return manifest
+    except (SnapshotExportError, SnapshotValidationError):
+        raise
+    except Exception:
+        raise SnapshotExportError("Snapshot creation or private upload failed.") from None
+    finally:
+        if staging_package.exists():
+            shutil.rmtree(staging_package, ignore_errors=True)
+        if staging_archive.exists():
+            staging_archive.unlink(missing_ok=True)
+
+
+class S3SnapshotObjectStore:
+    """Private S3-compatible snapshot bucket client with create-only writes."""
+
+    def __init__(self, bucket: str, region: str | None = None) -> None:
+        if not bucket.strip():
+            raise ValueError("A private snapshot bucket is required.")
+        try:
+            self._client = boto3.client("s3", region_name=region)
+        except Exception:
+            raise SnapshotExportError(
+                "Unable to initialize the private snapshot object store."
+            ) from None
+        self._bucket = bucket
+
+    @staticmethod
+    def _validate_key(key: str) -> None:
+        if (
+            "\\" in key
+            or "\x00" in key
+            or key.startswith("/")
+            or any(part in {"", ".", ".."} for part in key.split("/"))
+            or re.match(r"^[A-Za-z]:", key)
+        ):
+            raise ValueError("Snapshot object key is unsafe.")
+
+    def put_immutable(self, key: str, source: Path, sha256: str) -> None:
+        self._validate_key(key)
+        size = source.stat().st_size
+        if size > _S3_MULTIPART_LIMIT:
+            raise SnapshotExportError("Snapshot bundle exceeds the private bucket size limit.")
+        if _sha256_file(source) != sha256:
+            raise SnapshotExportError("Snapshot archive hash changed before upload.")
+        try:
+            if size <= _S3_SINGLE_PUT_LIMIT:
+                checksum = base64.b64encode(bytes.fromhex(sha256)).decode("ascii")
+                with source.open("rb") as body:
+                    self._client.put_object(
+                        Bucket=self._bucket,
+                        Key=key,
+                        Body=body,
+                        ContentLength=size,
+                        ContentType="application/gzip",
+                        ChecksumSHA256=checksum,
+                        Metadata={"sha256": sha256},
+                        IfNoneMatch="*",
+                    )
+            else:
+                self._put_multipart(key, source, sha256, size)
+        except Exception:
+            raise SnapshotExportError("Private immutable snapshot upload failed.") from None
+
+    def _put_multipart(self, key: str, source: Path, sha256: str, size: int) -> None:
+        upload_id: str | None = None
+        try:
+            upload_id = self._client.create_multipart_upload(
+                Bucket=self._bucket,
+                Key=key,
+                ContentType="application/gzip",
+                Metadata={"sha256": sha256},
+            )["UploadId"]
+            parts: list[dict[str, str | int]] = []
+            digest = hashlib.sha256()
+            part_size = max(_S3_PART_SIZE, (size + 9999) // 10000)
+            with source.open("rb") as body:
+                part_number = 1
+                while chunk := body.read(part_size):
+                    digest.update(chunk)
+                    result = self._client.upload_part(
+                        Bucket=self._bucket,
+                        Key=key,
+                        UploadId=upload_id,
+                        PartNumber=part_number,
+                        Body=chunk,
+                    )
+                    parts.append({"ETag": result["ETag"], "PartNumber": part_number})
+                    part_number += 1
+            if digest.hexdigest() != sha256:
+                raise SnapshotExportError("Snapshot archive changed during multipart upload.")
+            self._client.complete_multipart_upload(
+                Bucket=self._bucket,
+                Key=key,
+                UploadId=upload_id,
+                MultipartUpload={"Parts": parts},
+                IfNoneMatch="*",
+            )
+        except Exception:
+            if upload_id is not None:
+                with contextlib.suppress(Exception):
+                    self._client.abort_multipart_upload(
+                        Bucket=self._bucket,
+                        Key=key,
+                        UploadId=upload_id,
+                    )
+            raise
+
+    def get_to_file(self, key: str, destination: Path) -> None:
+        self._validate_key(key)
+        destination = Path(destination)
+        partial = destination.with_name(destination.name + ".partial")
+        try:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            response = self._client.get_object(Bucket=self._bucket, Key=key)
+            body = response["Body"]
+            with partial.open("wb") as target:
+                while chunk := body.read(1024 * 1024):
+                    target.write(chunk)
+            body.close()
+            partial.replace(destination)
+        except Exception:
+            partial.unlink(missing_ok=True)
+            raise SnapshotExportError("Private snapshot download failed.") from None
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Create and privately upload a local snapshot.")
+    parser.add_argument("--database-url", default=os.environ.get("DATABASE_URL"))
+    parser.add_argument(
+        "--storage-dir",
+        type=Path,
+        default=Path(
+            os.environ.get(
+                "STORAGE_DIR", str(_REPO_ROOT / "ai-learning-hub-api" / "data" / "storage")
+            )
+        ),
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path(os.environ.get("SNAPSHOT_OUTPUT_DIR", str(_REPO_ROOT / "data" / "snapshots"))),
+    )
+    parser.add_argument("--bucket", default=os.environ.get("SNAPSHOT_BUCKET"))
+    parser.add_argument("--region", default=os.environ.get("AWS_REGION"))
+    args = parser.parse_args(argv)
+    if not args.database_url:
+        parser.error("--database-url or DATABASE_URL is required.")
+    if not args.bucket:
+        parser.error("--bucket or SNAPSHOT_BUCKET is required.")
+    try:
+        store = S3SnapshotObjectStore(args.bucket, args.region)
+        manifest = export_snapshot(
+            args.output_dir,
+            args.database_url,
+            args.storage_dir,
+            store,
+        )
+    except (SnapshotExportError, SnapshotValidationError) as error:
+        print(f"Snapshot export failed: {error}", file=sys.stderr)
+        return 1
+    print(f"Snapshot {manifest.snapshot_id} exported and uploaded.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

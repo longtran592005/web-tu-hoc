@@ -14,6 +14,7 @@ python-multipart>=0.0.19,<1
 nh3>=0.2.18
 markdown-it-py>=3.0
 openpyxl>=3.1
+boto3>=1.38,<2
 
 # Toolchain (CI gate) + integration test (lifespan thật + HTTP client)
 pytest>=9.0.3,<10
