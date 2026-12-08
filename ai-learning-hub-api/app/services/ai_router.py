@@ -607,6 +607,7 @@ async def route_ai_pipeline(  # noqa: PLR0911
             await _record_usage_log(db, user.id, course_id, decision, conversation_id)
             return decision
         else:
+            await _check_student_quota_before_llm(db, user)
             decision = RouteDecision(
                 step="no-context",
                 origin="no-context",
