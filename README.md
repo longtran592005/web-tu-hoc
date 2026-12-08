@@ -22,3 +22,11 @@ Hệ thống hỗ trợ tự động trích xuất thông tin video và danh sá
    YOUTUBE_API_KEY=AIzaSy...
    ```
 6. Chạy `Cap-nhat.bat` hoặc `Chay-web.bat` để cập nhật và khởi chạy lại hệ thống.
+
+## Sao lưu & Khôi phục Snapshot lên Neon (Admin Data Health)
+
+- **Xuất snapshot từ máy local**: chạy `python -m scripts.export_snapshot` trong `ai-learning-hub-api` để đóng gói PostgreSQL 16 (`pg_dump --format=custom`) và tệp tải lên kèm manifest SHA-256 vào kho S3 riêng tư (`data/snapshots/` được `.gitignore` bỏ qua).
+- **Khôi phục qua Admin (`/admin/data-health`)**:
+  - Chỉ Admin (kèm CSRF và cụm xác nhận chính xác `RESTORE LOCAL SNAPSHOT`) mới được xếp hàng tác vụ khi `RESTORE_ENABLED=true`.
+  - Trạng thái tác vụ lưu ở DB điều khiển riêng (`RESTORE_CONTROL_DATABASE_URL`); worker độc lập (cài PostgreSQL 18 client, chạy ngoài Vercel) sao lưu toàn bộ Neon DB + asset trước khi khôi phục nguyên tử trong 1 transaction.
+  - Xem chi tiết biến môi trường, quy tắc tương thích PG 16 → Neon 18.7 / `pgvector` và xử lý tệp đính kèm cũ tại [ai-learning-hub-api/README.md](ai-learning-hub-api/README.md).

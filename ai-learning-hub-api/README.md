@@ -244,3 +244,16 @@ phát sinh từ kiểm thử trước đó; pytest không xóa tài khoản này
   chạy; không dùng lại mã sinh viên thật `2600888` cho các lần chạy mới.
 - Bảng 32 endpoint documents và phân loại B2a/B2c/B4 xem
   [docs/B2A_DOCUMENTS_ENDPOINTS.md](docs/B2A_DOCUMENTS_ENDPOINTS.md).
+
+## Snapshot Export & Cloud Restore (PG 16 → Neon PG 18.7)
+
+- **Lệnh xuất snapshot local**:
+  `python -m scripts.export_snapshot --output-dir data/snapshots`
+  Tạo bản dump PostgreSQL (`pg_dump --format=custom --no-owner --no-acl`), kiểm kê và tính SHA-256 toàn bộ tài sản hợp lệ, rồi tải lên kho S3-compatible riêng tư (tuyệt đối không đưa file dump/secret vào Git).
+- **Biến môi trường yêu cầu (chỉ khai báo tên, không lưu giá trị trong Git)**:
+  - Storage riêng tư: `STORAGE_BACKEND=s3`, `S3_BUCKET`, `S3_ENDPOINT_URL`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`.
+  - Điều khiển khôi phục: `RESTORE_ENABLED` (`false` mặc định, chỉ bật sau khi staging trên nhánh Neon riêng đạt), `RESTORE_EXPECTED_ALEMBIC_REVISION`, `RESTORE_CONTROL_DATABASE_URL` (DB điều khiển tách biệt với DB ứng dụng bị ghi đè), `RESTORE_TARGET_DATABASE_URL`, `RESTORE_BACKUP_PREFIX`.
+- **Tương thích phiên bản**: Hỗ trợ nguồn PostgreSQL 16 (local) → đích Neon PostgreSQL 18.7 với `pgvector` cùng major/minor và patch đích ≥ patch nguồn (hiện `0.8.7`). Worker dùng image có PostgreSQL 18 client (`pg_dump` / `pg_restore`).
+- **Vận hành Worker & An toàn**:
+  - Worker khôi phục chạy độc lập ngoài Vercel (`python -m app.worker.restore_worker` hoặc profile Docker worker), luôn tạo và kiểm chứng bản sao lưu Neon DB + asset trước khi chạy `pg_restore --clean --if-exists --single-transaction --exit-on-error`.
+  - Mọi tệp đính kèm tự luận cũ (`legacy`) chỉ có bản ghi `/uploads/essays/...` mà không còn tệp thật sẽ bị bước preflight từ chối chứ không tạo tệp giả.
