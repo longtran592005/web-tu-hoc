@@ -8,14 +8,18 @@ from sqlalchemy import func, or_, select
 
 from app.api.deps import DB, CurrentUser
 from app.models.models import (
+    AiUsageLog,
     Course,
     Document,
     Enrollment,
     Flashcard,
     FlashcardDeck,
+    Notification,
+    QuizAttempt,
     StudySession,
     UserGamification,
 )
+from app.services.ai_analytics import PRICE_SMALL_PER_1K
 from app.services.sm2 import vn_date_key, vn_date_key_plus
 
 router = APIRouter(prefix="/dashboard", tags=["dashboard"])
@@ -78,7 +82,10 @@ async def get_dashboard_summary(
     deck_ids = [d.id for d in decks]
 
     due_today_count = 0
+    due_week_count = 0
     overdue_count = 0
+    new_available_count = 0
+    week_end_key = vn_date_key_plus(now, 7)
     deck_breakdown = []
     if deck_ids:
         cards = (
@@ -89,7 +96,9 @@ async def get_dashboard_summary(
             )
         ).all()
         due_today_count = sum(1 for c in cards if c.due_date is None or c.due_date <= today_key)
+        due_week_count = sum(1 for c in cards if c.due_date is None or c.due_date <= week_end_key)
         overdue_count = sum(1 for c in cards if c.due_date is not None and c.due_date < today_key)
+        new_available_count = sum(1 for c in cards if (c.repetitions or 0) == 0)
 
         for d in decks[:5]:
             d_cards = [c for c in cards if c.deck_id == d.id]
@@ -155,32 +164,167 @@ async def get_dashboard_summary(
     for enr in enrollments:
         crs = courses_map.get(enr.course_id)
         if crs:
+            total_docs = (
+                await db.scalar(
+                    select(func.count(Document.id)).where(
+                        Document.course_id == crs.id, Document.deleted_at.is_(None)
+                    )
+                )
+                or 0
+            )
+            completed_docs = (
+                await db.scalar(
+                    select(func.count(func.distinct(StudySession.resource_id))).where(
+                        StudySession.user_id == current_user.id,
+                        StudySession.course_id == crs.id,
+                        StudySession.completed.is_(True),
+                    )
+                )
+                or 0
+            )
+            avg_quiz = await db.scalar(
+                select(func.avg(QuizAttempt.score)).where(
+                    QuizAttempt.user_id == current_user.id,
+                    QuizAttempt.course_id == crs.id,
+                    QuizAttempt.is_completed.is_(True),
+                )
+            )
+            pct = round((completed_docs / total_docs) * 100, 1) if total_docs > 0 else 0.0
             course_progress.append(
                 {
                     "courseId": crs.id,
                     "courseName": crs.name,
                     "code": crs.code,
-                    "progressPercent": 45.0,
-                    "completedLessons": 6,
-                    "totalLessons": 14,
-                    "documentsCompleted": 6,
-                    "documentsTotal": 14,
-                    "currentScore": 8.5,
-                    "trend": "stable",
+                    "progressPercent": pct,
+                    "completedLessons": int(completed_docs),
+                    "totalLessons": int(total_docs),
+                    "documentsCompleted": int(completed_docs),
+                    "documentsTotal": int(total_docs),
+                    "currentScore": round(float(avg_quiz), 1) if avg_quiz is not None else 0.0,
+                    "trend": "up" if completed_docs > 0 else "stable",
                     "colorHex": "#2563EB",
                 }
             )
 
-    # 6. Weekly stats
+    # 6. Weekly stats & total real study minutes (100% from StudySession)
+    week_start_key = vn_date_key_plus(now, -6)
+    prev_week_start_key = vn_date_key_plus(now, -13)
+    prev_week_start_dt = datetime.fromisoformat(f"{prev_week_start_key}T00:00:00+07:00")
+    recent_14d_sessions = (
+        await db.scalars(
+            select(StudySession).where(
+                StudySession.user_id == current_user.id,
+                StudySession.started_at >= prev_week_start_dt,
+            )
+        )
+    ).all()
+    minutes_by_day: dict[str, int] = {}
+    prev_week_minutes = 0
+    this_week_minutes = 0
+    for sess in recent_14d_sessions:
+        s_key = vn_date_key(sess.started_at)
+        mins = int((sess.covered_seconds or 0) // 60)
+        if s_key >= week_start_key:
+            minutes_by_day[s_key] = minutes_by_day.get(s_key, 0) + mins
+            this_week_minutes += mins
+        else:
+            prev_week_minutes += mins
+
+    total_all_seconds = (
+        await db.scalar(
+            select(func.coalesce(func.sum(StudySession.covered_seconds), 0)).where(
+                StudySession.user_id == current_user.id
+            )
+        )
+        or 0
+    )
+    total_all_minutes = int(total_all_seconds // 60)
+    if prev_week_minutes > 0:
+        vs_prev_pct = round(((this_week_minutes - prev_week_minutes) / prev_week_minutes) * 100)
+    else:
+        vs_prev_pct = 0
+
     weekly_stats = []
     for i in range(6, -1, -1):
         d_key = vn_date_key_plus(now, -i)
+        day_mins = minutes_by_day.get(d_key, 0)
         weekly_stats.append(
             {
                 "date": d_key,
-                "minutes": study_minutes_today if i == 0 else 25,
-                "targetMinutes": 60,
-                "completed": (study_minutes_today if i == 0 else 25) >= 60,
+                "minutes": day_mins,
+                "targetMinutes": target_minutes,
+                "completed": day_mins >= target_minutes,
+            }
+        )
+
+    # 7. Real AI savings this week from AiUsageLog
+    week_start_dt = datetime.fromisoformat(f"{week_start_key}T00:00:00+07:00")
+    ai_logs_week = (
+        await db.scalars(
+            select(AiUsageLog).where(
+                AiUsageLog.user_id == current_user.id,
+                AiUsageLog.created_at >= week_start_dt,
+            )
+        )
+    ).all()
+    total_ai_calls = len(ai_logs_week)
+    free_ai_calls = sum(1 for lg in ai_logs_week if not lg.billed)
+    saved_tokens_week = sum(
+        (lg.tokens_in or 0) + (lg.tokens_out or 0) for lg in ai_logs_week if not lg.billed
+    )
+    saved_usd_week = round((saved_tokens_week / 1000.0) * PRICE_SMALL_PER_1K, 4)
+    cache_hit_rate = (
+        round((free_ai_calls / total_ai_calls) * 100, 1) if total_ai_calls > 0 else 0.0
+    )
+
+    # 8. Real rule-based suggestions (0 LLM) + unread notifications
+    unread_notif_count = (
+        await db.scalar(
+            select(func.count(Notification.id)).where(
+                Notification.user_id == current_user.id,
+                Notification.read_at.is_(None),
+            )
+        )
+        or 0
+    )
+    ai_suggestions: list[dict[str, Any]] = []
+    if due_today_count > 0:
+        ai_suggestions.append(
+            {
+                "id": "sug_flashcards_due",
+                "kind": "review",
+                "icon": "Layers",
+                "title": f"Ôn tập {due_today_count} thẻ Flashcard đến hạn",
+                "description": "Ôn tập ngắt quãng đúng hạn giúp ghi nhớ lâu hơn.",
+                "reason": f"Hiện có {due_today_count} thẻ sẵn sàng ôn hôm nay",
+                "estimatedMinutes": min(30, max(5, due_today_count // 2)),
+                "href": "/flashcards",
+            }
+        )
+    if study_minutes_today < target_minutes:
+        ai_suggestions.append(
+            {
+                "id": "sug_roadmap_today",
+                "kind": "document",
+                "icon": "Compass",
+                "title": "Tiếp tục lộ trình học tập hôm nay",
+                "description": f"Còn {remaining_minutes} phút nữa để đạt mục tiêu {target_minutes} phút/ngày.",
+                "reason": f"Đã học {study_minutes_today}/{target_minutes} phút hôm nay",
+                "estimatedMinutes": max(15, remaining_minutes),
+                "href": "/roadmap",
+            }
+        )
+    if streak_days > 0 and study_minutes_today < target_minutes:
+        ai_suggestions.append(
+            {
+                "id": "sug_keep_streak",
+                "kind": "streak",
+                "icon": "Flame",
+                "title": f"Giữ chuỗi {streak_days} ngày học liên tiếp",
+                "description": "Mở phiên Pomodoro 25 phút để hoàn thành mục tiêu ngày.",
+                "reason": "Chuỗi ngày học cần thêm hoạt động hôm nay",
+                "estimatedMinutes": 25,
+                "href": "/tools/pomodoro",
             }
         )
 
@@ -246,9 +390,9 @@ async def get_dashboard_summary(
             "continueLearning": continue_learning,
             "dueFlashcards": {
                 "dueToday": due_today_count,
-                "dueThisWeek": due_today_count + 5,
+                "dueThisWeek": due_week_count,
                 "overdue": overdue_count,
-                "newAvailable": 10,
+                "newAvailable": new_available_count,
                 "deckBreakdown": deck_breakdown,
             },
             "deadlines": {
@@ -261,29 +405,29 @@ async def get_dashboard_summary(
             },
             "courseProgress": course_progress,
             "studyStats": {
-                "totalMinutes": 320 + study_minutes_today,
+                "totalMinutes": total_all_minutes,
                 "todayMinutes": study_minutes_today,
                 "streakDays": streak_days,
-                "targetMinutesPerDay": 60,
-                "vsPreviousPeriodPercent": 12,
+                "targetMinutesPerDay": target_minutes,
+                "vsPreviousPeriodPercent": vs_prev_pct,
             },
             "weeklyStats": weekly_stats,
             "heatmap": {
                 "cells": [],
                 "points": [],
-                "totalActiveDays": 0,
-                "currentStreak": 0,
-                "longestStreak": 0,
-                "maxMinutes": 0,
+                "totalActiveDays": len([m for m in minutes_by_day.values() if m > 0]),
+                "currentStreak": streak_days,
+                "longestStreak": max(gamification.longest_streak if gamification else 0, streak_days),
+                "maxMinutes": max(minutes_by_day.values(), default=0),
             },
-            "aiSuggestions": [],
-            "unreadNotifications": 0,
+            "aiSuggestions": ai_suggestions,
+            "unreadNotifications": int(unread_notif_count),
             "aiSavingTip": {
-                "savedTokensThisWeek": 15000,
-                "savedUsdThisWeek": 0.05,
-                "cacheHitRate": 82.5,
+                "savedTokensThisWeek": int(saved_tokens_week),
+                "savedUsdThisWeek": saved_usd_week,
+                "cacheHitRate": cache_hit_rate,
                 "message": (
-                    "Tra cứu bài giảng và tóm tắt có sẵn trước khi hỏi AI "
+                    "Tra cứu bài giảng, lộ trình và cache có sẵn trước khi hỏi LLM "
                     "để tiết kiệm quota hàng ngày."
                 ),
             },

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from '@/i18n/navigation';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { 
   Check, 
   ChevronRight, 
@@ -51,6 +51,7 @@ const KNOWN_SKILLS_LIST = [
 export function OnboardingWizard() {
   const router = useRouter();
   const { user } = useAuth();
+  const queryClient = useQueryClient();
   const [currentStep, setCurrentStep] = useState<number>(1);
 
   const studentCode = user?.code ?? user?.studentProfile?.studentCode ?? '';
@@ -231,6 +232,11 @@ export function OnboardingWizard() {
           });
         }
       }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['curriculum', 'overall-progress'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+        queryClient.invalidateQueries({ queryKey: ['programs', 'my'] }),
+      ]);
       toast.success('Đã kích hoạt lộ trình học tập thành công! Chào mừng bạn.');
       router.replace(learningMode === 'ctdt' ? '/program' : '/dashboard');
     } catch (err: any) {

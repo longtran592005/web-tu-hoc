@@ -32,6 +32,7 @@ from app.models.curriculum import (
     CurriculumWeekResource,
     CurriculumWeekUnitMap,
 )
+from app.models.program import StudentProgramEnrollment
 from app.models.models import (
     AuditLog,
     CodeProblemRecord,
@@ -1949,8 +1950,15 @@ async def get_my_overall_progress(current_user: CurrentUser, db: DB) -> dict[str
                 "completedItems": done_count,
             })
 
-    # Sinh viên có ít nhất 1 lộ trình đang active không
-    has_active_roadmap = any(e.status == "active" for e in enrollments)
+    # Sinh viên có ít nhất 1 lộ trình đang active hoặc đã đăng ký CTĐT không
+    program_enr = await db.scalar(
+        select(StudentProgramEnrollment.id).where(
+            StudentProgramEnrollment.user_id == current_user.id
+        )
+    )
+    has_active_roadmap = any(e.status == "active" for e in enrollments) or (
+        program_enr is not None
+    )
 
     return {
         "hasActiveRoadmap": has_active_roadmap,
