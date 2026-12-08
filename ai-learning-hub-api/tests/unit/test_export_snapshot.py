@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import unquote, urlsplit
 
 import asyncpg  # type: ignore[import-untyped]
+import boto3  # type: ignore[import-untyped]
 import pytest
 
 from app.services import snapshot_manifest
@@ -50,6 +51,29 @@ class FakeMultipartS3Client:
 
     def abort_multipart_upload(self, **_: Any) -> None:
         raise AssertionError("Successful multipart uploads must not be aborted.")
+
+
+class ConditionalFakeS3Client(FakeMultipartS3Client):
+    def __init__(self) -> None:
+        super().__init__()
+        self.objects: dict[str, bytes] = {}
+        self.pending_key = ""
+
+    def create_multipart_upload(self, **kwargs: Any) -> dict[str, str]:
+        self.pending_key = str(kwargs["Key"])
+        self.parts.clear()
+        return {"UploadId": "upload-1"}
+
+    def complete_multipart_upload(self, **kwargs: Any) -> None:
+        key = str(kwargs["Key"])
+        if_none_match = str(kwargs["IfNoneMatch"])
+        self.completed = kwargs
+        if if_none_match != "*" or key in self.objects:
+            raise RuntimeError("Precondition failed.")
+        self.objects[key] = b"".join(self.parts)
+
+    def abort_multipart_upload(self, **_: Any) -> None:
+        self.parts.clear()
 
 
 def _metadata(**overrides: Any) -> dict[str, Any]:
@@ -152,6 +176,7 @@ def test_export_uses_full_database_dump_and_uploads_immutable_bundle(
         "postgresql://snapshot_test@localhost/snapshot_test",
         storage,
         store,
+        expected_revision="revision-1",
     )
 
     dump_command = next(command for command in commands if command[0] == "pg_dump")
@@ -200,6 +225,7 @@ def test_export_fails_when_pg_dump_is_missing_without_upload(
             "postgresql://snapshot_test@localhost/snapshot_test",
             tmp_path / "storage",
             store,
+            expected_revision="revision-1",
         )
 
     assert store.uploads == []
@@ -220,6 +246,7 @@ def test_export_rejects_missing_referenced_file_before_upload(
             "postgresql://snapshot_test@localhost/snapshot_test",
             tmp_path / "storage",
             store,
+            expected_revision="revision-1",
         )
 
     assert store.uploads == []
@@ -228,16 +255,17 @@ def test_export_rejects_missing_referenced_file_before_upload(
 def test_export_rejects_source_major_outside_supported_range_before_upload(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    _install_export_mocks(monkeypatch, metadata=_metadata(postgres_major=15))
+    _install_export_mocks(monkeypatch, metadata=_metadata(postgres_major=17))
     store = RecordingObjectStore()
     (tmp_path / "storage").mkdir()
 
-    with pytest.raises(snapshot_manifest.SnapshotValidationError, match="PostgreSQL"):
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="PostgreSQL"):
         exporter.export_snapshot(
             tmp_path / "snapshots",
             "postgresql://snapshot_test@localhost/snapshot_test",
             tmp_path / "storage",
             store,
+            expected_revision="revision-1",
         )
 
     assert store.uploads == []
@@ -269,6 +297,7 @@ def test_export_rejects_database_metadata_changes_before_upload(
             "postgresql://snapshot_test@localhost/snapshot_test",
             storage,
             store,
+            expected_revision="revision-1",
         )
 
     assert store.uploads == []
@@ -285,6 +314,63 @@ def test_database_password_is_not_in_pg_dump_connection_url() -> None:
     assert "s3cr3t" not in safe_url
     assert "private-key-password" not in safe_url
     assert "password" not in safe_url
+
+
+def test_export_rejects_deployed_revision_mismatch_before_dump_and_upload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    storage = tmp_path / "storage"
+    storage.mkdir()
+    commands = _install_export_mocks(monkeypatch)
+    store = RecordingObjectStore()
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="revision"):
+        exporter.export_snapshot(
+            tmp_path / "snapshots",
+            "postgresql://snapshot_test@localhost/snapshot_test",
+            storage,
+            store,
+            expected_revision="deployed-revision",
+        )
+
+    assert not any(command[0] == "pg_dump" for command in commands)
+    assert store.uploads == []
+
+
+def test_export_requires_an_explicit_deployed_revision_before_database_access(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    storage = tmp_path / "storage"
+    storage.mkdir()
+    commands = _install_export_mocks(monkeypatch)
+    store = RecordingObjectStore()
+
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="expected Alembic"):
+        exporter.export_snapshot(
+            tmp_path / "snapshots",
+            "postgresql://snapshot_test@localhost/snapshot_test",
+            storage,
+            store,
+        )
+
+    assert commands == []
+    assert store.uploads == []
+
+
+def test_cli_requires_explicit_deployed_revision(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("SNAPSHOT_EXPECTED_ALEMBIC_REVISION", raising=False)
+
+    with pytest.raises(SystemExit) as error:
+        exporter.main(
+            [
+                "--database-url",
+                "postgresql://snapshot_test@localhost/snapshot_test",
+                "--bucket",
+                "private-snapshots",
+            ]
+        )
+
+    assert error.value.code == 2
 
 
 def test_large_object_store_upload_uses_immutable_multipart(
@@ -313,14 +399,177 @@ def test_large_object_store_upload_uses_immutable_multipart(
     ]
 
 
+def test_immutable_snapshot_key_collision_cannot_replace_existing_contents(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(exporter, "_S3_SINGLE_PUT_LIMIT", 4, raising=False)
+    monkeypatch.setattr(exporter, "_S3_MULTIPART_LIMIT", 100, raising=False)
+    monkeypatch.setattr(exporter, "_S3_PART_SIZE", 3, raising=False)
+    store = object.__new__(exporter.S3SnapshotObjectStore)
+    client = ConditionalFakeS3Client()
+    store._client = client
+    store._bucket = "private-snapshots"
+    first = tmp_path / "first.tar.gz"
+    second = tmp_path / "second.tar.gz"
+    first.write_bytes(b"first123")
+    second.write_bytes(b"second!!")
+
+    store.put_immutable(
+        "snapshots/immutable-key/snapshot.tar.gz",
+        first,
+        hashlib.sha256(first.read_bytes()).hexdigest(),
+    )
+    with pytest.raises(snapshot_manifest.SnapshotExportError, match="upload"):
+        store.put_immutable(
+            "snapshots/immutable-key/snapshot.tar.gz",
+            second,
+            hashlib.sha256(second.read_bytes()).hexdigest(),
+        )
+
+    assert client.objects["snapshots/immutable-key/snapshot.tar.gz"] == b"first123"
+
+
+def test_botocore_supports_create_only_put_and_multipart_completion() -> None:
+    client = boto3.client(
+        "s3",
+        region_name="us-east-1",
+        aws_access_key_id="unit-test",
+        aws_secret_access_key="unit-test",
+    )
+    service_model = client.meta.service_model
+
+    assert "IfNoneMatch" in service_model.operation_model("PutObject").input_shape.members
+    assert (
+        "IfNoneMatch"
+        in service_model.operation_model("CompleteMultipartUpload").input_shape.members
+    )
+
+
+def test_storage_reference_registry_covers_current_application_fields() -> None:
+    expected_fields = {
+        ("documents", "storage_path"),
+        ("document_versions", "storage_path"),
+        ("essay_attachments", "storage_path"),
+        ("documents", "file_url"),
+        ("essay_attachments", "file_url"),
+        ("contributions", "file_url"),
+        ("users", "avatar_url"),
+        ("study_groups", "avatar_url"),
+    }
+
+    assert expected_fields <= set(exporter.STORAGE_REFERENCE_FIELD_REGISTRY)
+
+
+def test_local_legacy_urls_are_mapped_but_external_avatar_urls_are_not_fetched() -> None:
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "essay_attachments", "file_url", "/uploads/essays/essay.pdf"
+        )
+        == "essays/essay.pdf"
+    )
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "contributions", "file_url", "/storage/contributions/sample.pdf"
+        )
+        is None
+    )
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "contributions", "file_url", "https://cdn.example.test/user-file.pdf"
+        )
+        is None
+    )
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "documents", "file_url", "/api/v1/documents/42/file"
+        )
+        is None
+    )
+    assert (
+        exporter._resolve_legacy_file_reference(
+            "users", "avatar_url", "https://avatars.example.test/profile.png"
+        )
+        is None
+    )
+
+
+def test_json_storage_reference_scanner_finds_local_paths_only() -> None:
+    references = exporter._extract_json_storage_references(
+        {
+            "attachment": {"storage_path": "essays/submission.pdf"},
+            "avatar_url": "https://avatars.example.test/profile.png",
+            "nested": [{"file_url": "/uploads/essays/report.pdf"}],
+        },
+        table_name="essay_attachments",
+    )
+
+    assert references == {"essays/report.pdf", "essays/submission.pdf"}
+
+
+@pytest.mark.parametrize(
+    ("target_postgres", "target_vector"),
+    [
+        ("PostgreSQL 15.18", "0.8.7"),
+        ("PostgreSQL 16.8", "0.8.7"),
+        ("PostgreSQL 16.9", "0.8.2"),
+        ("PostgreSQL 18.7", "0.9.0"),
+        ("PostgreSQL 18.7", None),
+    ],
+)
+def test_rejects_lower_or_mismatching_restore_versions(
+    target_postgres: str,
+    target_vector: str | None,
+) -> None:
+    checker = snapshot_manifest.validate_snapshot_compatibility
+    compatibility_error = snapshot_manifest.SnapshotCompatibilityError
+    source_extensions = (snapshot_manifest.SnapshotExtension("vector", "0.8.3", "public"),)
+    target_extensions = (
+        ()
+        if target_vector is None
+        else (snapshot_manifest.SnapshotExtension("vector", target_vector, "public"),)
+    )
+
+    with pytest.raises(compatibility_error):
+        checker("PostgreSQL 16.9", source_extensions, target_postgres, target_extensions)
+
+
+def test_pg18_7_and_pgvector_0_8_7_are_compatible_with_pg16_source() -> None:
+    checker = snapshot_manifest.validate_snapshot_compatibility
+
+    checker(
+        "PostgreSQL 16.9",
+        (snapshot_manifest.SnapshotExtension("vector", "0.8.3", "public"),),
+        "PostgreSQL 18.7 (Debian)",
+        (snapshot_manifest.SnapshotExtension("vector", "0.8.7", "public"),),
+    )
+
+
+def test_reference_registry_distinguishes_local_bytes_from_urls_and_routes() -> None:
+    assert (
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("essay_attachments", "file_url")]
+        == "essay_upload_url"
+    )
+    assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("documents", "file_url")] == "api_route"
+    assert (
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("contributions", "file_url")] == "external_url"
+    )
+    assert exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("users", "avatar_url")] == "external_url"
+    assert (
+        exporter.STORAGE_REFERENCE_FIELD_REGISTRY[("study_groups", "avatar_url")] == "external_url"
+    )
+
+
 @pytest.mark.integration
 def test_pg16_snapshot_round_trip_preserves_ids_sequences_and_foreign_keys(
     tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     source_url = os.environ.get("SNAPSHOT_ROUND_TRIP_SOURCE_DATABASE_URL")
     target_url = os.environ.get("SNAPSHOT_ROUND_TRIP_TARGET_DATABASE_URL")
     if not source_url or not target_url or os.environ.get("SNAPSHOT_ROUND_TRIP_DISPOSABLE") != "1":
         pytest.skip("Disposable PostgreSQL round-trip databases were not explicitly configured.")
+    monkeypatch.setattr(exporter, "_app_commit", lambda: "a" * 40)
 
     source_name = unquote(urlsplit(source_url).path.rsplit("/", 1)[-1]).lower()
     target_name = unquote(urlsplit(target_url).path.rsplit("/", 1)[-1]).lower()
@@ -440,6 +689,7 @@ def test_pg16_snapshot_round_trip_preserves_ids_sequences_and_foreign_keys(
         source_url,
         storage_dir,
         store,
+        expected_revision=str(source_state["alembic_revision"]),
     )
 
     async def postgres_major(database_url: str) -> int:

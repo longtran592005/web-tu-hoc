@@ -1,0 +1,48 @@
+﻿# Task 2 report: export and validate complete local snapshots
+
+## Status and scope
+
+Implemented and committed Task 2 only. Commit: `1d60be3` (`feat: export verified database and upload snapshots`). The commit contains only the four files and one dependency edit listed in `task-2-brief.md`. Existing unrelated `docs/superpowers/` changes were left unstaged.
+
+## Implementation
+
+- Added immutable, typed manifest version 1 with snapshot ID/time, application Git commit, Alembic revision, complete PostgreSQL version and major, sorted installed-extension versions/schemas, and sorted `{path, size_bytes, sha256}` assets. The source PostgreSQL major is restricted to 16.
+- Added `validate_snapshot(bundle_path, expected_revision)`. It validates version/metadata/revision, safe and complete paths, required database assets, sizes/hashes, custom `pg_dump` archive magic, table/PK/sequence/FK inventory shape, and that every database-referenced storage file is present. It accepts a package directory or tar archive and does not extract untrusted paths.
+- Added `export_snapshot(...)` and a CLI writing versioned packages under the ignored repository-root `data/snapshots/`. It collects PostgreSQL catalogs and file references, rejects absent/unsafe referenced files before dumping, detects source metadata changes during export, runs custom-format `pg_dump --no-owner --no-acl`, verifies with `pg_restore --list`, validates the finished archive, and only then uploads it.
+- Kept private snapshots separate from user-upload `StorageBackend`. `SnapshotObjectStore` exposes only immutable put and private download methods. S3 writes use create-only conditions, SHA-256 checks, and multipart upload for large bundles; no public URL is generated or returned.
+- Added only `boto3>=1.38,<2` to `requirements.txt`. Credentials are kept out of `pg_dump` arguments and errors/logs; the exporter does not send archives through Vercel.
+
+## TDD and verification
+
+- RED: the initial focused run failed collection because the required manifest/export modules did not exist. Additional metadata-consistency and custom-dump tests were run red and failed because those checks were not implemented.
+- GREEN: focused command `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py -q` — **16 passed, 1 skipped**. This includes the required tests `test_rejects_tampered_snapshot_hash`, `test_rejects_unsupported_manifest_version`, `test_rejects_revision_mismatch`, `test_rejects_missing_referenced_asset`, and `test_export_uses_full_database_dump_and_uploads_immutable_bundle`. Process and object-store boundaries are mocked.
+- `ruff check` and `ruff format --check`: passed.
+- `mypy` on the four changed Python files: passed.
+- `compileall` and `git diff --check`: passed.
+- The PG16 round-trip test is restricted to explicitly configured source/target DB names containing `test` plus `SNAPSHOT_ROUND_TRIP_DISPOSABLE=1`. It was skipped in the host focused run; the fix-round section below records a successful run against a newly created disposable PG16 container and synthetic test databases.
+
+## Self-review and concerns
+
+- Failure paths do not upload incomplete snapshots; missing database-referenced storage assets are rejected before `pg_dump`, and both the directory and final archive are validated before the immutable put.
+- Database/extension/revision data and file references are validated against the manifest; archive hashes and paths are checked before use. Snapshot bytes and URLs are not written to source control, logs, or Vercel request bodies.
+- Export is restricted to the specified PG16 source. A reusable checker rejects lower target PostgreSQL versions and pgvector versions whose major/minor differ or whose patch is lower; actual target validation remains reserved for Task 6/staging access.
+- The S3 bucket must be configured private and credentials supplied by the operator’s AWS environment. The full unrelated project suite was not run: its root pytest configuration may use a configured `DATABASE_URL` when no `TEST_DATABASE_URL` override is supplied, so running it here could connect to a developer database.
+
+## Fix round 1
+
+### Changes made
+
+1. **Deployed Alembic revision gate:** `export_snapshot` now requires a non-empty `expected_revision` value and compares it with source metadata before storage discovery or `pg_dump`. The CLI requires `--expected-revision` or `SNAPSHOT_EXPECTED_ALEMBIC_REVISION`.
+2. **Version compatibility:** source export and manifest validation now accept only PostgreSQL 16. Added typed `SnapshotCompatibilityError` and reusable `validate_snapshot_compatibility(...)` for Task 4. It requires a target PostgreSQL version no lower than source and, when pgvector is installed in source, a target pgvector with the same major/minor and patch >= source. PG18.7/pgvector 0.8.7 passes for a PG16.9/pgvector 0.8.3 source.
+3. **Create-only S3 writes:** both `PutObject` and multipart completion use `IfNoneMatch="*"`. Store initialization fails closed unless the installed botocore service model exposes that condition for both operations. The installed boto3/botocore are 1.44.20; the API-model contract test passes. A conflicting multipart object cannot replace the original in the regression fake. No actual bucket was contacted.
+4. **Storage reference discovery:** added `STORAGE_REFERENCE_FIELD_REGISTRY` for the three owned path fields, the essay legacy `/uploads/essays/` URL, and excluded API-route/arbitrary/external URL fields. Essay legacy URLs normalize to required `storage/essays/...` assets and fail before dump/upload if bytes are absent. JSON/JSONB values are scanned recursively for registered path keys; add future owned table/column pairs to this registry and novel JSON keys to `_JSON_STORAGE_REFERENCE_KEYS`. External avatar URLs are preserved in the DB dump and never fetched.
+5. **Round-trip finding:** the disposable PG16 round-trip initially exposed asyncpg's byte-valued PostgreSQL `char` for table `relkind`, which had been serialized as `"b'r'"`. The exporter now decodes that catalog value, allowing strict table inventory validation to pass.
+
+### TDD and verification
+
+- RED: the first fix-round focused run failed on the missing required revision argument, absent compatibility checker/reference registry, and unsupported expected behavior. The first live PG16 round-trip failed on the byte-valued table `relkind` described above.
+- GREEN focused command, from `ai-learning-hub-api`: `python -m pytest tests/unit/test_snapshot_manifest.py tests/unit/test_export_snapshot.py -v -ra --disable-warnings` — **31 passed, 1 skipped**. The skipped case is the guarded PG16 round-trip because the host run had no disposable DB variables. An unfiltered run also reported three pre-existing warnings: the anyio `CallSpec2` alias deprecation and unrecognized `asyncio_mode` / `asyncio_default_fixture_loop_scope` options.
+- Passing focused regression tests include `test_export_rejects_deployed_revision_mismatch_before_dump_and_upload`, `test_export_requires_an_explicit_deployed_revision_before_database_access`, `test_cli_requires_explicit_deployed_revision`, `test_pg18_7_and_pgvector_0_8_7_are_compatible_with_pg16_source`, the lower/mismatching cases in `test_rejects_lower_or_mismatching_restore_versions`, `test_botocore_supports_create_only_put_and_multipart_completion`, `test_immutable_snapshot_key_collision_cannot_replace_existing_contents`, and the registry/URL/JSON reference tests.
+- Disposable round-trip command: `python3 -m pytest tests/unit/test_export_snapshot.py::test_pg16_snapshot_round_trip_preserves_ids_sequences_and_foreign_keys -q -s` — **1 passed**. It ran in a new, removed `pgvector/pgvector:pg16` container with fresh `snapshot_source_test` and `snapshot_target_test` databases, populated only with synthetic Alembic, parent/item, sequence, and FK data. The test verified inventory, selected IDs, foreign keys, sequence state, and revision equality.
+- `python -m ruff check ...` — passed; `python -m ruff format --check ...` — passed; `python -m mypy ...` — passed; `python -m compileall -q app/services/snapshot_manifest.py scripts/export_snapshot.py` — passed; `git diff --check` — passed.
+- The isolated container run emitted existing pytest warnings for unrecognized `asyncio_mode` and `asyncio_default_fixture_loop_scope`, plus a transient pip-root warning. No existing database container was used or changed. No production/Neon database, staging bucket, real snapshot upload, or Vercel request was used.

@@ -41,7 +41,106 @@ _S3_SINGLE_PUT_LIMIT = 5_000_000_000
 _S3_MULTIPART_LIMIT = 5_000_000_000_000
 _S3_PART_SIZE = 64 * 1024**2
 _STORAGE_REFERENCE_COLUMNS = ("storage_path", "file_path", "attachment_path")
+_JSON_STORAGE_REFERENCE_KEYS = frozenset(
+    {"storage_path", "file_path", "attachment_path", "file_url"}
+)
+# Add owned table/column pairs here when the application persists local asset references.
+STORAGE_REFERENCE_FIELD_REGISTRY = {
+    ("documents", "storage_path"): "path",
+    ("document_versions", "storage_path"): "path",
+    ("essay_attachments", "storage_path"): "path",
+    ("essay_attachments", "file_url"): "essay_upload_url",
+    ("documents", "file_url"): "api_route",
+    ("contributions", "file_url"): "external_url",
+    ("users", "avatar_url"): "external_url",
+    ("study_groups", "avatar_url"): "external_url",
+}
 _MAJOR_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)")
+
+
+def _resolve_legacy_file_reference(table_name: str, column_name: str, value: str) -> str | None:
+    field_kind = STORAGE_REFERENCE_FIELD_REGISTRY.get((table_name, column_name))
+    if field_kind is None and column_name in _STORAGE_REFERENCE_COLUMNS:
+        field_kind = "path"
+    if not value or field_kind in {"api_route", "external_url", None}:
+        return None
+    if field_kind == "path":
+        return _safe_storage_path(value)
+    if field_kind == "essay_upload_url":
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc or not parsed.path.startswith("/uploads/essays/"):
+            return None
+        filename = unquote(parsed.path.removeprefix("/uploads/essays/"))
+        return _safe_storage_path(f"essays/{filename}")
+    return None
+
+
+def _extract_json_storage_references(value: object, table_name: str) -> set[str]:
+    references: set[str] = set()
+    if isinstance(value, dict):
+        for key, nested in value.items():
+            if key in _JSON_STORAGE_REFERENCE_KEYS and isinstance(nested, str):
+                reference = _resolve_legacy_file_reference(table_name, key, nested)
+                if reference is not None:
+                    references.add(reference)
+            references.update(_extract_json_storage_references(nested, table_name))
+    elif isinstance(value, list):
+        for nested in value:
+            references.update(_extract_json_storage_references(nested, table_name))
+    return references
+
+
+async def _collect_storage_references(connection: Any) -> list[str]:
+    column_names = sorted(
+        set(_STORAGE_REFERENCE_COLUMNS) | {column for _, column in STORAGE_REFERENCE_FIELD_REGISTRY}
+    )
+    column_rows = await connection.fetch(
+        """
+        SELECT table_schema, table_name, column_name
+        FROM information_schema.columns
+        WHERE column_name = ANY($1::text[])
+          AND table_schema NOT IN ('pg_catalog', 'information_schema')
+          AND table_schema NOT LIKE 'pg_%'
+        ORDER BY table_schema, table_name, column_name
+        """,
+        column_names,
+    )
+    references: set[str] = set()
+    for column in column_rows:
+        schema = str(column["table_schema"]).replace('"', '""')
+        table = str(column["table_name"]).replace('"', '""')
+        name = str(column["column_name"]).replace('"', '""')
+        rows = await connection.fetch(
+            f'SELECT "{name}" AS path FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
+        )
+        for row in rows:
+            reference = _resolve_legacy_file_reference(table, name, str(row["path"]))
+            if reference is not None:
+                references.add(reference)
+
+    json_columns = await connection.fetch(
+        """
+        SELECT table_schema, table_name, column_name
+        FROM information_schema.columns
+        WHERE (data_type = 'json' OR udt_name = 'jsonb')
+          AND table_schema NOT IN ('pg_catalog', 'information_schema')
+          AND table_schema NOT LIKE 'pg_%'
+        ORDER BY table_schema, table_name, column_name
+        """
+    )
+    for column in json_columns:
+        schema = str(column["table_schema"]).replace('"', '""')
+        table = str(column["table_name"]).replace('"', '""')
+        name = str(column["column_name"]).replace('"', '""')
+        rows = await connection.fetch(
+            f'SELECT "{name}" AS data FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
+        )
+        for row in rows:
+            data = row["data"]
+            if isinstance(data, str):
+                data = json.loads(data)
+            references.update(_extract_json_storage_references(data, table))
+    return sorted(references)
 
 
 def _safe_storage_path(value: str) -> str:
@@ -234,26 +333,7 @@ async def _collect_database_metadata(database_url: str) -> dict[str, Any]:
         if len(revisions) != 1 or not revisions[0]["version_num"]:
             raise SnapshotExportError("Source database must have exactly one Alembic revision.")
 
-        reference_columns = await connection.fetch(
-            """
-            SELECT table_schema, table_name, column_name
-            FROM information_schema.columns
-            WHERE column_name = ANY($1::text[])
-              AND table_schema NOT IN ('pg_catalog', 'information_schema')
-              AND table_schema NOT LIKE 'pg_%'
-            ORDER BY table_schema, table_name, column_name
-            """,
-            list(_STORAGE_REFERENCE_COLUMNS),
-        )
-        references: set[str] = set()
-        for column in reference_columns:
-            schema = str(column["table_schema"]).replace('"', '""')
-            table = str(column["table_name"]).replace('"', '""')
-            name = str(column["column_name"]).replace('"', '""')
-            rows = await connection.fetch(
-                f'SELECT "{name}" AS path FROM "{schema}"."{table}" WHERE "{name}" IS NOT NULL'
-            )
-            references.update(str(row["path"]) for row in rows if row["path"])
+        references = await _collect_storage_references(connection)
 
         return {
             "postgres_major": postgres_major,
@@ -272,7 +352,11 @@ async def _collect_database_metadata(database_url: str) -> dict[str, Any]:
                 {
                     "schema": str(row["schema"]),
                     "name": str(row["name"]),
-                    "kind": str(row["kind"]),
+                    "kind": (
+                        row["kind"].decode("ascii")
+                        if isinstance(row["kind"], bytes)
+                        else str(row["kind"])
+                    ),
                     "primary_key": [str(column) for column in row["primary_key"]],
                 }
                 for row in table_rows
@@ -290,7 +374,7 @@ async def _collect_database_metadata(database_url: str) -> dict[str, Any]:
                 }
                 for row in foreign_key_rows
             ],
-            "storage_references": sorted(references),
+            "storage_references": references,
         }
     except SnapshotExportError:
         raise
@@ -410,8 +494,12 @@ def export_snapshot(
     database_url: str,
     storage_dir: Path,
     object_store: SnapshotObjectStore,
+    *,
+    expected_revision: str | None = None,
 ) -> SnapshotManifest:
     """Create, validate, and immutably upload one complete local snapshot."""
+    if not expected_revision or not expected_revision.strip():
+        raise SnapshotExportError("An expected Alembic revision is required.")
     output_dir = Path(output_dir)
     storage_dir = Path(storage_dir)
     _ensure_disjoint_paths(output_dir, storage_dir)
@@ -430,6 +518,12 @@ def export_snapshot(
         raise SnapshotExportError(
             "Database metadata collection must run outside an active event loop."
         ) from None
+    if metadata.get("postgres_major") != 16:
+        raise SnapshotExportError("Only PostgreSQL 16 sources are supported.")
+    if metadata.get("alembic_revision") != expected_revision:
+        raise SnapshotExportError(
+            "Source Alembic revision does not match the expected deployed revision."
+        )
     storage_files = _storage_files(storage_dir)
     _check_storage_references(metadata, storage_files)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -532,6 +626,18 @@ class S3SnapshotObjectStore:
             raise SnapshotExportError(
                 "Unable to initialize the private snapshot object store."
             ) from None
+        try:
+            service_model = self._client.meta.service_model
+            conditional_write_supported = all(
+                "IfNoneMatch" in service_model.operation_model(operation).input_shape.members
+                for operation in ("PutObject", "CompleteMultipartUpload")
+            )
+        except Exception:
+            conditional_write_supported = False
+        if not conditional_write_supported:
+            raise SnapshotExportError(
+                "The installed S3 client lacks conditional create-only writes."
+            )
         self._bucket = bucket
 
     @staticmethod
@@ -652,11 +758,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--bucket", default=os.environ.get("SNAPSHOT_BUCKET"))
     parser.add_argument("--region", default=os.environ.get("AWS_REGION"))
+    parser.add_argument(
+        "--expected-revision",
+        default=os.environ.get("SNAPSHOT_EXPECTED_ALEMBIC_REVISION"),
+        help="Required deployed Alembic revision (or SNAPSHOT_EXPECTED_ALEMBIC_REVISION).",
+    )
     args = parser.parse_args(argv)
     if not args.database_url:
         parser.error("--database-url or DATABASE_URL is required.")
     if not args.bucket:
         parser.error("--bucket or SNAPSHOT_BUCKET is required.")
+    if not args.expected_revision:
+        parser.error("--expected-revision or SNAPSHOT_EXPECTED_ALEMBIC_REVISION is required.")
     try:
         store = S3SnapshotObjectStore(args.bucket, args.region)
         manifest = export_snapshot(
@@ -664,6 +777,7 @@ def main(argv: list[str] | None = None) -> int:
             args.database_url,
             args.storage_dir,
             store,
+            expected_revision=args.expected_revision,
         )
     except (SnapshotExportError, SnapshotValidationError) as error:
         print(f"Snapshot export failed: {error}", file=sys.stderr)

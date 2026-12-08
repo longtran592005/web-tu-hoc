@@ -7,16 +7,18 @@ import json
 import re
 import tarfile
 import uuid
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import IO, Protocol
 
 SNAPSHOT_MANIFEST_VERSION = 1
-SUPPORTED_POSTGRES_MAJORS = frozenset({16, 17, 18})
+SUPPORTED_POSTGRES_MAJORS = frozenset({16})
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _COMMIT_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
-_POSTGRES_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)(?:\.\d+)?")
+_POSTGRES_VERSION_RE = re.compile(r"^PostgreSQL\s+(\d+)(?:\.(\d+))?")
+_PGVECTOR_VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
 
 class SnapshotValidationError(ValueError):
@@ -25,6 +27,10 @@ class SnapshotValidationError(ValueError):
 
 class SnapshotExportError(RuntimeError):
     """Raised when a complete validated snapshot cannot be created."""
+
+
+class SnapshotCompatibilityError(SnapshotValidationError):
+    """Raised when the target cannot safely restore a source snapshot."""
 
 
 class SnapshotObjectStore(Protocol):
@@ -45,6 +51,51 @@ class SnapshotExtension:
 
     def to_dict(self) -> dict[str, str]:
         return {"name": self.name, "version": self.version, "schema": self.schema}
+
+
+def _postgres_version_tuple(version: str) -> tuple[int, int]:
+    match = _POSTGRES_VERSION_RE.match(version)
+    if not match:
+        raise SnapshotCompatibilityError("PostgreSQL version metadata is invalid.")
+    return int(match.group(1)), int(match.group(2) or 0)
+
+
+def validate_snapshot_compatibility(
+    source_postgres_version: str,
+    source_extensions: Sequence[SnapshotExtension],
+    target_postgres_version: str,
+    target_extensions: Sequence[SnapshotExtension],
+) -> None:
+    """Reject restore targets older than source or with incompatible pgvector."""
+    source_version = _postgres_version_tuple(source_postgres_version)
+    target_version = _postgres_version_tuple(target_postgres_version)
+    if source_version[0] != 16:
+        raise SnapshotCompatibilityError("Only PostgreSQL 16 snapshots are supported.")
+    if target_version < source_version:
+        raise SnapshotCompatibilityError("Target PostgreSQL version is older than the snapshot.")
+
+    source_vector = next(
+        (extension.version for extension in source_extensions if extension.name == "vector"),
+        None,
+    )
+    if source_vector is None:
+        return
+    target_vector = next(
+        (extension.version for extension in target_extensions if extension.name == "vector"),
+        None,
+    )
+    source_match = _PGVECTOR_VERSION_RE.fullmatch(source_vector)
+    target_match = _PGVECTOR_VERSION_RE.fullmatch(target_vector or "")
+    if source_match is None:
+        raise SnapshotCompatibilityError("Source pgvector version metadata is invalid.")
+    if target_match is None:
+        raise SnapshotCompatibilityError("Target does not provide a compatible pgvector version.")
+    source_parts = tuple(map(int, source_match.groups()))
+    target_parts = tuple(map(int, target_match.groups()))
+    if target_parts[:2] != source_parts[:2] or target_parts[2] < source_parts[2]:
+        raise SnapshotCompatibilityError(
+            "Target pgvector version is incompatible with the snapshot."
+        )
 
 
 @dataclass(frozen=True, slots=True)
