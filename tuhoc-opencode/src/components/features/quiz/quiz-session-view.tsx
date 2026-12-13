@@ -212,7 +212,8 @@ export function QuizSessionView({ attemptId }: { attemptId: string }) {
     );
   }
 
-  const revealed = !isExam && Boolean(session.config?.showAnswerImmediately);
+  const hasCurrentAnswer = Boolean(current && hasAnswer(answers[current.id]));
+  const revealed = !isExam && Boolean(session.config?.showAnswerImmediately) && hasCurrentAnswer;
   const progressValue = questions.length > 0 ? (answeredCount / questions.length) * 100 : 0;
 
   return (
