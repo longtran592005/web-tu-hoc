@@ -153,3 +153,85 @@ class LearnerGoal(Base):
     )
 
     __table_args__ = (Index("ix_learner_goals_user_active", "user_id", "is_active"),)
+
+
+class AdaptiveRecommendation(Base):
+    """Đề xuất thích ứng (Việc nên làm tiếp theo, ôn tập, đổi học liệu) kèm lý do (B1, F2)."""
+
+    __tablename__ = "adaptive_recommendations"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    kind: Mapped[str] = mapped_column(String(40), nullable=False)
+    target_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    target_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    reason_text: Mapped[str] = mapped_column(Text, nullable=False)
+    reason_factors: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    priority_score: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    action_payload: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="pending", nullable=False)
+    user_feedback_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    snoozed_until: Mapped[datetime.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    expires_at: Mapped[datetime.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    decided_at: Mapped[datetime.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        Index("ix_adaptive_recs_user_status", "user_id", "status"),
+        Index("ix_adaptive_recs_user_target", "user_id", "kind", "target_id"),
+    )
+
+
+class RoadmapAdaptation(Base):
+    """Đề xuất thay đổi lộ trình sống (bỏ qua động, chèn bài bù, dời lịch) — B2."""
+
+    __tablename__ = "roadmap_adaptations"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    enrollment_id: Mapped[uuid.UUID] = mapped_column(nullable=False)
+    adaptation_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    before_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    after_snapshot: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    reason_text: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(String(24), default="proposed", nullable=False)
+    decided_at: Mapped[datetime.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        Index("ix_roadmap_adaptations_user_enrollment", "user_id", "enrollment_id"),
+    )
+
+
+class ResourceEffectivenessStat(Base):
+    """Hiệu quả quan sát được của từng bộ học liệu (ẩn danh, không dùng VARK) — B3."""
+
+    __tablename__ = "resource_effectiveness_stats"
+
+    resource_set_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    module_code: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    language: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    avg_duration_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    sample_size: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    avg_quiz_gain: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    completion_rate: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )

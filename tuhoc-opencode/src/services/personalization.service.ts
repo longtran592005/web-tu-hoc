@@ -94,4 +94,65 @@ export const personalizationService = {
     }>('/personalization/recompute'),
   exportData: () => http.get<Record<string, unknown>>('/personalization/data/export'),
   resetData: () => http.delete<{ reset: boolean }>('/personalization/data/reset', { body: { confirm: true } }),
+  getNextActions: () => http.get<{ actions: NextBestActionDTO[] }>('/personalization/next-actions'),
+  respondRecommendation: (recId: string, decision: 'accepted' | 'dismissed' | 'snoozed', note?: string) =>
+    http.post<{ id: string; status: string }>(`/personalization/recommendations/${encodeURIComponent(recId)}/respond`, {
+      decision,
+      note,
+    }),
+  getRoadmapProposals: (enrollmentId: string) =>
+    http.get<{ proposals: RoadmapProposalDTO[] }>(`/personalization/roadmap/${encodeURIComponent(enrollmentId)}/proposals`),
+  respondRoadmapProposal: (proposalId: string, decision: 'applied' | 'rejected') =>
+    http.post<{ id: string; status: string }>(`/personalization/roadmap/proposals/${encodeURIComponent(proposalId)}/respond`, {
+      decision,
+    }),
+  previewBackwardPlan: (payload: BackwardPlanPayload) =>
+    http.post<BackwardPlanResultDTO>('/personalization/plan/backward', payload),
 };
+
+export interface NextBestActionDTO {
+  id: string;
+  kind: string;
+  targetType: string;
+  targetId: string;
+  title: string;
+  href: string;
+  priorityScore: number;
+  reasonText: string;
+  reasonFactors: {
+    weakness: number;
+    importance: number;
+    urgency: number;
+    zpdFit: number;
+  };
+}
+
+export interface RoadmapProposalDTO {
+  id: string;
+  adaptationType: 'dynamic_skip' | 'insert_prerequisite' | 'deadline_shift' | string;
+  reasonText: string;
+  beforeSnapshot: Record<string, unknown>;
+  afterSnapshot: Record<string, unknown>;
+  status: string;
+}
+
+export interface BackwardPlanPayload {
+  totalHoursNeeded: number;
+  weeklyHours: number;
+  deadlineDate: string;
+  optionalHours?: number;
+}
+
+export interface BackwardPlanResultDTO {
+  feasible: boolean;
+  daysLeft: number;
+  weeksAvailable: number;
+  totalHoursNeeded: number;
+  weeklyHours: number;
+  capacityHours: number;
+  shortfallHours: number;
+  requiredWeeklyHours: number;
+  warning: string | null;
+  options: Array<{ code: string; label: string; recommendedWeeklyHours?: number; suggestedDeadline?: string }>;
+  schedule: Array<{ weekIndex: number; startDate: string; endDate: string; plannedHours: number }>;
+}

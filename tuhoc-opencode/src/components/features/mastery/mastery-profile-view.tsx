@@ -33,6 +33,7 @@ import {
   type LearnerConceptStateDTO,
   type UpsertGoalPayload,
 } from '@/services/personalization.service';
+import { BackwardPlannerCard } from './backward-planner-card';
 
 const CONFIDENCE_STYLE: Record<LearnerConceptStateDTO['confidenceLabel'], { label: string; className: string }> = {
   low: {
@@ -395,6 +396,9 @@ export function MasteryProfileView() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Backward Planner (B4) */}
+      <BackwardPlannerCard />
 
       {/* Data control (F3) */}
       <Card>

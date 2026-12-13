@@ -41,6 +41,7 @@ import {
 import { toast } from 'sonner';
 import { curriculumService } from '@/services/curriculum.service';
 import { programsService } from '@/services/programs.service';
+import { LivingRoadmapBanner } from './living-roadmap-banner';
 import type {
   CurriculumEnrollment,
   CurriculumWeekDetail,
@@ -606,6 +607,7 @@ export function CurriculumRoadmapView({
 
   return (
     <div className="space-y-6">
+      <LivingRoadmapBanner enrollmentId={effectiveEnrollmentId} />
       {/* Sample Content Banner */}
       <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-700 dark:text-amber-400 flex items-center justify-between">
         <div className="flex items-center gap-2">

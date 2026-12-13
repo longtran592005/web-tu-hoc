@@ -172,8 +172,11 @@ from app.models.program import (
     StudentProgramEnrollment,
 )
 from app.models.personalization import (
+    AdaptiveRecommendation,
     LearnerBehaviorProfile,
     LearnerConceptHistory,
     LearnerConceptState,
     LearnerGoal,
+    ResourceEffectivenessStat,
+    RoadmapAdaptation,
 )

@@ -18,6 +18,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { BookOpen, TrendingDown, Clock, ArrowRight, Info, Plus } from 'lucide-react';
 import { ActivityHeatmapCard } from './activity-heatmap';
 import { AiSuggestionsCard } from './ai-suggestions';
+import { NextBestActionsCard } from './next-best-actions-card';
 import { CodePracticeCard } from './code-practice-card';
 import { ContinueLearningCard } from './continue-learning';
 import { CourseProgressCard } from './course-progress';
@@ -120,6 +121,8 @@ export function DashboardView() {
           ) : undefined
         }
       />
+
+      <NextBestActionsCard />
 
       {curriculumQuery.data?.tracks && curriculumQuery.data.tracks.length > 0 && (
         <div className="space-y-3">
