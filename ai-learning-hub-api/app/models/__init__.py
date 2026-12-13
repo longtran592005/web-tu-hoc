@@ -173,10 +173,14 @@ from app.models.program import (
 )
 from app.models.personalization import (
     AdaptiveRecommendation,
+    GeneratedVariantItem,
+    ItemIrtParams,
     LearnerBehaviorProfile,
     LearnerConceptHistory,
     LearnerConceptState,
+    LearnerErrorPattern,
     LearnerGoal,
+    QuestionMisconception,
     ResourceEffectivenessStat,
     RoadmapAdaptation,
 )

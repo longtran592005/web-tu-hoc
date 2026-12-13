@@ -817,3 +817,358 @@ async def preview_backward_plan(
         deadline_date=payload.deadlineDate,
         optional_hours=payload.optionalHours,
     )
+
+
+# ==============================================================================
+# CUR-16 WAVE 3: C1 (CAT IRT 2PL), C2 (ZPD), C3 (Interleaved), C4 (Errors), C5 (Variants)
+# ==============================================================================
+
+
+class CatResponseItemPayload(BaseModel):
+    itemId: str
+    correct: bool
+    difficulty: str = "medium"
+    discriminationA: float = 1.0
+
+
+class CatNextPayload(BaseModel):
+    courseId: str | None = None
+    responses: list[CatResponseItemPayload] = Field(default_factory=list)
+    minQuestions: int = Field(default=5, ge=1, le=20)
+    maxQuestions: int = Field(default=12, ge=1, le=30)
+    seThreshold: float = Field(default=0.35, gt=0.05, le=1.5)
+
+
+class AnalyzeCodeErrorPayload(BaseModel):
+    code: str
+    verdict: str = "WA"
+    conceptId: str | None = None
+
+
+class GenerateVariantPayload(BaseModel):
+    baseItemType: str = Field(default="quiz", max_length=24)
+    baseItemId: str = Field(default="template_algo", max_length=128)
+    conceptId: str | None = None
+    targetDifficulty: str = Field(default="medium", pattern="^(easy|medium|hard)$")
+
+
+@router.post("/cat/next-question")
+async def get_next_cat_question(
+    payload: CatNextPayload,
+    _current_user: CurrentUser,
+    db: DB,
+) -> dict[str, Any]:
+    """C1: Chọn câu hỏi kiểm tra đầu vào thích ứng tiếp theo bằng IRT 2PL (không treo khi hết câu)."""
+    from app.models.models import QuizQuestion  # noqa: PLC0415
+    from app.models.personalization import ItemIrtParams  # noqa: PLC0415
+    from app.services.personalization.cat_engine import (  # noqa: PLC0415
+        CatItem,
+        CatResponse,
+        difficulty_label_to_b,
+        estimate_theta_and_se,
+        select_next_cat_item,
+        should_stop_cat,
+    )
+
+    irt_rows = (
+        await db.scalars(select(ItemIrtParams).where(ItemIrtParams.item_type == "quiz"))
+    ).all()
+    irt_map = {r.item_id: r for r in irt_rows}
+
+    q_stmt = select(QuizQuestion).where(QuizQuestion.approved.is_(True)).limit(200)
+    if payload.courseId:
+        q_stmt = q_stmt.where(QuizQuestion.course_id == payload.courseId)
+    questions = (await db.scalars(q_stmt)).all()
+    q_map = {q.id: q for q in questions}
+
+    cat_responses = [
+        CatResponse(
+            item_id=r.itemId,
+            difficulty_b=(
+                irt_map[r.itemId].difficulty_b
+                if r.itemId in irt_map
+                else difficulty_label_to_b(r.difficulty)
+            ),
+            discrimination_a=(
+                irt_map[r.itemId].discrimination_a
+                if r.itemId in irt_map
+                else r.discriminationA
+            ),
+            correct=r.correct,
+        )
+        for r in payload.responses
+    ]
+    theta, se = estimate_theta_and_se(cat_responses)
+
+    asked_ids = {r.itemId for r in payload.responses}
+    covered = {q_map[qid].concept_id for qid in asked_ids if qid in q_map and q_map[qid].concept_id}
+
+    pool = [
+        CatItem(
+            item_id=q.id,
+            concept_id=q.concept_id,
+            difficulty_b=(
+                irt_map[q.id].difficulty_b if q.id in irt_map else difficulty_label_to_b(q.difficulty)
+            ),
+            discrimination_a=irt_map[q.id].discrimination_a if q.id in irt_map else 1.0,
+        )
+        for q in questions
+    ]
+    nxt = select_next_cat_item(pool, asked_ids, theta, covered_concepts=covered)
+    stop, stop_reason = should_stop_cat(
+        num_answered=len(cat_responses),
+        se=se,
+        bank_exhausted=nxt is None,
+        min_questions=payload.minQuestions,
+        max_questions=payload.maxQuestions,
+        se_threshold=payload.seThreshold,
+    )
+
+    next_q_dto = None
+    if not stop and nxt is not None:
+        q = q_map[nxt.item_id]
+        next_q_dto = {
+            "id": q.id,
+            "content": q.content,
+            "difficulty": q.difficulty,
+            "conceptId": q.concept_id,
+            "options": q.options,
+            "difficultyB": nxt.difficulty_b,
+            "discriminationA": nxt.discrimination_a,
+        }
+
+    return {
+        "theta": theta,
+        "se": se,
+        "answeredCount": len(cat_responses),
+        "shouldStop": stop,
+        "stopReason": stop_reason,
+        "nextQuestion": next_q_dto,
+    }
+
+
+@router.get("/zpd-questions")
+async def get_zpd_recommended_questions(
+    current_user: CurrentUser,
+    db: DB,
+    limit: int = 5,
+) -> dict[str, Any]:
+    """C2: Trả về câu hỏi trắc nghiệm nằm trong vùng phát triển gần nhất (60–80%)."""
+    from app.models.models import QuizQuestion  # noqa: PLC0415
+    from app.services.personalization.elo import difficulty_to_elo  # noqa: PLC0415
+    from app.services.personalization.zpd_selector import (  # noqa: PLC0415
+        ZpdCandidate,
+        select_zpd_items,
+    )
+
+    states = (
+        await db.scalars(
+            select(LearnerConceptState).where(LearnerConceptState.user_id == current_user.id)
+        )
+    ).all()
+    user_elo = (
+        sum(s.elo_rating for s in states) / len(states) if states else 1000.0
+    )
+
+    questions = (
+        await db.scalars(select(QuizQuestion).where(QuizQuestion.approved.is_(True)).limit(100))
+    ).all()
+    cands = [
+        ZpdCandidate(
+            item_id=q.id,
+            title=q.content[:120],
+            concept_id=q.concept_id,
+            difficulty=q.difficulty,
+            item_elo=difficulty_to_elo(q.difficulty),
+        )
+        for q in questions
+    ]
+    return {
+        "userElo": round(user_elo, 1),
+        "items": select_zpd_items(cands, user_elo, limit=max(1, min(20, limit))),
+    }
+
+
+@router.get("/interleaved-review")
+async def get_interleaved_review_session(
+    current_user: CurrentUser,
+    db: DB,
+    max_items: int = 6,
+) -> dict[str, Any]:
+    """C3: Phiên ôn tập trộn thông minh: flashcard + câu quiz + bài code ngắn."""
+    from app.models.models import CodeProblemRecord, Flashcard, QuizQuestion  # noqa: PLC0415
+    from app.services.personalization.concept_review_scheduler import (  # noqa: PLC0415
+        ReviewUnit,
+        build_interleaved_review,
+    )
+
+    today_iso = datetime.datetime.now(datetime.UTC).date().isoformat()
+    fcs = (
+        await db.scalars(
+            select(Flashcard).where(Flashcard.due_date <= today_iso).limit(4)
+        )
+    ).all()
+    qz = (
+        await db.scalars(select(QuizQuestion).where(QuizQuestion.approved.is_(True)).limit(4))
+    ).all()
+    cds = (
+        await db.scalars(
+            select(CodeProblemRecord).where(CodeProblemRecord.status == "published").limit(4)
+        )
+    ).all()
+
+    fc_units = [
+        ReviewUnit(
+            modality="flashcard",
+            item_id=str(f.id),
+            title=(f.front or "Thẻ ôn tập")[:80],
+            concept_id=None,
+            priority=0.90,
+            href="/flashcards",
+        )
+        for f in fcs
+    ]
+    qz_units = [
+        ReviewUnit(
+            modality="quiz",
+            item_id=str(q.id),
+            title=q.content[:80],
+            concept_id=q.concept_id,
+            priority=0.80,
+            href="/quiz",
+        )
+        for q in qz
+    ]
+    cd_units = [
+        ReviewUnit(
+            modality="code",
+            item_id=str(p.id),
+            title=p.title[:80],
+            concept_id=None,
+            priority=0.75,
+            href=f"/code/{p.slug}",
+        )
+        for p in cds
+    ]
+    return {
+        "items": build_interleaved_review(
+            fc_units, qz_units, cd_units, max_items=max(1, min(15, max_items))
+        )
+    }
+
+
+@router.get("/error-patterns")
+async def get_my_error_patterns(current_user: CurrentUser, db: DB) -> dict[str, Any]:
+    """C4: Danh sách mẫu lỗi / hiểu nhầm lặp lại của sinh viên."""
+    from app.models.personalization import LearnerErrorPattern  # noqa: PLC0415
+
+    rows = (
+        await db.scalars(
+            select(LearnerErrorPattern)
+            .where(
+                LearnerErrorPattern.user_id == current_user.id,
+                LearnerErrorPattern.resolved.is_(False),
+            )
+            .order_by(LearnerErrorPattern.count.desc(), LearnerErrorPattern.last_seen_at.desc())
+        )
+    ).all()
+    return {
+        "patterns": [
+            {
+                "id": str(r.id),
+                "domain": r.domain,
+                "errorCode": r.error_code,
+                "label": r.label,
+                "remediationTip": r.remediation_tip,
+                "count": r.count,
+                "conceptId": r.concept_id,
+                "lastSeenAt": r.last_seen_at.isoformat() if r.last_seen_at else None,
+            }
+            for r in rows
+        ]
+    }
+
+
+@router.post("/errors/analyze-code")
+async def analyze_and_record_code_errors(
+    payload: AnalyzeCodeErrorPayload,
+    current_user: CurrentUser,
+    db: DB,
+) -> dict[str, Any]:
+    """C4: Phân tích mẫu lỗi lập trình và ghi nhận vào `learner_error_patterns`."""
+    from app.models.personalization import LearnerErrorPattern  # noqa: PLC0415
+    from app.services.personalization.error_analyzer import analyze_code_errors  # noqa: PLC0415
+
+    detected = analyze_code_errors(payload.code, payload.verdict)
+    now = datetime.datetime.now(datetime.UTC)
+    recorded: list[dict[str, Any]] = []
+    for d in detected:
+        existing = await db.scalar(
+            select(LearnerErrorPattern).where(
+                LearnerErrorPattern.user_id == current_user.id,
+                LearnerErrorPattern.domain == "code",
+                LearnerErrorPattern.error_code == d.error_code,
+            )
+        )
+        if existing is None:
+            existing = LearnerErrorPattern(
+                user_id=current_user.id,
+                concept_id=payload.conceptId,
+                domain="code",
+                error_code=d.error_code,
+                label=d.label,
+                remediation_tip=d.remediation_tip,
+                count=1,
+                last_seen_at=now,
+                resolved=False,
+            )
+            db.add(existing)
+        else:
+            existing.count += 1
+            existing.last_seen_at = now
+            existing.resolved = False
+        recorded.append({
+            "errorCode": d.error_code,
+            "label": d.label,
+            "remediationTip": d.remediation_tip,
+        })
+    await db.commit()
+    return {"detected": recorded}
+
+
+@router.post("/variants/generate")
+async def generate_verified_practice_variant(
+    payload: GenerateVariantPayload,
+    current_user: CurrentUser,
+    db: DB,
+) -> dict[str, Any]:
+    """C5: Sinh bài tập biến thể theo độ khó người dùng & tự kiểm chứng đáp án."""
+    from app.models.personalization import GeneratedVariantItem  # noqa: PLC0415
+    from app.services.personalization.variant_generator import (  # noqa: PLC0415
+        generate_verified_variant,
+    )
+
+    gen = generate_verified_variant(
+        concept_id=payload.conceptId,
+        target_difficulty=payload.targetDifficulty,
+    )
+    row = GeneratedVariantItem(
+        base_item_type=payload.baseItemType,
+        base_item_id=payload.baseItemId,
+        user_id=current_user.id,
+        concept_id=payload.conceptId,
+        target_difficulty=gen["targetDifficulty"],
+        content_json=gen["content"],
+        verifier_status=gen["verifierStatus"],
+        verifier_log=gen["verifierLog"],
+    )
+    db.add(row)
+    await db.commit()
+    await db.refresh(row)
+    return {
+        "id": str(row.id),
+        "targetDifficulty": row.target_difficulty,
+        "verifierStatus": row.verifier_status,
+        "verifierLog": row.verifier_log,
+        "content": row.content_json,
+    }

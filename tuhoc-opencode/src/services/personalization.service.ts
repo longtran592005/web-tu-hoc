@@ -108,7 +108,62 @@ export const personalizationService = {
     }),
   previewBackwardPlan: (payload: BackwardPlanPayload) =>
     http.post<BackwardPlanResultDTO>('/personalization/plan/backward', payload),
+  getZpdQuestions: (limit = 5) =>
+    http.get<{ userElo: number; items: ZpdQuestionDTO[] }>('/personalization/zpd-questions', { query: { limit } }),
+  getInterleavedReview: (maxItems = 6) =>
+    http.get<{ items: InterleavedReviewItemDTO[] }>('/personalization/interleaved-review', {
+      query: { max_items: maxItems },
+    }),
+  getErrorPatterns: () =>
+    http.get<{ patterns: ErrorPatternDTO[] }>('/personalization/error-patterns'),
+  generateVerifiedVariant: (targetDifficulty: 'easy' | 'medium' | 'hard' = 'medium') =>
+    http.post<GeneratedVariantDTO>('/personalization/variants/generate', { targetDifficulty }),
 };
+
+export interface ZpdQuestionDTO {
+  itemId: string;
+  title: string;
+  conceptId: string | null;
+  difficulty: string;
+  itemElo: number;
+  predictedSuccess: number;
+  inZpd: boolean;
+  fitScore: number;
+}
+
+export interface InterleavedReviewItemDTO {
+  order: number;
+  modality: 'flashcard' | 'quiz' | 'code' | string;
+  itemId: string;
+  title: string;
+  conceptId: string | null;
+  priority: number;
+  href: string;
+}
+
+export interface ErrorPatternDTO {
+  id: string;
+  domain: string;
+  errorCode: string;
+  label: string;
+  remediationTip: string | null;
+  count: number;
+  conceptId: string | null;
+  lastSeenAt: string | null;
+}
+
+export interface GeneratedVariantDTO {
+  id: string;
+  targetDifficulty: string;
+  verifierStatus: string;
+  verifierLog: string | null;
+  content: {
+    prompt: string;
+    options: Array<{ key: string; text: string }>;
+    correctOption: string;
+    explanation: string;
+  };
+}
 
 export interface NextBestActionDTO {
   id: string;

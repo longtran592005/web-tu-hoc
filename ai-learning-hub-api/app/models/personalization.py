@@ -1,4 +1,4 @@
-"""Mô hình dữ liệu Cá nhân hóa (CUR-16 Wave 1): Learner Model, Behavior Profile, Goals."""
+"""Mô hình dữ liệu Cá nhân hóa (CUR-16 Waves 1–3): Learner Model, Adaptive Engine, Content."""
 
 from __future__ import annotations
 
@@ -37,15 +37,12 @@ class LearnerConceptState(Base):
     concept_id: Mapped[str] = mapped_column(
         ForeignKey("concepts.id", ondelete="CASCADE"), nullable=False
     )
-    # BKT posterior & parameters
     p_know: Mapped[float] = mapped_column(Float, default=0.2, nullable=False)
     p_learn: Mapped[float] = mapped_column(Float, default=0.15, nullable=False)
     p_slip: Mapped[float] = mapped_column(Float, default=0.10, nullable=False)
     p_guess: Mapped[float] = mapped_column(Float, default=0.20, nullable=False)
-    # Elo / uncertainty
     elo_rating: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
     elo_rd: Mapped[float] = mapped_column(Float, default=350.0, nullable=False)
-    # Confidence & decay
     confidence: Mapped[float] = mapped_column(Float, default=0.1, nullable=False)
     confidence_label: Mapped[str] = mapped_column(String(16), default="low", nullable=False)
     observation_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
@@ -81,7 +78,6 @@ class LearnerConceptHistory(Base):
     event_type: Mapped[str] = mapped_column(String(32), nullable=False)
     source_id: Mapped[str] = mapped_column(String(128), nullable=False)
     observed_correct: Mapped[float] = mapped_column(Float, nullable=False)
-    # Dự đoán TRƯỚC khi cập nhật để đánh giá AUC / Brier Score không bị leakage
     predicted_p_know: Mapped[float] = mapped_column(Float, nullable=False)
     p_know_after: Mapped[float] = mapped_column(Float, nullable=False)
     elo_before: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
@@ -234,4 +230,87 @@ class ResourceEffectivenessStat(Base):
     completion_rate: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
     updated_at: Mapped[datetime.datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class ItemIrtParams(Base):
+    """Tham số IRT 2PL & Elo song song cho câu quiz / bài code (C1, C2)."""
+
+    __tablename__ = "item_irt_params"
+
+    item_type: Mapped[str] = mapped_column(String(16), primary_key=True)
+    item_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    difficulty_b: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    discrimination_a: Mapped[float] = mapped_column(Float, default=1.0, nullable=False)
+    elo_rating: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
+    exposure_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    correct_rate: Mapped[float] = mapped_column(Float, default=0.5, nullable=False)
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class QuestionMisconception(Base):
+    """Ánh xạ phương án nhiễu câu trắc nghiệm sang hiểu nhầm cụ thể (C4)."""
+
+    __tablename__ = "question_misconceptions"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    question_id: Mapped[str] = mapped_column(
+        ForeignKey("quiz_questions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    option_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    misconception_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    label: Mapped[str] = mapped_column(String(255), nullable=False)
+    remediation_concept_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    remediation_tip: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    __table_args__ = (
+        UniqueConstraint("question_id", "option_key", name="uq_question_misconception_opt"),
+    )
+
+
+class LearnerErrorPattern(Base):
+    """Mẫu lỗi / hiểu nhầm lặp lại của người học (C4)."""
+
+    __tablename__ = "learner_error_patterns"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    concept_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    domain: Mapped[str] = mapped_column(String(16), default="code", nullable=False)
+    error_code: Mapped[str] = mapped_column(String(64), nullable=False)
+    label: Mapped[str] = mapped_column(String(255), default="", nullable=False)
+    remediation_tip: Mapped[str | None] = mapped_column(Text, nullable=True)
+    count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    last_seen_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    resolved: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "domain", "error_code", name="uq_learner_error_pattern"),
+    )
+
+
+class GeneratedVariantItem(Base):
+    """Biến thể bài tập sinh theo độ khó người dùng & đã qua kiểm chứng tự động (C5)."""
+
+    __tablename__ = "generated_variant_items"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    base_item_type: Mapped[str] = mapped_column(String(24), nullable=False)
+    base_item_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    concept_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    target_difficulty: Mapped[str] = mapped_column(String(16), default="medium", nullable=False)
+    content_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    verifier_status: Mapped[str] = mapped_column(String(16), default="pending", nullable=False)
+    verifier_log: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
     )
