@@ -160,7 +160,7 @@ export const ROLE_BADGE_TONE: Record<UserRole, 'primary' | 'info' | 'warning'> =
 
 /** Tiền tố route thuộc về từng vai trò (dùng cho route guard) */
 export const ROLE_ROUTE_PREFIX: Record<UserRole, string[]> = {
-  student: ['/dashboard', '/library', '/documents', '/video', '/bookmarks', '/advisor', '/practice', '/flashcards', '/quiz', '/placement', '/roadmap', '/knowledge-graph', '/career', '/code', '/essays', '/stats', '/achievements', '/forum', '/groups', '/notes', '/calendar', '/tools', '/notifications', '/settings', '/profile'],
+  student: ['/dashboard', '/library', '/documents', '/video', '/bookmarks', '/advisor', '/practice', '/flashcards', '/quiz', '/placement', '/roadmap', '/mastery', '/knowledge-graph', '/career', '/code', '/essays', '/stats', '/achievements', '/forum', '/groups', '/notes', '/calendar', '/tools', '/notifications', '/settings', '/profile'],
   teacher: ['/teacher', '/library', '/documents', '/video', '/bookmarks', '/advisor', '/practice', '/code', '/essays', '/stats', '/notifications', '/settings', '/profile'],
   admin: ['/admin', '/library', '/documents', '/video', '/bookmarks', '/advisor', '/code', '/essays', '/stats', '/notifications', '/settings', '/profile'],
 };

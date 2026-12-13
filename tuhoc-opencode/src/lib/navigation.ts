@@ -124,6 +124,14 @@ export const NAV_SECTIONS: NavSection[] = [
         badgeKey: 'nav.badges.free',
       },
       {
+        key: 'mastery',
+        labelKey: 'nav.mastery',
+        href: '/mastery',
+        icon: 'bar-chart-3',
+        roles: ['student'],
+        status: 'ready',
+      },
+      {
         key: 'knowledge-graph',
         labelKey: 'nav.knowledgeGraph',
         href: '/knowledge-graph',

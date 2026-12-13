@@ -1,0 +1,155 @@
+"""Mô hình dữ liệu Cá nhân hóa (CUR-16 Wave 1): Learner Model, Behavior Profile, Goals."""
+
+from __future__ import annotations
+
+import datetime
+import uuid
+from typing import Any
+
+from sqlalchemy import (
+    Boolean,
+    Date,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.models.models import Base, default_uuid
+
+
+class LearnerConceptState(Base):
+    """Trạng thái thành thạo xác suất (BKT + Elo + độ tin cậy) theo từng khái niệm."""
+
+    __tablename__ = "learner_concept_states"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    concept_id: Mapped[str] = mapped_column(
+        ForeignKey("concepts.id", ondelete="CASCADE"), nullable=False
+    )
+    # BKT posterior & parameters
+    p_know: Mapped[float] = mapped_column(Float, default=0.2, nullable=False)
+    p_learn: Mapped[float] = mapped_column(Float, default=0.15, nullable=False)
+    p_slip: Mapped[float] = mapped_column(Float, default=0.10, nullable=False)
+    p_guess: Mapped[float] = mapped_column(Float, default=0.20, nullable=False)
+    # Elo / uncertainty
+    elo_rating: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
+    elo_rd: Mapped[float] = mapped_column(Float, default=350.0, nullable=False)
+    # Confidence & decay
+    confidence: Mapped[float] = mapped_column(Float, default=0.1, nullable=False)
+    confidence_label: Mapped[str] = mapped_column(String(16), default="low", nullable=False)
+    observation_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    source_types: Mapped[list[str]] = mapped_column(JSONB, default=list, nullable=False)
+    stability_days: Mapped[float] = mapped_column(Float, default=7.0, nullable=False)
+    last_practiced_at: Mapped[datetime.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    model_version: Mapped[str] = mapped_column(String(32), default="bkt-elo-v1", nullable=False)
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "concept_id", name="uq_learner_concept_state_user_concept"),
+        Index("ix_learner_concept_states_user", "user_id"),
+        Index("ix_learner_concept_states_user_pknow", "user_id", "p_know"),
+    )
+
+
+class LearnerConceptHistory(Base):
+    """Nhật ký append-only thay đổi thành thạo khái niệm (dùng cho biểu đồ & AUC offline)."""
+
+    __tablename__ = "learner_concept_history"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    concept_id: Mapped[str] = mapped_column(
+        ForeignKey("concepts.id", ondelete="CASCADE"), nullable=False
+    )
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    source_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    observed_correct: Mapped[float] = mapped_column(Float, nullable=False)
+    # Dự đoán TRƯỚC khi cập nhật để đánh giá AUC / Brier Score không bị leakage
+    predicted_p_know: Mapped[float] = mapped_column(Float, nullable=False)
+    p_know_after: Mapped[float] = mapped_column(Float, nullable=False)
+    elo_before: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
+    elo_after: Mapped[float] = mapped_column(Float, default=1000.0, nullable=False)
+    delta_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_synthetic: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "concept_id",
+            "event_type",
+            "source_id",
+            name="uq_learner_history_idempotent",
+        ),
+        Index("ix_learner_concept_history_user_created", "user_id", "created_at"),
+        Index("ix_learner_concept_history_user_concept", "user_id", "concept_id"),
+    )
+
+
+class LearnerBehaviorProfile(Base):
+    """Hồ sơ hành vi học tập (không dán nhãn người dùng, chỉ dùng gợi ý thời điểm/độ dài)."""
+
+    __tablename__ = "learner_behavior_profiles"
+
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    preferred_hours_hist: Mapped[list[int]] = mapped_column(JSONB, default=list, nullable=False)
+    avg_session_minutes: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    completion_rate: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    avg_response_seconds: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    abandon_rate: Mapped[float] = mapped_column(Float, default=0.0, nullable=False)
+    modality_completion: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, default=dict, nullable=False
+    )
+    active_days_30d: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class LearnerGoal(Base):
+    """Mục tiêu và ràng buộc học tập cá nhân hóa (đầu vào cho bộ lập kế hoạch & NBA)."""
+
+    __tablename__ = "learner_goals"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    goal_type: Mapped[str] = mapped_column(String(32), default="pass_course", nullable=False)
+    target_role: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    target_track_code: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    target_course_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    weekly_hours: Mapped[int] = mapped_column(Integer, default=6, nullable=False)
+    deadline_date: Mapped[datetime.date | None] = mapped_column(Date, nullable=True)
+    self_level: Mapped[str] = mapped_column(String(24), default="beginner", nullable=False)
+    preferred_language: Mapped[str] = mapped_column(String(16), default="vi", nullable=False)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+    __table_args__ = (Index("ix_learner_goals_user_active", "user_id", "is_active"),)

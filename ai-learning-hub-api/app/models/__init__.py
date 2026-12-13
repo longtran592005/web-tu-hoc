@@ -171,3 +171,9 @@ from app.models.program import (
     StudentElectiveChoice,
     StudentProgramEnrollment,
 )
+from app.models.personalization import (
+    LearnerBehaviorProfile,
+    LearnerConceptHistory,
+    LearnerConceptState,
+    LearnerGoal,
+)

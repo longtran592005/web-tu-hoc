@@ -34,6 +34,7 @@ from app.api.v1 import (
     notes,
     notifications,
     placement,
+    personalization,
     pomodoro,
     programs,
     quiz,
@@ -70,6 +71,7 @@ api_router.include_router(forum.router)
 api_router.include_router(gamification.router)
 api_router.include_router(knowledge_graph.router)
 api_router.include_router(placement.router)
+api_router.include_router(personalization.router)
 api_router.include_router(roadmap.router)
 api_router.include_router(career.router)
 api_router.include_router(learning_events.router)

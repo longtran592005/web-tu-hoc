@@ -689,6 +689,14 @@ async def submit_attempt(
     if draft:
         await db.delete(draft)
 
+    # CUR-16 Wave 1: cập nhật Learner Model (BKT + Elo + độ tin cậy) — an toàn, không chặn nộp bài
+    try:
+        from app.services.personalization.updater import ingest_quiz_attempt_safe  # noqa: PLC0415
+
+        await ingest_quiz_attempt_safe(db, current_user.id, attempt_id, detailed_results)
+    except Exception:
+        pass
+
     await db.commit()
     await db.refresh(attempt)
 
