@@ -68,6 +68,8 @@ export function ProgramView({ programCode = 'dhtb-cntt' }: { programCode?: strin
   const { data: myProgram } = useQuery({
     queryKey: ['programs', 'me'],
     queryFn: () => programsService.getMyProgram(),
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   const { data: myElectives } = useQuery({
@@ -99,6 +101,8 @@ export function ProgramView({ programCode = 'dhtb-cntt' }: { programCode?: strin
     onSuccess: () => {
       toast.success('Đã đăng ký học theo CTĐT ĐH Thái Bình.');
       queryClient.invalidateQueries({ queryKey: ['programs'] });
+      queryClient.invalidateQueries({ queryKey: ['curriculum', 'overall-progress'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard'] });
     },
     onError: (err: any) => {
       toast.error(err?.message || 'Không thể đăng ký chương trình.');

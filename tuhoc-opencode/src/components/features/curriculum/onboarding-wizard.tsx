@@ -233,9 +233,9 @@ export function OnboardingWizard() {
         }
       }
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['curriculum', 'overall-progress'] }),
+        queryClient.invalidateQueries({ queryKey: ['curriculum'] }),
         queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
-        queryClient.invalidateQueries({ queryKey: ['programs', 'my'] }),
+        queryClient.invalidateQueries({ queryKey: ['programs'] }),
       ]);
       toast.success('Đã kích hoạt lộ trình học tập thành công! Chào mừng bạn.');
       router.replace(learningMode === 'ctdt' ? '/program' : '/dashboard');

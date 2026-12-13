@@ -40,6 +40,7 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { curriculumService } from '@/services/curriculum.service';
+import { programsService } from '@/services/programs.service';
 import type {
   CurriculumEnrollment,
   CurriculumWeekDetail,
@@ -86,6 +87,16 @@ export function CurriculumRoadmapView({
   const { data: enrollments = [], isLoading: enrollmentsLoading } = useQuery({
     queryKey: ['curriculum', 'enrollments'],
     queryFn: () => curriculumService.getMyEnrollments(),
+    staleTime: 0,
+    refetchOnMount: 'always',
+  });
+
+  // Also check CTĐT ĐHTB enrollment so CTĐT-only students aren't told they have no roadmap
+  const { data: myProgram, isLoading: myProgramLoading } = useQuery({
+    queryKey: ['programs', 'me'],
+    queryFn: () => programsService.getMyProgram(),
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   // Pick first active enrollment if none selected
@@ -408,12 +419,36 @@ export function CurriculumRoadmapView({
 
   const hasMultiSourceResources = Boolean(effectiveActiveVideo || effectiveActiveTextbook);
 
-  if (enrollmentsLoading) {
+  if (enrollmentsLoading || (enrollments.length === 0 && myProgramLoading)) {
     return (
       <div className="space-y-4 py-8">
         <div className="h-10 w-64 bg-muted animate-pulse rounded-lg" />
         <div className="h-64 bg-muted/60 animate-pulse rounded-xl" />
       </div>
+    );
+  }
+
+  if (enrollments.length === 0 && myProgram?.enrolled) {
+    return (
+      <Card className="text-center py-12">
+        <CardContent className="space-y-4">
+          <ShieldCheck className="h-12 w-12 text-primary mx-auto" />
+          <h2 className="text-xl font-bold">Bạn đang theo lộ trình CTĐT ĐH Thái Bình</h2>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto">
+            {myProgram.enrollment?.programName || 'Chương trình đào tạo Công nghệ thông tin — ĐH Thái Bình'}
+            {myProgram.enrollment?.currentSemester ? ` · Học kỳ ${myProgram.enrollment.currentSemester}` : ''}.
+            Bạn có thể xem toàn bộ lộ trình CTĐT hoặc đăng ký thêm lộ trình lĩnh vực song song.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button onClick={() => router.push('/program')} className="gap-2">
+              Mở Lộ trình CTĐT ĐHTB <ChevronRight className="h-4 w-4" />
+            </Button>
+            <Button variant="outline" onClick={() => router.push('/onboarding')} className="gap-2">
+              <Plus className="h-4 w-4" /> Thêm lộ trình lĩnh vực
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
     );
   }
 
