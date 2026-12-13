@@ -173,6 +173,8 @@ from app.models.program import (
 )
 from app.models.personalization import (
     AdaptiveRecommendation,
+    EvalTestSnapshot,
+    ExperimentAssignment,
     GeneratedVariantItem,
     ItemIrtParams,
     LearnerBehaviorProfile,
@@ -183,4 +185,5 @@ from app.models.personalization import (
     QuestionMisconception,
     ResourceEffectivenessStat,
     RoadmapAdaptation,
+    WeeklyReflection,
 )

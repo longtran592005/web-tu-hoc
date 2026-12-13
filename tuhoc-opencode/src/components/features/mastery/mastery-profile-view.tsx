@@ -35,6 +35,7 @@ import {
 } from '@/services/personalization.service';
 import { BackwardPlannerCard } from './backward-planner-card';
 import { AdaptivePracticeCard } from './adaptive-practice-card';
+import { ReflectionMotivationCard } from './reflection-motivation-card';
 
 const CONFIDENCE_STYLE: Record<LearnerConceptStateDTO['confidenceLabel'], { label: string; className: string }> = {
   low: {
@@ -400,6 +401,9 @@ export function MasteryProfileView() {
 
       {/* Adaptive Content & Practice (C3, C4, C5) */}
       <AdaptivePracticeCard />
+
+      {/* Waves 4-6: Quests, Weekly Reflection, Peer k-anon, Eval */}
+      <ReflectionMotivationCard />
 
       {/* Backward Planner (B4) */}
       <BackwardPlannerCard />

@@ -314,3 +314,65 @@ class GeneratedVariantItem(Base):
     created_at: Mapped[datetime.datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+class WeeklyReflection(Base):
+    """Đối thoại phản tư hàng tuần (D4)."""
+
+    __tablename__ = "weekly_reflections"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    week_start: Mapped[datetime.date] = mapped_column(Date, nullable=False)
+    summary_json: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    user_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "week_start", name="uq_weekly_reflection_user_week"),
+    )
+
+
+class ExperimentAssignment(Base):
+    """Phân nhóm thực nghiệm A/B (control_fixed vs treatment_adaptive) — Wave 6."""
+
+    __tablename__ = "experiment_assignments"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    experiment_key: Mapped[str] = mapped_column(String(64), nullable=False)
+    arm: Mapped[str] = mapped_column(String(32), nullable=False)
+    is_synthetic: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    assigned_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (
+        UniqueConstraint("user_id", "experiment_key", name="uq_experiment_user_key"),
+    )
+
+
+class EvalTestSnapshot(Base):
+    """Điểm kiểm tra trước / sau dùng đo tiến bộ thực nghiệm (luôn lọc is_synthetic=False)."""
+
+    __tablename__ = "eval_test_snapshots"
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=default_uuid)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    phase: Mapped[str] = mapped_column(String(16), nullable=False)
+    score_percent: Mapped[float] = mapped_column(Float, nullable=False)
+    concept_scores: Mapped[dict[str, Any]] = mapped_column(JSONB, default=dict, nullable=False)
+    is_synthetic: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_at: Mapped[datetime.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+    __table_args__ = (Index("ix_eval_snapshots_user_phase", "user_id", "phase"),)

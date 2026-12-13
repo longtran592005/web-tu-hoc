@@ -1172,3 +1172,317 @@ async def generate_verified_practice_variant(
         "verifierLog": row.verifier_log,
         "content": row.content_json,
     }
+
+
+# ==============================================================================
+# CUR-16 WAVES 4–6: D1–D4 (Advisor & Reflection), E1–E4 (Motivation/Peer), Eval
+# ==============================================================================
+
+
+class ReflectionNotePayload(BaseModel):
+    userNote: str = Field(min_length=1, max_length=2000)
+
+
+@router.get("/advisor-context")
+async def get_advisor_learner_context(
+    current_user: CurrentUser,
+    db: DB,
+    codeStep: int = 1,
+) -> dict[str, Any]:
+    """D1–D3: Ngữ cảnh Learner Model gọn nhẹ cho AI Cố vấn + gợi ý code 3 bậc."""
+    from app.models.personalization import (  # noqa: PLC0415
+        AdaptiveRecommendation,
+        LearnerErrorPattern,
+    )
+    from app.services.personalization.advisor_context import (  # noqa: PLC0415
+        build_learner_context_snapshot,
+        personalized_code_hint,
+    )
+
+    states = (
+        await db.scalars(
+            select(LearnerConceptState)
+            .where(LearnerConceptState.user_id == current_user.id)
+            .order_by(LearnerConceptState.p_know.asc())
+            .limit(5)
+        )
+    ).all()
+    concepts = {c.id: c.name for c in (await db.scalars(select(Concept))).all()}
+    weak_list = [
+        {
+            "conceptId": s.concept_id,
+            "conceptName": concepts.get(s.concept_id, s.concept_id),
+            "masteryPercent": round(s.p_know * 100),
+            "confidenceLabel": s.confidence_label,
+        }
+        for s in states
+    ]
+
+    err_rows = (
+        await db.scalars(
+            select(LearnerErrorPattern)
+            .where(
+                LearnerErrorPattern.user_id == current_user.id,
+                LearnerErrorPattern.resolved.is_(False),
+            )
+            .order_by(LearnerErrorPattern.count.desc())
+            .limit(3)
+        )
+    ).all()
+    err_list = [
+        {
+            "errorCode": e.error_code,
+            "label": e.label,
+            "remediationTip": e.remediation_tip,
+            "count": e.count,
+        }
+        for e in err_rows
+    ]
+
+    goal = await db.scalar(
+        select(LearnerGoal)
+        .where(LearnerGoal.user_id == current_user.id, LearnerGoal.is_active.is_(True))
+        .limit(1)
+    )
+    recs = (
+        await db.scalars(
+            select(AdaptiveRecommendation)
+            .where(
+                AdaptiveRecommendation.user_id == current_user.id,
+                AdaptiveRecommendation.status == "pending",
+            )
+            .order_by(AdaptiveRecommendation.priority_score.desc())
+            .limit(3)
+        )
+    ).all()
+
+    snapshot = build_learner_context_snapshot(
+        weak_concepts=weak_list,
+        error_patterns=err_list,
+        active_goal=_serialize_goal(goal) if goal else None,
+        next_actions=[{"title": r.title} for r in recs],
+    )
+    snapshot["codeHint"] = personalized_code_hint(err_list, step=codeStep)
+    return snapshot
+
+
+@router.get("/weekly-reflection")
+async def get_weekly_reflection(current_user: CurrentUser, db: DB) -> dict[str, Any]:
+    """D4: Tổng hợp đối thoại phản tư hàng tuần từ dữ liệu thật."""
+    from app.models.personalization import WeeklyReflection  # noqa: PLC0415
+
+    today = datetime.datetime.now(datetime.UTC).date()
+    week_start = today - datetime.timedelta(days=today.weekday())
+
+    row = await db.scalar(
+        select(WeeklyReflection).where(
+            WeeklyReflection.user_id == current_user.id,
+            WeeklyReflection.week_start == week_start,
+        )
+    )
+
+    since = datetime.datetime.now(datetime.UTC) - datetime.timedelta(days=7)
+    hist = (
+        await db.scalars(
+            select(LearnerConceptHistory)
+            .where(
+                LearnerConceptHistory.user_id == current_user.id,
+                LearnerConceptHistory.created_at >= since,
+                LearnerConceptHistory.is_synthetic.is_(False),
+            )
+        )
+    ).all()
+    states = (
+        await db.scalars(
+            select(LearnerConceptState)
+            .where(LearnerConceptState.user_id == current_user.id)
+            .order_by(LearnerConceptState.p_know.asc())
+            .limit(3)
+        )
+    ).all()
+    concepts = {c.id: c.name for c in (await db.scalars(select(Concept))).all()}
+
+    summary = {
+        "weekStart": week_start.isoformat(),
+        "eventsThisWeek": len(hist),
+        "accuracyPercent": (
+            round(sum(h.observed_correct for h in hist) / len(hist) * 100) if hist else 0
+        ),
+        "focusNextWeek": [
+            {
+                "conceptId": s.concept_id,
+                "name": concepts.get(s.concept_id, s.concept_id),
+                "masteryPercent": round(s.p_know * 100),
+            }
+            for s in states
+        ],
+    }
+    return {
+        "weekStart": week_start.isoformat(),
+        "summary": summary,
+        "userNote": row.user_note if row else None,
+    }
+
+
+@router.post("/weekly-reflection")
+async def save_weekly_reflection(
+    payload: ReflectionNotePayload,
+    current_user: CurrentUser,
+    db: DB,
+) -> dict[str, Any]:
+    """D4: Lưu phản hồi / điều chỉnh mục tiêu tuần tới của sinh viên."""
+    from app.models.personalization import WeeklyReflection  # noqa: PLC0415
+
+    today = datetime.datetime.now(datetime.UTC).date()
+    week_start = today - datetime.timedelta(days=today.weekday())
+
+    row = await db.scalar(
+        select(WeeklyReflection).where(
+            WeeklyReflection.user_id == current_user.id,
+            WeeklyReflection.week_start == week_start,
+        )
+    )
+    if row is None:
+        row = WeeklyReflection(
+            user_id=current_user.id,
+            week_start=week_start,
+            summary_json={},
+            user_note=payload.userNote.strip(),
+        )
+        db.add(row)
+    else:
+        row.user_note = payload.userNote.strip()
+    await db.commit()
+    return {"weekStart": week_start.isoformat(), "userNote": row.user_note}
+
+
+@router.get("/daily-quests")
+async def get_personalized_daily_quests(current_user: CurrentUser, db: DB) -> dict[str, Any]:
+    """E1 + E2: Nhiệm vụ hằng ngày cá nhân hóa & khung giờ nhắc tối ưu."""
+    from app.models.models import Flashcard  # noqa: PLC0415
+    from app.services.personalization.social_motivation import (  # noqa: PLC0415
+        compute_smart_reminder_hour,
+        generate_personalized_quests,
+    )
+
+    states = (
+        await db.scalars(
+            select(LearnerConceptState)
+            .where(LearnerConceptState.user_id == current_user.id)
+            .order_by(LearnerConceptState.p_know.asc())
+            .limit(3)
+        )
+    ).all()
+    concepts = {c.id: c.name for c in (await db.scalars(select(Concept))).all()}
+    weak_list = [
+        {
+            "conceptId": s.concept_id,
+            "conceptName": concepts.get(s.concept_id, s.concept_id),
+            "masteryPercent": round(s.p_know * 100),
+        }
+        for s in states
+    ]
+
+    today_iso = datetime.datetime.now(datetime.UTC).date().isoformat()
+    due_fc = int(
+        await db.scalar(select(func.count(Flashcard.id)).where(Flashcard.due_date <= today_iso))
+        or 0
+    )
+    goal = await db.scalar(
+        select(LearnerGoal)
+        .where(LearnerGoal.user_id == current_user.id, LearnerGoal.is_active.is_(True))
+        .limit(1)
+    )
+    behavior = await db.get(LearnerBehaviorProfile, current_user.id)
+    reminder = compute_smart_reminder_hour(
+        list(behavior.preferred_hours_hist or []) if behavior else []
+    )
+    return {
+        "quests": generate_personalized_quests(
+            weak_concepts=weak_list,
+            due_flashcards=due_fc,
+            weekly_hours=goal.weekly_hours if goal else 6,
+        ),
+        "smartReminder": reminder,
+    }
+
+
+@router.get("/peer-benchmark")
+async def get_anonymous_peer_benchmark(current_user: CurrentUser, db: DB) -> dict[str, Any]:
+    """E3: So sánh ẩn danh với nhóm tương đồng (k-anonymity bắt buộc n >= 10)."""
+    from app.services.personalization.social_motivation import compute_peer_comparison  # noqa: PLC0415
+
+    rows = (
+        await db.execute(
+            select(
+                LearnerConceptState.user_id,
+                func.avg(LearnerConceptState.p_know).label("avg_p"),
+            ).group_by(LearnerConceptState.user_id)
+        )
+    ).all()
+
+    user_avg = 0.0
+    peers: list[float] = []
+    for uid, avg_p in rows:
+        pct = float(avg_p or 0.0) * 100.0
+        if uid == current_user.id:
+            user_avg = pct
+        else:
+            peers.append(pct)
+
+    return compute_peer_comparison(user_avg, peers, min_k=10)
+
+
+@router.get("/evaluation/summary")
+async def get_personalization_eval_summary(
+    _current_user: CurrentUser,
+    db: DB,
+) -> dict[str, Any]:
+    """Wave 6: Thước đo khoa học (ROC-AUC, Brier, Log-Loss, Pre/Post) — lọc cứng is_synthetic=False."""
+    from app.models.personalization import EvalTestSnapshot, ExperimentAssignment  # noqa: PLC0415
+    from app.services.personalization.evaluation_metrics import (  # noqa: PLC0415
+        compute_brier_and_logloss,
+        compute_roc_auc,
+        summarize_pre_post,
+    )
+
+    hist = (
+        await db.scalars(
+            select(LearnerConceptHistory)
+            .where(LearnerConceptHistory.is_synthetic.is_(False))
+            .order_by(LearnerConceptHistory.created_at.desc())
+            .limit(5000)
+        )
+    ).all()
+    y_true = [1 if h.observed_correct >= 0.5 else 0 for h in hist]
+    y_prob = [float(h.predicted_p_know) for h in hist]
+
+    auc = compute_roc_auc(y_true, y_prob)
+    calib = compute_brier_and_logloss(y_true, y_prob)
+
+    snaps = (
+        await db.scalars(
+            select(EvalTestSnapshot).where(EvalTestSnapshot.is_synthetic.is_(False))
+        )
+    ).all()
+    pre_scores = [s.score_percent for s in snaps if s.phase == "pre"]
+    post_scores = [s.score_percent for s in snaps if s.phase == "post"]
+
+    arms = (
+        await db.execute(
+            select(ExperimentAssignment.arm, func.count(ExperimentAssignment.id))
+            .where(ExperimentAssignment.is_synthetic.is_(False))
+            .group_by(ExperimentAssignment.arm)
+        )
+    ).all()
+
+    return {
+        "realObservationsCount": len(hist),
+        "offlineMetrics": {
+            "rocAuc": auc,
+            **calib,
+        },
+        "prePost": summarize_pre_post(pre_scores, post_scores),
+        "experimentArms": {str(arm): int(cnt) for arm, cnt in arms},
+        "syntheticExcluded": True,
+    }

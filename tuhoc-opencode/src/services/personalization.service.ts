@@ -118,7 +118,56 @@ export const personalizationService = {
     http.get<{ patterns: ErrorPatternDTO[] }>('/personalization/error-patterns'),
   generateVerifiedVariant: (targetDifficulty: 'easy' | 'medium' | 'hard' = 'medium') =>
     http.post<GeneratedVariantDTO>('/personalization/variants/generate', { targetDifficulty }),
+  getAdvisorContext: (codeStep = 1) =>
+    http.get<AdvisorContextDTO>('/personalization/advisor-context', { query: { codeStep } }),
+  getWeeklyReflection: () => http.get<WeeklyReflectionDTO>('/personalization/weekly-reflection'),
+  saveWeeklyReflection: (userNote: string) =>
+    http.post<{ weekStart: string; userNote: string }>('/personalization/weekly-reflection', { userNote }),
+  getDailyQuests: () => http.get<DailyQuestsDTO>('/personalization/daily-quests'),
+  getPeerBenchmark: () => http.get<PeerBenchmarkDTO>('/personalization/peer-benchmark'),
+  getEvaluationSummary: () => http.get<EvaluationSummaryDTO>('/personalization/evaluation/summary'),
 };
+
+export interface AdvisorContextDTO {
+  goal: LearnerGoalDTO | null;
+  weakConcepts: Array<{ name: string; masteryPercent: number; confidenceLabel: string }>;
+  errorPatterns: Array<{ errorCode: string; label: string; count: number }>;
+  nextActions: string[];
+  tier0Summary: string;
+  codeHint: { step: number; hint: string; matchedErrorCode: string | null };
+}
+
+export interface WeeklyReflectionDTO {
+  weekStart: string;
+  summary: {
+    weekStart: string;
+    eventsThisWeek: number;
+    accuracyPercent: number;
+    focusNextWeek: Array<{ conceptId: string; name: string; masteryPercent: number }>;
+  };
+  userNote: string | null;
+}
+
+export interface DailyQuestsDTO {
+  quests: Array<{ id: string; title: string; reason: string; xpReward: number; href: string }>;
+  smartReminder: { recommendedHour: number; intervalDays: number; suppressed: boolean };
+}
+
+export interface PeerBenchmarkDTO {
+  available: boolean;
+  sampleSize: number;
+  minRequired: number;
+  percentile: number | null;
+  message: string;
+}
+
+export interface EvaluationSummaryDTO {
+  realObservationsCount: number;
+  offlineMetrics: { rocAuc: number | null; brierScore: number | null; logLoss: number | null };
+  prePost: { sampleSize: number; avgPre: number | null; avgPost: number | null; avgGain: number | null };
+  experimentArms: Record<string, number>;
+  syntheticExcluded: boolean;
+}
 
 export interface ZpdQuestionDTO {
   itemId: string;
