@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant B as Browser
+    participant N as Next.js (/api/v1 rewrite)
+    participant F as FastAPI + EnvelopeMiddleware
+    participant D as Neon/PostgreSQL
+    B->>N: Request + httpOnly Cookie + X-Requested-With
+    N->>F: Proxy /api/v1/*
+    F->>D: SQLAlchemy Async (SELECT/INSERT)
+    D-->>F: Rows
+    F-->>B: {"success": true, "data": ...}

@@ -1,0 +1,8 @@
+flowchart LR
+    User["Trình duyệt (Next.js 14 Client)"] --> Web["Vercel / Next.js Web (:3000)"]
+    Web -->|"/api/v1/*"| API["FastAPI API (:8080)"]
+    API --> PG["PostgreSQL 16 + pgvector (:5432)"]
+    API --> Redis["Redis 7 (:6379)"]
+    API --> Sandbox["Sandbox Runner (:8000, sandbox_net internal)"]
+    Worker["ARQ / Worker"] --> PG
+    Worker --> Redis
