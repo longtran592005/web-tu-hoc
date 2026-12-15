@@ -1,0 +1,10 @@
+erDiagram
+    users ||--o{ learner_concept_states : has
+    concepts ||--o{ learner_concept_states : tracked_in
+    users ||--o{ learner_concept_history : logs
+    users ||--o| learner_behavior_profiles : has
+    users ||--o{ learner_goals : sets
+    users ||--o{ adaptive_recommendations : receives
+    users ||--o{ roadmap_adaptations : reviews
+    users ||--o{ learner_error_patterns : exhibits
+    users ||--o{ weekly_reflections : writes

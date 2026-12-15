@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant U as Student
+    participant API as FastAPI /code/submit
+    participant SB as Sandbox (:8000)
+    U->>API: POST code + problemId
+    API->>SB: POST /run (X-Sandbox-Key)
+    Note over SB: rlimit CPU/AS/FSIZE, cap_drop ALL, read_only
+    SB-->>API: stdout, stderr, status, time_ms
+    API-->>U: Verdict (AC/WA/TLE/RE/CE) + XP

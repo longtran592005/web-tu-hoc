@@ -1,0 +1,9 @@
+flowchart TD
+    Q["Câu hỏi người dùng"] --> T0["Tier 0: Intent + DB/LearnerContext (0 LLM)"]
+    T0 -->|Khớp| Ans0["Trả lời tức thì"]
+    T0 -->|Không khớp| FAQ["1. FAQ giảng viên duyệt"]
+    FAQ -->|Miss| Cache["2. Semantic Cache (ai_cache)"]
+    Cache -->|Miss| Forum["3. Forum QA"]
+    Forum -->|Miss| Ret["4. Retrieval TextChunks"]
+    Ret -->|Có API key| LLM["5. Gemini / LLM Adapter"]
+    Ret -->|Không key / ngoài phạm vi| Safe["Từ chối an toàn / Trích đoạn"]
